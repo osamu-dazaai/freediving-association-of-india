@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffa8a3",
+                        "on-error": "#490006",
+                        "on-background": "#e0e8fb",
+                        "background": "#060e1b",
+                        "surface-container": "#101a2a",
+                        "primary-fixed-dim": "#00deec",
+                        "on-primary": "#005d63",
+                        "surface-container-highest": "#1a2639",
+                        "tertiary-container": "#ccdaf8",
+                        "outline": "#6e7686",
+                        "surface-variant": "#1a2639",
+                        "on-tertiary-fixed": "#2c3a52",
+                        "primary": "#8ff5ff",
+                        "error-dim": "#d7383b",
+                        "on-primary-container": "#005359",
+                        "secondary-fixed-dim": "#9ac7ff",
+                        "on-tertiary": "#48566e",
+                        "on-primary-fixed": "#003f43",
+                        "tertiary-dim": "#beccea",
+                        "on-tertiary-fixed-variant": "#49576f",
+                        "on-primary-fixed-variant": "#005e64",
+                        "primary-fixed": "#00eefc",
+                        "surface-bright": "#202c41",
+                        "on-surface": "#e0e8fb",
+                        "on-secondary-fixed-variant": "#00538e",
+                        "surface-container-low": "#0a1422",
+                        "on-secondary-fixed": "#00365f",
+                        "primary-container": "#00eefc",
+                        "surface": "#060e1b",
+                        "secondary-dim": "#56a2f1",
+                        "outline-variant": "#404857",
+                        "on-secondary": "#002e52",
+                        "secondary": "#65afff",
+                        "inverse-on-surface": "#4d5565",
+                        "tertiary-fixed": "#ccdaf8",
+                        "secondary-fixed": "#b4d4ff",
+                        "secondary-container": "#0061a5",
+                        "inverse-primary": "#006a71",
+                        "on-secondary-container": "#f5f7ff",
+                        "surface-dim": "#060e1b",
+                        "error-container": "#9f0519",
+                        "tertiary-fixed-dim": "#beccea",
+                        "surface-tint": "#8ff5ff",
+                        "on-tertiary-container": "#3f4d65",
+                        "surface-container-lowest": "#000000",
+                        "error": "#ff716c",
+                        "inverse-surface": "#f9f9ff",
+                        "primary-dim": "#00deec",
+                        "on-surface-variant": "#a3abbd",
+                        "surface-container-high": "#152031",
+                        "tertiary": "#dee8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Space Grotesk"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bioluminescent-bg {
+            background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.05) 0%, transparent 70%);
+        }
+        .vertical-rope {
+            background: linear-gradient(to bottom, transparent, rgba(143, 245, 255, 0.3) 10%, rgba(143, 245, 255, 0.3) 90%, transparent);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TopAppBar Shared Component -->
+<header class="fixed top-0 w-full z-50 bg-[#060e1b]/80 backdrop-blur-xl border-b border-[#00F0FF]/10 shadow-[0_4px_30px_rgba(0,240,255,0.05)] flex justify-between items-center px-8 h-20">
+<div class="text-2xl font-black tracking-tighter text-[#8ff5ff] uppercase font-headline">FAI</div>
+<nav class="hidden md:flex items-center gap-8 font-headline font-bold tracking-tight">
+<a class="text-[#e0e8fb]/60 hover:text-[#00F0FF] transition-colors" href="#">Expeditions</a>
+<a class="text-[#00F0FF] border-b-2 border-[#00F0FF] pb-1" href="#">Records</a>
+<a class="text-[#e0e8fb]/60 hover:text-[#00F0FF] transition-colors" href="#">Safety</a>
+<a class="text-[#e0e8fb]/60 hover:text-[#00F0FF] transition-colors" href="#">Community</a>
+</nav>
+<button class="bg-[#00F0FF] text-[#060e1b] px-6 py-2 font-headline font-bold uppercase tracking-wider text-sm hover:scale-95 duration-150 transition-all">Join Registry</button>
+</header>
+<!-- SideNavBar Shared Component (Visualized as Depth Gauge) -->
+<aside class="fixed left-6 top-1/2 -translate-y-1/2 h-2/3 w-12 flex flex-col items-center justify-between py-12 z-40 relative after:content-[''] after:absolute after:left-1/2 after:top-0 after:h-full after:w-[2px] after:bg-gradient-to-b after:from-transparent after:via-[#00F0FF]/30 after:to-transparent">
+<div class="flex flex-col gap-8 items-center">
+<div class="text-[#8ff5ff]/40 hover:text-[#00F0FF] transition-all bg-[#060e1b]/50 rounded-full p-2 z-10 hover:scale-110 cursor-pointer">
+<span class="material-symbols-outlined">waves</span>
+</div>
+<div class="text-[#8ff5ff]/40 hover:text-[#00F0FF] transition-all bg-[#060e1b]/50 rounded-full p-2 z-10 hover:scale-110 cursor-pointer">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div class="text-[#8ff5ff]/40 hover:text-[#00F0FF] transition-all bg-[#060e1b]/50 rounded-full p-2 z-10 hover:scale-110 cursor-pointer">
+<span class="material-symbols-outlined">sailing</span>
+</div>
+<div class="text-[#00F0FF] scale-125 bg-[#060e1b] border border-[#00F0FF] rounded-full p-2 z-10">
+<span class="material-symbols-outlined">visibility_off</span>
+</div>
+<div class="text-[#8ff5ff]/40 hover:text-[#00F0FF] transition-all bg-[#060e1b]/50 rounded-full p-2 z-10 hover:scale-110 cursor-pointer">
+<span class="material-symbols-outlined">scuba_diving</span>
+</div>
+</div>
+</aside>
+<main class="relative pt-20">
+<!-- Central Vertical Rope -->
+<div class="absolute left-1/2 top-0 bottom-0 w-[2px] vertical-rope -translate-x-1/2 pointer-events-none z-0"></div>
+<!-- Events Section -->
+<section class="relative min-h-screen flex flex-col items-center justify-center px-6 py-24 overflow-hidden">
+<!-- Depth Marker -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-24 bg-background border border-primary/40 px-3 py-1 text-primary font-headline font-bold text-lg tracking-widest z-10">
+                -30m
+            </div>
+<div class="max-w-7xl w-full mx-auto relative z-10 mt-12">
+<div class="text-center mb-20">
+<h2 class="text-6xl md:text-8xl font-headline font-black text-on-surface uppercase tracking-tighter mb-4">Events</h2>
+<p class="text-on-surface-variant font-body text-xl max-w-2xl mx-auto">Competitions and workshops to inspire and elevate your freediving skills.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Event Card 1 -->
+<div class="group relative bg-[#39475f]/40 backdrop-blur-xl border-t border-primary/50 p-8 flex flex-col h-[400px] transition-all duration-500 hover:scale-[1.02]">
+<div class="flex justify-between items-start mb-auto">
+<div class="flex items-center gap-2 bg-background/40 px-3 py-1 rounded-full border border-primary/20">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_#00F0FF]"></div>
+<span class="text-[10px] uppercase tracking-widest font-headline font-bold text-primary">Coming Soon</span>
+</div>
+</div>
+<div class="mt-auto">
+<h3 class="text-3xl font-headline font-bold text-on-surface leading-tight mb-4">Blue Abyss Championship</h3>
+<div class="flex items-center gap-2 text-primary/70 mb-6">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="text-xs font-headline font-bold uppercase tracking-widest">October 2024</span>
+</div>
+<div class="flex items-center justify-between group-hover:text-primary transition-colors">
+<span class="text-sm font-headline font-bold uppercase tracking-widest">Stay Tuned</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Event Card 2 -->
+<div class="group relative bg-[#39475f]/40 backdrop-blur-xl border-t border-primary/50 p-8 flex flex-col h-[400px] transition-all duration-500 hover:scale-[1.02]">
+<div class="flex justify-between items-start mb-auto">
+<div class="flex items-center gap-2 bg-background/40 px-3 py-1 rounded-full border border-primary/20">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_#00F0FF]"></div>
+<span class="text-[10px] uppercase tracking-widest font-headline font-bold text-primary">Coming Soon</span>
+</div>
+</div>
+<div class="mt-auto">
+<h3 class="text-3xl font-headline font-bold text-on-surface leading-tight mb-4">Breath-hold Mastery Workshop</h3>
+<div class="flex items-center gap-2 text-primary/70 mb-6">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="text-xs font-headline font-bold uppercase tracking-widest">November 2024</span>
+</div>
+<div class="flex items-center justify-between group-hover:text-primary transition-colors">
+<span class="text-sm font-headline font-bold uppercase tracking-widest">Stay Tuned</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Event Card 3 -->
+<div class="group relative bg-[#39475f]/40 backdrop-blur-xl border-t border-primary/50 p-8 flex flex-col h-[400px] transition-all duration-500 hover:scale-[1.02]">
+<div class="flex justify-between items-start mb-auto">
+<div class="flex items-center gap-2 bg-background/40 px-3 py-1 rounded-full border border-primary/20">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_#00F0FF]"></div>
+<span class="text-[10px] uppercase tracking-widest font-headline font-bold text-primary">Coming Soon</span>
+</div>
+</div>
+<div class="mt-auto">
+<h3 class="text-3xl font-headline font-bold text-on-surface leading-tight mb-4">Deep Safety Protocol Summit</h3>
+<div class="flex items-center gap-2 text-primary/70 mb-6">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="text-xs font-headline font-bold uppercase tracking-widest">January 2025</span>
+</div>
+<div class="flex items-center justify-between group-hover:text-primary transition-colors">
+<span class="text-sm font-headline font-bold uppercase tracking-widest">Stay Tuned</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Join / CTA Section -->
+<section class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bioluminescent-bg px-6">
+<!-- Depth Marker -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 bg-background border border-primary/40 px-3 py-1 text-primary font-headline font-bold text-lg tracking-widest z-10">
+                -40m
+            </div>
+<div class="absolute inset-0 z-0 overflow-hidden">
+<img alt="underwater silhouette" class="w-full h-full object-cover opacity-20 filter grayscale contrast-125" data-alt="dramatic low angle shot of a freediver descending into a deep navy abyss with ethereal bioluminescent particles and soft light rays from above" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBGLoPTBlqOd_h35arbgeftS4eHFt0kBK8PEQDSG0LcUiTepIGGZ6cLoDrBySRnk7dhBx7C8he_6RtwOT7JakoVT9FsQaHnPw86EmaVeKYA42OtonqY4jea7llx_LRMMcSDtthPCi7Mdm5CTz4VzDOvYpphrON1qB8Sa_31d0gaZDPxWgIoiEOipyMpEfcooBvlQ8u6ynu7kakGW_IzGXQItqmU9cGYUnRmgS3ycUf6lPgBVmTsMa23IaD_gC_p_UV_pYbpEMhGen4"/>
+</div>
+<div class="relative z-10 text-center max-w-4xl px-4">
+<h2 class="text-5xl md:text-7xl font-headline font-black text-on-surface mb-8 drop-shadow-[0_0_20px_rgba(0,240,255,0.4)]">
+                    This Could Be You
+                </h2>
+<p class="text-xl md:text-2xl font-body text-on-surface/80 mb-12 leading-relaxed">
+                    Join India's growing community of freedivers. Whether you're a beginner taking your first breath or a record holder pushing the limits of human potential.
+                </p>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<button class="px-12 py-5 bg-[#00F0FF] text-[#060e1b] font-headline font-black text-xl uppercase tracking-widest shadow-[0_0_30px_rgba(0,240,255,0.6)] hover:shadow-[0_0_50px_rgba(0,240,255,0.8)] transition-all duration-300 hover:scale-105">
+                        Apply Now
+                    </button>
+<button class="px-12 py-5 border-2 border-[#00F0FF] text-[#00F0FF] font-headline font-bold text-xl uppercase tracking-widest bg-transparent hover:bg-[#00F0FF]/10 transition-all duration-300">
+                        Learn More
+                    </button>
+</div>
+</div>
+<!-- Subtle Particle Field Overlay (Simulated with div overlays) -->
+<div class="absolute inset-0 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-1 h-1 bg-primary rounded-full blur-[1px] opacity-40"></div>
+<div class="absolute top-3/4 left-1/3 w-2 h-2 bg-primary rounded-full blur-[2px] opacity-20"></div>
+<div class="absolute top-1/3 right-1/4 w-1 h-1 bg-primary rounded-full blur-[1px] opacity-50"></div>
+<div class="absolute bottom-1/4 right-1/3 w-1.5 h-1.5 bg-primary rounded-full blur-[2px] opacity-30"></div>
+</div>
+</section>
+</main>
+<!-- Footer Shared Component -->
+<footer class="relative bg-[#060e1b] py-12 mt-24 border-t border-[#00F0FF]/30 font-['Manrope'] text-xs text-[#e0e8fb]/50 overflow-hidden">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+<div class="bg-background p-2 rounded-full border border-primary/40 text-primary">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">anchor</span>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8 relative z-10">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="font-['Space_Grotesk'] font-bold text-[#8ff5ff] text-2xl tracking-tighter">FAI</div>
+<p class="max-w-xs text-center md:text-left">© 2024 Freediving Association of India. Breath-hold responsibly.</p>
+</div>
+<nav class="flex flex-wrap justify-center gap-8 font-bold uppercase tracking-widest text-[10px]">
+<a class="hover:text-[#8ff5ff] transition-colors hover:underline decoration-[#00F0FF]/30" href="#">Privacy Protocol</a>
+<a class="hover:text-[#8ff5ff] transition-colors hover:underline decoration-[#00F0FF]/30" href="#">Dive Safety</a>
+<a class="hover:text-[#8ff5ff] transition-colors hover:underline decoration-[#00F0FF]/30" href="#">Affiliates</a>
+<a class="hover:text-[#8ff5ff] transition-colors hover:underline decoration-[#00F0FF]/30" href="#">Contact</a>
+</nav>
+<div class="text-right flex items-center gap-2">
+<span>Made with</span>
+<span class="text-primary material-symbols-outlined scale-75" style="font-variation-settings: 'FILL' 1;">scuba_diving</span>
+<span>in India</span>
+</div>
+</div>
+</footer>
+</body></html>

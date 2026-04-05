@@ -1,0 +1,123 @@
+import { womensRecords, mensRecords, type Record } from "@/lib/data";
+
+function RecordSection({
+  title,
+  icon,
+  records,
+  className,
+}: {
+  title: string;
+  icon: string;
+  records: Record[];
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <div className="flex items-center gap-4 mb-6">
+        <span
+          className="material-symbols-outlined text-2xl"
+          style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}
+        >
+          {icon}
+        </span>
+        <h3 className="font-headline text-2xl font-bold text-on-surface">
+          {title}
+        </h3>
+        <div
+          className="flex-1 h-px"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(0,240,255,0.4), transparent)",
+          }}
+        />
+      </div>
+
+      <div className="glass neon-border overflow-hidden">
+        <div
+          className="grid grid-cols-3 px-5 py-3"
+          style={{ borderBottom: "1px solid rgba(0,240,255,0.1)" }}
+        >
+          {["Discipline", "Record", "Holder"].map((h) => (
+            <span
+              key={h}
+              className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
+            >
+              {h}
+            </span>
+          ))}
+        </div>
+
+        {records.map(({ discipline, record, holder }) => (
+          <div
+            key={discipline}
+            className="rec-row grid grid-cols-3 px-5 py-4 items-center"
+          >
+            <span className="font-headline text-sm font-bold text-on-surface">
+              {discipline}
+            </span>
+            <span
+              className="font-headline text-xl font-black"
+              style={{ color: "#00F0FF" }}
+            >
+              {record}
+            </span>
+            <span className="font-body text-xs text-on-surface-variant">
+              {holder}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function RecordsTable() {
+  return (
+    <section
+      id="records"
+      className="relative py-32 px-8 md:px-16 max-w-7xl mx-auto"
+      style={{ zIndex: 10 }}
+    >
+      <div className="flex justify-center mb-12">
+        <div className="rope-mark">
+          <div className="rl" />
+        </div>
+      </div>
+
+      <div className="text-center mb-16 reveal">
+        <span
+          className="font-label text-xs uppercase tracking-[0.3em] mb-4 block"
+          style={{ color: "#00F0FF" }}
+        >
+          AIDA India
+        </span>
+        <h2 className="font-headline text-5xl font-bold tracking-tight text-on-surface">
+          National Records
+        </h2>
+        <p className="text-on-surface-variant mt-4 max-w-xl mx-auto font-body">
+          India&apos;s finest depths and breath-holds, ratified under AIDA
+          International rules.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <RecordSection
+          title="Women"
+          icon="female"
+          records={womensRecords}
+          className="reveal-left"
+        />
+        <RecordSection
+          title="Men"
+          icon="male"
+          records={mensRecords}
+          className="reveal-right"
+        />
+      </div>
+
+      <p className="text-center text-on-surface-variant/50 text-xs font-body mt-8 reveal">
+        Records sourced from AIDA International. Last updated April 2026.
+      </p>
+    </section>
+  );
+}

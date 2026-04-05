@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Freediving Association of India</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "on-surface": "#e0e8fb",
+        "on-surface-variant": "#a3abbd",
+        "primary": "#8ff5ff",
+        "secondary": "#65afff",
+        "outline-variant": "#404857",
+      },
+      fontFamily: {
+        headline: ["Space Grotesk"],
+        body: ["Manrope"],
+        label: ["Space Grotesk"],
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --cyan: #00F0FF;
+    --cyan-dim: #00deec;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-family: 'Manrope', sans-serif;
+    color: #e0e8fb;
+    /* background driven by JS */
+    background-color: #060e1b;
+    transition: background-color 0.4s ease;
+  }
+
+  /* ── Fixed parallax ocean layers ── */
+  /* Layer 0: base deep color (changes with depth via JS) */
+  #layer-base {
+    position: fixed; inset: 0; z-index: 0;
+    transition: background 0.6s ease;
+    background: linear-gradient(180deg, #060e1b 0%, #07162e 100%);
+  }
+  /* Layer 1: surface caustics (fades out ~10% scroll) */
+  #layer-caustics {
+    position: fixed; inset: 0; z-index: 1;
+    background: radial-gradient(ellipse 90% 40% at 50% -5%,
+      rgba(0,240,255,0.14) 0%, transparent 65%);
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  /* Layer 2: mid-depth blue bloom (appears ~30% scroll, peaks at 60%) */
+  #layer-bloom {
+    position: fixed; inset: 0; z-index: 1;
+    background: radial-gradient(ellipse 100% 80% at 50% 50%,
+      rgba(5,30,90,0.6) 0%, transparent 70%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  /* Layer 3: abyss vignette (appears at ~70% scroll) */
+  #layer-abyss {
+    position: fixed; inset: 0; z-index: 1;
+    background: radial-gradient(ellipse 80% 80% at 50% 50%,
+      transparent 20%, rgba(0,0,8,0.7) 100%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  /* ── Dive rope (fixed center line) ── */
+  #dive-rope {
+    position: fixed;
+    left: 50%; top: 0;
+    transform: translateX(-50%);
+    width: 2px; height: 100vh;
+    z-index: 5; pointer-events: none;
+    background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(143,245,255,0.5) 8%,
+      rgba(143,245,255,0.2) 60%,
+      rgba(143,245,255,0.05) 88%,
+      transparent 100%
+    );
+    box-shadow: 0 0 8px rgba(0,240,255,0.15);
+  }
+
+  /* ── Bubbles ── */
+  .bubble {
+    position: fixed; left: 50%;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid rgba(143,245,255,0.4);
+    pointer-events: none; z-index: 4;
+    animation: bubble-rise linear infinite;
+  }
+  @keyframes bubble-rise {
+    0%   { transform: translateY(105vh) translateX(var(--dx)); opacity: 0; }
+    8%   { opacity: var(--op); }
+    90%  { opacity: var(--op); }
+    100% { transform: translateY(-8vh)  translateX(calc(var(--dx) * -0.5)); opacity: 0; }
+  }
+
+  /* ── Depth sidebar gauge ── */
+  #depth-gauge {
+    position: fixed; left: 1.25rem; top: 50%;
+    transform: translateY(-50%);
+    z-index: 50; display: flex; flex-direction: column;
+    align-items: center; height: 55vh;
+  }
+  #gauge-label-top {
+    font-family:'Space Grotesk',sans-serif;
+    font-size: 0.5rem; letter-spacing:0.12em;
+    color: rgba(0,240,255,0.5);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  #gauge-track {
+    position: relative; width: 2px; flex: 1;
+    background: rgba(0,240,255,0.1);
+  }
+  #gauge-dot {
+    position: absolute; left: 50%;
+    transform: translateX(-50%);
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan), 0 0 22px rgba(0,240,255,0.35);
+    transition: top 0.35s ease;
+    top: 0%;
+  }
+  #gauge-depth {
+    font-family:'Space Grotesk',sans-serif;
+    font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.15em; color: var(--cyan);
+    margin-top: 7px; min-width: 2.5rem; text-align: center;
+  }
+
+  /* ── Nav ── */
+  nav {
+    background: rgba(6,14,27,0.78);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,240,255,0.10);
+  }
+
+  /* ── Sections ── */
+  .snap-section {
+    position: relative; z-index: 10;
+  }
+
+
+  /* ── Rope marks (replace depth badges) ── */
+  .rope-mark {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 2px 0; pointer-events: none;
+  }
+  .rope-mark .rl {
+    width: 18px; height: 2px;
+    background: rgba(0,240,255,0.55);
+    border-radius: 1px;
+  }
+  .rope-mark.rm-deep .rl {
+    width: 26px;
+    background: rgba(0,240,255,0.85);
+    box-shadow: 0 0 6px rgba(0,240,255,0.45);
+  }
+
+  /* ── Glass ── */
+  .glass {
+    background: rgba(57,71,95,0.38);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0,240,255,0.10);
+  }
+  .neon-border { border: 1px solid rgba(0,240,255,0.18); }
+  .neon-border:hover { border-color: rgba(0,240,255,0.45); box-shadow: 0 0 28px rgba(0,240,255,0.1); }
+
+  /* ── Glow text ── */
+  .glow {
+    text-shadow: 0 0 40px rgba(0,240,255,0.4), 0 0 80px rgba(0,240,255,0.15);
+  }
+  .glow-sm { text-shadow: 0 0 20px rgba(0,240,255,0.3); }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    background: linear-gradient(180deg, #00F0FF 0%, #0061a5 100%);
+    color: #003640; font-family:'Space Grotesk',sans-serif;
+    font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 1rem 2.5rem; border: none; cursor: pointer;
+    box-shadow: 0 0 28px rgba(0,240,255,0.3);
+    transition: box-shadow 0.3s, transform 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { box-shadow: 0 0 55px rgba(0,240,255,0.5); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--cyan);
+    font-family:'Space Grotesk',sans-serif; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 1rem 2.5rem; border: 2px solid rgba(0,240,255,0.5);
+    transition: background 0.3s, border-color 0.3s; cursor: pointer;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(0,240,255,0.08); border-color: var(--cyan); }
+
+  /* ── Scroll reveal ── */
+  .reveal { opacity:0; transform:translateY(36px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal-left { opacity:0; transform:translateX(-36px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal-right { opacity:0; transform:translateX(36px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in, .reveal-left.in, .reveal-right.in { opacity:1; transform:none; }
+  .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; }
+  .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+  .d5 { transition-delay: 0.5s; }
+
+  /* ── Pulse dot ── */
+  @keyframes pulse-glow {
+    0%,100% { box-shadow:0 0 6px var(--cyan); }
+    50% { box-shadow:0 0 14px var(--cyan), 0 0 28px rgba(0,240,255,0.4); opacity:0.7; }
+  }
+  .pulse-dot {
+    width:8px; height:8px; border-radius:50%;
+    background: var(--cyan); animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* ── Waterline ── */
+  .waterline {
+    position: relative; height: 80px;
+    overflow: hidden; z-index: 10;
+  }
+  .waterline::before {
+    content: ''; position: absolute; top: 50%; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,240,255,0.6) 50%, transparent);
+    box-shadow: 0 0 16px rgba(0,240,255,0.3);
+    animation: wl-shimmer 4s ease-in-out infinite;
+  }
+  @keyframes wl-shimmer { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+
+  /* ── Member/founder card ── */
+  .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .card-hover:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,240,255,0.1); }
+
+  /* ── Event card ── */
+  .event-card {
+    border-top: 2px solid rgba(0,240,255,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .event-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 -2px 24px rgba(0,240,255,0.15), 0 20px 40px rgba(0,0,0,0.3); }
+
+  /* ── Records table ── */
+  .rec-row { border-bottom: 1px solid rgba(0,240,255,0.06); transition: background 0.2s; }
+  .rec-row:hover { background: rgba(0,240,255,0.04); }
+
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+</style>
+</head>
+<body>
+
+<!-- ── Fixed ocean layers ── -->
+<div id="layer-base"></div>
+<div id="layer-caustics"></div>
+<div id="particle-layer" style="position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0.55"></div>
+<div id="layer-bloom"></div>
+<div id="layer-abyss"></div>
+<div id="dive-rope"></div>
+
+<!-- ── Depth gauge ── -->
+<div id="depth-gauge">
+  <div id="gauge-label-top">DEPTH</div>
+  <div id="gauge-track"><div id="gauge-dot"></div></div>
+  <div id="gauge-depth">0m</div>
+</div>
+
+
+<!-- ── Nav ── -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-20">
+  <a href="#hero" class="text-2xl font-black tracking-tighter font-headline" style="color:var(--cyan)">FAI</a>
+  <div class="hidden md:flex items-center gap-10">
+    <a href="#about"   class="text-[#e0e8fb]/70 hover:text-[#00F0FF] transition-colors font-label text-xs uppercase tracking-[0.2em]">About</a>
+    <a href="#team"    class="text-[#e0e8fb]/70 hover:text-[#00F0FF] transition-colors font-label text-xs uppercase tracking-[0.2em]">Team</a>
+    <a href="#records" class="text-[#e0e8fb]/70 hover:text-[#00F0FF] transition-colors font-label text-xs uppercase tracking-[0.2em]">Records</a>
+    <a href="#events"  class="text-[#e0e8fb]/70 hover:text-[#00F0FF] transition-colors font-label text-xs uppercase tracking-[0.2em]">Events</a>
+    <a href="#join"    class="text-[#e0e8fb]/70 hover:text-[#00F0FF] transition-colors font-label text-xs uppercase tracking-[0.2em]">Join</a>
+  </div>
+  <a href="https://forms.gle/ahcqe9SZi84e8ksJ7" target="_blank" class="btn-primary text-sm py-3 px-6">Dive In</a>
+</nav>
+
+<!-- ════════════════════════════════════════
+     HERO  —  0m
+════════════════════════════════════════ -->
+<section id="hero" class="snap-section min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 relative">
+  <!-- Depth markers on rope -->
+  <div class="absolute left-1/2 -translate-x-1/2 top-[58%]" style="opacity:0.55"><div class="rope-mark"><div class="rl"></div></div></div>
+  <div class="absolute left-1/2 -translate-x-1/2 top-[84%]" style="opacity:0.35"><div class="rope-mark"><div class="rl"></div></div></div>
+
+  <div class="max-w-5xl mx-auto space-y-8 relative z-10">
+    <div class="reveal">
+      <span class="block font-label text-xs uppercase tracking-[0.4em] mb-6" style="color:var(--cyan);opacity:0.8">ESTABLISHED 2024 · INDIA'S NATIONAL BODY</span>
+      <h1 class="text-5xl md:text-7xl lg:text-[5.5rem] font-headline font-black leading-[0.88] tracking-tighter text-[#e0e8fb] uppercase glow">
+        Freediving<br/>Association<br/><span style="color:var(--cyan)">of India</span>
+      </h1>
+    </div>
+    <p class="text-xl md:text-2xl font-body font-light tracking-wide max-w-2xl mx-auto reveal d2" style="color:#9ac7ff">
+      Dive Deeper. Go Further.<br/>Experience the silence of the abyss.
+    </p>
+    <div class="flex flex-col md:flex-row items-center justify-center gap-6 pt-4 reveal d4">
+      <a href="https://forms.gle/ahcqe9SZi84e8ksJ7" target="_blank" class="btn-primary text-base">Dive In ↓</a>
+      <a href="#about" class="group flex items-center gap-2 font-headline font-bold text-[#a3abbd] hover:text-[#00F0FF] transition-colors text-sm uppercase tracking-widest">
+        Learn More
+        <span class="material-symbols-outlined group-hover:translate-y-1 transition-transform text-base">south</span>
+      </a>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-35">
+    <span class="font-label text-[10px] uppercase tracking-widest text-[#a3abbd]">Scroll to descend</span>
+    <div class="w-px h-8 bg-gradient-to-b from-[#00F0FF]/60 to-transparent"></div>
+  </div>
+</section>
+
+<div class="waterline"></div>
+
+<!-- ════════════════════════════════════════
+     ABOUT  —  -15m
+════════════════════════════════════════ -->
+<section id="about" class="snap-section py-32 px-8 md:px-16 max-w-7xl mx-auto">
+  <div class="flex justify-center mb-16"><div class="rope-mark"><div class="rl"></div></div></div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <div class="space-y-10 reveal-left">
+      <h2 class="font-headline text-4xl md:text-6xl font-bold leading-tight tracking-tighter">
+        India's first national body dedicated to the
+        <span style="color:var(--cyan)" class="italic"> art and science</span> of freediving
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined flex-shrink-0" style="color:var(--cyan);font-variation-settings:'FILL' 1;">verified</span>
+          <p class="font-body text-[#a3abbd] text-sm leading-relaxed">AIDA affiliated body upholding global competitive standards.</p>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined flex-shrink-0" style="color:var(--cyan);font-variation-settings:'FILL' 1;">security</span>
+          <p class="font-body text-[#a3abbd] text-sm leading-relaxed">Safety-first training protocols by world-class educators.</p>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined flex-shrink-0" style="color:var(--cyan);font-variation-settings:'FILL' 1;">sports_score</span>
+          <p class="font-body text-[#a3abbd] text-sm leading-relaxed">Competitive excellence and recreational exploration.</p>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined flex-shrink-0" style="color:var(--cyan);font-variation-settings:'FILL' 1;">groups</span>
+          <p class="font-body text-[#a3abbd] text-sm leading-relaxed">Open to all levels, beginner to seasoned athlete.</p>
+        </div>
+      </div>
+    </div>
+    <div class="glass neon-border p-10 relative overflow-hidden reveal-right">
+      <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full blur-3xl pointer-events-none" style="background:rgba(0,240,255,0.08)"></div>
+      <div class="relative z-10 space-y-8">
+        <div>
+          <p class="font-label text-xs uppercase tracking-[0.2em] mb-1" style="color:var(--cyan)">Inaugural Mission</p>
+          <h3 class="font-headline text-6xl font-extrabold tracking-tighter">Est. 2024</h3>
+        </div>
+        <div class="grid grid-cols-2 gap-8 pt-8" style="border-top:1px solid rgba(64,72,87,0.4)">
+          <div>
+            <p class="text-3xl font-headline font-bold" style="color:var(--cyan)">100%</p>
+            <p class="text-[10px] font-label uppercase tracking-widest text-[#a3abbd] mt-1">Safety Compliance</p>
+          </div>
+          <div>
+            <p class="text-3xl font-headline font-bold" style="color:var(--cyan)">05+</p>
+            <p class="text-[10px] font-label uppercase tracking-widest text-[#a3abbd] mt-1">National Records</p>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-2">
+            <span class="text-xs font-label text-[#a3abbd] uppercase tracking-wider">Ecosystem Pressure</span>
+            <span class="text-xs font-label" style="color:var(--cyan)">3.2 BAR</span>
+          </div>
+          <div class="h-1 bg-black overflow-hidden">
+            <div class="h-full w-2/3" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     TEAM  —  -20m
+════════════════════════════════════════ -->
+<section id="team" class="snap-section py-32 px-8 md:px-16 max-w-7xl mx-auto">
+  <div class="flex justify-center mb-12"><div class="rope-mark rm-deep"><div class="rl"></div><div class="rl"></div></div></div>
+  <div class="text-center mb-20 reveal">
+    <span class="font-label text-xs uppercase tracking-[0.3em] mb-4 block" style="color:var(--cyan)">Command Center</span>
+    <h2 class="font-headline text-5xl font-bold tracking-tight">The Visionaries</h2>
+  </div>
+
+  <!-- Founders -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-24">
+    <div class="glass neon-border p-8 flex flex-col md:flex-row gap-8 items-center card-hover reveal-left">
+      <div class="flex-shrink-0">
+        <div class="w-28 h-28 rounded-full p-1 overflow-hidden" style="border:2px solid rgba(0,240,255,0.4);box-shadow:0 0 24px rgba(0,240,255,0.15)">
+          <img alt="Archana Sankaranarayanan" class="w-full h-full object-cover rounded-full"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN_MD7ahh4aqza-KMwu1Ik6yNOyxqMbAIgQ8abbtq_BaE01ibyB_YPVgoQTNHD77XtkBKaiXkU-z9Lv4FI26b51Bo1NP9NqblXQ-90ctThSoZ4pYAtRqp-FzwOIXD-1z8uJJXj9umBRhOAyrvaaUzEBJHJwGtQuEPg0jZ3COD5XT0jQ_aRZYu5a7FuY5POntqVhejgvQXRYAt2NGpSKgIS5JnYPCzGGTMVPmTb72OrXD1RBDDJEEZMYalFP92P4gF7CwE21330Oi0J"/>
+        </div>
+      </div>
+      <div class="space-y-3 text-center md:text-left">
+        <h3 class="font-headline text-2xl font-bold">Archana Sankaranarayanan</h3>
+        <p class="font-label text-xs tracking-widest uppercase" style="color:var(--cyan)">Founder, President &amp; Treasurer</p>
+        <p class="font-body text-sm text-[#a3abbd] leading-relaxed">National Record Holder, AIDA Judge &amp; Molchanovs Ambassador. Combines competitive mastery with a passion for institutionalising the sport in India.</p>
+      </div>
+    </div>
+    <div class="glass neon-border p-8 flex flex-col md:flex-row gap-8 items-center card-hover reveal-right">
+      <div class="flex-shrink-0">
+        <div class="w-28 h-28 rounded-full p-1 overflow-hidden" style="border:2px solid rgba(0,240,255,0.4);box-shadow:0 0 24px rgba(0,240,255,0.15)">
+          <img alt="Pooja Maheshwar" class="w-full h-full object-cover rounded-full"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNcOAbiB6zZWATYLlmSaJj6Wb0nZ4srL-dPeH4PX9USL5HEcUm34PZijRMDqd6tsqn9BaAjXhN0_lJsyz2ZhuU1g5lLGVirH8teMU84dkPfe3eCjw6TT06yJgS0w46-dfu9PiEPZRf-kK7cjClzfm9mMzpfp0knYcq36XwYCeaMW-Kv946q9D96YgaE2r25u2B7FPs71wKY6W1Ke4fJXB8-Xpa6Hds71r4E0kIZlFC4dnrxNl0-ZvTbfurnqeXRVGNME70JR9o8Irf"/>
+        </div>
+      </div>
+      <div class="space-y-3 text-center md:text-left">
+        <h3 class="font-headline text-2xl font-bold">Pooja Maheshwar</h3>
+        <p class="font-label text-xs tracking-widest uppercase" style="color:var(--cyan)">Co-Founder, Vice-President &amp; Secretary</p>
+        <p class="font-body text-sm text-[#a3abbd] leading-relaxed">A decade of compliance and secretarial expertise. Ensures FAI operates with world-class governance and administrative precision.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Foundational Members -->
+  <div class="mb-10 reveal">
+    <h3 class="font-headline text-3xl font-bold inline-block relative">
+      Foundational Members
+      <div class="absolute -bottom-2 left-0 w-full" style="height:1px;background:rgba(0,240,255,0.5);filter:blur(1px)"></div>
+    </h3>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+    <!-- 10 members -->
+    <div class="glass p-5 card-hover reveal d1" style="border:1px solid rgba(64,72,87,0.3)">
+      <div class="w-14 h-14 rounded-full mb-3 overflow-hidden" style="border:1px solid rgba(0,240,255,0.2)">
+        <img class="w-full h-full object-cover opacity-80" alt="Mukund" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZlxfZ-G7-fvOtyFuknyIvPkKo0gQcc8Ml4C6417jRz1oqKQuVYWp48yxjpJ-V9987n2g2mHTp6Zv8HBEJo1Pm64FfCqaLgsbmoHOZ-maW_SHz-hnA_GiRbGgUG6TnNzZdAsjhebaE3ce9ZqC4hoqaIJs-z7yYXEp5_Nhl6Sr93LH-KzRXI6GJiXTxm-0gBuTVYj_x7--N0uZlcc6UybSoEOGVccW-7dJ2EMcIlNEytLMu5XS9ajil8wMc7WFzOqWEikrZTnVnHMZz"/>
+      </div>
+      <h4 class="font-headline text-xs font-bold mb-0.5">Mukund T. Srikanth</h4>
+      <p class="font-body text-[9px] text-[#a3abbd] uppercase tracking-wider mb-1">Advanced Freediver</p>
+      <span class="font-label text-[9px]" style="color:var(--cyan)">@mukundts</span>
+    </div>
+    <div class="glass p-5 card-hover reveal d2" style="border:1px solid rgba(64,72,87,0.3)">
+      <div class="w-14 h-14 rounded-full mb-3 overflow-hidden" style="border:1px solid rgba(0,240,255,0.2)">
+        <img class="w-full h-full object-cover opacity-80" alt="Adib" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7Ts3Yf4WOuUXV_rOS2aVIRnHSYL6DZGgX0_S15R_zWVfMuasXDXSmT-Zn-KpsOzoPrfD0DQfYj5ZoBssDLLJHOEvx3ujTFm0QgG0Bh7eqIvSETvM0ayKH6YoRlw-OuXmBgxARmBcdZYMxhnAXEOfH5pgPdwrDwXngJLcM-aWDngnA_7TSBi1VE5LQ0BPP9t7TYAVbOzMzBe6b9xc-dPQh-xgwra36eGARzrWK-NhYTuJ333xSXObw3vMCtC3HfJ_Ycqz_wYVUtOQV"/>
+      </div>
+      <h4 class="font-headline text-xs font-bold mb-0.5">Adib Nagarajan</h4>
+      <p class="font-body text-[9px] text-[#a3abbd] uppercase tracking-wider mb-1">National Record Holder</p>
+      <span class="font-label text-[9px]" style="color:var(--cyan)">@adib.n</span>
+    </div>
+    <div class="glass p-5 card-hover reveal d3" style="border:1px solid rgba(64,72,87,0.3)">
+      <div class="w-14 h-14 rounded-full mb-3 overflow-hidden" style="border:1px solid rgba(0,240,255,0.2)">
+        <img class="w-full h-full object-cover opacity-80" alt="Bux" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzBXDar45Q3ujkMcd5IGzVr7CyE_zpDnqeKHYxdDSBJBIZ2k-b65-3eBuEY_7YIBacrdKXSi88B0oSZVpVE9SluKDLqlmn_74JTj05SSawLt1sPySv3kNmyKy7fLWf5pY4zAhU9YKZ4DPNXnq0wapFMunkJnP3WzvkMWALusNEyDvatUUjuQ-OF6Q5BjEE8QykseSaGw84DltJwBXB6c3s0q-x9bbL4ss_9Za6ueAbvdHHYCQCs-aLhRpmSfP8X-8aMNvdFXm3koBu"/>
+      </div>
+      <h4 class="font-headline text-xs font-bold mb-0.5">Bux Khurana</h4>
+      <p class="font-body text-[9px] text-[#a3abbd] uppercase tracking-wider mb-1">Deepest Indian Freediver</p>
+      <span class="font-label text-[9px]" style="color:var(--cyan)">@bux.freediver</span>
+    </div>
+    <div class="glass p-5 card-hover reveal d4" style="border:1px solid rgba(64,72,87,0.3)">
+      <div class="w-14 h-14 rounded-full mb-3 overflow-hidden" style="border:1px solid rgba(0,240,255,0.2)">
+        <img class="w-full h-full object-cover opacity-80" alt="Shubham" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOZ5zw20RnQgqC0b6LuLP83yF-4_ss4P-RNMwn3vDlA2Prm_QXay5hVaqcS1ETkVhJrABQMM-8zajP22F_5cLtmedr4vaKvRrHhN_2tocctq_EeV8c23Tjd22InTtPuInFSn7eDpey-eMIQayq4ErK34GFEBXrrARXkgTfICElog74UJ7O4KVT3X4G0_JjIRzDW69_RlUPGMjvqh9yt_TCB9Y3JnXfDmj066UrwcvbqtnVm5sROmQ95lmgjkPYix6oKs_ZIQmMd5Wm"/>
+      </div>
+      <h4 class="font-headline text-xs font-bold mb-0.5">Shubham Pandey</h4>
+      <p class="font-body text-[9px] text-[#a3abbd] uppercase tracking-wider mb-1">Instructor · Record Holder</p>
+      <span class="font-label text-[9px]" style="color:var(--cyan)">@unobreath</span>
+    </div>
+    <div class="glass p-5 card-hover reveal d5" style="border:1px solid rgba(64,72,87,0.3)">
+      <div class="w-14 h-14 rounded-full mb-3 overflow-hidden" style="border:1px solid rgba(0,240,255,0.2)">
+        <img class="w-full h-full object-cover opacity-80" alt="Rachael" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOWzJv4vzB7TM3YEFJgb0619TR2SQISVmgjreHh3aEeH-a3LKX38eAekTl7_9S-jsD_To2g_Y6YxNZ759rarrMFatU1glouDJuMc9dR5xYM1dGqhtR6dMWbX1vgdzuQrnXfkdKzvdzVDN-pnqyC7AN45KFfCkHPCN_Js_Axu_-3tZoic-5mNcDBHNE6z9ERSkGwH-OoLR4F3dfiSi4WTuqEDV1TpIlgdiBdayWUjo0l7tGFvFD1ylJEh8J5Nvnf-Mai73OYhpA4Or8"/>
+      </div>
+      <h4 class="font-headline text-xs font-bold mb-0.5">Rachael Jaichandran</h4>
+      <p class="font-body text-[9px] text-[#a3abbd] uppercase tracking-wider mb-1">Freediver</p>
+      <span class="font-label text-[9px]" style="color:var(--cyan)">@r.jaichandran</span>
+    </div>
+    <div class="glass p-5 card-hover reveal d1" style="border:1px solid rgba(64,72,87,0.3)">
+      <div class="w-14 h-14 rounded-full mb-3 overflow-hidden" style="border:1px solid rgba(0,240,255,0.2)">
+        <img class="w-full h-full object-cover opacity-80" alt="Niveditha" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqn39IqXzgZ1vTO_i9wyVwQbU0eb1uVVbPymskCBjS6cGfhG-ocuKKwdHQoAvyk4tkCBLAdFszZY2Szfh4ttyge1BgfRas17wMmxBbnnxdW0ZUugE536w-ErH81HNWBV5_HOMWLC_lZ053nrWsgAGpIZevRgrsRBNfto6KzZQ0iLZ3r54tW1UMZam2dkjAXzXXxlINemHMogBAqQ1KOMQcCsTygWZabzMK9jLgh9TVaDPrbHHJAmJA2bZcYKolUvQjfxOiCQ2KI0Ca"/>
+      </div>
+      <h4 class="font-headline text-xs font-bold mb-0.5">Niveditha D. Joseph</h4>
+      <p class="font-body text-[9px] text-[#a3abbd] uppercase tracking-wider mb-1">Advanced Freediver</p>
+      <span class="font-label text-[9px]" style="color:var(--cyan)">@niffpot</span>
+    </div>
+    <div class="glass p-5 card-hover reveal d2" style="border:1px solid rgba(64,72,87,0.3)">
+      <div class="w-14 h-14 rounded-full mb-3 overflow-hidden" style="border:1px solid rgba(0,240,255,0.2)">
+        <img class="w-full h-full object-cover opacity-80" alt="Kenny" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAO9PfbWNpPOY5aRw9lmigupKoXxbSPhswTs9AFHV677HbfVKr6CIbHy_seJVdikYWt-YU2FZSm6tkRlzHOxzt5ZG1RxQOgtELDBbckOIIs7EjfS7ApPgJhtD-WcS_K4faoCRf3Ai9fQSzuUw0tLp6swCXQLoPU4NQ4NZBHJr3c1iMeWX-H14mPhLBpwGQSGqhBComTeXDaz4l5YbH7WSgHr5nVMW1j0CrOiJN2dOfuvqVVyywWuFqAx7dPAhgHmjkYtvI7AVtA"/>
+      </div>
+      <h4 class="font-headline text-xs font-bold mb-0.5">Kenny Khandka</h4>
+      <p class="font-body text-[9px] text-[#a3abbd] uppercase tracking-wider mb-1">Advanced Freediver · Scuba</p>
+      <span class="font-label text-[9px]" style="color:var(--cyan)">@kennyblenny</span>
+    </div>
+    <div class="glass p-5 card-hover reveal d3" style="border:1px solid rgba(64,72,87,0.3)">
+      <div class="w-14 h-14 rounded-full mb-3 overflow-hidden" style="border:1px solid rgba(0,240,255,0.2)">
+        <img class="w-full h-full object-cover opacity-80" alt="Swethnisha" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiyvN5kpiKHHfIl0nCW3WYfW3p-HY3C780k2INUJIVUCqaYia0bNmO0jrBOycq6uz-bN6e3KHFsWERLVUEr0gLG0tU3nGHqnwUGcIcaJ91FCrRbCEIA9zo8btUNQfD7vn0980qTWbry_nf5JEp0EYwdX0jUGjdgv_dpTdWl_vTW52Z25julhLgTb1dhSgl2T80rqKi7gEiTm4-rk5Rd23tTsNZ7_UFDW8zvy7ao5TLU4_aG7pUN5epPFgz5kHbTHzBSuQwTSkFQqpp"/>
+      </div>
+      <h4 class="font-headline text-xs font-bold mb-0.5">Swethnisha Panicker</h4>
+      <p class="font-body text-[9px] text-[#a3abbd] uppercase tracking-wider mb-1">Skateboarder · Freediver</p>
+      <span class="font-label text-[9px]" style="color:var(--cyan)">@girlwithboard</span>
+    </div>
+    <div class="glass p-5 card-hover reveal d4" style="border:1px solid rgba(64,72,87,0.3)">
+      <div class="w-14 h-14 rounded-full mb-3 overflow-hidden" style="border:1px solid rgba(0,240,255,0.2)">
+        <img class="w-full h-full object-cover opacity-80" alt="Vachan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoqXETTOWHThKtdRJi2pr0UZ4e5HJFET5TodDa5c4wN3qp3oW7vmIri41qrFYASyvDL-_-27a6Cqp03YQwpdkTIMLXUXFTrpIeR9witVsEBvyc0YU36W-a0MbxlWqgO3RdwO7HS2tPxif-6rAR6CkxBglqHtUOj-txVJ5u2rn7Y2k2oupnZU0syLgj-g_LS2r33ruN6PPUdeDGxYIonpeCWX9Jt78BQli5EEvf56bbTTYewLd16-YDxhAd1tFsNNm0kdAMEgM1_15L"/>
+      </div>
+      <h4 class="font-headline text-xs font-bold mb-0.5">Vachan H U</h4>
+      <p class="font-body text-[9px] text-[#a3abbd] uppercase tracking-wider mb-1">Freediver · Lawyer</p>
+      <span class="font-label text-[9px]" style="color:var(--cyan)">@mr.litigator</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     NATIONAL RECORDS  —  -25m
+════════════════════════════════════════ -->
+<section id="records" class="snap-section py-32 px-8 md:px-16 max-w-7xl mx-auto">
+  <div class="flex justify-center mb-12"><div class="rope-mark"><div class="rl"></div></div></div>
+  <div class="text-center mb-16 reveal">
+    <span class="font-label text-xs uppercase tracking-[0.3em] mb-4 block" style="color:var(--cyan)">AIDA India</span>
+    <h2 class="font-headline text-5xl font-bold tracking-tight">National Records</h2>
+    <p class="text-[#a3abbd] mt-4 max-w-xl mx-auto font-body">India's finest depths and breath-holds, ratified under AIDA International rules.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+
+    <!-- Women's Records -->
+    <div class="reveal-left">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="material-symbols-outlined text-2xl" style="color:var(--cyan);font-variation-settings:'FILL' 1;">female</span>
+        <h3 class="font-headline text-2xl font-bold">Women</h3>
+        <div class="flex-1 h-px" style="background:linear-gradient(90deg,rgba(0,240,255,0.4),transparent)"></div>
+      </div>
+      <div class="glass neon-border overflow-hidden">
+        <div class="grid grid-cols-3 px-5 py-3" style="border-bottom:1px solid rgba(0,240,255,0.1)">
+          <span class="font-label text-[10px] uppercase tracking-widest text-[#a3abbd]">Discipline</span>
+          <span class="font-label text-[10px] uppercase tracking-widest text-[#a3abbd]">Record</span>
+          <span class="font-label text-[10px] uppercase tracking-widest text-[#a3abbd]">Holder</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">CWT</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">45m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Archana T.</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">CWTB</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">43m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Archana T.</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">CNF</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">36m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Archana T.</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">FIM</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">45m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Archana T.</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">STA</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">04:22</span>
+          <span class="font-body text-xs text-[#a3abbd]">Archana T.</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">DYN</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">125m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Archana T.</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">DYNB</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">137m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Archana T.</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">DNF</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">94m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Archana T.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Men's Records -->
+    <div class="reveal-right">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="material-symbols-outlined text-2xl" style="color:var(--cyan);font-variation-settings:'FILL' 1;">male</span>
+        <h3 class="font-headline text-2xl font-bold">Men</h3>
+        <div class="flex-1 h-px" style="background:linear-gradient(90deg,rgba(0,240,255,0.4),transparent)"></div>
+      </div>
+      <div class="glass neon-border overflow-hidden">
+        <div class="grid grid-cols-3 px-5 py-3" style="border-bottom:1px solid rgba(0,240,255,0.1)">
+          <span class="font-label text-[10px] uppercase tracking-widest text-[#a3abbd]">Discipline</span>
+          <span class="font-label text-[10px] uppercase tracking-widest text-[#a3abbd]">Record</span>
+          <span class="font-label text-[10px] uppercase tracking-widest text-[#a3abbd]">Holder</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">CWT</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">73m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Bux Khurana</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">CWTB</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">72m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Bux Khurana</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">CNF</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">45m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Bux Khurana</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">FIM</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">50m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Bux K. / Shubham P.</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">STA</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">05:16</span>
+          <span class="font-body text-xs text-[#a3abbd]">Akshay Thatte</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">DYN</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">128m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Akshay Thatte</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">DYNB</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">129m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Adib Nagarajan</span>
+        </div>
+        <div class="rec-row grid grid-cols-3 px-5 py-4 items-center">
+          <span class="font-headline text-sm font-bold">DNF</span>
+          <span class="font-headline text-xl font-black" style="color:var(--cyan)">112m</span>
+          <span class="font-body text-xs text-[#a3abbd]">Harshvardhan J.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p class="text-center text-[#a3abbd]/50 text-xs font-body mt-8 reveal">Records sourced from AIDA International. Last updated April 2026.</p>
+</section>
+
+<!-- ════════════════════════════════════════
+     EVENTS  —  -30m
+════════════════════════════════════════ -->
+<section id="events" class="snap-section py-32 px-8 md:px-16 max-w-7xl mx-auto">
+  <div class="flex justify-center mb-12"><div class="rope-mark rm-deep"><div class="rl"></div><div class="rl"></div><div class="rl"></div></div></div>
+  <div class="text-center mb-16 reveal">
+    <h2 class="text-6xl md:text-8xl font-headline font-black uppercase tracking-tighter mb-4">Events</h2>
+    <p class="text-[#a3abbd] text-xl max-w-2xl mx-auto">Competitions and workshops to inspire and elevate your freediving skills.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="event-card glass p-8 flex flex-col h-96 reveal d1">
+      <div class="flex items-center gap-2 px-3 py-1 w-fit rounded-full mb-auto" style="background:rgba(6,14,27,0.6);border:1px solid rgba(0,240,255,0.2)">
+        <div class="pulse-dot"></div>
+        <span class="text-[10px] uppercase tracking-widest font-headline font-bold" style="color:var(--cyan)">Coming Soon</span>
+      </div>
+      <div class="mt-auto">
+        <h3 class="text-2xl font-headline font-bold mb-3">Blue Abyss Championship</h3>
+        <div class="flex items-center gap-2 mb-5" style="color:rgba(0,240,255,0.7)">
+          <span class="material-symbols-outlined text-sm">calendar_today</span>
+          <span class="text-xs font-headline uppercase tracking-widest">2025 · Location TBA</span>
+        </div>
+        <div class="flex items-center justify-between text-[#a3abbd] hover:text-[#00F0FF] transition-colors">
+          <span class="text-sm font-headline uppercase tracking-widest">Stay Tuned</span>
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </div>
+      </div>
+    </div>
+    <div class="event-card glass p-8 flex flex-col h-96 reveal d2">
+      <div class="flex items-center gap-2 px-3 py-1 w-fit rounded-full mb-auto" style="background:rgba(6,14,27,0.6);border:1px solid rgba(0,240,255,0.2)">
+        <div class="pulse-dot"></div>
+        <span class="text-[10px] uppercase tracking-widest font-headline font-bold" style="color:var(--cyan)">Coming Soon</span>
+      </div>
+      <div class="mt-auto">
+        <h3 class="text-2xl font-headline font-bold mb-3">Breath-hold Mastery Workshop</h3>
+        <div class="flex items-center gap-2 mb-5" style="color:rgba(0,240,255,0.7)">
+          <span class="material-symbols-outlined text-sm">calendar_today</span>
+          <span class="text-xs font-headline uppercase tracking-widest">2025 · India</span>
+        </div>
+        <div class="flex items-center justify-between text-[#a3abbd] hover:text-[#00F0FF] transition-colors">
+          <span class="text-sm font-headline uppercase tracking-widest">Stay Tuned</span>
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </div>
+      </div>
+    </div>
+    <div class="event-card glass p-8 flex flex-col h-96 reveal d3">
+      <div class="flex items-center gap-2 px-3 py-1 w-fit rounded-full mb-auto" style="background:rgba(6,14,27,0.6);border:1px solid rgba(0,240,255,0.2)">
+        <div class="pulse-dot"></div>
+        <span class="text-[10px] uppercase tracking-widest font-headline font-bold" style="color:var(--cyan)">Coming Soon</span>
+      </div>
+      <div class="mt-auto">
+        <h3 class="text-2xl font-headline font-bold mb-3">Deep Safety Protocol Summit</h3>
+        <div class="flex items-center gap-2 mb-5" style="color:rgba(0,240,255,0.7)">
+          <span class="material-symbols-outlined text-sm">calendar_today</span>
+          <span class="text-xs font-headline uppercase tracking-widest">2025 · India</span>
+        </div>
+        <div class="flex items-center justify-between text-[#a3abbd] hover:text-[#00F0FF] transition-colors">
+          <span class="text-sm font-headline uppercase tracking-widest">Stay Tuned</span>
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     JOIN  —  -40m
+════════════════════════════════════════ -->
+<section id="join" class="snap-section min-h-screen flex flex-col items-center justify-center px-6 py-32 overflow-hidden relative">
+  <div id="join-particles" class="absolute inset-0 pointer-events-none"></div>
+  <div class="flex justify-center mb-16"><div class="rope-mark rm-deep"><div class="rl"></div><div class="rl"></div><div class="rl"></div><div class="rl"></div></div></div>
+  <div class="text-center max-w-4xl relative z-10 reveal">
+    <h2 class="text-5xl md:text-8xl font-headline font-black mb-8 glow">This Could Be You</h2>
+    <p class="text-xl md:text-2xl font-body text-[#e0e8fb]/80 mb-12 leading-relaxed">
+      Join India's growing community of freedivers.<br/>
+      Whether you're a beginner or a record holder.
+    </p>
+    <div class="flex flex-col md:flex-row gap-6 justify-center">
+      <a href="https://forms.gle/ahcqe9SZi84e8ksJ7" target="_blank" class="btn-primary text-lg">Apply Now</a>
+      <a href="#about" class="btn-outline text-lg">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     BOTTOM PLATE
+════════════════════════════════════════ -->
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="relative py-16 px-8 overflow-hidden" style="background:#040c18;border-top:1px solid rgba(0,240,255,0.18)">
+
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 relative z-10">
+    <div class="flex flex-col items-center md:items-start gap-2">
+      <div class="font-headline font-black text-2xl tracking-tighter" style="color:var(--cyan)">FAI</div>
+      <p class="text-xs font-body" style="color:rgba(163,171,189,0.55)">© 2025 Freediving Association of India. Breathe deep.</p>
+    </div>
+    <nav class="flex flex-wrap justify-center gap-8 font-headline font-bold text-[10px] uppercase tracking-widest">
+      <a class="transition-colors hover:text-[#00F0FF]" style="color:rgba(163,171,189,0.55)" href="#">Privacy Protocol</a>
+      <a class="transition-colors hover:text-[#00F0FF]" style="color:rgba(163,171,189,0.55)" href="#">Dive Safety</a>
+      <a class="transition-colors hover:text-[#00F0FF]" style="color:rgba(163,171,189,0.55)" href="#">Affiliates</a>
+      <a class="transition-colors hover:text-[#00F0FF]" style="color:rgba(163,171,189,0.55)" href="#">Contact</a>
+    </nav>
+    <div class="text-xs flex items-center gap-1" style="color:rgba(163,171,189,0.55)">
+      Made with
+      <span class="material-symbols-outlined scale-75" style="color:var(--cyan);font-variation-settings:'FILL' 1;">scuba_diving</span>
+      in India
+    </div>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════
+// Ocean depth gradient — the KEY visual
+// As you scroll, hue shifts through vivid cobalt
+// before settling into the deep abyss dark
+//
+// Color keyframes (progress 0→1):
+//   0.00: surface — dark navy        #060e1b
+//   0.20: euphotic — richer navy     #071628
+//   0.35: sunlight zone — cobalt     #082248  (vivid blue peak)
+//   0.50: twilight entry — deep blue #061840
+//   0.65: mesopelagic — ocean blue   #050f30
+//   0.80: deep sea — indigo          #040c24
+//   1.00: abyss — near-black         #020810
+// ══════════════════════════════════════════
+
+const DEPTH_KEYS = [
+  { p: 0.00, r:  6, g: 14, b: 27  },  // #060e1b surface
+  { p: 0.20, r:  7, g: 22, b: 40  },  // #071628 richer
+  { p: 0.35, r:  6, g: 28, b: 72  },  // #061c48 cobalt peak — VIVID
+  { p: 0.50, r:  5, g: 20, b: 58  },  // #05143a deep cobalt
+  { p: 0.65, r:  4, g: 13, b: 42  },  // #040d2a ocean deep
+  { p: 0.80, r:  3, g:  9, b: 28  },  // #03091c indigo
+  { p: 1.00, r:  2, g:  5, b: 14  },  // #02050e abyss
+];
+
+function sampleDepthColor(progress) {
+  let lo = DEPTH_KEYS[0], hi = DEPTH_KEYS[DEPTH_KEYS.length - 1];
+  for (let i = 0; i < DEPTH_KEYS.length - 1; i++) {
+    if (progress >= DEPTH_KEYS[i].p && progress <= DEPTH_KEYS[i+1].p) {
+      lo = DEPTH_KEYS[i]; hi = DEPTH_KEYS[i+1]; break;
+    }
+  }
+  const t = lo.p === hi.p ? 0 : (progress - lo.p) / (hi.p - lo.p);
+  const r = Math.round(lo.r + (hi.r - lo.r) * t);
+  const g = Math.round(lo.g + (hi.g - lo.g) * t);
+  const b = Math.round(lo.b + (hi.b - lo.b) * t);
+  return { r, g, b, hex: `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${b.toString(16).padStart(2,'0')}` };
+}
+
+const layerBase     = document.getElementById('layer-base');
+const layerCaustics = document.getElementById('layer-caustics');
+const layerBloom    = document.getElementById('layer-bloom');
+const layerAbyss    = document.getElementById('layer-abyss');
+const gaugeDot      = document.getElementById('gauge-dot');
+const gaugeDepth    = document.getElementById('gauge-depth');
+
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+function onScroll() {
+  const scrollY   = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const p         = scrollY / maxScroll;  // 0 → 1
+
+  // ── Base background color ──
+  const c = sampleDepthColor(p);
+  // Gradient: sampled color at top → slightly darker at bottom
+  const darkR = Math.max(0, c.r - 2), darkG = Math.max(0, c.g - 3), darkB = Math.max(0, c.b - 2);
+  layerBase.style.background =
+    `linear-gradient(180deg, ${c.hex} 0%, rgb(${darkR},${darkG},${darkB}) 100%)`;
+
+  // ── Caustics: fade out by 15% scroll ──
+  layerCaustics.style.opacity = clamp(1 - p / 0.15, 0, 1).toString();
+
+  // ── Blue bloom: peak at ~35-50% (cobalt zone) ──
+  const bloomP = Math.max(0, Math.sin(clamp((p - 0.15) / 0.5, 0, 1) * Math.PI));
+  layerBloom.style.opacity = (bloomP * 0.7).toString();
+
+  // ── Abyss vignette: starts at 65% ──
+  layerAbyss.style.opacity = clamp((p - 0.65) / 0.35, 0, 1).toString();
+
+  // ── Depth gauge ──
+  const depthM = Math.round(p * 40);
+  gaugeDot.style.top = `${clamp(p * 92, 0, 92)}%`;
+  gaugeDepth.textContent = `-${depthM}m`;
+
+
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// ── Scroll reveal ──
+const revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+revealEls.forEach(el => ro.observe(el));
+
+// ── Bubble spawner ──
+function spawnBubble() {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const sz  = Math.random() * 9 + 2;
+  const dx  = (Math.random() - 0.5) * 36;
+  const dur = Math.random() * 12 + 8;
+  const del = Math.random() * 4;
+  const op  = Math.random() * 0.35 + 0.1;
+  b.style.cssText = `width:${sz}px;height:${sz}px;--dx:${dx}px;--op:${op};animation-duration:${dur}s;animation-delay:${del}s;margin-left:${(Math.random()-0.5)*24}px`;
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), (dur + del + 1) * 1000);
+}
+setInterval(spawnBubble, 1400);
+for (let i = 0; i < 10; i++) spawnBubble();
+
+// ── Join section particles ──
+const pEl = document.getElementById('join-particles');
+for (let i = 0; i < 35; i++) {
+  const p = document.createElement('div');
+  const sz = Math.random() * 3 + 1;
+  p.style.cssText = `
+    position:absolute;
+    width:${sz}px;height:${sz}px;
+    left:${Math.random()*100}%;top:${Math.random()*100}%;
+    border-radius:50%;
+    background:rgba(0,240,255,${Math.random()*0.25+0.08});
+    filter:blur(${Math.random()*2}px);
+    animation:pfloat ${Math.random()*7+4}s ease-in-out ${Math.random()*6}s infinite alternate;
+  `;
+  pEl.appendChild(p);
+}
+const ps = document.createElement('style');
+ps.textContent = '@keyframes pfloat{from{transform:translate(0,0)opacity:.2}to{transform:translate('+(Math.random()*20-10)+'px,'+(Math.random()*-24-4)+'px);opacity:.7}}';
+document.head.appendChild(ps);
+
+// ── Three.js particle background ──
+(function() {
+  const container = document.getElementById('particle-layer');
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x050510, 0.004);
+
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
+  camera.position.set(0, 0, 160);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+  container.appendChild(renderer.domElement);
+
+  const count = 20000;
+  const geometry = new THREE.BufferGeometry();
+  const positions = new Float32Array(count * 3);
+  const cols = new Float32Array(count * 3);
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+
+  const ptCanvas = document.createElement('canvas');
+  ptCanvas.width = 32; ptCanvas.height = 32;
+  const ptCtx = ptCanvas.getContext('2d');
+  const ptGrad = ptCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+  ptGrad.addColorStop(0, 'rgba(255,255,255,1)');
+  ptGrad.addColorStop(1, 'rgba(255,255,255,0)');
+  ptCtx.fillStyle = ptGrad;
+  ptCtx.fillRect(0, 0, 32, 32);
+
+  const material = new THREE.PointsMaterial({
+    size: 1.2, vertexColors: true,
+    map: new THREE.CanvasTexture(ptCanvas),
+    transparent: true, depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+  scene.add(new THREE.Points(geometry, material));
+
+  const clock = new THREE.Clock();
+  const target = new THREE.Vector3();
+  const color = new THREE.Color();
+
+  // Fixed values per user request
+  const SPEED = 0, SWIRL = 0, DEPTH_COLOR = 0.5;
+  const TAG_MOTION = 9.0, PLATE_RADIUS = 12.0, NUM_TAGS = 17, PLATE_HUE = 0.80;
+
+  function animateParticles() {
+    requestAnimationFrame(animateParticles);
+    const time = clock.getElapsedTime();
+    const posArr = geometry.attributes.position.array;
+    const colArr = geometry.attributes.color.array;
+
+    const scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const scrollP = scrollY / maxScroll;
+    // plate fades in over last 15% of page
+    const plateVis = Math.max(0, Math.min(1, (scrollP - 0.82) / 0.13));
+
+    for (let i = 0; i < count; i++) {
+      const ratio = i / count;
+      let x = 0, y = 0, z = 0;
+      let h = 0, s = 0, l = 0;
+
+      if (ratio < 0.02) {
+        // PLATE & TAGS (~2% of particles) — visible only near bottom of page
+        const relativeIndex = ratio / 0.02;
+        const plateY = -80.0;
+
+        if (relativeIndex < 0.4) {
+          const pRatio = relativeIndex / 0.4;
+          const theta = pRatio * Math.PI * 2 * 15.0;
+          const r = Math.sqrt(pRatio) * PLATE_RADIUS;
+          x = Math.cos(theta) * r;
+          z = Math.sin(theta) * r;
+          y = plateY;
+          h = PLATE_HUE; s = 0.9; l = 0.8 * plateVis;
+        } else {
+          const tagRatio = (relativeIndex - 0.4) / 0.6;
+          const tagIndex = Math.floor(tagRatio * NUM_TAGS);
+          const particleInTagRatio = (tagRatio * NUM_TAGS) % 1.0;
+          const tagAngle = (tagIndex / NUM_TAGS) * Math.PI * 2.0;
+          const tagLen = 8.0, tagWidth = 3.5;
+          const u = ((particleInTagRatio * 37.0) % 1.0) - 0.5;
+          const v = particleInTagRatio;
+          const tagBaseX = Math.cos(tagAngle) * PLATE_RADIUS;
+          const tagBaseZ = Math.sin(tagAngle) * PLATE_RADIUS;
+          const tanX = -Math.sin(tagAngle);
+          const tanZ = Math.cos(tagAngle);
+          x = tagBaseX + tanX * u * tagWidth;
+          z = tagBaseZ + tanZ * u * tagWidth;
+          y = plateY - (v * tagLen);
+          const swayPhase = y * 0.1 + time * 0.5;
+          const rigidSwing = Math.sin(swayPhase) * TAG_MOTION * 0.2;
+          x += Math.cos(tagAngle) * rigidSwing * v;
+          z += Math.sin(tagAngle) * rigidSwing * v;
+          h = 0.15; s = 0.05; l = 0.95 * plateVis;
+        }
+
+      } else {
+        // ABYSS (remaining 98%)
+        const p1 = Math.abs(Math.sin(i * 13.543 + 1.0));
+        const p2 = Math.abs(Math.cos(i * 45.232 + 1.0));
+        const p3 = Math.abs(Math.sin(i * 78.981 + 1.0));
+        const r = 5.0 + (120.0 * p1 * p1 * p1);
+        const theta = (i * 0.1) + (time * SWIRL * (3.0 / (r + 1.0)));
+        const rawY = (i * 0.1) + (p2 * 300.0) + (time * SPEED * 25.0);
+        y = (rawY % 200.0) - 100.0;
+        x = Math.cos(theta) * r;
+        z = Math.sin(theta) * r;
+        x += Math.sin(y * 0.05 + time) * 3.0 * p3;
+        z += Math.cos(y * 0.05 + time) * 3.0 * p3;
+        h = DEPTH_COLOR + (p1 * 0.1) - 0.05;
+        s = 0.7 + (p2 * 0.3);
+        l = 0.05 + ((y + 100.0) / 200.0 * 0.35);
+        if (p3 > 0.96) { l = 0.7 + (p1 * 0.3); s = 0.9; h = 0.52; }
+        if (r > 50.0) l *= (50.0 / r);
+      }
+
+      target.set(x, y, z);
+      color.setHSL(h, s, l);
+      posArr[i * 3]     = target.x;
+      posArr[i * 3 + 1] = target.y;
+      posArr[i * 3 + 2] = target.z;
+      colArr[i * 3]     = color.r;
+      colArr[i * 3 + 1] = color.g;
+      colArr[i * 3 + 2] = color.b;
+    }
+
+    geometry.attributes.position.needsUpdate = true;
+    geometry.attributes.color.needsUpdate = true;
+    renderer.render(scene, camera);
+  }
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  animateParticles();
+})();
+
+// ── Smooth nav links ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>

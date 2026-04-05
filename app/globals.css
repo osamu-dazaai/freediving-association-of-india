@@ -1,26 +1,211 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ── FAI Ocean Palette ── */
+  --color-background:                #060e1b;
+  --color-surface:                   #060e1b;
+  --color-surface-dim:               #060e1b;
+  --color-surface-bright:            #202c41;
+  --color-surface-container-lowest:  #000000;
+  --color-surface-container-low:     #0a1422;
+  --color-surface-container:         #101a2a;
+  --color-surface-container-high:    #152031;
+  --color-surface-container-highest: #1a2639;
+  --color-surface-variant:           #1a2639;
+
+  --color-on-background:             #e0e8fb;
+  --color-on-surface:                #e0e8fb;
+  --color-on-surface-variant:        #a3abbd;
+
+  --color-primary:                   #8ff5ff;
+  --color-primary-dim:               #00deec;
+  --color-primary-fixed:             #00eefc;
+  --color-primary-fixed-dim:         #00deec;
+  --color-primary-container:         #00eefc;
+  --color-on-primary:                #005d63;
+  --color-on-primary-fixed:          #003f43;
+  --color-on-primary-fixed-variant:  #005e64;
+  --color-on-primary-container:      #005359;
+  --color-inverse-primary:           #006a71;
+  --color-surface-tint:              #8ff5ff;
+
+  --color-secondary:                 #65afff;
+  --color-secondary-dim:             #56a2f1;
+  --color-secondary-fixed:           #b4d4ff;
+  --color-secondary-fixed-dim:       #9ac7ff;
+  --color-secondary-container:       #0061a5;
+  --color-on-secondary:              #002e52;
+  --color-on-secondary-fixed:        #00365f;
+  --color-on-secondary-fixed-variant:#00538e;
+  --color-on-secondary-container:    #f5f7ff;
+
+  --color-tertiary:                  #dee8ff;
+  --color-tertiary-dim:              #beccea;
+  --color-tertiary-fixed:            #ccdaf8;
+  --color-tertiary-fixed-dim:        #beccea;
+  --color-tertiary-container:        #ccdaf8;
+  --color-on-tertiary:               #48566e;
+  --color-on-tertiary-fixed:         #2c3a52;
+  --color-on-tertiary-fixed-variant: #49576f;
+  --color-on-tertiary-container:     #3f4d65;
+
+  --color-error:                     #ff716c;
+  --color-error-dim:                 #d7383b;
+  --color-error-container:           #9f0519;
+  --color-on-error:                  #490006;
+  --color-on-error-container:        #ffa8a3;
+
+  --color-outline:                   #6e7686;
+  --color-outline-variant:           #404857;
+  --color-inverse-surface:           #f9f9ff;
+  --color-inverse-on-surface:        #4d5565;
+
+  /* ── Typography ── */
+  --font-headline: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-body:     var(--font-manrope), "Manrope", sans-serif;
+  --font-label:    var(--font-space-grotesk), "Space Grotesk", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+* { box-sizing: border-box; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #060e1b;
+  color: #e0e8fb;
+  font-family: var(--font-body);
+  overflow-x: hidden;
 }
+
+/* ── Glass card ── */
+.glass {
+  background: rgba(57, 71, 95, 0.38);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 240, 255, 0.10);
+}
+
+.neon-border { border: 1px solid rgba(0, 240, 255, 0.18); }
+.neon-border:hover {
+  border-color: rgba(0, 240, 255, 0.45);
+  box-shadow: 0 0 28px rgba(0, 240, 255, 0.1);
+}
+
+/* ── Glow text ── */
+.glow    { text-shadow: 0 0 40px rgba(0,240,255,0.4), 0 0 80px rgba(0,240,255,0.15); }
+.glow-sm { text-shadow: 0 0 20px rgba(0,240,255,0.3); }
+
+/* ── Buttons ── */
+.btn-primary {
+  background: linear-gradient(180deg, #00F0FF 0%, #0061a5 100%);
+  color: #003640;
+  font-family: var(--font-headline);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 1rem 2.5rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 28px rgba(0,240,255,0.3);
+  transition: box-shadow 0.3s, transform 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { box-shadow: 0 0 55px rgba(0,240,255,0.5); transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent;
+  color: #00F0FF;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 1rem 2.5rem;
+  border: 2px solid rgba(0,240,255,0.5);
+  transition: background 0.3s, border-color 0.3s;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-outline:hover { background: rgba(0,240,255,0.08); border-color: #00F0FF; }
+
+/* ── Card hover ── */
+.card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card-hover:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,240,255,0.1); }
+
+/* ── Records table rows ── */
+.rec-row { border-bottom: 1px solid rgba(0,240,255,0.06); transition: background 0.2s; }
+.rec-row:hover { background: rgba(0,240,255,0.04); }
+
+/* ── Event cards ── */
+.event-card {
+  border-top: 2px solid rgba(0,240,255,0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.event-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 -2px 24px rgba(0,240,255,0.15), 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* ── Waterline divider ── */
+.waterline { position: relative; height: 80px; overflow: hidden; z-index: 10; }
+.waterline::before {
+  content: '';
+  position: absolute; top: 50%; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,240,255,0.6) 50%, transparent);
+  box-shadow: 0 0 16px rgba(0,240,255,0.3);
+  animation: wl-shimmer 4s ease-in-out infinite;
+}
+@keyframes wl-shimmer { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+
+/* ── Dive rope markers ── */
+.rope-mark { display:flex; flex-direction:column; align-items:center; gap:4px; padding:2px 0; pointer-events:none; }
+.rope-mark .rl { width:18px; height:2px; background:rgba(0,240,255,0.55); border-radius:1px; }
+.rope-mark.rm-deep .rl { width:26px; background:rgba(0,240,255,0.85); box-shadow:0 0 6px rgba(0,240,255,0.45); }
+
+/* ── Scroll reveal ── */
+.reveal       { opacity:0; transform:translateY(36px);  transition:opacity 0.8s ease,transform 0.8s ease; }
+.reveal-left  { opacity:0; transform:translateX(-36px); transition:opacity 0.8s ease,transform 0.8s ease; }
+.reveal-right { opacity:0; transform:translateX(36px);  transition:opacity 0.8s ease,transform 0.8s ease; }
+.reveal.in, .reveal-left.in, .reveal-right.in { opacity:1; transform:none; }
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}
+.d3{transition-delay:0.3s;}.d4{transition-delay:0.4s;}.d5{transition-delay:0.5s;}
+
+/* ── Bubbles ── */
+@keyframes bubble-rise {
+  0%   { transform:translateY(105vh) translateX(var(--dx)); opacity:0; }
+  8%   { opacity:var(--op); }
+  90%  { opacity:var(--op); }
+  100% { transform:translateY(-8vh)  translateX(calc(var(--dx) * -0.5)); opacity:0; }
+}
+.bubble {
+  position:fixed; left:50%; border-radius:50%;
+  background:transparent; border:1px solid rgba(143,245,255,0.4);
+  pointer-events:none; z-index:4;
+  animation:bubble-rise linear infinite;
+}
+
+/* ── Pulse dot ── */
+@keyframes pulse-glow {
+  0%,100%{box-shadow:0 0 6px #00F0FF;}
+  50%{box-shadow:0 0 14px #00F0FF,0 0 28px rgba(0,240,255,0.4);opacity:0.7;}
+}
+.pulse-dot { width:8px;height:8px;border-radius:50%;background:#00F0FF;animation:pulse-glow 2s ease-in-out infinite; }
+
+/* ── Form inputs ── */
+.fai-input {
+  background: rgba(10, 20, 34, 0.8);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  color: #e0e8fb;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  outline: none;
+  font-family: var(--font-body);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.fai-input:focus {
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.1);
+}
+.fai-input::placeholder { color: rgba(163, 171, 189, 0.5); }

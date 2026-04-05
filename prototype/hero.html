@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#152031",
+                    "secondary-fixed-dim": "#9ac7ff",
+                    "outline": "#6e7686",
+                    "primary-dim": "#00deec",
+                    "primary": "#8ff5ff",
+                    "surface-variant": "#1a2639",
+                    "on-error": "#490006",
+                    "surface-container-lowest": "#000000",
+                    "surface-tint": "#8ff5ff",
+                    "outline-variant": "#404857",
+                    "on-background": "#e0e8fb",
+                    "error-dim": "#d7383b",
+                    "inverse-on-surface": "#4d5565",
+                    "on-surface-variant": "#a3abbd",
+                    "on-secondary": "#002e52",
+                    "on-primary-fixed-variant": "#005e64",
+                    "surface-container-highest": "#1a2639",
+                    "tertiary-fixed": "#ccdaf8",
+                    "error": "#ff716c",
+                    "background": "#060e1b",
+                    "tertiary-fixed-dim": "#beccea",
+                    "on-primary-fixed": "#003f43",
+                    "surface-container": "#101a2a",
+                    "on-error-container": "#ffa8a3",
+                    "on-tertiary-fixed-variant": "#49576f",
+                    "on-tertiary": "#48566e",
+                    "primary-container": "#00eefc",
+                    "tertiary": "#dee8ff",
+                    "on-secondary-fixed": "#00365f",
+                    "error-container": "#9f0519",
+                    "on-tertiary-fixed": "#2c3a52",
+                    "surface": "#060e1b",
+                    "on-surface": "#e0e8fb",
+                    "secondary-fixed": "#b4d4ff",
+                    "surface-bright": "#202c41",
+                    "on-tertiary-container": "#3f4d65",
+                    "primary-fixed-dim": "#00deec",
+                    "tertiary-container": "#ccdaf8",
+                    "on-secondary-fixed-variant": "#00538e",
+                    "on-secondary-container": "#f5f7ff",
+                    "secondary": "#65afff",
+                    "inverse-primary": "#006a71",
+                    "surface-dim": "#060e1b",
+                    "primary-fixed": "#00eefc",
+                    "inverse-surface": "#f9f9ff",
+                    "tertiary-dim": "#beccea",
+                    "secondary-container": "#0061a5",
+                    "secondary-dim": "#56a2f1",
+                    "on-primary": "#005d63",
+                    "surface-container-low": "#0a1422",
+                    "on-primary-container": "#005359"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Space Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #060e1b; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .caustic-overlay {
+            background-image: radial-gradient(circle at 50% -20%, rgba(0, 240, 255, 0.1) 0%, transparent 50%);
+            mix-blend-mode: screen;
+        }
+        .abyss-gradient {
+            background: linear-gradient(180deg, #060e1b 0%, #0d2040 100%);
+        }
+        .cyan-glow-text {
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="text-on-surface antialiased overflow-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#39475f]/40 backdrop-blur-lg border-b border-[#00F0FF]/20 flex justify-between items-center px-8 h-20 shadow-[0_0_30px_rgba(0,240,255,0.15)]">
+<div class="text-2xl font-black tracking-tighter text-[#8ff5ff] uppercase font-headline">FAI</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-[#e0e8fb] hover:text-[#00F0FF] transition-colors font-label text-[0.75rem] uppercase tracking-widest" href="#">About</a>
+<a class="text-[#e0e8fb] hover:text-[#00F0FF] transition-colors font-label text-[0.75rem] uppercase tracking-widest" href="#">Team</a>
+<a class="text-[#e0e8fb] hover:text-[#00F0FF] transition-colors font-label text-[0.75rem] uppercase tracking-widest" href="#">Events</a>
+<a class="text-[#e0e8fb] hover:text-[#00F0FF] transition-colors font-label text-[0.75rem] uppercase tracking-widest" href="#">Join</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-[#00F0FF] text-[#005359] px-6 py-2 rounded-sm font-headline font-bold uppercase tracking-wider hover:bg-[#8ff5ff] transition-all active:scale-95 flex items-center gap-2">
+                Dive In
+                <span class="material-symbols-outlined text-sm" data-icon="scuba_diving">scuba_diving</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar (Depth Gauge) -->
+<aside class="fixed left-4 top-1/2 -translate-y-1/2 h-2/3 w-12 flex flex-col items-center py-8 z-40 border-l border-[#00F0FF]/20">
+<div class="mb-8 flex flex-col items-center">
+<span class="text-[10px] font-bold font-headline tracking-tighter text-on-surface-variant uppercase">Depth</span>
+</div>
+<div class="flex-1 flex flex-col justify-between py-4 relative">
+<!-- Glowing indicator dot -->
+<div class="absolute -left-[5px] top-4 w-2 h-2 bg-[#00F0FF] rounded-full shadow-[0_0_10px_#00F0FF]"></div>
+<div class="flex flex-col items-center justify-center text-[#00F0FF] before:content-[''] before:absolute before:left-[-1px] before:w-1 before:h-8 before:bg-[#00F0FF] before:shadow-[0_0_10px_#00F0FF] relative py-4">
+<span class="material-symbols-outlined text-lg mb-1" data-icon="water_drop">water_drop</span>
+<span class="text-[10px] font-bold font-headline tracking-tighter">0m</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#39475f] py-4 hover:text-[#8ff5ff] transition-all cursor-pointer">
+<span class="material-symbols-outlined text-lg mb-1" data-icon="waves">waves</span>
+<span class="text-[10px] font-bold font-headline tracking-tighter">30m</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#39475f] py-4 hover:text-[#8ff5ff] transition-all cursor-pointer">
+<span class="material-symbols-outlined text-lg mb-1" data-icon="sailing">sailing</span>
+<span class="text-[10px] font-bold font-headline tracking-tighter">60m</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#39475f] py-4 hover:text-[#8ff5ff] transition-all cursor-pointer">
+<span class="material-symbols-outlined text-lg mb-1" data-icon="depth_viewer">view_in_ar</span>
+<span class="text-[10px] font-bold font-headline tracking-tighter">100m</span>
+</div>
+</div>
+</aside>
+<!-- Main Hero Canvas -->
+<main class="relative h-screen w-full abyss-gradient overflow-hidden">
+<!-- Environmental Effects -->
+<div class="absolute inset-0 caustic-overlay pointer-events-none"></div>
+<!-- Center Dive Rope -->
+<div class="absolute left-1/2 top-0 bottom-0 w-[2px] bg-on-background/20 -translate-x-1/2 z-10">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/40 via-primary/10 to-transparent"></div>
+<!-- Depth Markers -->
+<div class="absolute top-[20%] left-4 flex items-center gap-3">
+<div class="w-4 h-[1px] bg-primary/40"></div>
+<span class="font-headline font-bold text-primary tracking-tighter text-xl">0m</span>
+</div>
+<div class="absolute top-[50%] left-4 flex items-center gap-3">
+<div class="w-4 h-[1px] bg-primary/40"></div>
+<span class="font-headline font-bold text-primary/60 tracking-tighter text-xl">-5m</span>
+</div>
+<div class="absolute top-[80%] left-4 flex items-center gap-3">
+<div class="w-4 h-[1px] bg-primary/40"></div>
+<span class="font-headline font-bold text-primary/40 tracking-tighter text-xl">-10m</span>
+</div>
+<!-- Particles/Bubbles along rope -->
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary animate-pulse opacity-50 shadow-[0_0_8px_#00F0FF]"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full border border-primary/30 opacity-40"></div>
+<div class="absolute top-2/3 left-[2px] w-1 h-1 rounded-full bg-primary/40 shadow-[0_0_5px_#00F0FF]"></div>
+<div class="absolute top-[90%] -left-[4px] w-3 h-3 rounded-full border border-primary/20 opacity-30"></div>
+</div>
+<!-- Foreground Content -->
+<section class="relative z-20 h-full flex flex-col items-center justify-center px-6 text-center">
+<div class="max-w-5xl space-y-8">
+<!-- High Contrast Editorial Lockup -->
+<div class="space-y-2">
+<span class="block font-label text-[0.75rem] uppercase tracking-[0.4em] text-primary mb-4 opacity-80">ESTABLISHED 2024</span>
+<h1 class="text-6xl md:text-[5.5rem] font-headline font-bold leading-[0.95] tracking-tighter text-on-surface cyan-glow-text uppercase">
+                        Freediving Association <br/> of India
+                    </h1>
+</div>
+<p class="text-xl md:text-2xl font-body text-secondary-fixed-dim font-light tracking-wide max-w-2xl mx-auto">
+                    Dive Deeper. Go Further. Experience the silence of the abyss in its purest form.
+                </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-8 pt-8">
+<button class="px-10 py-5 bg-gradient-to-b from-[#00F0FF] to-[#0061a5] rounded-sm text-surface-container-lowest font-headline font-black uppercase tracking-widest text-lg shadow-[0_0_40px_rgba(0,240,255,0.3)] hover:shadow-[0_0_60px_rgba(0,240,255,0.5)] transition-all transform hover:-translate-y-1 active:scale-95">
+                        Dive In
+                    </button>
+<a class="group flex items-center gap-3 font-headline font-bold text-on-surface-variant hover:text-primary transition-colors text-lg uppercase tracking-widest" href="#">
+                        Learn More
+                        <span class="material-symbols-outlined transform group-hover:translate-y-1 transition-transform" data-icon="south">south</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Decorative Elements -->
+<div class="absolute bottom-12 right-12 text-right hidden lg:block opacity-40">
+<div class="font-headline font-bold text-4xl text-primary/20 select-none">94% OXYGEN</div>
+<div class="font-label text-[10px] tracking-widest text-on-surface-variant">SENSOR CALIBRATION OK</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 bg-[#060e1b] border-t border-[#152031] relative z-30">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto gap-8">
+<div class="flex flex-col items-center md:items-start gap-2">
+<div class="text-[#00F0FF] font-bold font-headline uppercase tracking-tighter">FAI</div>
+<p class="text-[#39475f] text-sm font-body">© 2024 Freediving Association of India. Breathe deep.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-[#39475f] hover:text-[#00F0FF] transition-colors font-headline font-bold text-sm uppercase tracking-wider" href="#">Privacy</a>
+<a class="text-[#39475f] hover:text-[#00F0FF] transition-colors font-headline font-bold text-sm uppercase tracking-wider" href="#">Safety Protocol</a>
+<a class="text-[#39475f] hover:text-[#00F0FF] transition-colors font-headline font-bold text-sm uppercase tracking-wider" href="#">Contact</a>
+<a class="text-[#39475f] hover:text-[#00F0FF] transition-colors font-headline font-bold text-sm uppercase tracking-wider" href="#">Affiliates</a>
+</div>
+</div>
+</footer>
+</body></html>

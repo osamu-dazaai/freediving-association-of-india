@@ -1,0 +1,32 @@
+import CommunityLeaderboard from "@/components/CommunityLeaderboard";
+
+export const metadata = {
+  title: "Leaderboard | Freediving Association of India",
+  description: "Community recreational leaderboard — STA, DYN, DNF top 10 personal bests.",
+};
+
+export default function LeaderboardPage() {
+  return (
+    <main
+      className="min-h-screen pt-28 pb-20 px-6"
+      style={{ position: "relative", zIndex: 10 }}
+    >
+      <div className="max-w-5xl mx-auto mb-12">
+        <span
+          className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
+          style={{ color: "#00F0FF" }}
+        >
+          Community · Gamification
+        </span>
+        <h1 className="font-headline text-5xl font-black tracking-tighter text-on-surface">
+          Recreational Leaderboard
+        </h1>
+        <p className="font-body text-on-surface-variant mt-2 max-w-xl">
+          Top 10 personal bests per discipline from the FAI community. Submit
+          your own verified PB.
+        </p>
+      </div>
+      <CommunityLeaderboard />
+    </main>
+  );
+}
