@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 
 export default function DashboardPage() {
-  const { user, loading, signOut } = useAuth();
+  const { user, loading, role, signOut } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -14,6 +14,32 @@ export default function DashboardPage() {
   }, [user, loading, router]);
 
   if (loading || !user) return null;
+
+  const allCards = [
+    {
+      href: "/admin/cms",
+      icon: "edit_note",
+      label: "CMS",
+      desc: "Manage blog posts",
+      roles: ["admin"] as string[],
+    },
+    {
+      href: "/community/leaderboard",
+      icon: "leaderboard",
+      label: "Leaderboard",
+      desc: role === "leader" || role === "admin" ? "Manage community records" : "View community records",
+      roles: ["member", "leader", "admin"],
+    },
+    {
+      href: "/community/buddies",
+      icon: "group",
+      label: "Find a Buddy",
+      desc: "Connect with freedivers",
+      roles: ["member", "leader", "admin"],
+    },
+  ];
+
+  const cards = allCards.filter((c) => role && c.roles.includes(role));
 
   return (
     <main
@@ -25,36 +51,21 @@ export default function DashboardPage() {
           className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
           style={{ color: "#00F0FF" }}
         >
-          Member Portal
+          {role ? role.charAt(0).toUpperCase() + role.slice(1) : "Member"} Portal
         </span>
         <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface">
           Dashboard
         </h1>
-        <p className="font-body text-on-surface-variant mt-2">
-          {user.email}
-        </p>
+        <p className="font-body text-on-surface-variant mt-2">{user.email}</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {[
-          { href: "/admin/write", icon: "edit", label: "Write Post", desc: "Publish to the blog" },
-          { href: "/community/buddies", icon: "group", label: "Find a Buddy", desc: "Connect with freedivers" },
-          { href: "/community/leaderboard", icon: "leaderboard", label: "Leaderboard", desc: "Submit your PB" },
-        ].map(({ href, icon, label, desc }) => (
-          <Link
-            key={label}
-            href={href}
-            className="glass neon-border p-6 block card-hover"
-          >
-            <span
-              className="material-symbols-outlined text-3xl mb-3 block"
-              style={{ color: "#00F0FF" }}
-            >
+        {cards.map(({ href, icon, label, desc }) => (
+          <Link key={label} href={href} className="glass neon-border p-6 block card-hover">
+            <span className="material-symbols-outlined text-3xl mb-3 block" style={{ color: "#00F0FF" }}>
               {icon}
             </span>
-            <h3 className="font-headline text-lg font-bold text-on-surface mb-1">
-              {label}
-            </h3>
+            <h3 className="font-headline text-lg font-bold text-on-surface mb-1">{label}</h3>
             <p className="font-body text-sm text-on-surface-variant">{desc}</p>
           </Link>
         ))}

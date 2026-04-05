@@ -18,24 +18,25 @@ interface LeaderboardEntry {
 const DISCIPLINES: Discipline[] = ["STA", "DYN", "DNF"];
 
 const DISCIPLINE_META: Record<Discipline, { label: string; unit: string; placeholder: string }> = {
-  STA: { label: "Static Apnea (STA)", unit: "time", placeholder: "e.g. 4:30" },
+  STA: { label: "Static Apnea (STA)",      unit: "time",   placeholder: "e.g. 4:30" },
   DYN: { label: "Dynamic with Fins (DYN)", unit: "metres", placeholder: "e.g. 80m" },
-  DNF: { label: "Dynamic No Fins (DNF)", unit: "metres", placeholder: "e.g. 50m" },
+  DNF: { label: "Dynamic No Fins (DNF)",   unit: "metres", placeholder: "e.g. 50m" },
 };
 
 export default function CommunityLeaderboard() {
-  const { user } = useAuth();
-  const [active, setActive] = useState<Discipline>("STA");
-  const [entries, setEntries] = useState<Record<Discipline, LeaderboardEntry[]>>({
-    STA: [],
-    DYN: [],
-    DNF: [],
-  });
-  const [loading, setLoading] = useState(true);
-  const [result, setResult] = useState("");
-  const [displayName, setDisplayName] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [submitMsg, setSubmitMsg] = useState<string | null>(null);
+  const { user, role } = useAuth();
+  const canManage = role === "leader" || role === "admin";
+
+  const [active, setActive]     = useState<Discipline>("STA");
+  const [entries, setEntries]   = useState<Record<Discipline, LeaderboardEntry[]>>({ STA: [], DYN: [], DNF: [] });
+  const [loading, setLoading]   = useState(true);
+
+  // form state
+  const [editId, setEditId]           = useState<string | null>(null);
+  const [formName, setFormName]       = useState("");
+  const [formResult, setFormResult]   = useState("");
+  const [submitting, setSubmitting]   = useState(false);
+  const [submitMsg, setSubmitMsg]     = useState<string | null>(null);
 
   const fetchEntries = async () => {
     if (!isSupabaseConfigured) { setLoading(false); return; }
@@ -55,24 +56,48 @@ export default function CommunityLeaderboard() {
 
   useEffect(() => { fetchEntries(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const resetForm = () => { setEditId(null); setFormName(""); setFormResult(""); setSubmitMsg(null); };
+
+  const startEdit = (entry: LeaderboardEntry) => {
+    setEditId(entry.id);
+    setFormName(entry.display_name);
+    setFormResult(entry.result);
+    setSubmitMsg(null);
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm("Delete this record?")) return;
+    const { error } = await supabase.from("community_records").delete().eq("id", id);
+    if (error) { setSubmitMsg(error.message); return; }
+    await fetchEntries();
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!user || !isSupabaseConfigured) return;
     setSubmitting(true);
     setSubmitMsg(null);
 
-    const { error } = await supabase.from("community_records").insert({
-      user_id: user.id,
-      display_name: displayName || (user.email?.split("@")[0] ?? "Diver"),
-      discipline: active,
-      result,
-    });
+    let error;
+    if (editId) {
+      ({ error } = await supabase
+        .from("community_records")
+        .update({ display_name: formName, result: formResult })
+        .eq("id", editId));
+    } else {
+      ({ error } = await supabase.from("community_records").insert({
+        user_id: user.id,
+        display_name: formName,
+        discipline: active,
+        result: formResult,
+      }));
+    }
 
     if (error) {
       setSubmitMsg(error.message);
     } else {
-      setSubmitMsg("Personal best submitted!");
-      setResult("");
+      setSubmitMsg(editId ? "Record updated!" : "Record added!");
+      resetForm();
       await fetchEntries();
     }
     setSubmitting(false);
@@ -85,12 +110,12 @@ export default function CommunityLeaderboard() {
         {DISCIPLINES.map((d) => (
           <button
             key={d}
-            onClick={() => setActive(d)}
+            onClick={() => { setActive(d); resetForm(); }}
             className="px-6 py-3 font-headline font-bold text-sm uppercase tracking-wider transition-all"
             style={{
               background: active === d ? "#00F0FF" : "rgba(57,71,95,0.38)",
-              color: active === d ? "#003640" : "#a3abbd",
-              border: `1px solid ${active === d ? "#00F0FF" : "rgba(0,240,255,0.2)"}`,
+              color:      active === d ? "#003640" : "#a3abbd",
+              border:     `1px solid ${active === d ? "#00F0FF" : "rgba(0,240,255,0.2)"}`,
             }}
           >
             {d}
@@ -110,34 +135,37 @@ export default function CommunityLeaderboard() {
           ) : !isSupabaseConfigured ? (
             <div className="glass neon-border p-6 text-center">
               <p className="font-body text-sm text-on-surface-variant">
-                Requires Supabase with{" "}
-                <code className="text-primary">public.community_records</code> table.
+                Requires Supabase with <code className="text-primary">public.community_records</code> table.
               </p>
             </div>
           ) : entries[active].length === 0 ? (
             <div className="glass neon-border p-8 text-center">
-              <p className="font-body text-on-surface-variant">
-                No entries yet. Be the first!
-              </p>
+              <p className="font-body text-on-surface-variant">No entries yet. Be the first!</p>
             </div>
           ) : (
             <div className="glass neon-border overflow-hidden">
               <div
-                className="grid grid-cols-4 px-5 py-3"
-                style={{ borderBottom: "1px solid rgba(0,240,255,0.1)" }}
+                className="grid px-5 py-3"
+                style={{
+                  gridTemplateColumns: canManage ? "2rem 1fr auto auto auto" : "2rem 1fr auto auto",
+                  borderBottom: "1px solid rgba(0,240,255,0.1)",
+                }}
               >
-                {["#", "Name", "Result", "Date"].map((h) => (
+                {["#", "Name", "Result", "Date", ...(canManage ? [""] : [])].map((h) => (
                   <span key={h} className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">
                     {h}
                   </span>
                 ))}
               </div>
               {entries[active].map((entry, i) => (
-                <div key={entry.id} className="rec-row grid grid-cols-4 px-5 py-3 items-center">
-                  <span
-                    className="font-headline text-sm font-bold"
-                    style={{ color: i === 0 ? "#00F0FF" : "#a3abbd" }}
-                  >
+                <div
+                  key={entry.id}
+                  className="rec-row grid px-5 py-3 items-center"
+                  style={{
+                    gridTemplateColumns: canManage ? "2rem 1fr auto auto auto" : "2rem 1fr auto auto",
+                  }}
+                >
+                  <span className="font-headline text-sm font-bold" style={{ color: i === 0 ? "#00F0FF" : "#a3abbd" }}>
                     {i + 1}
                   </span>
                   <span className="font-body text-sm text-on-surface">{entry.display_name}</span>
@@ -145,35 +173,54 @@ export default function CommunityLeaderboard() {
                     {entry.result}
                   </span>
                   <span className="font-body text-xs text-on-surface-variant">
-                    {new Date(entry.created_at).toLocaleDateString("en-IN", {
-                      month: "short",
-                      year: "numeric",
-                    })}
+                    {new Date(entry.created_at).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}
                   </span>
+                  {canManage && (
+                    <div className="flex gap-2 justify-end">
+                      <button
+                        onClick={() => startEdit(entry)}
+                        className="font-label text-[10px] uppercase tracking-wider px-2 py-1 transition-all"
+                        style={{ color: "#00F0FF", border: "1px solid rgba(0,240,255,0.3)" }}
+                      >
+                        Edit
+                      </button>
+                      <button
+                        onClick={() => handleDelete(entry.id)}
+                        className="font-label text-[10px] uppercase tracking-wider px-2 py-1 transition-all"
+                        style={{ color: "#ff716c", border: "1px solid rgba(255,113,108,0.3)" }}
+                      >
+                        Del
+                      </button>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        {/* Submit PB */}
+        {/* Right panel */}
         <div>
-          {user ? (
+          {canManage ? (
             <div className="glass neon-border p-6">
-              <h3 className="font-headline text-lg font-bold text-on-surface mb-4">
-                Submit Your PB
+              <h3 className="font-headline text-lg font-bold text-on-surface mb-1">
+                {editId ? "Edit Record" : "Add Record"}
               </h3>
+              <p className="font-body text-xs text-on-surface-variant mb-4">
+                {editId ? "Updating existing entry." : `Adding to ${DISCIPLINE_META[active].label}.`}
+              </p>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <label className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">
-                    Display Name
+                    Diver Name
                   </label>
                   <input
                     type="text"
-                    value={displayName}
-                    onChange={(e) => setDisplayName(e.target.value)}
+                    value={formName}
+                    onChange={(e) => setFormName(e.target.value)}
                     className="fai-input"
-                    placeholder={user.email?.split("@")[0] ?? "Your name"}
+                    placeholder="Full name"
+                    required
                   />
                 </div>
                 <div>
@@ -182,40 +229,45 @@ export default function CommunityLeaderboard() {
                   </label>
                   <input
                     type="text"
-                    value={result}
-                    onChange={(e) => setResult(e.target.value)}
+                    value={formResult}
+                    onChange={(e) => setFormResult(e.target.value)}
                     className="fai-input"
-                    placeholder={DISCIPLINE_META[active].placeholder}
+                    placeholder={DISCIPLINE_META[editId ? active : active].placeholder}
                     required
                   />
                 </div>
                 {submitMsg && (
-                  <p
-                    className="text-xs font-body"
-                    style={{
-                      color: submitMsg.includes("!") ? "#00F0FF" : "#ff716c",
-                    }}
-                  >
+                  <p className="text-xs font-body" style={{ color: submitMsg.includes("!") ? "#00F0FF" : "#ff716c" }}>
                     {submitMsg}
                   </p>
                 )}
-                <button
-                  type="submit"
-                  className="btn-primary w-full text-sm"
-                  disabled={submitting}
-                >
-                  {submitting ? "Submitting…" : "Submit PB"}
-                </button>
+                <div className="flex gap-2">
+                  <button type="submit" className="btn-primary text-sm flex-1" disabled={submitting}>
+                    {submitting ? "Saving…" : editId ? "Update" : "Add Record"}
+                  </button>
+                  {editId && (
+                    <button type="button" onClick={resetForm} className="btn-outline text-sm px-4">
+                      Cancel
+                    </button>
+                  )}
+                </div>
               </form>
+            </div>
+          ) : user ? (
+            <div className="glass neon-border p-6 text-center">
+              <span className="material-symbols-outlined text-3xl mb-3 block" style={{ color: "#00F0FF" }}>
+                leaderboard
+              </span>
+              <p className="font-body text-sm text-on-surface-variant">
+                Leaderboard entries are verified and submitted by FAI community leaders.
+              </p>
             </div>
           ) : (
             <div className="glass neon-border p-6 text-center">
               <p className="font-body text-sm text-on-surface-variant mb-4">
-                Sign in to submit your personal best
+                Sign in to view your standing
               </p>
-              <a href="/login" className="btn-primary text-sm">
-                Sign In
-              </a>
+              <a href="/login" className="btn-primary text-sm">Sign In</a>
             </div>
           )}
         </div>

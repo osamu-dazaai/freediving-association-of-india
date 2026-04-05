@@ -5,11 +5,12 @@ import Link from "next/link";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
 export default function SignupPage() {
-  const [email, setEmail] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail]       = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [error, setError]       = useState<string | null>(null);
+  const [success, setSuccess]   = useState(false);
+  const [loading, setLoading]   = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -17,10 +18,19 @@ export default function SignupPage() {
       setError("Authentication is not configured yet. Add Supabase env vars.");
       return;
     }
+    if (!fullName.trim()) {
+      setError("Full name is required.");
+      return;
+    }
     setLoading(true);
     setError(null);
 
-    const { error } = await supabase.auth.signUp({ email, password });
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { full_name: fullName.trim() } },
+    });
+
     if (error) {
       setError(error.message);
     } else {
@@ -36,10 +46,7 @@ export default function SignupPage() {
         style={{ position: "relative", zIndex: 10 }}
       >
         <div className="glass neon-border p-10 max-w-md w-full text-center">
-          <span
-            className="material-symbols-outlined text-5xl mb-4 block"
-            style={{ color: "#00F0FF" }}
-          >
+          <span className="material-symbols-outlined text-5xl mb-4 block" style={{ color: "#00F0FF" }}>
             check_circle
           </span>
           <h2 className="font-headline text-2xl font-bold text-on-surface mb-2">
@@ -72,6 +79,20 @@ export default function SignupPage() {
 
         <div className="glass neon-border p-8">
           <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">
+                Full Name *
+              </label>
+              <input
+                type="text"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                className="fai-input"
+                placeholder="Your full name"
+                required
+              />
+            </div>
+
             <div>
               <label className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">
                 Email
@@ -107,11 +128,7 @@ export default function SignupPage() {
               </p>
             )}
 
-            <button
-              type="submit"
-              className="btn-primary w-full"
-              disabled={loading}
-            >
+            <button type="submit" className="btn-primary w-full" disabled={loading}>
               {loading ? "Creating Account…" : "Create Account"}
             </button>
           </form>

@@ -5,7 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 
 export default function Navbar() {
-  const { user, loading, signOut } = useAuth();
+  const { user, loading, role, signOut } = useAuth();
   const router = useRouter();
 
   const handleSignOut = async () => {
@@ -34,12 +34,12 @@ export default function Navbar() {
       <div className="hidden md:flex items-center gap-8">
         {(
           [
-            ["/#about", "About"],
-            ["/#team", "Team"],
+            ["/#about",   "About"],
+            ["/#team",    "Team"],
             ["/#records", "Records"],
-            ["/#events", "Events"],
-            ["/blog", "Blog"],
-            ["/directory", "Directory"],
+            ["/#events",  "Events"],
+            ["/blog",     "Blog"],
+            ["/directory","Directory"],
           ] as [string, string][]
         ).map(([href, label]) => (
           <Link
@@ -47,16 +47,23 @@ export default function Navbar() {
             href={href}
             className="font-label text-xs uppercase tracking-[0.2em] transition-colors"
             style={{ color: "rgba(224,232,251,0.70)" }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.color = "#00F0FF")
-            }
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.color = "rgba(224,232,251,0.70)")
-            }
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#00F0FF")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(224,232,251,0.70)")}
           >
             {label}
           </Link>
         ))}
+        {role === "admin" && (
+          <Link
+            href="/admin/cms"
+            className="font-label text-xs uppercase tracking-[0.2em] transition-colors"
+            style={{ color: "#00F0FF" }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "#00F0FF")}
+          >
+            CMS
+          </Link>
+        )}
       </div>
 
       <div className="flex items-center gap-3">
