@@ -1,97 +1,140 @@
 # FAI Website — Task Tracker
 
 ---
+Phase 6: RBAC & Data Integrity (Priority: High)
+Task 6.1: Enforce Name Requirement (Database Constraint)
 
-## Phase 1: Next.js & Tailwind Initialization ✅
+Instruction for AI: "Update the public.profiles table schema to ensure every user has a name. Add a NOT NULL constraint to the full_name column in Postgres. Update the Supabase auth trigger function so that if a user signs up without providing a name in their auth metadata, the database either rejects the registration or throws an explicit error, ensuring no blank names can ever exist in the system."
 
-### Task 1.1: Project Initialization ✅
-Next.js 16.2.2 with App Router, React 19, TypeScript. Boilerplate cleaned.
+Task 6.2: Implement Role-Based Access
 
-### Task 1.2: Tailwind Configuration & Theme Design ✅
-Tailwind v4 CSS-first config (`@theme` in `app/globals.css`). Full FAI ocean palette, Space Grotesk (headline) + Manrope (body) fonts via `next/font`.
+Instruction for AI: "Add a role column of type text to the public.profiles table. Set the default value for all new users to 'member'. Add a check constraint so the role can only be 'member', 'leader', or 'admin'.". Remove the feature for allowing every user to log their own PBs, only community leader can update a user's PB. We need to also have a UI for them. Admins can see everything. We will manually control it through supabase for now. 
 
-### Task 1.3: Layout & Navigation Component ✅
-`app/layout.tsx` wraps all pages with `AuthProvider` + `Navbar`. `components/Navbar.tsx` — sticky, backdrop-blur, responsive. Anchor links correctly use `/#section` format so they work from any page.
+Task 6.3: Secure the Leaderboard (RLS)
 
----
+Instruction for AI: "Update the Row Level Security (RLS) policies on the public.community_records table. Keep the policy that allows all users to SELECT (read) the leaderboards. Create a strict new policy that restricts INSERT, UPDATE, and DELETE actions exclusively to users whose auth.uid() corresponds to a row in public.profiles where the role is specifically set to 'leader' or 'admin'."
 
-## Phase 2: Component Breakdown ✅
+Phase 7 - implement CMS for blog setup
 
-### Task 2.1: Hero Component ✅
-`components/Hero.tsx` — depth counter, main title, Dive In CTA. Scroll-driven depth readout handled by `OceanCanvas`.
+PRD Section: Role-Based Access Control (RBAC) & Permissions
+Objective: Implement a 3-tier authorization system (member, leader, admin) to protect community data and control content generation. Role assignment is handled manually via the Supabase backend; the application must enforce access based on the role column in the public.profiles table.
 
-### Task 2.2: About & Team Components ✅
-`components/About.tsx` (mission/vision stats) and `components/TeamGrid.tsx` (responsive 3-col grid, data-driven).
+1. Role: Unauthenticated Visitor (Public)
+The default state for anyone browsing the site without logging in.
 
-### Task 2.3: Dynamic Records Table ✅
-`components/RecordsTable.tsx` — AIDA national records from `lib/data.ts`, Tailwind-styled rows.
+Data Access (Read-Only): Can view the Home page, About, Team, AIDA National Records, and published Blog Posts (public.posts where is_published = true).
 
-### Task 2.4: OceanCanvas (parallax + particles) ✅
-`components/OceanCanvas.tsx` — scroll-driven depth layers (base, caustics, bloom, abyss), Three.js WebGL particle system (20,000 particles, additive blending, scroll-reactive plate formation), CSS bubble animations, depth gauge. Dive rope line removed.
+Tools: Can use stateless client-side tools like the Apnea Table Generator.
 
----
+Restrictions: Cannot view user profiles, cannot access the Buddy Finder, cannot view the community leaderboard, and cannot access any /admin or /community routes.
 
-## Phase 3: Supabase Authentication ✅
+2. Role: Member
+The default authenticated role assigned automatically upon sign-up.
 
-### Task 3.1: Supabase Client & Auth Context ✅
-`lib/supabaseClient.ts` — lazy singleton, graceful no-config fallback. `context/AuthContext.tsx` — global session provider.
+Profile Management (Read/Write): Can view and update their own row in public.profiles (e.g., updating certification_level, location, avatar_url, and toggling looking_for_buddy).
 
-### Task 3.2: Login & Signup Forms ✅
-`app/login/page.tsx`, `app/signup/page.tsx` — dark-themed forms, Supabase email/password auth.
+Community Access (Read): Can access the "Find a Buddy" portal to view other members who have opted in. Can view the public.community_records leaderboard.
 
-### Task 3.3: Conditional Navigation ✅
-Navbar consumes `AuthContext` — shows Dashboard + Logout when signed in, Login + Dive In when signed out.
+Restrictions: Cannot insert or update community records. Cannot access the blog CMS. Cannot modify other users' profiles.
 
----
+3. Role: Leader
+Trusted community figures (instructors, judges, event organizers) responsible for verifying and updating local records.
 
-## Phase 4: SEO-Optimised Blog (CMS) ✅
+Inheritance: Has all permissions of a Member.
 
-### Task 4.1: Blog Index Page ✅
-`app/blog/page.tsx` — server component, fetches `public.posts` (published only), article card grid.
+Leaderboard Management (Write): Has INSERT, UPDATE, and DELETE privileges on the public.community_records table. This allows them to log verified Personal Bests (PBs) or workshop results for any user in the database.
 
-### Task 4.2: Dynamic Post Routing & Meta Tags ✅
-`app/blog/[slug]/page.tsx` — server-side Supabase fetch, `generateMetadata` injects `<title>` + Open Graph tags per post.
+Restrictions: Cannot access the blog CMS. Cannot change user roles.
 
-### Task 4.3: Secure CMS Form ✅
-`app/admin/write/page.tsx` — protected (auth-gated), fields for title/slug/meta/markdown, inserts to `public.posts`.
+4. Role: Admin
+Core FAI team members responsible for public relations and site management.
 
----
+Inheritance: Has all permissions of a Leader.
 
-## Phase 5: Community Features ✅
+Content Management (Write): Has strict INSERT, UPDATE, and DELETE access to the public.posts table. Can access the protected /admin/write route to draft, edit, and publish blog posts to control the SEO narrative.
 
-### Task 5.1: Supabase Database Setup ✅
-Tables created with RLS policies:
-- `public.posts` — blog CMS (public read published, auth write)
-- `public.instructors` — directory (public read, auth write)
-- `public.profiles` — buddy finder (auth only, own-row write)
-- `public.community_records` — leaderboard (public read, auth insert/delete own)
+AI Implementation Directives for RLS:
+Agent Note: When writing Supabase RLS policies for public.community_records, verify the user's role by joining or referencing the auth.uid() against the public.profiles table.
 
-### Task 5.2: Protected Dashboard ✅
-`app/dashboard/page.tsx` — auth-gated user dashboard.
+Agent Note: Ensure frontend protected routes check the user's role via the AuthContext before rendering restricted UI elements (e.g., hiding the "Submit Record" button from regular Members, hiding the "Write Post" button from Leaders).
 
-### Task 5.3: Instructor & School Directory ✅
-`app/directory/page.tsx` — fetches `public.instructors`, responsive grid, client-side filter by agency and location.
+PRD Section: FAI Content Management System (CMS)
+Objective: Build a secure, distraction-free CMS within the Next.js application that allows users with the admin role to draft, edit, and publish SEO-optimized articles. The CMS must handle Markdown content and strictly manage SEO metadata.
 
-### Task 5.4: "Find a Buddy" Portal ✅
-`app/community/buddies/page.tsx` — protected route, lists profiles with `looking_for_buddy = true`, connect request UI.
+1. Database Target & Schema
+The CMS interfaces exclusively with the public.posts table in Supabase.
 
-### Task 5.5: Recreational Leaderboard ✅
-`components/CommunityLeaderboard.tsx` + `app/community/leaderboard/page.tsx` — top 10 per discipline (STA/DYN/DNF), PB submission form for authenticated users.
+Schema Requirements:
 
----
+id (uuid, primary key)
 
-## Phase 6: Infrastructure & Testing ✅
+author_id (uuid, foreign key to public.profiles.id)
 
-### Task 6.1: Asset Smoke-Test Framework ✅
-`scripts/test-assets.mjs` — verifies page HTTP 200s, all `/_next/static/` asset hashes load, CSS contains required tokens, homepage content present.
-- `npm test` → localhost:8888
-- `npm run test:prod` → 37.27.201.10
+title (text)
 
-### Task 6.2: Deployment ✅
-Nginx proxies `freedivingassociation.org`, `freedivingassociationofindia.org`, `37.27.201.10` → port 8888. Next.js production server (`next start`).
+slug (text, unique constraint)
 
----
+content (text, stores Markdown string)
 
-## Backlog
+meta_description (text, max 160 characters for SEO)
 
-<!-- Add new tasks below this line -->
+is_published (boolean, defaults to false)
+
+created_at (timestamp)
+
+updated_at (timestamp)
+
+2. Access Control & Routing
+Protected Route: The CMS is located at app/admin/cms/page.tsx.
+
+Middleware/Context Check: The page must verify via AuthContext and the public.profiles table that the active user's role is strictly admin.
+
+Fallback: If a member or leader attempts to access this route, redirect them to the /dashboard or home page.
+
+3. View 1: The CMS Dashboard (Post List)
+Data Fetching: Query all posts from public.posts ordered by created_at descending.
+
+UI Structure: A Tailwind-styled table displaying:
+
+Post Title
+
+Status Badge (Green for "Published", Gray for "Draft")
+
+Date Created / Updated
+
+Action Buttons: "Edit" and "Delete"
+
+Top Action: A prominent "Create New Post" button that routes to the Editor view.
+
+4. View 2: The Markdown Editor (Create/Edit)
+Route: app/admin/cms/write/[id]/page.tsx (using 'new' for a blank draft).
+
+Input Fields:
+
+Title: Large header input.
+
+Slug: Auto-generates a URL-friendly slug based on the Title (e.g., "Deep Dive Safety" becomes deep-dive-safety), but allows manual override. Warn if the slug is not unique.
+
+Meta Description: Text area strictly for the SEO description. Include a live character counter (e.g., "120/160 characters") to ensure optimal Google snippet length.
+
+Content Editor: A split-pane or tabbed Markdown editor. The left side accepts raw Markdown (with Tailwind typography styles applied), and the right side (or "Preview" tab) renders the Markdown into HTML exactly how it will appear on the live blog.
+
+State Management: Include an "Autosave" feature or a clear indicator for unsaved changes.
+
+Action Panel:
+
+"Save as Draft" (Sets is_published to false).
+
+"Publish" (Sets is_published to true).
+
+"Delete" (Prompts for confirmation before dropping the row).
+
+5. Image Handling Strategy (Optional but Recommended)
+Instruction for AI: If the Markdown parser allows for images, set up a Supabase Storage bucket called post-images. Create an upload button in the editor that takes an image file, uploads it to the bucket, and automatically inserts the public markdown image link (![alt](url)) into the content text area.
+
+6. Styling Guidelines
+Use the existing dark/oceanic Tailwind theme.
+
+The writing area should be distraction-free (hide the main site navigation bar when inside the editor if possible).
+
+Ensure the rendered preview uses @tailwindcss/typography (prose prose-invert) to accurately reflect the spacing, headers, and list styles of the final blog post.
