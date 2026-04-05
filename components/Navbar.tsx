@@ -34,10 +34,10 @@ export default function Navbar() {
       <div className="hidden md:flex items-center gap-8">
         {(
           [
-            ["#about", "About"],
-            ["#team", "Team"],
-            ["#records", "Records"],
-            ["#events", "Events"],
+            ["/#about", "About"],
+            ["/#team", "Team"],
+            ["/#records", "Records"],
+            ["/#events", "Events"],
             ["/blog", "Blog"],
             ["/directory", "Directory"],
           ] as [string, string][]

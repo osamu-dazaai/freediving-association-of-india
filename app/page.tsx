@@ -13,7 +13,6 @@ export default function HomePage() {
       <OceanCanvas />
       <main style={{ position: "relative", zIndex: 10 }}>
         <Hero />
-        <div className="waterline" />
         <About />
         <TeamGrid />
         <RecordsTable />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import * as THREE from "three";
 
 const DEPTH_KEYS = [
   { p: 0.00, r:  6, g: 14, b: 27  },
@@ -27,90 +28,226 @@ function sampleDepthColor(progress: number) {
 }
 
 export default function OceanCanvas() {
-  const layerBaseRef = useRef<HTMLDivElement>(null);
+  const layerBaseRef     = useRef<HTMLDivElement>(null);
   const layerCausticsRef = useRef<HTMLDivElement>(null);
-  const layerBloomRef = useRef<HTMLDivElement>(null);
-  const layerAbyssRef = useRef<HTMLDivElement>(null);
-  const gaugeDepthRef = useRef<HTMLDivElement>(null);
-  const gaugeDotRef = useRef<HTMLDivElement>(null);
-  const bubblesRef = useRef<HTMLDivElement>(null);
+  const layerBloomRef    = useRef<HTMLDivElement>(null);
+  const layerAbyssRef    = useRef<HTMLDivElement>(null);
+  const gaugeDepthRef    = useRef<HTMLDivElement>(null);
+  const gaugeDotRef      = useRef<HTMLDivElement>(null);
+  const bubblesRef       = useRef<HTMLDivElement>(null);
+  const particleLayerRef = useRef<HTMLDivElement>(null);
 
+  // ── Three.js particles ────────────────────────────────────────────────────
   useEffect(() => {
-    // Create bubbles
-    const bubbleContainer = bubblesRef.current;
-    if (bubbleContainer) {
-      const BUBBLE_COUNT = 12;
-      for (let i = 0; i < BUBBLE_COUNT; i++) {
-        const b = document.createElement("div");
-        b.className = "bubble";
-        const size = 4 + Math.random() * 14;
-        const dx = (Math.random() - 0.5) * 120;
-        const delay = Math.random() * 18;
-        const duration = 12 + Math.random() * 16;
-        const op = 0.15 + Math.random() * 0.35;
-        b.style.cssText = `
-          width:${size}px;height:${size}px;
-          --dx:${dx}px;--op:${op};
-          animation-duration:${duration}s;
-          animation-delay:-${delay}s;
-          margin-left:${(Math.random() - 0.5) * 200}px;
-        `;
-        bubbleContainer.appendChild(b);
+    const container = particleLayerRef.current;
+    if (!container) return;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x050510, 0.004);
+
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
+    camera.position.set(0, 0, 160);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+    renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
+    container.appendChild(renderer.domElement);
+
+    const count = 20000;
+    const geometry = new THREE.BufferGeometry();
+    const positions = new Float32Array(count * 3);
+    const cols      = new Float32Array(count * 3);
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute("color",    new THREE.BufferAttribute(cols,      3));
+
+    // Soft circular sprite texture
+    const ptCanvas = document.createElement("canvas");
+    ptCanvas.width = 32; ptCanvas.height = 32;
+    const ptCtx = ptCanvas.getContext("2d")!;
+    const ptGrad = ptCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    ptGrad.addColorStop(0, "rgba(255,255,255,1)");
+    ptGrad.addColorStop(1, "rgba(255,255,255,0)");
+    ptCtx.fillStyle = ptGrad;
+    ptCtx.fillRect(0, 0, 32, 32);
+
+    const material = new THREE.PointsMaterial({
+      size: 1.2, vertexColors: true,
+      map: new THREE.CanvasTexture(ptCanvas),
+      transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    scene.add(new THREE.Points(geometry, material));
+
+    const clock = new THREE.Clock();
+    const target = new THREE.Vector3();
+    const color  = new THREE.Color();
+
+    const SPEED = 0, SWIRL = 0, DEPTH_COLOR = 0.5;
+    const TAG_MOTION = 9.0, PLATE_RADIUS = 12.0, NUM_TAGS = 17, PLATE_HUE = 0.80;
+
+    let rafId: number;
+
+    function animateParticles() {
+      rafId = requestAnimationFrame(animateParticles);
+      const time   = clock.getElapsedTime();
+      const posArr = geometry.attributes.position.array as Float32Array;
+      const colArr = geometry.attributes.color.array    as Float32Array;
+
+      const scrollY    = window.scrollY;
+      const maxScroll  = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollP    = scrollY / maxScroll;
+      const plateVis   = Math.max(0, Math.min(1, (scrollP - 0.82) / 0.13));
+
+      for (let i = 0; i < count; i++) {
+        const ratio = i / count;
+        let x = 0, y = 0, z = 0;
+        let h = 0, s = 0, l = 0;
+
+        if (ratio < 0.02) {
+          // PLATE & TAGS (~2%) — visible near bottom
+          const relativeIndex = ratio / 0.02;
+          const plateY = -80.0;
+
+          if (relativeIndex < 0.4) {
+            const pRatio = relativeIndex / 0.4;
+            const theta = pRatio * Math.PI * 2 * 15.0;
+            const r = Math.sqrt(pRatio) * PLATE_RADIUS;
+            x = Math.cos(theta) * r;
+            z = Math.sin(theta) * r;
+            y = plateY;
+            h = PLATE_HUE; s = 0.9; l = 0.8 * plateVis;
+          } else {
+            const tagRatio      = (relativeIndex - 0.4) / 0.6;
+            const tagIndex      = Math.floor(tagRatio * NUM_TAGS);
+            const particleInTag = (tagRatio * NUM_TAGS) % 1.0;
+            const tagAngle      = (tagIndex / NUM_TAGS) * Math.PI * 2.0;
+            const u = ((particleInTag * 37.0) % 1.0) - 0.5;
+            const v = particleInTag;
+            const tagBaseX = Math.cos(tagAngle) * PLATE_RADIUS;
+            const tagBaseZ = Math.sin(tagAngle) * PLATE_RADIUS;
+            const tanX = -Math.sin(tagAngle);
+            const tanZ =  Math.cos(tagAngle);
+            x = tagBaseX + tanX * u * 3.5;
+            z = tagBaseZ + tanZ * u * 3.5;
+            y = plateY - (v * 8.0);
+            const swayPhase  = y * 0.1 + time * 0.5;
+            const rigidSwing = Math.sin(swayPhase) * TAG_MOTION * 0.2;
+            x += Math.cos(tagAngle) * rigidSwing * v;
+            z += Math.sin(tagAngle) * rigidSwing * v;
+            h = 0.15; s = 0.05; l = 0.95 * plateVis;
+          }
+        } else {
+          // ABYSS (98%)
+          const p1 = Math.abs(Math.sin(i * 13.543 + 1.0));
+          const p2 = Math.abs(Math.cos(i * 45.232 + 1.0));
+          const p3 = Math.abs(Math.sin(i * 78.981 + 1.0));
+          const r     = 5.0 + (120.0 * p1 * p1 * p1);
+          const theta = (i * 0.1) + (time * SWIRL * (3.0 / (r + 1.0)));
+          const rawY  = (i * 0.1) + (p2 * 300.0) + (time * SPEED * 25.0);
+          y = (rawY % 200.0) - 100.0;
+          x = Math.cos(theta) * r;
+          z = Math.sin(theta) * r;
+          x += Math.sin(y * 0.05 + time) * 3.0 * p3;
+          z += Math.cos(y * 0.05 + time) * 3.0 * p3;
+          h = DEPTH_COLOR + (p1 * 0.1) - 0.05;
+          s = 0.7 + (p2 * 0.3);
+          l = 0.05 + ((y + 100.0) / 200.0 * 0.35);
+          if (p3 > 0.96) { l = 0.7 + (p1 * 0.3); s = 0.9; h = 0.52; }
+          if (r > 50.0)   l *= (50.0 / r);
+        }
+
+        target.set(x, y, z);
+        color.setHSL(h, s, l);
+        posArr[i * 3]     = target.x;
+        posArr[i * 3 + 1] = target.y;
+        posArr[i * 3 + 2] = target.z;
+        colArr[i * 3]     = color.r;
+        colArr[i * 3 + 1] = color.g;
+        colArr[i * 3 + 2] = color.b;
       }
+
+      geometry.attributes.position.needsUpdate = true;
+      geometry.attributes.color.needsUpdate    = true;
+      renderer.render(scene, camera);
     }
 
-    // Scroll handler
+    const onResize = () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    };
+    window.addEventListener("resize", onResize);
+    animateParticles();
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", onResize);
+      renderer.dispose();
+      geometry.dispose();
+      material.dispose();
+      container.removeChild(renderer.domElement);
+    };
+  }, []);
+
+  // ── CSS bubbles ───────────────────────────────────────────────────────────
+  useEffect(() => {
+    const bubbleContainer = bubblesRef.current;
+    if (!bubbleContainer) return;
+
+    const BUBBLE_COUNT = 12;
+    for (let i = 0; i < BUBBLE_COUNT; i++) {
+      const b = document.createElement("div");
+      b.className = "bubble";
+      const size     = 4 + Math.random() * 14;
+      const dx       = (Math.random() - 0.5) * 120;
+      const delay    = Math.random() * 18;
+      const duration = 12 + Math.random() * 16;
+      const op       = 0.15 + Math.random() * 0.35;
+      b.style.cssText = `
+        width:${size}px;height:${size}px;
+        --dx:${dx}px;--op:${op};
+        animation-duration:${duration}s;
+        animation-delay:-${delay}s;
+        margin-left:${(Math.random() - 0.5) * 200}px;
+      `;
+      bubbleContainer.appendChild(b);
+    }
+    return () => { bubbleContainer.innerHTML = ""; };
+  }, []);
+
+  // ── Scroll handler ────────────────────────────────────────────────────────
+  useEffect(() => {
     const onScroll = () => {
       const scrollTop = window.scrollY;
-      const maxScroll =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress = maxScroll > 0 ? Math.min(scrollTop / maxScroll, 1) : 0;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress  = maxScroll > 0 ? Math.min(scrollTop / maxScroll, 1) : 0;
 
-      // Background color
-      if (layerBaseRef.current) {
+      if (layerBaseRef.current)
         layerBaseRef.current.style.background = sampleDepthColor(progress);
-      }
 
-      // Caustics fade
-      if (layerCausticsRef.current) {
-        layerCausticsRef.current.style.opacity = String(
-          Math.max(0, 1 - progress / 0.15)
-        );
-      }
+      if (layerCausticsRef.current)
+        layerCausticsRef.current.style.opacity = String(Math.max(0, 1 - progress / 0.15));
 
-      // Bloom appears 30-60%
       if (layerBloomRef.current) {
         const bloom =
-          progress < 0.3
-            ? 0
-            : progress < 0.6
-            ? (progress - 0.3) / 0.3
-            : 1 - (progress - 0.6) / 0.4;
+          progress < 0.3 ? 0 :
+          progress < 0.6 ? (progress - 0.3) / 0.3 :
+                           1 - (progress - 0.6) / 0.4;
         layerBloomRef.current.style.opacity = String(Math.max(0, bloom));
       }
 
-      // Abyss vignette 70%+
-      if (layerAbyssRef.current) {
-        layerAbyssRef.current.style.opacity = String(
-          Math.max(0, (progress - 0.7) / 0.3)
-        );
-      }
+      if (layerAbyssRef.current)
+        layerAbyssRef.current.style.opacity = String(Math.max(0, (progress - 0.7) / 0.3));
 
-      // Depth gauge
       const depthM = Math.round(progress * 40);
-      if (gaugeDepthRef.current) {
-        gaugeDepthRef.current.textContent = `-${depthM}m`;
-      }
-      if (gaugeDotRef.current) {
-        gaugeDotRef.current.style.top = `${progress * 100}%`;
-      }
+      if (gaugeDepthRef.current) gaugeDepthRef.current.textContent = `-${depthM}m`;
+      if (gaugeDotRef.current)   gaugeDotRef.current.style.top = `${progress * 100}%`;
 
-      // Scroll-reveal elements
       document.querySelectorAll<HTMLElement>(".reveal, .reveal-left, .reveal-right").forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.88) {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.88)
           el.classList.add("in");
-        }
       });
     };
 
@@ -124,56 +261,40 @@ export default function OceanCanvas() {
       {/* Fixed ocean layers */}
       <div
         ref={layerBaseRef}
-        style={{
-          position: "fixed", inset: 0, zIndex: 0,
-          background: "rgb(6,14,27)",
-          transition: "background 0.6s ease",
-        }}
+        style={{ position: "fixed", inset: 0, zIndex: 0, background: "rgb(6,14,27)", transition: "background 0.6s ease" }}
       />
       <div
         ref={layerCausticsRef}
         style={{
-          position: "fixed", inset: 0, zIndex: 1,
-          background:
-            "radial-gradient(ellipse 90% 40% at 50% -5%, rgba(0,240,255,0.14) 0%, transparent 65%)",
-          pointerEvents: "none",
+          position: "fixed", inset: 0, zIndex: 1, pointerEvents: "none",
+          background: "radial-gradient(ellipse 90% 40% at 50% -5%, rgba(0,240,255,0.14) 0%, transparent 65%)",
           transition: "opacity 0.5s ease",
         }}
       />
       <div
         ref={layerBloomRef}
         style={{
-          position: "fixed", inset: 0, zIndex: 1,
-          background:
-            "radial-gradient(ellipse 100% 80% at 50% 50%, rgba(5,30,90,0.6) 0%, transparent 70%)",
-          pointerEvents: "none", opacity: 0,
+          position: "fixed", inset: 0, zIndex: 1, pointerEvents: "none", opacity: 0,
+          background: "radial-gradient(ellipse 100% 80% at 50% 50%, rgba(5,30,90,0.6) 0%, transparent 70%)",
           transition: "opacity 0.6s ease",
         }}
       />
       <div
         ref={layerAbyssRef}
         style={{
-          position: "fixed", inset: 0, zIndex: 1,
-          background:
-            "radial-gradient(ellipse 80% 80% at 50% 50%, transparent 20%, rgba(0,0,8,0.7) 100%)",
-          pointerEvents: "none", opacity: 0,
+          position: "fixed", inset: 0, zIndex: 1, pointerEvents: "none", opacity: 0,
+          background: "radial-gradient(ellipse 80% 80% at 50% 50%, transparent 20%, rgba(0,0,8,0.7) 100%)",
           transition: "opacity 0.8s ease",
         }}
       />
 
-      {/* Dive rope */}
+      {/* Three.js particle layer */}
       <div
-        style={{
-          position: "fixed", left: "50%", top: 0,
-          transform: "translateX(-50%)",
-          width: 2, height: "100vh", zIndex: 5, pointerEvents: "none",
-          background:
-            "linear-gradient(180deg, transparent 0%, rgba(143,245,255,0.5) 8%, rgba(143,245,255,0.2) 60%, rgba(143,245,255,0.05) 88%, transparent 100%)",
-          boxShadow: "0 0 8px rgba(0,240,255,0.15)",
-        }}
+        ref={particleLayerRef}
+        style={{ position: "fixed", inset: 0, zIndex: 2, pointerEvents: "none", opacity: 0.55 }}
       />
 
-      {/* Bubbles container */}
+      {/* CSS bubbles */}
       <div
         ref={bubblesRef}
         style={{ position: "fixed", inset: 0, zIndex: 4, pointerEvents: "none" }}
@@ -188,40 +309,25 @@ export default function OceanCanvas() {
           alignItems: "center", height: "55vh",
         }}
       >
-        <div
-          style={{
-            fontFamily: "var(--font-headline)",
-            fontSize: "0.5rem", letterSpacing: "0.12em",
-            color: "rgba(0,240,255,0.5)", textTransform: "uppercase",
-            marginBottom: 6,
-          }}
-        >
+        <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.5rem", letterSpacing: "0.12em", color: "rgba(0,240,255,0.5)", textTransform: "uppercase", marginBottom: 6 }}>
           DEPTH
         </div>
-        <div
-          style={{
-            position: "relative", width: 2, flex: 1,
-            background: "rgba(0,240,255,0.1)",
-          }}
-        >
+        <div style={{ position: "relative", width: 2, flex: 1, background: "rgba(0,240,255,0.1)" }}>
           <div
             ref={gaugeDotRef}
             style={{
-              position: "absolute", left: "50%",
-              transform: "translateX(-50%)",
+              position: "absolute", left: "50%", transform: "translateX(-50%)",
               width: 10, height: 10, borderRadius: "50%",
               background: "#00F0FF",
               boxShadow: "0 0 10px #00F0FF, 0 0 22px rgba(0,240,255,0.35)",
-              transition: "top 0.35s ease",
-              top: "0%",
+              transition: "top 0.35s ease", top: "0%",
             }}
           />
         </div>
         <div
           ref={gaugeDepthRef}
           style={{
-            fontFamily: "var(--font-headline)",
-            fontSize: "0.6rem", fontWeight: 700,
+            fontFamily: "var(--font-headline)", fontSize: "0.6rem", fontWeight: 700,
             letterSpacing: "0.15em", color: "#00F0FF",
             marginTop: 7, minWidth: "2.5rem", textAlign: "center",
           }}
