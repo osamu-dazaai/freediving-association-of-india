@@ -241,7 +241,7 @@ export default function OceanCanvas() {
       if (layerAbyssRef.current)
         layerAbyssRef.current.style.opacity = String(Math.max(0, (progress - 0.7) / 0.3));
 
-      const depthM = Math.round(progress * 40);
+      const depthM = Math.round(progress * 73);
       if (gaugeDepthRef.current) gaugeDepthRef.current.textContent = `-${depthM}m`;
       if (gaugeDotRef.current)   gaugeDotRef.current.style.top = `${progress * 100}%`;
 

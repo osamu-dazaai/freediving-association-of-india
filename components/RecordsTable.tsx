@@ -102,15 +102,15 @@ export default function RecordsTable() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         <RecordSection
-          title="Women"
-          icon="female"
-          records={womensRecords}
-          className="reveal-left"
-        />
-        <RecordSection
           title="Men"
           icon="male"
           records={mensRecords}
+          className="reveal-left"
+        />
+        <RecordSection
+          title="Women"
+          icon="female"
+          records={womensRecords}
           className="reveal-right"
         />
       </div>
