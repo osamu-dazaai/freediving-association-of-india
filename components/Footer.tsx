@@ -19,7 +19,7 @@ export default function Footer() {
             FAI
           </div>
           <p className="text-xs font-body" style={{ color: "rgba(163,171,189,0.55)" }}>
-            © 2016 Freediving Association of India. Breathe deep.
+            © 2026 Freediving Association of India. Breathe deep.
           </p>
         </div>
 

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | Freediving Association of India",
   },
   description:
-    "India's national body for freediving. AIDA affiliated. Learn to freedive, find instructors, track national records, and join the community. Est. 2016.",
+    "India's national body for freediving. AIDA affiliated. Learn to freedive, find instructors, track national records, and join the community. Est. 2026.",
   keywords: [
     "freediving India",
     "freediving association India",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Freediving Association of India | FAI",
     description:
-      "India's national body for freediving — AIDA affiliated, Est. 2016. National records, certified instructors, events, and community.",
+      "India's national body for freediving — AIDA affiliated, Est. 2026. National records, certified instructors, events, and community.",
     siteName: "Freediving Association of India",
     url: BASE_URL,
     type: "website",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Freediving Association of India | FAI",
     description:
-      "India's national body for freediving — AIDA affiliated, Est. 2016.",
+      "India's national body for freediving — AIDA affiliated, Est. 2026.",
   },
   robots: {
     index: true,

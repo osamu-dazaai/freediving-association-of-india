@@ -24,7 +24,7 @@ VALUES
     'AIDA',
     'Chennai, Tamil Nadu',
     'freedivingassociation.org',
-    'Founder & President of FAI (est. 2016). AIDA International Judge, Molchanovs Brand Ambassador, and India''s most decorated female freediver with 11+ national records. Teaches advanced technique and competition preparation.'
+    'Founder & President of FAI (est. 2026). AIDA International Judge, Molchanovs Brand Ambassador, and India''s most decorated female freediver with 11+ national records. Teaches advanced technique and competition preparation.'
   ),
   (
     'Shubham Pandey',
