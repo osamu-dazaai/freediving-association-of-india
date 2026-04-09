@@ -39,6 +39,7 @@ export default function Navbar() {
             ["/#records", "Records"],
             ["/#events",  "Events"],
             ["/dive",     "Abyss"],
+            ["/learn",    "Learn"],
             ["/safety",   "Safety"],
             ["/blog",     "Blog"],
             ["/directory","Directory"],
