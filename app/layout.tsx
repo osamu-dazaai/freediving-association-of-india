@@ -16,16 +16,50 @@ const manrope = Manrope({
   display: "swap",
 });
 
+const BASE_URL = "https://www.freedivingassociation.org";
+
 export const metadata: Metadata = {
-  title: "Freediving Association of India | FAI",
+  metadataBase: new URL(BASE_URL),
+  title: {
+    default: "Freediving Association of India | FAI",
+    template: "%s | Freediving Association of India",
+  },
   description:
-    "India's first national body dedicated to the art and science of freediving. AIDA affiliated. Est. 2024.",
+    "India's national body for freediving. AIDA affiliated. Learn to freedive, find instructors, track national records, and join the community. Est. 2016.",
+  keywords: [
+    "freediving India",
+    "freediving association India",
+    "freediving courses India",
+    "AIDA India",
+    "how to start freediving India",
+    "freediving Andaman",
+    "Indian national freediving records",
+    "breath hold training India",
+  ],
+  authors: [{ name: "Freediving Association of India" }],
+  creator: "Freediving Association of India",
   openGraph: {
     title: "Freediving Association of India | FAI",
     description:
-      "Dive Deeper. Go Further. Experience the silence of the abyss in its purest form.",
+      "India's national body for freediving — AIDA affiliated, Est. 2016. National records, certified instructors, events, and community.",
     siteName: "Freediving Association of India",
+    url: BASE_URL,
     type: "website",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Freediving Association of India | FAI",
+    description:
+      "India's national body for freediving — AIDA affiliated, Est. 2016.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
+  alternates: {
+    canonical: BASE_URL,
   },
 };
 

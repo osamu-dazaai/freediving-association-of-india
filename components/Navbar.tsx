@@ -38,6 +38,8 @@ export default function Navbar() {
             ["/#team",    "Team"],
             ["/#records", "Records"],
             ["/#events",  "Events"],
+            ["/dive",     "Abyss"],
+            ["/safety",   "Safety"],
             ["/blog",     "Blog"],
             ["/directory","Directory"],
           ] as [string, string][]
