@@ -89,7 +89,31 @@ VALUES
   )
 ON CONFLICT (slug) DO NOTHING;
 
--- ── 4. Athletes table ─────────────────────────────────────────────────────────
+-- ── 4. Judges table ──────────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS public.judges (
+  id         uuid        DEFAULT gen_random_uuid() PRIMARY KEY,
+  name       text        NOT NULL UNIQUE,
+  level      text        NOT NULL DEFAULT 'AIDA National Judge',
+  location   text        NOT NULL DEFAULT 'India',
+  bio        text        NOT NULL DEFAULT '',
+  active     boolean     NOT NULL DEFAULT true,
+  created_at timestamptz DEFAULT now()
+);
+ALTER TABLE public.judges ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public read judges" ON public.judges;
+CREATE POLICY "Public read judges" ON public.judges FOR SELECT USING (true);
+
+INSERT INTO public.judges (name, level, location, bio)
+VALUES
+  (
+    'Akshay Thatte',
+    'AIDA International Judge',
+    'India',
+    'One of India''s first certified AIDA International Judges. National record holder in STA (05:16) and DYN (128m). Key figure in building Indian freediving competition infrastructure.'
+  )
+ON CONFLICT (name) DO NOTHING;
+
+-- ── 5. Athletes table ─────────────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS public.athletes (
   id            uuid        DEFAULT gen_random_uuid() PRIMARY KEY,
   name          text        NOT NULL UNIQUE,
