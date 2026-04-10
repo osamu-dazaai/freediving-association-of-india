@@ -62,71 +62,62 @@ export const foundationalMembers: TeamMember[] = [
     role: "Advanced Freediver",
     bio: "",
     handle: "@mukundts",
-    imageUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBZlxfZ-G7-fvOtyFuknyIvPkKo0gQcc8Ml4C6417jRz1oqKQuVYWp48yxjpJ-V9987n2g2mHTp6Zv8HBEJo1Pm64FfCqaLgsbmoHOZ-maW_SHz-hnA_GiRbGgUG6TnNzZdAsjhebaE3ce9ZqC4hoqaIJs-z7yYXEp5_Nhl6Sr93LH-KzRXI6GJiXTxm-0gBuTVYj_x7--N0uZlcc6UybSoEOGVccW-7dJ2EMcIlNEytLMu5XS9ajil8wMc7WFzOqWEikrZTnVnHMZz",
+    imageUrl: "/team/mukund.jpeg",
   },
   {
     name: "Adib Nagarajan",
     role: "National Record Holder",
     bio: "",
     handle: "@adib.n",
-    imageUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuD7Ts3Yf4WOuUXV_rOS2aVIRnHSYL6DZGgX0_S15R_zWVfMuasXDXSmT-Zn-KpsOzoPrfD0DQfYj5ZoBssDLLJHOEvx3ujTFm0QgG0Bh7eqIvSETvM0ayKH6YoRlw-OuXmBgxARmBcdZYMxhnAXEOfH5pgPdwrDwXngJLcM-aWDngnA_7TSBi1VE5LQ0BPP9t7TYAVbOzMzBe6b9xc-dPQh-xgwra36eGARzrWH-NhYTuJ333xSXObw3vMCtC3HfJ_Ycqz_wYVUtOQV",
+    imageUrl: "/team/adib.jpeg",
   },
   {
     name: "Bux Khurana",
     role: "Deepest Indian Freediver",
     bio: "",
     handle: "@bux.freediver",
-    imageUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCzBXDar45Q3ujkMcd5IGzVr7CyE_zpDnqeKHYxdDSBJBIZ2k-b65-3eBuEY_7YIBacrdKXSi88B0oSZVpVE9SluKDLqlmn_74JTj05SSawLt1sPySv3kNmyKy7fLWf5pY4zAhU9YKZ4DPNXnq0wapFMunkJnP3WzvkMWALusNEyDvatUUjuQ-OF6Q5BjEE8QykseSaGw84DltJwBXB6c3s0q-x9bbL4ss_9Za6ueAbvdHHYCQCs-aLhRpmSfP8X-8aMNvdFXm3koBu",
+    imageUrl: "/team/bux.jpeg",
   },
   {
     name: "Shubham Pandey",
     role: "Instructor · Record Holder",
     bio: "",
     handle: "@unobreath",
-    imageUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBOZ5zw20RnQgqC0b6LuLP83yF-4_ss4P-RNMwn3vDlA2Prm_QXay5hVaqcS1ETkVhJrABQMM-8zajP22F_5cLtmedr4vaKvRrHhN_2tocctq_EeV8c23Tjd22InTtPuInFSn7eDpey-eMIQayq4ErK34GFEBXrrARXkgTfICElog74UJ7O4KVT3X4G0_JjIRzDW69_RlUPGMjvqh9yt_TCB9Y3JnXfDmj066UrwcvbqtnVm5sROmQ95lmgjkPYix6oKs_ZIQmMd5Wm",
+    imageUrl: "/team/shubham.jpeg",
   },
   {
     name: "Rachael Jaichandran",
     role: "Freediver",
     bio: "",
     handle: "@r.jaichandran",
-    imageUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDOWzJv4vzB7TM3YEFJgb0619TR2SQISVmgjreHh3aEeH-a3LKX38eAekTl7_9S-jsD_To2g_Y6YxNZ759rarrMFatU1glouDJuMc9dR5xYM1dGqhtR6dMWbX1vgdzuQrnXfkdKzvdzVDN-pnqyC7AN45KFfCkHPCN_Js_Axu_-3tZoic-5mNcDBHNE6z9ERSkGwH-OoLR4F3dfiSi4WTuqEDV1TpIlgdiBdayWUjo0l7tGFvFD1ylJEh8J5Nvnf-Mai73OYhpA4Or8",
+    imageUrl: "/team/rachel.jpeg",
   },
   {
     name: "Niveditha D. Joseph",
     role: "Advanced Freediver",
     bio: "",
     handle: "@niffpot",
-    imageUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCqn39IqXzgZ1vTO_i9wyVwQbU0eb1uVVbPymskCBjS6cGfhG-ocuKKwdHQoAvyk4tkCBLAdFszZY2Szfh4ttyge1BgfRas17wMmxBbnnxdW0ZUugE536w-ErH81HNWBV5_HOMWLC_lZ053nrWsgAGpIZevRgrsRBNfto6KzZQ0iLZ3r54tW1UMZam2dkjAXzXXxlINemHMogBAqQ1KOMQcCsTygWZabzMK9jLgh9TVaDPrbHHJAmJA2bZcYKolUvQjfxOiCQ2KI0Ca",
+    imageUrl: "/team/nivedita.jpeg",
   },
   {
     name: "Kenny Khandka",
     role: "Advanced Freediver · Scuba",
     bio: "",
     handle: "@kennyblenny",
-    imageUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAO9PfbWNpPOY5aRw9lmigupKoXxbSPhswTs9AFHV677HbfVKr6CIbHy_seJVdikYWt-YU2FZSm6tkRlzHOxzt5ZG1RxQOgtELDBbckOIIs7EjfS7ApPgJhtD-WcS_K4faoCRf3Ai9fQSzuUw0tLp6swCXQLoPU4NQ4NZBHJr3c1iMeWX-H14mPhLBpwGQSGqhBComTeXDaz4l5YbH7WSgHr5nVMW1j0CrOiJN2dOfuvqVVyywWuFqAx7dPAhgHmjkYtvI7AVtA",
+    imageUrl: "/team/kenny.jpeg",
   },
   {
     name: "Swethnisha Panicker",
     role: "Skateboarder · Freediver",
     bio: "",
     handle: "@girlwithboard",
-    imageUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAiyvN5kpiKHHfIl0nCW3WYfW3p-HY3C780k2INUJIVUCqaYia0bNmO0jrBOycq6uz-bN6e3KHFsWERLVUEr0gLG0tU3nGHqnwUGcIcaJ91FCrRbCEIA9zo8btUNQfD7vn0980qTWbry_nf5JEp0EYwdX0jUGjdgv_dpTdWl_vTW52Z25julhLgTb1dhSgl2T80rqKi7gEiTm4-rk5Rd23tTsNZ7_UFDW8zvy7ao5TLU4_aG7pUN5epPFgz5kHbTHzBSuQwTSkFQqpp",
+    imageUrl: "/team/shweta.jpeg",
   },
   {
     name: "Vachan H U",
     role: "Freediver · Lawyer",
     bio: "",
     handle: "@mr.litigator",
-    imageUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAoqXETTOWHThKtdRJi2pr0UZ4e5HJFET5TodDa5c4wN3qp3oW7vmIri41qrFYASyvDL-_-27a6Cqp03YQwpdkTIMLXUXFTrpIeR9witVsEBvyc0YU36W-a0MbxlWqgO3RdwO7HS2tPxif-6rAR6CkxBglqHtUOj-txVJ5u2rn7Y2k2oupnZU0syLgj-g_LS2r33ruN6PPUdeDGxYIonpeCWX9Jt78BQli5EEvf56bbTTYewLd16-YDxhAd1tFsNNm0kdAMEgM1_15L",
+    imageUrl: "/team/vachan_gowda.jpeg",
   },
 ];
