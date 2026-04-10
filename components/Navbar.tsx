@@ -43,6 +43,7 @@ export default function Navbar() {
             ["/safety",      "Safety"],
             ["/locations",   "Locations"],
             ["/disciplines", "Disciplines"],
+            ["/schools",     "Schools"],
             ["/blog",        "Blog"],
             ["/directory",   "Directory"],
           ] as [string, string][]

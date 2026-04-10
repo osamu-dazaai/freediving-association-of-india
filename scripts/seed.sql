@@ -88,3 +88,64 @@ VALUES
     true
   )
 ON CONFLICT (slug) DO NOTHING;
+
+-- ── 4. Athletes table ─────────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS public.athletes (
+  id            uuid        DEFAULT gen_random_uuid() PRIMARY KEY,
+  name          text        NOT NULL UNIQUE,
+  nationality   text        NOT NULL DEFAULT 'India',
+  disciplines   text[]      DEFAULT '{}',
+  best_depth    text,
+  certifications text,
+  instagram     text,
+  bio           text        NOT NULL DEFAULT '',
+  active        boolean     NOT NULL DEFAULT true,
+  created_at    timestamptz DEFAULT now()
+);
+ALTER TABLE public.athletes ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Public read athletes" ON public.athletes;
+CREATE POLICY "Public read athletes" ON public.athletes FOR SELECT USING (true);
+
+INSERT INTO public.athletes (name, nationality, disciplines, certifications, bio)
+VALUES
+  (
+    'Smruti Mirani',
+    'India',
+    ARRAY['CWT','CWTB','DYN'],
+    'AIDA',
+    'Competitive freediver from India, actively training in depth and pool disciplines under AIDA standards.'
+  ),
+  (
+    'Poorva Ghiya',
+    'India',
+    ARRAY['CWT','STA'],
+    'AIDA',
+    'Indian freediver competing in depth and static apnea disciplines.'
+  ),
+  (
+    'Ritu Krishna Raju',
+    'India',
+    ARRAY['CWT','CWTB','DNF'],
+    'AIDA',
+    'Indian freediver training in depth and dynamic no-fins disciplines.'
+  )
+ON CONFLICT (name) DO NOTHING;
+
+-- ── 5. Additional blog posts ──────────────────────────────────────────────────
+INSERT INTO public.posts (title, slug, meta_description, content, is_published)
+VALUES
+  (
+    'AIDA, Molchanovs, PADI, SSI — Which Freediving Certification Is Right for You?',
+    'freediving-certifications-compared',
+    'A clear-eyed comparison of the four main freediving certification bodies — AIDA, Molchanovs, PADI, and SSI — to help you choose the right course for your goals.',
+    E'If you are beginning your freediving journey, the alphabet soup of certification agencies can be confusing. AIDA, Molchanovs, PADI, SSI — what do they actually mean, and which should you choose? Here is an honest comparison.\n\nAIDA International — The Global Standard\n\nAIDA International (Association Internationale pour le Developpement de l''Apnee) is the oldest and most widely recognised freediving-specific organisation in the world. Founded in 1992, AIDA governs the rules of competitive freediving, ratifies national and world records, and sets the curriculum for a certification pathway that spans from beginner (AIDA 1) to instructor trainer.\n\nAIDA certifications are internationally recognised by virtually every freediving school, competition, and governing body on the planet. If you plan to compete, travel extensively for freediving, or progress to instructor level, AIDA is the benchmark. The depth certification requirements — 20m for AIDA 2, 40m for AIDA 3, 60m for AIDA 4 — are genuine performance standards, not box-ticking exercises. Passing an AIDA course means you have actually done the dives.\n\nAIDA instructors must log extensive underwater hours before qualifying to teach, and the curriculum is updated regularly based on current science and world-class athlete input. In India, AIDA is the primary certification body used by the Freediving Association of India.\n\nMolchanovs — The Performance-Focused Alternative\n\nMolchanovs is the newest of the four bodies, founded by world record holder Alexey Molchanov in 2017 after leaving AIDA. It has grown rapidly and is now taught in over 40 countries. Molchanovs takes a slightly different philosophical approach — the curriculum is more explicitly rooted in elite performance theory, with greater emphasis on breathwork science, hydrodynamics, and mental training from the earliest levels.\n\nThe Wave curriculum (beginner through advanced) is thoughtfully structured and genuinely progressive. Molchanovs courses tend to attract freedivers who are serious about performance from the start, and the community around the brand is engaged and growing. The certification is recognised internationally, though not yet as universally as AIDA — some remote dive operators and competitions may only accept AIDA cards.\n\nFor athletes who want to eventually reach advanced depths or study under instructors trained in the Molchanovs method (which includes many of the world''s top performers), Molchanovs is an excellent choice and a strong complement to AIDA training.\n\nPADI Freediver — Accessible but Broad\n\nPADI (Professional Association of Diving Instructors) is the world''s largest scuba diving organisation, which added freediving courses to its portfolio in 2014. PADI Freediver courses are widely available because PADI has a global network of thousands of dive centres — many of which also teach scuba.\n\nThe PADI freediving curriculum is accessible and well-marketed, but its roots are in scuba diver training rather than freediving-specific pedagogy. The depth requirements at each level are lower than AIDA equivalents, and the instructor training pathway draws heavily from PADI''s existing scuba framework. PADI freediving certifications are accepted at most recreational diving sites.\n\nSSI Freediving — Similar Positioning\n\nSSI (Scuba Schools International) offers a comparable positioning to PADI — a large scuba organisation that has extended into freediving. SSI Freediver courses have similar depth benchmarks to PADI and are available at many SSI-affiliated centres globally.\n\nSSI and PADI freediving are broadly equivalent in scope and are suitable for recreational freedivers who simply want an entry-level qualification. For those with serious depth or competition goals, the depth benchmarks may feel less challenging than AIDA or Molchanovs equivalents.\n\nWhich Should You Choose?\n\nFor most Indian freedivers, the practical choice comes down to what is available at your preferred location. In the Andamans and Chennai, AIDA courses are most commonly offered. PADI is available at many Andaman dive centres. Molchanovs is growing but currently harder to find on Indian soil.\n\nIf you are choosing based purely on what to pursue long-term: start with AIDA. It is the international competition standard, the most widely accepted, and the certification that will open the most doors — including the path to teaching others. Molchanovs is worth exploring at the intermediate and advanced level, particularly if you are drawn to its performance-science approach.',
+    true
+  ),
+  (
+    'The Seven Paths in Freediving: Which One Is Yours?',
+    'paths-in-freediving',
+    'Freediving is not just a sport — it is a world with many roles. Whether you want to compete, teach, judge, or organise, here is a guide to every path you can take.',
+    E'Most people discover freediving through a beginner course and fall in love with the silence underwater. What they often do not realise is that freediving is not just a sport — it is an ecosystem with multiple distinct roles, each requiring different skills, different training, and different commitments. Here is every path you can take.\n\n1. Competitive Freediver\n\nThe most visible path. Competitive freedivers train systematically to push their personal bests in one or more AIDA disciplines — depth (CWT, CNF, FIM, CWTB) or pool (STA, DYN, DYNB, DNF). Training typically involves three to five water sessions per week, dry breathwork daily, and periodic travel to dedicated depth training sites. Competition at national level is accessible to anyone with an AIDA 2 or equivalent; international competition requires invitation or qualifying performances.\n\nThe competitive path demands commitment, patience, and a high tolerance for slow progress. Gains of 5–10 metres in a depth discipline can take years of dedicated training. Most elite competitive freedivers also have a second role — instructor, coach, or judge — since the sport does not support professional athletes in the way that mainstream sports do.\n\n2. Freediving Instructor\n\nInstructors teach others to freedive safely. The most common certification pathway is AIDA Instructor, which requires holding an AIDA 3 or 4, completing an instructor development course (IDC), and passing written and practical exams. Molchanovs, PADI, and SSI each have their own instructor pathways.\n\nTeaching freediving is demanding: you are responsible for student safety in the water, which requires exceptional rescue skills, deep knowledge of freediving physiology, and the ability to read your students'' physical and psychological state accurately. The reward is extraordinary — watching someone take their first freefall or complete their first 20m dive is genuinely moving. In India, certified instructors are in short supply relative to demand, making this a viable part-time or full-time career in the Andamans and coastal cities.\n\n3. Safety Freediver\n\nThe safety freediver is one of the most important and underappreciated roles in the sport. At competitions and training sessions, safety freedivers position themselves at specific depths to escort divers back to the surface if they show signs of distress or lose consciousness. A safety freediver must be a strong, experienced diver — typically AIDA 3 or higher — with excellent rescue technique and the composure to act quickly and calmly.\n\nMany competitive freedivers work as safety divers at events to fund their own training trips. It is an excellent way to gain experience, observe high-level performances from the water, and contribute to the community.\n\n4. Competition Judge\n\nAIDA-certified judges officiate at national and international competitions. They evaluate performances against official protocols — checking that the diver surfaces within the allowed time, performs the required surface protocol (removing goggles, showing an OK sign, speaking the words), and did not use the rope improperly. Judges also verify equipment and oversee depth tags.\n\nBecoming an AIDA judge requires a written exam, a practical assessment, and time spent observing competitions. AIDA Judges are in high demand globally because there are relatively few certified to the level required for international events. In India, Akshay Thatte is one of the very few certified AIDA International Judges — a critical gap that the community needs to fill.\n\n5. Assistant Instructor\n\nThe assistant instructor role sits between student and full instructor. An AI helps certified instructors run courses — supervising pool sessions, assisting with briefings, acting as an in-water safety. The AIDA Assistant Instructor certification requires holding at least AIDA 2 and passing a shorter course than the full IDC.\n\nFor freedivers who want to move towards teaching but are not yet at the depth or experience level required for full instructor certification, the AI pathway is an excellent stepping stone that also provides immediate value to the schools and instructors they work with.\n\n6. Freediving Coach\n\nA freediving coach works with competitive athletes on their performance — not necessarily as a certified instructor, but as a technical, mental, or physical performance specialist. Elite coaches analyse video, design training programmes, work on equalization at depth, and help athletes manage the psychological demands of competition.\n\nMany of the best freediving coaches in the world are former or current competitive athletes. Coaching does not require certification (though holding instructor qualifications helps), but it does require deep technical knowledge and the trust of athletes who will enter the water based on your guidance.\n\n7. Competition Organiser\n\nSomeone has to plan the competition, coordinate safety teams, arrange the line and buoy system, liaise with AIDA for record ratification, and ensure the event runs safely. Competition organisers are the unsung architects of every freediving event.\n\nOrganising an AIDA-sanctioned competition requires familiarity with AIDA competition rules, experience with safety planning, and logistical skills to coordinate judges, safety freedivers, medical personnel, and the venue. In India, national-level competitions are still rare — there is a significant opportunity here for someone with the drive to build the infrastructure the community needs.\n\nWhich Path Is Yours?\n\nMany freedivers combine paths — a competitive freediver who also instructs, a safety diver who is training towards their judge certification, a coach who organises the annual national event. The community is small enough that wearing multiple hats is both common and valued.\n\nStart by going deep in the one role that excites you most. The others will follow.',
+    true
+  )
+ON CONFLICT (slug) DO NOTHING;

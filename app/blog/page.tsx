@@ -22,8 +22,39 @@ async function getPosts(): Promise<Post[]> {
 
 export const metadata = {
   title: "Blog | Freediving Association of India",
-  description: "News, guides, and stories from India's freediving community.",
+  description: "Guides, articles, and stories from India's freediving community.",
 };
+
+const featuredGuides = [
+  {
+    href: "/safety",
+    title: "Freediving Safety Protocols",
+    description:
+      "The eight core rules every freediver must know — buddy system, blackout rescue, equalization, and more.",
+    tag: "Essential Guide",
+  },
+  {
+    href: "/learn",
+    title: "How to Start Freediving in India",
+    description:
+      "Eight steps from complete beginner to your first open-water dive. Courses, gear, locations, and FAQ.",
+    tag: "Beginner Guide",
+  },
+  {
+    href: "/locations",
+    title: "Best Freediving Locations in India",
+    description:
+      "Havelock, Neil Island, Netrani, Lakshadweep, Pondicherry — seasonal calendar and full breakdown of each spot.",
+    tag: "Destination Guide",
+  },
+  {
+    href: "/disciplines",
+    title: "Freediving Disciplines Explained",
+    description:
+      "All 8 AIDA disciplines — CWT, CNF, FIM, STA, DYN, DYNB, DNF — with Indian national records and technique notes.",
+    tag: "Reference",
+  },
+];
 
 export default async function BlogPage() {
   const posts = await getPosts();
@@ -45,53 +76,99 @@ export default async function BlogPage() {
         </h1>
       </div>
 
-      {posts.length === 0 ? (
-        <div className="glass neon-border p-12 text-center">
-          <p className="font-body text-on-surface-variant text-lg">
-            {isSupabaseConfigured
-              ? "No posts published yet. Check back soon."
-              : "Blog requires Supabase configuration. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local"}
-          </p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {posts.map((post) => (
+      {/* Featured guides — always shown */}
+      <section className="mb-16">
+        <h2 className="font-headline text-xl font-bold text-on-surface mb-6">
+          Featured Guides
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {featuredGuides.map((g) => (
             <Link
-              key={post.id}
-              href={`/blog/${post.slug}`}
-              className="glass neon-border p-8 block card-hover"
+              key={g.href}
+              href={g.href}
+              className="glass neon-border p-7 block"
+              style={{ transition: "border-color 0.2s" }}
             >
-              <time
-                className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
-                dateTime={post.created_at}
+              <span
+                className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5 mb-3 inline-block"
+                style={{
+                  background: "rgba(0,240,255,0.08)",
+                  border: "1px solid rgba(0,240,255,0.2)",
+                  borderRadius: 3,
+                  color: "#00F0FF",
+                }}
               >
-                {new Date(post.created_at).toLocaleDateString("en-IN", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </time>
-              <h2 className="font-headline text-xl font-bold text-on-surface mt-2 mb-3">
-                {post.title}
-              </h2>
-              {post.meta_description && (
-                <p className="font-body text-sm text-on-surface-variant leading-relaxed line-clamp-2">
-                  {post.meta_description}
-                </p>
-              )}
+                {g.tag}
+              </span>
+              <h3 className="font-headline text-lg font-bold text-on-surface mb-2">
+                {g.title}
+              </h3>
+              <p className="font-body text-sm text-on-surface-variant leading-relaxed line-clamp-2">
+                {g.description}
+              </p>
               <span
                 className="mt-4 inline-flex items-center gap-1 font-label text-xs uppercase tracking-wider"
                 style={{ color: "#00F0FF" }}
               >
-                Read more
-                <span className="material-symbols-outlined text-sm">
-                  arrow_forward
-                </span>
+                Read guide
+                <span className="material-symbols-outlined text-sm">arrow_forward</span>
               </span>
             </Link>
           ))}
         </div>
-      )}
+      </section>
+
+      {/* Articles from Supabase */}
+      <section>
+        <h2 className="font-headline text-xl font-bold text-on-surface mb-6">
+          Articles
+        </h2>
+        {posts.length === 0 ? (
+          <div className="glass neon-border p-12 text-center">
+            <p className="font-body text-on-surface-variant text-lg">
+              {isSupabaseConfigured
+                ? "No posts published yet. Run scripts/seed.sql in the Supabase SQL Editor to publish starter articles."
+                : "Blog requires Supabase configuration. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local"}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {posts.map((post) => (
+              <Link
+                key={post.id}
+                href={`/blog/${post.slug}`}
+                className="glass neon-border p-8 block"
+              >
+                <time
+                  className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
+                  dateTime={post.created_at}
+                >
+                  {new Date(post.created_at).toLocaleDateString("en-IN", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </time>
+                <h2 className="font-headline text-xl font-bold text-on-surface mt-2 mb-3">
+                  {post.title}
+                </h2>
+                {post.meta_description && (
+                  <p className="font-body text-sm text-on-surface-variant leading-relaxed line-clamp-2">
+                    {post.meta_description}
+                  </p>
+                )}
+                <span
+                  className="mt-4 inline-flex items-center gap-1 font-label text-xs uppercase tracking-wider"
+                  style={{ color: "#00F0FF" }}
+                >
+                  Read more
+                  <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
     </main>
   );
 }

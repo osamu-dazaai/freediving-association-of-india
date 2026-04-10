@@ -11,14 +11,14 @@ export const metadata: Metadata = {
     "freediving Netrani Island",
     "freediving Lakshadweep",
     "best freediving spots India",
-    "freediving Goa",
     "freediving Havelock Island",
+    "freediving Pondicherry",
   ],
   alternates: { canonical: "https://www.freedivingassociation.org/locations" },
   openGraph: {
     title: "Best Freediving Locations in India | FAI",
     description:
-      "Andamans, Netrani, Lakshadweep, Goa — the complete guide to India's best freediving spots.",
+      "Andamans, Netrani, Lakshadweep, Pondicherry — the complete guide to India's best freediving spots.",
     url: "https://www.freedivingassociation.org/locations",
     type: "article",
   },
@@ -26,10 +26,10 @@ export const metadata: Metadata = {
 
 interface Location {
   name: string;
+  key: string; // for calendar lookup
   region: string;
   depth: string;
   visibility: string;
-  season: string;
   temperature: string;
   level: "Beginner" | "Intermediate" | "Advanced";
   highlights: string[];
@@ -38,13 +38,24 @@ interface Location {
   tag?: string;
 }
 
+// months: 0=Jan … 11=Dec, true = dive season (good conditions)
+const seasonCalendar: Record<string, boolean[]> = {
+  andaman:     [true, true, true, true, false, false, false, false, false, false, true, true],
+  neil:        [true, true, true, true, false, false, false, false, false, false, true, true],
+  netrani:     [true, true, true, true, true,  false, false, false, false, true,  true, true],
+  lakshadweep: [true, true, true, true, true,  false, false, false, false, true,  true, true],
+  pondicherry: [true, true, true, true, false, false, false, false, false, false, false, false],
+};
+
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
 const locations: Location[] = [
   {
     name: "Havelock Island (Swaraj Dweep)",
+    key: "andaman",
     region: "Andaman & Nicobar Islands",
     depth: "30m+ (wall dives)",
     visibility: "20–30m",
-    season: "October – May",
     temperature: "27–30°C",
     level: "Beginner",
     tag: "Most Popular",
@@ -60,11 +71,30 @@ const locations: Location[] = [
       "Fly to Port Blair from Chennai, Kolkata, or Delhi, then take a government ferry or private catamaran (Makruzz, Green Ocean) to Havelock. Ferry takes 1.5–2.5 hours.",
   },
   {
+    name: "Neil Island (Shaheed Dweep)",
+    key: "neil",
+    region: "Andaman & Nicobar Islands",
+    depth: "15–30m",
+    visibility: "15–25m",
+    temperature: "27–30°C",
+    level: "Intermediate",
+    highlights: [
+      "Less crowded than Havelock",
+      "Pristine coral gardens in shallow water",
+      "Hawksbill turtles, Napoleon wrasse",
+      "Natural bridge rock formation snorkelling",
+    ],
+    description:
+      "Neil Island is quieter than Havelock and favoured by freedivers who want more space and less boat traffic. The coral gardens at K-Rock and Bharatpur Beach are in excellent condition, and the visibility is consistently high. Neil is particularly good for freediving photography due to the abundant marine life at medium depths. It sits 40km from Port Blair and is easily combined with a Havelock trip.",
+    gettingThere:
+      "Ferry from Port Blair (1.5 hours) or from Havelock (45 minutes). Boats run daily in season.",
+  },
+  {
     name: "Netrani Island",
+    key: "netrani",
     region: "Karnataka",
     depth: "25–40m",
     visibility: "15–25m",
-    season: "October – April",
     temperature: "26–29°C",
     level: "Intermediate",
     tag: "Whale Sharks",
@@ -81,10 +111,10 @@ const locations: Location[] = [
   },
   {
     name: "Bangaram & Agatti Atoll",
+    key: "lakshadweep",
     region: "Lakshadweep",
     depth: "20–40m (outer atoll)",
     visibility: "25–40m",
-    season: "October – April",
     temperature: "28–30°C",
     level: "Intermediate",
     tag: "Crystal Visibility",
@@ -95,35 +125,16 @@ const locations: Location[] = [
       "Zero commercial fishing pressure",
     ],
     description:
-      "Lakshadweep is an archipelago of 36 coral atolls in the Arabian Sea, with visibility that rivals the Maldives. The outer reef walls of Bangaram and Agatti drop sharply into deep blue water. Access is tightly controlled by the Indian government to protect the ecosystem, which means the reefs are exceptionally pristine. Spinner dolphins are year-round residents. Entry requires a Lakshadweep entry permit (UT permit), obtainable through registered tour operators.",
+      "Lakshadweep is an archipelago of 36 coral atolls in the Arabian Sea, with visibility that rivals the Maldives. The outer reef walls of Bangaram and Agatti drop sharply into deep blue water. Access is tightly controlled by the Indian government to protect the ecosystem, which means the reefs are exceptionally pristine. Entry requires a Lakshadweep entry permit (UT permit), obtainable through registered tour operators.",
     gettingThere:
       "Fly from Kochi to Agatti Island (1 hour). From Agatti, take a boat to Bangaram or other atolls. Entry permits required — book through government-approved operators.",
   },
   {
-    name: "Grande Island",
-    region: "Goa",
-    depth: "12–28m",
-    visibility: "8–20m",
-    season: "October – March",
-    temperature: "26–29°C",
-    level: "Beginner",
-    highlights: [
-      "Accessible from North and South Goa",
-      "Multiple dive sites in one trip",
-      "Sea horses, frogfish, moray eels",
-      "Combine with Portugal-era shipwreck exploration",
-    ],
-    description:
-      "Grande Island sits off the coast of Goa and offers several accessible dive sites within a short boat ride. Visibility is lower than the Andamans but the diversity of marine life — sea horses, frogfish, lionfish — rewards patient observation. The Suzy's Wreck site is a unique draw. Goa is India's most accessible freediving destination for travellers from Mumbai and the north, with multiple operators offering day-trip packages.",
-    gettingThere:
-      "Fly into Goa (Dabolim or Mopa airport). Dive operators run day trips from Panaji, Candolim, and South Goa. Approximately 45 minutes by speedboat.",
-  },
-  {
     name: "Pondicherry (Auroville Coast)",
+    key: "pondicherry",
     region: "Tamil Nadu / Puducherry",
     depth: "12–22m",
     visibility: "5–15m",
-    season: "January – April",
     temperature: "27–29°C",
     level: "Beginner",
     highlights: [
@@ -136,25 +147,6 @@ const locations: Location[] = [
       "Pondicherry has a growing freediving scene centred around the artificial reef and rock formations off the Auroville coastline. Visibility varies with season but January to April offers the best conditions. The local diving community is active and welcoming to beginners, and several certified instructors run pool and open-water courses year-round. An excellent option for freedivers based in Chennai or Bangalore.",
     gettingThere:
       "Drive or take a bus from Chennai (3 hours) or Bangalore (5 hours). Dive operators in Pondicherry run morning boat trips.",
-  },
-  {
-    name: "Neil Island (Shaheed Dweep)",
-    region: "Andaman & Nicobar Islands",
-    depth: "15–30m",
-    visibility: "15–25m",
-    season: "October – May",
-    temperature: "27–30°C",
-    level: "Intermediate",
-    highlights: [
-      "Less crowded than Havelock",
-      "Pristine coral gardens in shallow water",
-      "Hawksbill turtles, Napoleon wrasse",
-      "Natural bridge rock formation snorkelling",
-    ],
-    description:
-      "Neil Island is quieter than Havelock and favoured by freedivers who want more space and less boat traffic. The coral gardens at K-Rock and Bharatpur Beach are in excellent condition, and the visibility is consistently high. Neil is particularly good for freediving photography due to the abundant marine life at medium depths. It sits 40km from Port Blair and is easily combined with a Havelock trip.",
-    gettingThere:
-      "Ferry from Port Blair (1.5 hours) or from Havelock (45 minutes). Boats run daily in season.",
   },
 ];
 
@@ -188,23 +180,110 @@ export default function LocationsPage() {
         </p>
       </section>
 
-      {/* Quick overview */}
+      {/* Seasonal calendar */}
+      <section className="px-6 max-w-6xl mx-auto mb-20">
+        <h2 className="font-headline text-2xl font-bold text-on-surface mb-6">
+          Dive Season at a Glance
+        </h2>
+        <div
+          className="overflow-x-auto"
+          style={{
+            background: "rgba(0,0,8,0.5)",
+            border: "1px solid rgba(0,240,255,0.1)",
+            borderRadius: 10,
+            padding: "1.5rem",
+          }}
+        >
+          <table className="w-full" style={{ minWidth: 620, borderCollapse: "separate", borderSpacing: 0 }}>
+            <thead>
+              <tr>
+                <th
+                  className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant text-left pb-4 pr-6"
+                  style={{ minWidth: 130 }}
+                >
+                  Location
+                </th>
+                {MONTHS.map((m) => (
+                  <th
+                    key={m}
+                    className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant text-center pb-4"
+                    style={{ width: 40 }}
+                  >
+                    {m}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {locations.map((loc) => (
+                <tr key={loc.key}>
+                  <td className="font-body text-sm text-on-surface py-2 pr-6 whitespace-nowrap">
+                    {loc.name.split(" (")[0]}
+                  </td>
+                  {(seasonCalendar[loc.key] ?? []).map((good, mi) => (
+                    <td key={mi} className="text-center py-2">
+                      <span
+                        style={{
+                          display: "inline-block",
+                          width: 22,
+                          height: 22,
+                          borderRadius: 5,
+                          background: good
+                            ? "rgba(0,200,120,0.85)"
+                            : "rgba(255,255,255,0.08)",
+                          border: good
+                            ? "1px solid rgba(0,240,130,0.3)"
+                            : "1px solid rgba(255,255,255,0.06)",
+                        }}
+                      />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="flex gap-6 mt-4">
+            <div className="flex items-center gap-2">
+              <span
+                style={{
+                  display: "inline-block",
+                  width: 14,
+                  height: 14,
+                  borderRadius: 3,
+                  background: "rgba(0,200,120,0.85)",
+                  border: "1px solid rgba(0,240,130,0.3)",
+                }}
+              />
+              <span className="font-body text-xs text-on-surface-variant">Dive season (good conditions)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span
+                style={{
+                  display: "inline-block",
+                  width: 14,
+                  height: 14,
+                  borderRadius: 3,
+                  background: "rgba(255,255,255,0.08)",
+                  border: "1px solid rgba(255,255,255,0.06)",
+                }}
+              />
+              <span className="font-body text-xs text-on-surface-variant">Monsoon (not recommended)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick stats */}
       <section className="px-6 max-w-6xl mx-auto mb-20">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { label: "Destinations", value: "6+" },
+            { label: "Destinations", value: "5+" },
             { label: "Best Season", value: "Oct–May" },
             { label: "Max Visibility", value: "40m" },
             { label: "Water Temp", value: "26–30°C" },
           ].map(({ label, value }) => (
-            <div
-              key={label}
-              className="glass neon-border p-6 text-center"
-            >
-              <div
-                className="font-headline text-3xl font-black mb-1"
-                style={{ color: "#00F0FF" }}
-              >
+            <div key={label} className="glass neon-border p-6 text-center">
+              <div className="font-headline text-3xl font-black mb-1" style={{ color: "#00F0FF" }}>
                 {value}
               </div>
               <div className="font-label text-xs uppercase tracking-wider text-on-surface-variant">
@@ -215,7 +294,7 @@ export default function LocationsPage() {
         </div>
       </section>
 
-      {/* Locations */}
+      {/* Location cards */}
       <section className="px-6 max-w-6xl mx-auto mb-24 space-y-8">
         <h2 className="font-headline text-3xl font-bold text-on-surface mb-10">
           Dive Destinations
@@ -226,9 +305,7 @@ export default function LocationsPage() {
             <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
               <div>
                 <div className="flex flex-wrap items-center gap-3 mb-1">
-                  <h2
-                    className="font-headline text-2xl font-bold text-on-surface"
-                  >
+                  <h2 className="font-headline text-2xl font-bold text-on-surface">
                     {loc.name}
                   </h2>
                   {loc.tag && (
@@ -263,11 +340,10 @@ export default function LocationsPage() {
             </div>
 
             {/* Stats row */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
               {[
                 { icon: "water", label: "Depth", value: loc.depth },
                 { icon: "visibility", label: "Visibility", value: loc.visibility },
-                { icon: "calendar_month", label: "Best Season", value: loc.season },
                 { icon: "thermostat", label: "Water Temp", value: loc.temperature },
               ].map(({ icon, label, value }) => (
                 <div
@@ -280,19 +356,14 @@ export default function LocationsPage() {
                   }}
                 >
                   <div className="flex items-center gap-1.5 mb-1">
-                    <span
-                      className="material-symbols-outlined text-sm"
-                      style={{ color: "#00F0FF" }}
-                    >
+                    <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>
                       {icon}
                     </span>
                     <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">
                       {label}
                     </span>
                   </div>
-                  <div className="font-body text-sm font-medium text-on-surface">
-                    {value}
-                  </div>
+                  <div className="font-body text-sm font-medium text-on-surface">{value}</div>
                 </div>
               ))}
             </div>
@@ -304,9 +375,7 @@ export default function LocationsPage() {
 
             {/* Highlights */}
             <div className="mb-6">
-              <h3 className="font-headline text-sm font-bold text-on-surface mb-3">
-                Highlights
-              </h3>
+              <h3 className="font-headline text-sm font-bold text-on-surface mb-3">Highlights</h3>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
                 {loc.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-2">
@@ -316,9 +385,7 @@ export default function LocationsPage() {
                     >
                       check_circle
                     </span>
-                    <span className="font-body text-xs text-on-surface-variant">
-                      {h}
-                    </span>
+                    <span className="font-body text-xs text-on-surface-variant">{h}</span>
                   </li>
                 ))}
               </ul>
@@ -333,10 +400,7 @@ export default function LocationsPage() {
                 borderRadius: 6,
               }}
             >
-              <span
-                className="material-symbols-outlined text-base mt-0.5 flex-shrink-0"
-                style={{ color: "#65afff" }}
-              >
+              <span className="material-symbols-outlined text-base mt-0.5 flex-shrink-0" style={{ color: "#65afff" }}>
                 directions_boat
               </span>
               <div>
@@ -350,57 +414,6 @@ export default function LocationsPage() {
             </div>
           </div>
         ))}
-      </section>
-
-      {/* Seasonal guide */}
-      <section className="px-6 max-w-5xl mx-auto mb-24">
-        <h2 className="font-headline text-3xl font-bold text-on-surface mb-6">
-          When to Go
-        </h2>
-        <p className="font-body text-on-surface-variant mb-8 leading-relaxed max-w-2xl">
-          India's diving season is governed by the monsoon. The northeast and
-          southwest monsoons affect different coasts at different times.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {[
-            {
-              season: "October – May",
-              label: "Prime Season",
-              color: "#00F0FF",
-              description:
-                "The main freediving window for all destinations. October sees warm post-monsoon water, January–March brings peak visibility in the Andamans. Book accommodation early for Havelock in December–January.",
-            },
-            {
-              season: "June – September",
-              label: "Monsoon",
-              color: "#ff716c",
-              description:
-                "Southwest monsoon makes open water diving difficult or impossible across most of India. Rough seas, low visibility. Lakshadweep fully closes. Some east coast locations (Andamans, Tamil Nadu) may see calmer windows.",
-            },
-            {
-              season: "Year-round",
-              label: "Pool Training",
-              color: "#65afff",
-              description:
-                "Indoor pool freediving and breathwork training can continue anywhere in India throughout the year. Many instructors run static and dynamic apnea courses in Bangalore, Mumbai, Chennai, and Delhi regardless of season.",
-            },
-          ].map(({ season, label, color, description }) => (
-            <div key={label} className="glass neon-border p-7">
-              <div
-                className="font-headline text-lg font-bold mb-1"
-                style={{ color }}
-              >
-                {season}
-              </div>
-              <div className="font-label text-xs uppercase tracking-wider text-on-surface-variant mb-3">
-                {label}
-              </div>
-              <p className="font-body text-sm text-on-surface-variant leading-relaxed">
-                {description}
-              </p>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* CTA */}
