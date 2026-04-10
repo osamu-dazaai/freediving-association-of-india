@@ -38,11 +38,13 @@ export default function Navbar() {
             ["/#team",    "Team"],
             ["/#records", "Records"],
             ["/#events",  "Events"],
-            ["/dive",     "Abyss"],
-            ["/learn",    "Learn"],
-            ["/safety",   "Safety"],
-            ["/blog",     "Blog"],
-            ["/directory","Directory"],
+            ["/dive",        "Abyss"],
+            ["/learn",       "Learn"],
+            ["/safety",      "Safety"],
+            ["/locations",   "Locations"],
+            ["/disciplines", "Disciplines"],
+            ["/blog",        "Blog"],
+            ["/directory",   "Directory"],
           ] as [string, string][]
         ).map(([href, label]) => (
           <Link
