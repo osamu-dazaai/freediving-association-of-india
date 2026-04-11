@@ -5,6 +5,15 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 
+const ROLE_LABEL: Record<string, string> = {
+  president:          "President",
+  admin:              "Admin",
+  content_leader:     "Content Leader",
+  foundational_member:"Foundational Member",
+  leader:             "Leader",
+  member:             "Member",
+};
+
 export default function DashboardPage() {
   const { user, loading, role, signOut } = useAuth();
   const router = useRouter();
@@ -15,31 +24,45 @@ export default function DashboardPage() {
 
   if (loading || !user) return null;
 
-  const allCards = [
-    {
+  const canCMS     = role === "admin" || role === "president" || role === "content_leader";
+  const canAssembly = role === "admin" || role === "president" || role === "foundational_member";
+
+  const cards = [
+    canCMS && {
       href: "/admin/cms",
       icon: "edit_note",
       label: "CMS",
       desc: "Manage blog posts",
-      roles: ["admin"] as string[],
+    },
+    canCMS && {
+      href: "/admin/ai-import",
+      icon: "smart_toy",
+      label: "AI Import",
+      desc: "Paste AI article and publish",
+    },
+    canAssembly && {
+      href: "/assembly",
+      icon: "how_to_vote",
+      label: "Assembly",
+      desc: role === "president" || role === "admin"
+        ? "Create and manage polls & elections"
+        : "View and participate in polls & elections",
     },
     {
       href: "/community/leaderboard",
       icon: "leaderboard",
       label: "Leaderboard",
-      desc: role === "leader" || role === "admin" ? "Manage community records" : "View community records",
-      roles: ["member", "leader", "admin"],
+      desc: role === "leader" || role === "admin" || role === "president"
+        ? "Manage community records"
+        : "View community records",
     },
     {
       href: "/community/buddies",
       icon: "group",
       label: "Find a Buddy",
       desc: "Connect with freedivers",
-      roles: ["member", "leader", "admin"],
     },
-  ];
-
-  const cards = allCards.filter((c) => role && c.roles.includes(role));
+  ].filter(Boolean) as { href: string; icon: string; label: string; desc: string }[];
 
   return (
     <main
@@ -51,7 +74,7 @@ export default function DashboardPage() {
           className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
           style={{ color: "#00F0FF" }}
         >
-          {role ? role.charAt(0).toUpperCase() + role.slice(1) : "Member"} Portal
+          {role ? ROLE_LABEL[role] ?? role : "Member"} Portal
         </span>
         <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface">
           Dashboard

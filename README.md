@@ -1,36 +1,179 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Freediving Association of India — Website
 
-## Getting Started
+Official website for the Freediving Association of India (FAI), built with Next.js 16 App Router and Supabase. Live at **[freedivingindia.org](https://freedivingindia.org)**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16.2 (App Router, TypeScript) |
+| Styling | Tailwind CSS v4 + custom CSS variables |
+| Database & Auth | Supabase (PostgreSQL + Row-Level Security) |
+| 3D / Canvas | Three.js (homepage particle ocean) |
+| Markdown | react-markdown + remark-gfm |
+| Deployment | Self-hosted, `next start` on port 8888 |
+
+---
+
+## Project Structure
+
+```
+fai-website/
+├── app/                        # Next.js App Router pages
+│   ├── page.tsx                # Homepage
+│   ├── layout.tsx              # Root layout (fonts, metadata, navbar)
+│   ├── globals.css             # Design tokens, Tailwind config
+│   ├── sitemap.ts              # Dynamic sitemap for SEO
+│   ├── admin/
+│   │   ├── cms/                # Blog CMS dashboard + editor
+│   │   │   ├── page.tsx        # Post list
+│   │   │   └── write/[id]/     # Create / edit post
+│   │   └── ai-import/          # Paste AI-generated article → publish
+│   ├── assembly/               # Polls & elections page
+│   ├── blog/                   # Public blog listing + post pages
+│   ├── community/
+│   │   ├── leaderboard/        # National depth records
+│   │   └── buddies/            # Find-a-buddy directory
+│   ├── dashboard/              # Member portal (role-gated cards)
+│   ├── directory/              # Athletes & judges directory
+│   ├── disciplines/            # Freediving discipline explanations
+│   ├── dive/                   # Abyss depth visualisation
+│   ├── learn/                  # Learning resources
+│   ├── locations/              # Indian dive sites
+│   ├── login/ & signup/        # Auth pages
+│   └── schools/                # Affiliated schools
+├── components/                 # Shared React components
+│   ├── Navbar.tsx
+│   ├── Footer.tsx
+│   ├── Hero.tsx
+│   ├── OceanCanvas.tsx         # Three.js particle system
+│   ├── TeamGrid.tsx            # Founders + foundational members
+│   ├── CommunityLeaderboard.tsx
+│   ├── RecordsTable.tsx
+│   └── ...
+├── context/
+│   └── AuthContext.tsx         # Supabase auth + role provider
+├── lib/
+│   └── supabaseClient.ts       # Supabase client (env-gated)
+├── public/                     # Static assets (images, robots.txt)
+├── .env.local.example          # Required environment variables
+├── AGENTS.md                   # AI agent contribution guide
+└── next.config.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Clone & install
 
-## Learn More
+```bash
+git clone https://github.com/osamu-dazaai/freediving-association-of-india.git
+cd freediving-association-of-india
+npm install
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 2. Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copy the example file and fill in your Supabase project credentials:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cp .env.local.example .env.local
+```
 
-## Deploy on Vercel
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Get these from your [Supabase project settings → API](https://supabase.com/dashboard).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 3. Database
+
+The app expects the following tables in Supabase:
+
+| Table | Purpose |
+|-------|---------|
+| `profiles` | User profiles with `role` column |
+| `posts` | Blog posts (title, slug, content, is_published) |
+| `polls` | Assembly polls & elections |
+| `poll_votes` | Per-user votes (unique per poll) |
+| `records` | Community depth records |
+| `athletes` | Athlete directory |
+| `judges` | Judges directory |
+| `buddies` | Find-a-buddy listings |
+
+Row-Level Security is enabled on all tables. See `AGENTS.md` for the full schema.
+
+### 4. Run
+
+```bash
+# Development (hot reload)
+npm run dev
+
+# Production build + serve
+npm run build
+npx next start -p 8888
+```
+
+---
+
+## Roles & Permissions
+
+Roles are stored in `profiles.role` and assigned manually via Supabase.
+
+| Role | CMS | Publish | AI Import | Assembly (vote) | Assembly (create) |
+|------|:---:|:-------:|:---------:|:---------------:|:-----------------:|
+| member | ❌ | ❌ | ❌ | ❌ | ❌ |
+| leader | ❌ | ❌ | ❌ | ❌ | ❌ |
+| foundational_member | ❌ | ❌ | ❌ | ✅ | ❌ |
+| content_leader | ✅ | ❌ | Draft only | ❌ | ❌ |
+| president | ✅ | ✅ | ✅ | ✅ | ✅ |
+| admin | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+All roles can view the leaderboard, find-a-buddy, and poll results after a poll closes.
+
+---
+
+## Contributing
+
+1. Fork the repo and create a feature branch (`git checkout -b feat/your-feature`)
+2. Make changes — follow existing file/component conventions
+3. Test locally with `npm run dev`
+4. Run `npm run build` before submitting — fix any type errors
+5. Open a pull request with a clear description of what changed and why
+
+### Design conventions
+
+- Colors: `#00F0FF` (cyan accent), `#060e1b` (dark background), `#a3abbd` (muted text)
+- Fonts: `font-headline` (display), `font-body` (body text), `font-label` (labels/caps)
+- Components use inline `style` for one-off values; Tailwind for layout/spacing
+- **Always ask before making visual or design changes** — even as part of a bug fix
+
+### Code conventions
+
+- TypeScript strict — no `any`
+- App Router only — no Pages Router patterns
+- Supabase calls go through `lib/supabaseClient.ts`; always check `isSupabaseConfigured` before querying
+- Auth state comes from `useAuth()` hook — never read Supabase session directly in components
+
+---
+
+## Deployment
+
+The site runs on a self-hosted Linux server:
+
+```bash
+npm run build
+npx next start -p 8888
+```
+
+A reverse proxy (nginx) sits in front on port 443. After any code change, rebuild and restart `next start`.
+
+---
+
+## License
+
+Private — all rights reserved. Freediving Association of India.

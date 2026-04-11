@@ -50,7 +50,6 @@ export default function TeamGrid() {
                   width={112}
                   height={112}
                   className="w-full h-full object-cover rounded-full"
-                  unoptimized
                 />
               </div>
             </div>
@@ -104,7 +103,6 @@ export default function TeamGrid() {
                 width={56}
                 height={56}
                 className="w-full h-full object-cover opacity-80"
-                unoptimized
               />
             </div>
             <h4 className="font-headline text-xs font-bold mb-0.5 text-on-surface">

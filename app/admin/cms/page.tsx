@@ -22,13 +22,15 @@ export default function CMSDashboard() {
   const [fetching, setFetching] = useState(true);
   const [deleteMsg, setDeleteMsg] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!loading && !user) { router.push("/login"); return; }
-    if (!loading && role && role !== "admin") { router.push("/dashboard"); return; }
-  }, [user, loading, role, router]);
+  const canAccess = role === "admin" || role === "president" || role === "content_leader";
 
   useEffect(() => {
-    if (!user || role !== "admin" || !isSupabaseConfigured) { setFetching(false); return; }
+    if (!loading && !user) { router.push("/login"); return; }
+    if (!loading && role && !canAccess) { router.push("/dashboard"); return; }
+  }, [user, loading, role, router, canAccess]);
+
+  useEffect(() => {
+    if (!user || !canAccess || !isSupabaseConfigured) { setFetching(false); return; }
     supabase
       .from("posts")
       .select("id, title, slug, is_published, created_at, updated_at")
@@ -43,7 +45,7 @@ export default function CMSDashboard() {
     setPosts((prev) => prev.filter((p) => p.id !== id));
   };
 
-  if (loading || !user || role !== "admin") return null;
+  if (loading || !user || !canAccess) return null;
 
   return (
     <main
@@ -59,9 +61,14 @@ export default function CMSDashboard() {
             CMS Dashboard
           </h1>
         </div>
-        <Link href="/admin/cms/write/new" className="btn-primary text-sm py-3 px-6">
-          + New Post
-        </Link>
+        <div className="flex gap-3">
+          <Link href="/admin/ai-import" className="font-label text-sm py-3 px-5 uppercase tracking-wider transition-all" style={{ background: "rgba(0,240,255,0.08)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.3)" }}>
+            AI Import
+          </Link>
+          <Link href="/admin/cms/write/new" className="btn-primary text-sm py-3 px-6">
+            + New Post
+          </Link>
+        </div>
       </div>
 
       {deleteMsg && (

@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
-const BASE = "https://www.freedivingassociation.org";
+const BASE = "https://freedivingindia.org";
 
 const staticRoutes: MetadataRoute.Sitemap = [
   { url: BASE, lastModified: new Date(), changeFrequency: "weekly", priority: 1.0 },

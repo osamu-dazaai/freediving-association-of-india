@@ -39,11 +39,14 @@ export default function CMSEditor() {
 
   const autosaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const canAccess  = role === "admin" || role === "president" || role === "content_leader";
+  const canPublish = role === "admin" || role === "president";
+
   // ── Auth guard ────────────────────────────────────────────────────────────
   useEffect(() => {
     if (!loading && !user) { router.push("/login"); return; }
-    if (!loading && role && role !== "admin") { router.push("/dashboard"); return; }
-  }, [user, loading, role, router]);
+    if (!loading && role && !canAccess) { router.push("/dashboard"); return; }
+  }, [user, loading, role, router, canAccess]);
 
   // ── Load existing post ────────────────────────────────────────────────────
   useEffect(() => {
@@ -135,7 +138,7 @@ export default function CMSEditor() {
     router.push("/admin/cms");
   };
 
-  if (loading || !user || role !== "admin" || fetching) return null;
+  if (loading || !user || !canAccess || fetching) return null;
 
   return (
     <div
@@ -191,13 +194,20 @@ export default function CMSEditor() {
           >
             {saving ? "Saving…" : "Save Draft"}
           </button>
-          <button
-            onClick={() => save(true)}
-            disabled={saving || slugConflict}
-            className="btn-primary text-xs py-2 px-5"
-          >
-            {isPublished ? "Update" : "Publish"}
-          </button>
+          {canPublish && (
+            <button
+              onClick={() => save(true)}
+              disabled={saving || slugConflict}
+              className="btn-primary text-xs py-2 px-5"
+            >
+              {isPublished ? "Update" : "Publish"}
+            </button>
+          )}
+          {!canPublish && (
+            <span className="font-label text-[10px] uppercase tracking-wider px-3 py-2" style={{ color: "rgba(163,171,189,0.4)", border: "1px solid rgba(163,171,189,0.15)" }}>
+              Draft only — ask president to publish
+            </span>
+          )}
         </div>
       </header>
 

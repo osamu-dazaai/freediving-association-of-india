@@ -30,7 +30,7 @@ function Avatar({ name, imageUrl, size = 52 }: { name: string; imageUrl?: string
   if (imageUrl) {
     return (
       <Image
-        src={imageUrl} alt={name} width={size} height={size} unoptimized
+        src={imageUrl} alt={name} width={size} height={size}
         style={{ width: size, height: size, borderRadius: "50%", objectFit: "cover", flexShrink: 0, border: "1px solid rgba(0,240,255,0.2)" }}
       />
     );

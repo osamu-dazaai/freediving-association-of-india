@@ -4,4 +4,4 @@ Disallow: /admin/
 Disallow: /dashboard/
 Disallow: /api/
 
-Sitemap: https://www.freedivingassociation.org/sitemap.xml
+Sitemap: https://freedivingindia.org/sitemap.xml
