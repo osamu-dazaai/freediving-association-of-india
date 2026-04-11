@@ -13,7 +13,7 @@ function getLungVol(d: number)  { return (1 / getPressure(d)) * 100; }
 interface Particle {
   x: number; y: number; vx: number; vy: number;
   r: number; alpha: number;
-  t: 0 | 1 | 2;
+  t: 0 | 1;
   life: number; hue: number;
 }
 
@@ -28,7 +28,6 @@ export default function DiveAbyss() {
   const pressBarRef    = useRef<HTMLDivElement>(null);
   const volBarRef      = useRef<HTMLDivElement>(null);
   const lungCircRef    = useRef<HTMLDivElement>(null);
-  const recordRef      = useRef<HTMLDivElement>(null);
   const milestone40Ref = useRef<HTMLDivElement>(null);
   const milestone45Ref = useRef<HTMLDivElement>(null);
   const milestoneBuxRef = useRef<HTMLDivElement>(null);
@@ -37,9 +36,8 @@ export default function DiveAbyss() {
   const gaugeDotRef    = useRef<HTMLDivElement>(null);
   const ropeWrapRef    = useRef<HTMLDivElement>(null);
 
-  const pts      = useRef<Particle[]>([]);
-  const exploded = useRef(false);
-  const velY     = useRef(0);
+  const pts  = useRef<Particle[]>([]);
+  const velY = useRef(0);
   const lastY    = useRef(0);
   const rafId    = useRef(0);
 
@@ -55,21 +53,12 @@ export default function DiveAbyss() {
     function initParticles() {
       const arr: Particle[] = [];
       for (let i = 0; i < 220; i++)
-        arr.push({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.4, vy: .4+Math.random()*1.3, r: .5+Math.random()*2, alpha: .15+Math.random()*.5, t: 0, life: 1, hue: 200 });
+        arr.push({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.4, vy: -(.4+Math.random()*1.3), r: .5+Math.random()*2, alpha: .15+Math.random()*.5, t: 0, life: 1, hue: 200 });
       for (let i = 0; i < 45; i++)
         arr.push({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.3, vy: -(.3+Math.random()*.9), r: 2+Math.random()*7, alpha: .07+Math.random()*.18, t: 1, life: 1, hue: 190 });
       return arr;
     }
     pts.current = initParticles();
-
-    function spawnBurst() {
-      const cx = W / 2, cy = H / 2;
-      for (let i = 0; i < 220; i++) {
-        const a = Math.random() * Math.PI * 2;
-        const s = 1.5 + Math.random() * 7;
-        pts.current.push({ x: cx, y: cy, vx: Math.cos(a)*s, vy: Math.sin(a)*s, r: 1+Math.random()*4, alpha: .9, t: 2, life: 1, hue: 175+Math.random()*35 });
-      }
-    }
 
     let time = 0, lastT = performance.now();
     let m40shown = false, m45shown = false, mBuxShown = false;
@@ -112,28 +101,9 @@ export default function DiveAbyss() {
       const d45 = depth >= 44 && depth < 55;
       if (d45 !== m45shown) { m45shown = d45; setMilestone(milestone45Ref, d45); }
 
-      // Milestone: 73m — Bux Khurana (right side, shows before explosion)
-      const dBux = depth >= 62 && depth < 71.5;
+      // Milestone: 73m — Bux Khurana (right side)
+      const dBux = depth >= 62;
       if (dBux !== mBuxShown) { mBuxShown = dBux; setMilestone(milestoneBuxRef, dBux, true); }
-
-      // Explosion at record depth
-      if (prog > 0.99 && !exploded.current) {
-        exploded.current = true;
-        spawnBurst();
-        if (recordRef.current) {
-          recordRef.current.style.opacity = "1";
-          recordRef.current.style.transform = "translateY(0) scale(1)";
-        }
-        if (hudRef.current) hudRef.current.style.opacity = "0";
-      }
-      if (prog < 0.94 && exploded.current) {
-        exploded.current = false;
-        if (recordRef.current) {
-          recordRef.current.style.opacity = "0";
-          recordRef.current.style.transform = "translateY(40px) scale(0.92)";
-        }
-        if (hudRef.current) hudRef.current.style.opacity = "1";
-      }
 
       const r = Math.round(6 * (1 - prog * 0.92));
       const g = Math.round(14 * (1 - prog * 0.88));
@@ -185,7 +155,7 @@ export default function DiveAbyss() {
         if (p.t === 0) {
           p.x += (p.vx + (Math.random() - .5) * .15) * dt;
           p.y += p.vy * (1 + v * 1.5) * dt;
-          if (p.y > H + 8)  { p.y = -5; p.x = Math.random() * W; }
+          if (p.y < -8)  { p.y = H + 5; p.x = Math.random() * W; }
           if (p.x < 0) p.x = W;
           if (p.x > W) p.x = 0;
           ctx.beginPath();
@@ -204,19 +174,6 @@ export default function DiveAbyss() {
           ctx.strokeStyle = `rgba(143,245,255,${p.alpha * Math.min(1, prog * 1.8 + 0.12)})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
-          survive.push(p);
-        } else {
-          p.life -= 0.011 * dt;
-          if (p.life <= 0) continue;
-          p.vx *= 0.976; p.vy *= 0.976;
-          p.x += p.vx * dt; p.y += p.vy * dt;
-          const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.5);
-          grd.addColorStop(0, `hsla(${p.hue},100%,80%,${p.alpha * p.life})`);
-          grd.addColorStop(1, `hsla(${p.hue},100%,55%,0)`);
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = grd;
-          ctx.fill();
           survive.push(p);
         }
       }
@@ -353,7 +310,7 @@ export default function DiveAbyss() {
         </div>
 
         {/* HUD */}
-        <div ref={hudRef} style={{ position: "relative", zIndex: 10, height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "0 5rem", transition: "opacity 0.7s ease" }}>
+        <div ref={hudRef} style={{ position: "relative", zIndex: 10, height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "0 5rem" }}>
 
           <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.6rem", letterSpacing: "0.28em", color: "rgba(0,240,255,0.5)", textTransform: "uppercase", marginBottom: "1.25rem" }}>
             Dive into the Abyss — Scroll to Descend
@@ -415,43 +372,6 @@ export default function DiveAbyss() {
 
           <div style={{ fontFamily: "var(--font-body)", fontSize: "0.57rem", color: "rgba(163,171,189,0.38)", letterSpacing: "0.06em", textAlign: "center" }}>
             Boyle&apos;s Law &middot; P&#x2081;V&#x2081; = P&#x2082;V&#x2082; &middot; Pressure &times; Volume = Constant
-          </div>
-        </div>
-
-        {/* National record celebration overlay */}
-        <div
-          ref={recordRef}
-          style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", zIndex: 20, pointerEvents: "none", opacity: 0, transform: "translateY(40px) scale(0.92)", transition: "opacity 0.7s ease, transform 0.7s ease", background: "rgba(0,0,4,0.72)" }}
-        >
-          <div className="glass" style={{ padding: "2.5rem 3rem", textAlign: "center", border: "1px solid rgba(0,240,255,0.4)", boxShadow: "0 0 70px rgba(0,240,255,0.22),0 0 140px rgba(0,240,255,0.08)", maxWidth: 460 }}>
-            <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.54rem", letterSpacing: "0.32em", color: "rgba(0,240,255,0.75)", textTransform: "uppercase", marginBottom: "0.9rem" }}>
-              Indian National Record
-            </div>
-            <div className="glow" style={{ fontFamily: "var(--font-headline)", fontSize: "clamp(2.8rem,7vw,4.5rem)", fontWeight: 900, color: "#00F0FF", lineHeight: 1, marginBottom: "0.4rem" }}>
-              73m
-            </div>
-            <div style={{ fontFamily: "var(--font-headline)", fontSize: "1.1rem", fontWeight: 700, color: "#e0e8fb", marginBottom: "0.2rem" }}>
-              Bux Khurana
-            </div>
-            <div style={{ fontFamily: "var(--font-body)", fontSize: "0.78rem", color: "rgba(163,171,189,0.65)", marginBottom: "1.5rem" }}>
-              Constant Weight (CWT)
-            </div>
-            <div style={{ display: "flex", gap: "1.75rem", justifyContent: "center", alignItems: "center" }}>
-              <div>
-                <div style={{ fontFamily: "var(--font-headline)", fontSize: "1.35rem", fontWeight: 700, color: "#8ff5ff" }}>8.3</div>
-                <div style={{ fontFamily: "var(--font-body)", fontSize: "0.52rem", color: "rgba(163,171,189,0.55)", textTransform: "uppercase", letterSpacing: "0.1em" }}>ATM Pressure</div>
-              </div>
-              <div style={{ width: 1, height: 30, background: "rgba(0,240,255,0.15)" }} />
-              <div>
-                <div style={{ fontFamily: "var(--font-headline)", fontSize: "1.35rem", fontWeight: 700, color: "#ff716c" }}>12%</div>
-                <div style={{ fontFamily: "var(--font-body)", fontSize: "0.52rem", color: "rgba(163,171,189,0.55)", textTransform: "uppercase", letterSpacing: "0.1em" }}>Lung Capacity</div>
-              </div>
-              <div style={{ width: 1, height: 30, background: "rgba(0,240,255,0.15)" }} />
-              <div>
-                <div style={{ fontFamily: "var(--font-headline)", fontSize: "1.35rem", fontWeight: 700, color: "#65afff" }}>CWT</div>
-                <div style={{ fontFamily: "var(--font-body)", fontSize: "0.52rem", color: "rgba(163,171,189,0.55)", textTransform: "uppercase", letterSpacing: "0.1em" }}>Discipline</div>
-              </div>
-            </div>
           </div>
         </div>
 
