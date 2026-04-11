@@ -74,7 +74,7 @@ export default function About() {
                 Inaugural Mission
               </p>
               <h3 className="font-headline text-6xl font-extrabold tracking-tighter text-on-surface">
-                Est. 2024
+                Est. 2026
               </h3>
             </div>
 

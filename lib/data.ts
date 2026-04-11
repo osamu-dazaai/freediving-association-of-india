@@ -41,8 +41,7 @@ export const founders: TeamMember[] = [
     role: "Founder, President & Treasurer",
     bio: "National Record Holder, AIDA Judge & Molchanovs Ambassador. Combines competitive mastery with a passion for institutionalising the sport in India.",
     handle: "@archana.fd",
-    imageUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAN_MD7ahh4aqza-KMwu1Ik6yNOyxqMbAIgQ8abbtq_BaE01ibyB_YPVgoQTNHD77XtkBKaiXkU-z9Lv4FI26b51Bo1NP9NqblXQ-90ctThSoZ4pYAtRqp-FzwOIXD-1z8uJJXj9umBRhOAyrvaaUzEBJHJwGtQuEPg0jZ3COD5XT0jQ_aRZYu5a7FuY5POntqVhejgvQXRYAt2NGpSKgIS5JnYPCzGGTMVPmTb72OrXD1RBDDJEEZMYalFP92P4gF7CwE21330Oi0J",
+    imageUrl: "/team/archana.png",
     isFounder: true,
   },
   {
@@ -50,8 +49,7 @@ export const founders: TeamMember[] = [
     role: "Co-Founder, Vice-President & Secretary",
     bio: "A decade of compliance and secretarial expertise. Ensures FAI operates with world-class governance and administrative precision.",
     handle: "@pooja.fd",
-    imageUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuDNcOAbiB6zZWATYLlmSaJj6Wb0nZ4srL-dPeH4PX9USL5HEcUm34PZijRMDqd6tsqn9BaAjXhN0_lJsyz2ZhuU1g5lLGVirH8teMU84dkPfe3eCjw6TT06yJgS0w46-dfu9PiEPZRf-kK7cjClzfm9mMzpfp0knYcq36XwYCeaMW-Kv946q9D96YgaE2r25u2B7FPs71wKY6W1Ke4fJXB8-Xpa6Hds71r4E0kIZlFC4dnrxNl0-ZvTbfurnqeXRVGNME70JR9o8Irf",
+    imageUrl: "/team/pooja.png",
     isFounder: true,
   },
 ];

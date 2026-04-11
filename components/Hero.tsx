@@ -33,7 +33,7 @@ export default function Hero() {
             className="block font-label text-xs uppercase tracking-[0.4em] mb-6"
             style={{ color: "#00F0FF", opacity: 0.8 }}
           >
-            ESTABLISHED 2024 · INDIA&apos;S NATIONAL BODY
+            ESTABLISHED 2026 · INDIA&apos;S NATIONAL BODY
           </span>
           <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-headline font-black leading-[0.88] tracking-tighter text-on-surface uppercase glow">
             Freediving
