@@ -3,34 +3,39 @@
 import { useEffect, useRef } from "react";
 
 const MAX_DEPTH = 73;
+const PX_PER_M  = 30;
+
+const ROPE_TICKS = [0,5,10,15,20,25,30,35,40,45,50,55,60,65,70,73];
 
 function getPressure(d: number) { return 1 + d / 10; }
-function getLungVol(d: number) { return (1 / getPressure(d)) * 100; }
+function getLungVol(d: number)  { return (1 / getPressure(d)) * 100; }
 
 interface Particle {
   x: number; y: number; vx: number; vy: number;
   r: number; alpha: number;
-  t: 0 | 1 | 2; // 0=snow 1=bubble 2=burst
+  t: 0 | 1 | 2;
   life: number; hue: number;
 }
 
 export default function DiveAbyss() {
-  const sectionRef   = useRef<HTMLDivElement>(null);
-  const stickyRef    = useRef<HTMLDivElement>(null);
-  const canvasRef    = useRef<HTMLCanvasElement>(null);
-  const depthContRef = useRef<HTMLDivElement>(null);
-  const depthRef     = useRef<HTMLSpanElement>(null);
-  const pressValRef  = useRef<HTMLSpanElement>(null);
-  const volValRef    = useRef<HTMLSpanElement>(null);
-  const pressBarRef  = useRef<HTMLDivElement>(null);
-  const volBarRef    = useRef<HTMLDivElement>(null);
-  const lungCircRef  = useRef<HTMLDivElement>(null);
-  const recordRef    = useRef<HTMLDivElement>(null);
+  const sectionRef     = useRef<HTMLDivElement>(null);
+  const stickyRef      = useRef<HTMLDivElement>(null);
+  const canvasRef      = useRef<HTMLCanvasElement>(null);
+  const depthContRef   = useRef<HTMLDivElement>(null);
+  const depthRef       = useRef<HTMLSpanElement>(null);
+  const pressValRef    = useRef<HTMLSpanElement>(null);
+  const volValRef      = useRef<HTMLSpanElement>(null);
+  const pressBarRef    = useRef<HTMLDivElement>(null);
+  const volBarRef      = useRef<HTMLDivElement>(null);
+  const lungCircRef    = useRef<HTMLDivElement>(null);
+  const recordRef      = useRef<HTMLDivElement>(null);
   const milestone40Ref = useRef<HTMLDivElement>(null);
   const milestone45Ref = useRef<HTMLDivElement>(null);
-  const hudRef       = useRef<HTMLDivElement>(null);
-  const gaugeLineRef = useRef<HTMLDivElement>(null);
-  const gaugeDotRef  = useRef<HTMLDivElement>(null);
+  const milestoneBuxRef = useRef<HTMLDivElement>(null);
+  const hudRef         = useRef<HTMLDivElement>(null);
+  const gaugeLineRef   = useRef<HTMLDivElement>(null);
+  const gaugeDotRef    = useRef<HTMLDivElement>(null);
+  const ropeWrapRef    = useRef<HTMLDivElement>(null);
 
   const pts      = useRef<Particle[]>([]);
   const exploded = useRef(false);
@@ -67,14 +72,14 @@ export default function DiveAbyss() {
     }
 
     let time = 0, lastT = performance.now();
+    let m40shown = false, m45shown = false, mBuxShown = false;
 
-    // milestone state
-    let m40shown = false, m45shown = false;
-
-    function setMilestone(ref: React.RefObject<HTMLDivElement | null>, visible: boolean) {
+    function setMilestone(ref: React.RefObject<HTMLDivElement | null>, visible: boolean, fromRight = false) {
       if (!ref.current) return;
       ref.current.style.opacity = visible ? "1" : "0";
-      ref.current.style.transform = visible ? "translateX(0)" : "translateX(-20px)";
+      ref.current.style.transform = visible
+        ? "translateX(0)"
+        : fromRight ? "translateX(20px)" : "translateX(-20px)";
     }
 
     function tick(now: number) {
@@ -94,21 +99,24 @@ export default function DiveAbyss() {
       velY.current = Math.min(Math.abs(curY - lastY.current) * 0.045, 5);
       lastY.current = curY;
 
-      // milestone at 40m (prog ~0.548) — show between 39m–49m
+      // Rope scroll — keeps current depth centred on screen
+      if (ropeWrapRef.current) {
+        ropeWrapRef.current.style.transform = `translateY(${H / 2 - depth * PX_PER_M}px)`;
+      }
+
+      // Milestone: 40m — Archana Sankaranarayanan
       const d40 = depth >= 39 && depth < 49;
-      if (d40 !== m40shown) {
-        m40shown = d40;
-        setMilestone(milestone40Ref, d40);
-      }
+      if (d40 !== m40shown) { m40shown = d40; setMilestone(milestone40Ref, d40); }
 
-      // milestone at 45m (prog ~0.616) — show between 44m–54m
+      // Milestone: 45m — Archana Thiagarajan
       const d45 = depth >= 44 && depth < 55;
-      if (d45 !== m45shown) {
-        m45shown = d45;
-        setMilestone(milestone45Ref, d45);
-      }
+      if (d45 !== m45shown) { m45shown = d45; setMilestone(milestone45Ref, d45); }
 
-      // explosion at record depth
+      // Milestone: 73m — Bux Khurana (right side, shows before explosion)
+      const dBux = depth >= 62 && depth < 71.5;
+      if (dBux !== mBuxShown) { mBuxShown = dBux; setMilestone(milestoneBuxRef, dBux, true); }
+
+      // Explosion at record depth
       if (prog > 0.99 && !exploded.current) {
         exploded.current = true;
         spawnBurst();
@@ -133,7 +141,7 @@ export default function DiveAbyss() {
       const vignette = Math.round(prog * 80);
       if (stickyRef.current) {
         stickyRef.current.style.background = `rgba(${r},${g},${b},0.97)`;
-        stickyRef.current.style.boxShadow = `inset 0 0 ${vignette}vw ${Math.round(prog * 40)}vw rgba(0,0,0,${(prog * 0.82).toFixed(2)})`;
+        stickyRef.current.style.boxShadow  = `inset 0 0 ${vignette}vw ${Math.round(prog*40)}vw rgba(0,0,0,${(prog*0.82).toFixed(2)})`;
       }
 
       if (depthRef.current)    depthRef.current.textContent = depth.toFixed(1);
@@ -143,31 +151,31 @@ export default function DiveAbyss() {
         volValRef.current.style.color = vol < 30 ? "#ff716c" : "#8ff5ff";
       }
       if (depthContRef.current) {
-        depthContRef.current.style.color = prog > 0.99 ? "#00F0FF" : "#e0e8fb";
+        depthContRef.current.style.color      = prog > 0.99 ? "#00F0FF" : "#e0e8fb";
         depthContRef.current.style.textShadow = prog > 0.99
           ? "0 0 60px rgba(0,240,255,0.8),0 0 120px rgba(0,240,255,0.4)"
           : "none";
       }
       if (pressBarRef.current) pressBarRef.current.style.width = `${prog * 100}%`;
       if (volBarRef.current) {
-        volBarRef.current.style.width = `${vol}%`;
+        volBarRef.current.style.width      = `${vol}%`;
         volBarRef.current.style.background = vol < 30
           ? "linear-gradient(90deg,#9f0519,#ff716c)"
           : "linear-gradient(90deg,#005e64,#8ff5ff)";
       }
       const lungSz = Math.max(12, Math.sqrt(vol / 100) * 100);
       if (lungCircRef.current) {
-        lungCircRef.current.style.width  = `${lungSz}%`;
-        lungCircRef.current.style.height = `${lungSz}%`;
+        lungCircRef.current.style.width      = `${lungSz}%`;
+        lungCircRef.current.style.height     = `${lungSz}%`;
         lungCircRef.current.style.background = vol < 30
           ? "radial-gradient(circle,rgba(255,113,108,0.6),rgba(159,5,25,0.2))"
           : "radial-gradient(circle,rgba(0,240,255,0.45),rgba(0,110,113,0.1))";
-        lungCircRef.current.style.boxShadow = vol < 30
+        lungCircRef.current.style.boxShadow  = vol < 30
           ? "0 0 18px rgba(255,113,108,0.35)"
           : "0 0 18px rgba(0,240,255,0.25)";
       }
       if (gaugeLineRef.current) gaugeLineRef.current.style.height = `${prog * 100}%`;
-      if (gaugeDotRef.current)  gaugeDotRef.current.style.top = `${prog * 100}%`;
+      if (gaugeDotRef.current)  gaugeDotRef.current.style.top    = `${prog * 100}%`;
 
       ctx.clearRect(0, 0, W, H);
       const v = velY.current;
@@ -228,18 +236,15 @@ export default function DiveAbyss() {
     };
   }, []);
 
-  const milestoneStyle: React.CSSProperties = {
+  const milestoneBase: React.CSSProperties = {
     position: "absolute",
-    left: "1.5rem",
     zIndex: 18,
     opacity: 0,
-    transform: "translateX(-20px)",
     transition: "opacity 0.6s ease, transform 0.6s ease",
     pointerEvents: "none",
     maxWidth: 280,
   };
-
-  const milestoneCardStyle: React.CSSProperties = {
+  const milestoneCard: React.CSSProperties = {
     background: "rgba(0,8,20,0.82)",
     border: "1px solid rgba(0,240,255,0.25)",
     borderRadius: 8,
@@ -264,9 +269,47 @@ export default function DiveAbyss() {
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
         />
 
-        {/* Milestone: 40m — Archana Sankaranarayanan */}
-        <div ref={milestone40Ref} style={{ ...milestoneStyle, top: "38%" }}>
-          <div style={milestoneCardStyle}>
+        {/* ── Depth rope ── */}
+        {/* Fixed centre crosshair — stays at screen middle, rope scrolls past it */}
+        <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 14, pointerEvents: "none", display: "flex", alignItems: "center" }}>
+          <div style={{ width: 14, height: 1, background: "rgba(0,240,255,0.65)", boxShadow: "0 0 6px rgba(0,240,255,0.5)" }} />
+          <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#00F0FF", boxShadow: "0 0 10px #00F0FF, 0 0 20px rgba(0,240,255,0.5)", flexShrink: 0 }} />
+          <div style={{ width: 14, height: 1, background: "rgba(0,240,255,0.65)", boxShadow: "0 0 6px rgba(0,240,255,0.5)" }} />
+        </div>
+
+        {/* Scrolling rope container — translateY updated per frame */}
+        <div
+          ref={ropeWrapRef}
+          style={{ position: "absolute", left: "calc(50% - 60px)", top: 0, width: 120, pointerEvents: "none", zIndex: 13 }}
+        >
+          {/* Rope wire */}
+          <div style={{ position: "absolute", left: 59, top: 0, width: 2, height: MAX_DEPTH * PX_PER_M, background: "linear-gradient(180deg, transparent, rgba(0,240,255,0.12) 4%, rgba(0,240,255,0.18) 96%, transparent)" }} />
+
+          {/* Tick marks */}
+          {ROPE_TICKS.map((d) => {
+            const isMain = d % 10 === 0 || d === MAX_DEPTH;
+            const tickW  = isMain ? 10 : 5;
+            return (
+              <div
+                key={d}
+                style={{ position: "absolute", top: d * PX_PER_M, left: 60 - tickW, display: "flex", alignItems: "center", transform: "translateY(-50%)" }}
+              >
+                <div style={{ width: tickW, height: 1, background: `rgba(0,240,255,${isMain ? 0.5 : 0.2})`, flexShrink: 0 }} />
+                <div style={{ width: 4, height: 4, borderRadius: "50%", background: isMain ? "rgba(0,240,255,0.7)" : "rgba(0,240,255,0.25)", flexShrink: 0 }} />
+                <div style={{ width: tickW, height: 1, background: `rgba(0,240,255,${isMain ? 0.5 : 0.2})`, flexShrink: 0 }} />
+                {isMain && (
+                  <span style={{ marginLeft: 6, fontFamily: "var(--font-headline)", fontSize: "0.42rem", color: d === MAX_DEPTH ? "rgba(0,240,255,0.9)" : "rgba(0,240,255,0.45)", letterSpacing: "0.12em", whiteSpace: "nowrap" }}>
+                    {d}m
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Milestone: 40m — Archana Sankaranarayanan (left) */}
+        <div ref={milestone40Ref} style={{ ...milestoneBase, left: "1.5rem", top: "38%", transform: "translateX(-20px)" }}>
+          <div style={milestoneCard}>
             <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.25em", color: "rgba(0,240,255,0.6)", textTransform: "uppercase", marginBottom: "0.4rem" }}>
               Milestone · 40m
             </div>
@@ -279,9 +322,9 @@ export default function DiveAbyss() {
           </div>
         </div>
 
-        {/* Milestone: 45m — Archana Thiagarajan */}
-        <div ref={milestone45Ref} style={{ ...milestoneStyle, top: "45%" }}>
-          <div style={{ ...milestoneCardStyle, border: "1px solid rgba(0,240,255,0.4)", boxShadow: "0 0 30px rgba(0,240,255,0.1)" }}>
+        {/* Milestone: 45m — Archana Thiagarajan (left) */}
+        <div ref={milestone45Ref} style={{ ...milestoneBase, left: "1.5rem", top: "45%", transform: "translateX(-20px)" }}>
+          <div style={{ ...milestoneCard, border: "1px solid rgba(0,240,255,0.4)", boxShadow: "0 0 30px rgba(0,240,255,0.1)" }}>
             <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.25em", color: "rgba(0,240,255,0.6)", textTransform: "uppercase", marginBottom: "0.4rem" }}>
               Indian Women&apos;s National Record · 45m
             </div>
@@ -290,6 +333,21 @@ export default function DiveAbyss() {
             </div>
             <div style={{ fontFamily: "var(--font-body)", fontSize: "0.7rem", color: "rgba(163,171,189,0.8)", lineHeight: 1.4 }}>
               AIDA Women&apos;s National Record — Constant Weight (CWT)
+            </div>
+          </div>
+        </div>
+
+        {/* Milestone: 73m — Bux Khurana (right) */}
+        <div ref={milestoneBuxRef} style={{ ...milestoneBase, right: "1.5rem", top: "40%", transform: "translateX(20px)" }}>
+          <div style={{ ...milestoneCard, border: "1px solid rgba(0,240,255,0.45)", boxShadow: "0 0 30px rgba(0,240,255,0.14)" }}>
+            <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.25em", color: "rgba(0,240,255,0.6)", textTransform: "uppercase", marginBottom: "0.4rem" }}>
+              Indian Men&apos;s National Record · 73m
+            </div>
+            <div style={{ fontFamily: "var(--font-headline)", fontSize: "1.5rem", fontWeight: 800, color: "#00F0FF", lineHeight: 1, marginBottom: "0.25rem" }}>
+              Bux Khurana
+            </div>
+            <div style={{ fontFamily: "var(--font-body)", fontSize: "0.7rem", color: "rgba(163,171,189,0.8)", lineHeight: 1.4 }}>
+              AIDA Men&apos;s National Record — Constant Weight (CWT)
             </div>
           </div>
         </div>
@@ -314,7 +372,6 @@ export default function DiveAbyss() {
 
           {/* Physics cards */}
           <div style={{ display: "flex", gap: "1.25rem", marginBottom: "2rem", flexWrap: "wrap", justifyContent: "center" }}>
-
             <div className="glass" style={{ padding: "1.25rem 1.75rem", minWidth: 158, border: "1px solid rgba(0,240,255,0.12)" }}>
               <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.22em", color: "rgba(0,240,255,0.55)", textTransform: "uppercase", marginBottom: "0.5rem" }}>
                 Ambient Pressure
