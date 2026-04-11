@@ -20,6 +20,8 @@ async function getPosts(): Promise<Post[]> {
   return data ?? [];
 }
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Blog | Freediving Association of India",
   description: "Guides, articles, and stories from India's freediving community.",
