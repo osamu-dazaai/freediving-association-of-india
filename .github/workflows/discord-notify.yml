@@ -11,43 +11,42 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
-
-      - name: Extract latest changelog entry
-        id: changelog
-        run: |
-          # Get everything between the first and second ## heading
-          ENTRY=$(awk '/^## \[/{count++; if(count==2) exit} count==1{print}' CHANGELOG.md)
-          # Truncate to Discord's 2000 char limit with some buffer
-          ENTRY="${ENTRY:0:1800}"
-          # Escape for JSON
-          ENTRY="${ENTRY//$'\\n'/\\n}"
-          ENTRY="${ENTRY//\"/\\\"}"
-          echo "entry=$ENTRY" >> $GITHUB_OUTPUT
 
       - name: Send Discord notification
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
-          COMMIT_SHA="${{ github.sha }}"
-          SHORT_SHA="${COMMIT_SHA:0:7}"
-          COMMIT_MSG="${{ github.event.head_commit.message }}"
-          FIRST_LINE=$(echo "$COMMIT_MSG" | head -1)
+          SHORT_SHA="${{ github.sha }}"
+          SHORT_SHA="${SHORT_SHA:0:7}"
+          FIRST_LINE=$(echo "${{ github.event.head_commit.message }}" | head -1)
 
-          curl -s -X POST "$DISCORD_WEBHOOK" \
-            -H "Content-Type: application/json" \
-            -d "{
-              \"embeds\": [{
-                \"title\": \"FAI Website Updated\",
-                \"description\": \"**[$SHORT_SHA]** $FIRST_LINE\",
-                \"color\": 65535,
-                \"fields\": [{
-                  \"name\": \"Latest Changelog\",
-                  \"value\": \"\`\`\`$(echo '${{ steps.changelog.outputs.entry }}' | head -20)\`\`\`\"
-                }],
-                \"footer\": {
-                  \"text\": \"freedivingindia.org · pushed to main\"
-                }
-              }]
-            }"
+          # Extract first changelog entry (between first and second ## line)
+          ENTRY=$(awk '/^## \[/{n++; if(n==2) exit} n==1' CHANGELOG.md | head -30)
+
+          # Build payload via Python to avoid shell escaping nightmares
+          python3 - <<PYEOF
+          import os, json, urllib.request
+
+          webhook = os.environ["DISCORD_WEBHOOK"]
+          entry = """$ENTRY"""
+          short_sha = "$SHORT_SHA"
+          first_line = "$FIRST_LINE"
+
+          payload = {
+            "embeds": [{
+              "title": "FAI Website Updated",
+              "description": f"**[{short_sha}]** {first_line}",
+              "color": 0x00F0FF,
+              "fields": [{
+                "name": "Changelog",
+                "value": f"```{entry[:900]}```"
+              }],
+              "footer": {"text": "freedivingindia.org · main"}
+            }]
+          }
+
+          data = json.dumps(payload).encode()
+          req = urllib.request.Request(webhook, data=data, headers={"Content-Type": "application/json"})
+          with urllib.request.urlopen(req) as r:
+            print(f"Discord response: {r.status}")
+          PYEOF
