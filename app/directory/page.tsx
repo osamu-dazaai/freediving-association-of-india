@@ -17,7 +17,7 @@ interface Judge {
 }
 
 type Tab = "athletes" | "instructors" | "judges";
-const AGENCIES = ["All", "AIDA", "Molchanovs", "SSI", "PADI", "Other"];
+const AGENCIES = ["All", "AIDA", "Molchanov", "SSI", "PADI", "Other"];
 
 // Blog slugs for athletes who have profile articles
 const ATHLETE_BLOG: Record<string, string> = {
@@ -209,23 +209,54 @@ export default function DirectoryPage() {
               {filteredInstructors.length === 0 ? (
                 <div className="glass neon-border p-12 text-center"><p className="font-body text-on-surface-variant">No instructors found.</p></div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {filteredInstructors.map(i => (
-                    <div key={i.id} className="glass neon-border p-6">
-                      <div className="flex items-start justify-between mb-3">
-                        <div className="flex items-center gap-3">
-                          <Avatar name={i.name} size={40} />
-                          <h3 className="font-headline text-lg font-bold text-on-surface">{i.name}</h3>
-                        </div>
-                        <span className="font-label text-[10px] uppercase tracking-wider px-2 py-1 flex-shrink-0" style={{ background: "rgba(0,240,255,0.1)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)" }}>{i.agency}</span>
-                      </div>
-                      {i.bio && <p className="font-body text-sm text-on-surface-variant mb-3 leading-relaxed">{i.bio}</p>}
-                      <div className="flex items-center gap-2 text-on-surface-variant text-xs font-body">
-                        <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>location_on</span>{i.location}
-                      </div>
-                      {i.contact && <div className="flex items-center gap-2 text-on-surface-variant text-xs font-body mt-1"><span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>language</span>{i.contact}</div>}
-                    </div>
-                  ))}
+                <div className="overflow-x-auto">
+                  <table className="w-full" style={{ borderCollapse: "separate", borderSpacing: "0 8px" }}>
+                    <thead>
+                      <tr>
+                        {["Instructor", "Certification", "Location", "Contact"].map(h => (
+                          <th key={h} className="font-label text-[10px] uppercase tracking-[0.2em] pb-3 text-left" style={{ color: "rgba(0,240,255,0.5)", borderBottom: "1px solid rgba(0,240,255,0.1)", paddingRight: "1.5rem" }}>
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredInstructors.map(i => (
+                        <tr key={i.id} className="glass" style={{ background: "rgba(14,22,38,0.5)" }}>
+                          <td style={{ padding: "1rem 1.5rem 1rem 1rem", verticalAlign: "middle" }}>
+                            <div className="flex items-center gap-3">
+                              <Avatar name={i.name} size={40} />
+                              <div>
+                                <div className="font-headline font-bold text-on-surface" style={{ fontSize: "0.95rem" }}>{i.name}</div>
+                                {i.bio && <div className="font-body text-xs text-on-surface-variant mt-0.5 max-w-xs truncate">{i.bio}</div>}
+                              </div>
+                            </div>
+                          </td>
+                          <td style={{ padding: "1rem 1.5rem 1rem 0", verticalAlign: "middle" }}>
+                            <span className="font-label text-[10px] uppercase tracking-wider px-2 py-1" style={{ background: "rgba(0,240,255,0.1)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)" }}>
+                              {i.agency}
+                            </span>
+                          </td>
+                          <td style={{ padding: "1rem 1.5rem 1rem 0", verticalAlign: "middle" }}>
+                            <div className="flex items-center gap-1.5 font-body text-xs text-on-surface-variant">
+                              <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>location_on</span>
+                              {i.location}
+                            </div>
+                          </td>
+                          <td style={{ padding: "1rem 1rem 1rem 0", verticalAlign: "middle" }}>
+                            {i.contact ? (
+                              <a href={i.contact.startsWith("http") ? i.contact : `https://${i.contact}`} target="_blank" rel="noopener noreferrer" className="font-label text-xs uppercase tracking-wider inline-flex items-center gap-1" style={{ color: "#00F0FF" }}>
+                                Visit
+                                <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                              </a>
+                            ) : (
+                              <span className="font-label text-xs" style={{ color: "rgba(163,171,189,0.3)" }}>—</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               )}
             </>
@@ -237,20 +268,46 @@ export default function DirectoryPage() {
               {judges.length === 0 ? (
                 <div className="glass neon-border p-12 text-center"><p className="font-body text-on-surface-variant">No judges listed yet.</p></div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {judges.map(j => (
-                    <div key={j.id} className="glass neon-border p-6">
-                      <div className="flex items-start justify-between mb-3">
-                        <div className="flex items-center gap-3">
-                          <Avatar name={j.name} size={40} />
-                          <h3 className="font-headline text-lg font-bold text-on-surface">{j.name}</h3>
-                        </div>
-                        <span className="font-label text-[10px] uppercase tracking-wider px-2 py-1 flex-shrink-0" style={{ background: "rgba(222,232,255,0.07)", color: "#dee8ff", border: "1px solid rgba(222,232,255,0.15)" }}>{j.level}</span>
-                      </div>
-                      {j.bio && <p className="font-body text-sm text-on-surface-variant mb-3 leading-relaxed">{j.bio}</p>}
-                      {j.location && <div className="flex items-center gap-2 text-on-surface-variant text-xs font-body"><span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>location_on</span>{j.location}</div>}
-                    </div>
-                  ))}
+                <div className="overflow-x-auto">
+                  <table className="w-full" style={{ borderCollapse: "separate", borderSpacing: "0 8px" }}>
+                    <thead>
+                      <tr>
+                        {["Judge", "Level", "Location"].map(h => (
+                          <th key={h} className="font-label text-[10px] uppercase tracking-[0.2em] pb-3 text-left" style={{ color: "rgba(0,240,255,0.5)", borderBottom: "1px solid rgba(0,240,255,0.1)", paddingRight: "1.5rem" }}>
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {judges.map(j => (
+                        <tr key={j.id} className="glass" style={{ background: "rgba(14,22,38,0.5)" }}>
+                          <td style={{ padding: "1rem 1.5rem 1rem 1rem", verticalAlign: "middle" }}>
+                            <div className="flex items-center gap-3">
+                              <Avatar name={j.name} size={40} />
+                              <div>
+                                <div className="font-headline font-bold text-on-surface" style={{ fontSize: "0.95rem" }}>{j.name}</div>
+                                {j.bio && <div className="font-body text-xs text-on-surface-variant mt-0.5 max-w-xs truncate">{j.bio}</div>}
+                              </div>
+                            </div>
+                          </td>
+                          <td style={{ padding: "1rem 1.5rem 1rem 0", verticalAlign: "middle" }}>
+                            <span className="font-label text-[10px] uppercase tracking-wider px-2 py-1" style={{ background: "rgba(222,232,255,0.07)", color: "#dee8ff", border: "1px solid rgba(222,232,255,0.15)" }}>
+                              {j.level}
+                            </span>
+                          </td>
+                          <td style={{ padding: "1rem 1rem 1rem 0", verticalAlign: "middle" }}>
+                            {j.location && (
+                              <div className="flex items-center gap-1.5 font-body text-xs text-on-surface-variant">
+                                <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>location_on</span>
+                                {j.location}
+                              </div>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               )}
             </>

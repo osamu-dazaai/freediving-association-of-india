@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
 interface Post {
@@ -80,11 +82,8 @@ export default async function BlogPostPage({
         </p>
       )}
 
-      <article
-        className="font-body text-on-surface leading-relaxed space-y-4 prose-invert"
-        style={{ whiteSpace: "pre-wrap" }}
-      >
-        {post.content}
+      <article className="font-body text-on-surface leading-relaxed prose prose-invert prose-headings:font-headline prose-headings:tracking-tight prose-a:text-cyan-400 prose-strong:text-on-surface prose-table:text-sm max-w-none">
+        <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
       </article>
     </main>
   );

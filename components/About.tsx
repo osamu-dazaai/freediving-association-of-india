@@ -98,7 +98,7 @@ export default function About() {
                   className="text-3xl font-headline font-bold"
                   style={{ color: "#00F0FF" }}
                 >
-                  05+
+                  50+
                 </p>
                 <p className="text-[10px] font-label uppercase tracking-widest text-on-surface-variant mt-1">
                   National Records

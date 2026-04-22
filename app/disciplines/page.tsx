@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Freediving Disciplines Explained",
@@ -183,11 +184,27 @@ const categoryBg: Record<Discipline["category"], string> = {
   Variable: "rgba(222,232,255,0.06)",
 };
 
+const disciplinesSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Freediving Disciplines Explained",
+  description: "All AIDA freediving disciplines — depth, pool, and variable weight — with Indian national records.",
+  itemListElement: disciplines.map((d, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: d.name,
+    description: d.description,
+    url: `https://freedivingindia.org/disciplines#${d.code.toLowerCase()}`,
+  })),
+};
+
 export default function DisciplinesPage() {
   const depthDisciplines = disciplines.filter((d) => d.category === "Depth");
   const poolDisciplines = disciplines.filter((d) => d.category === "Pool");
 
   return (
+    <>
+      <JsonLd data={disciplinesSchema} />
     <main
       className="min-h-screen pt-28 pb-24"
       style={{ position: "relative", zIndex: 10 }}
@@ -347,6 +364,7 @@ export default function DisciplinesPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }
 

@@ -87,7 +87,7 @@ export const foundationalMembers: TeamMember[] = [
     name: "Rachael Jaichandran",
     role: "Freediver",
     bio: "",
-    handle: "@r.jaichandran",
+    handle: "@r_jaichandran",
     imageUrl: "/team/rachel.jpeg",
   },
   {
@@ -96,13 +96,6 @@ export const foundationalMembers: TeamMember[] = [
     bio: "",
     handle: "@niffpot",
     imageUrl: "/team/nivedita.jpeg",
-  },
-  {
-    name: "Kenny Khandka",
-    role: "Advanced Freediver · Scuba",
-    bio: "",
-    handle: "@kennyblenny",
-    imageUrl: "/team/kenny.jpeg",
   },
   {
     name: "Swethnisha Panicker",
@@ -117,5 +110,12 @@ export const foundationalMembers: TeamMember[] = [
     bio: "",
     handle: "@mr.litigator",
     imageUrl: "/team/vachan_gowda.jpeg",
+  },
+  {
+    name: "Mukesh Prakash",
+    role: "Freediver",
+    bio: "",
+    handle: "@sea_ease",
+    imageUrl: "/team/mukesh.png",
   },
 ];

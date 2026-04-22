@@ -105,15 +105,18 @@ export default function TeamGrid() {
                 className="w-full h-full object-cover opacity-80"
               />
             </div>
-            <h4 className="font-headline text-xs font-bold mb-0.5 text-on-surface">
+            <h4 className="font-headline text-xs font-bold mb-1 text-on-surface">
               {member.name}
             </h4>
-            <p className="font-body text-[9px] text-on-surface-variant uppercase tracking-wider mb-1">
-              {member.role}
-            </p>
-            <span className="font-label text-[9px]" style={{ color: "#00F0FF" }}>
+            <a
+              href={`https://instagram.com/${member.handle.replace("@", "")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-label text-[9px] hover:opacity-80 transition-opacity"
+              style={{ color: "#00F0FF" }}
+            >
               {member.handle}
-            </span>
+            </a>
           </div>
         ))}
       </div>

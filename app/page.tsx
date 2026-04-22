@@ -6,10 +6,44 @@ import RecordsTable from "@/components/RecordsTable";
 import Events from "@/components/Events";
 import JoinCTA from "@/components/JoinCTA";
 import Footer from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  name: "Freediving Association of India",
+  alternateName: "FAI",
+  url: "https://freedivingindia.org",
+  logo: "https://freedivingindia.org/icon.png",
+  description:
+    "India's national governing body for freediving and breath-hold diving. AIDA affiliated. Certified instructors, national records, courses across India.",
+  foundingDate: "2016",
+  sport: "Freediving",
+  areaServed: "India",
+  address: { "@type": "PostalAddress", addressCountry: "IN" },
+  sameAs: [
+    "https://www.freedivingassociation.org",
+    "https://www.instagram.com/freedivingassociationofindia",
+  ],
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Freediving Association of India",
+  url: "https://freedivingindia.org",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: "https://freedivingindia.org/blog?q={search_term_string}",
+    "query-input": "required name=search_term_string",
+  },
+};
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={organizationSchema} />
+      <JsonLd data={websiteSchema} />
       <OceanCanvas />
       <main style={{ position: "relative", zIndex: 10 }}>
         <Hero />

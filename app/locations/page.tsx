@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Best Freediving Locations in India",
@@ -156,8 +157,24 @@ const levelColor: Record<Location["level"], string> = {
   Advanced: "#dee8ff",
 };
 
+const locationsListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Best Freediving Locations in India",
+  description: "Top freediving spots in India with conditions, visibility, and season guides.",
+  itemListElement: locations.map((loc, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: loc.name,
+    description: loc.description,
+    url: `https://freedivingindia.org/locations#${loc.key}`,
+  })),
+};
+
 export default function LocationsPage() {
   return (
+    <>
+      <JsonLd data={locationsListSchema} />
     <main
       className="min-h-screen pt-28 pb-24"
       style={{ position: "relative", zIndex: 10 }}
@@ -393,7 +410,7 @@ export default function LocationsPage() {
 
             {/* Getting there */}
             <div
-              className="p-4 flex items-start gap-3"
+              className="p-4 flex items-start gap-3 mb-5"
               style={{
                 background: "rgba(0,240,255,0.03)",
                 border: "1px solid rgba(0,240,255,0.1)",
@@ -412,6 +429,14 @@ export default function LocationsPage() {
                 </p>
               </div>
             </div>
+            <Link
+              href={`/locations/${loc.key}`}
+              className="font-label text-xs uppercase tracking-wider inline-flex items-center gap-1"
+              style={{ color: "#00F0FF" }}
+            >
+              Full Guide — Dive Sites, Season & Tips
+              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+            </Link>
           </div>
         ))}
       </section>
@@ -437,5 +462,6 @@ export default function LocationsPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

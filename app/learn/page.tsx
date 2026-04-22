@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "How to Start Freediving in India",
@@ -92,10 +93,64 @@ const faqs = [
     q: "Is there a minimum age for freediving courses?",
     a: "Most agencies set the minimum age at 18 for full certification, though some allow 16–17 year olds with written parental consent. Supervised pool sessions and snorkelling activities are available for younger participants.",
   },
+  {
+    q: "How much does a freediving course cost in India?",
+    a: "An AIDA 1 pool course typically costs ₹5,000–₹8,000. An AIDA 2 open water course costs ₹12,000–₹22,000 depending on location — Andaman courses are at the higher end due to travel costs. Most schools include equipment rental and certification fees in the price.",
+  },
+  {
+    q: "What equipment do I need to start?",
+    a: "For your first course, bring nothing — schools provide all equipment. When you're ready to buy your own gear, the essentials are a low-volume freediving mask (₹2,000–₹8,000), long-blade freediving fins (₹5,000–₹40,000), a wetsuit suited to local water temperature (₹4,000–₹15,000), and a weight belt. Buy fins last — after a few dives you'll know your preference for carbon vs fibreglass.",
+  },
+  {
+    q: "Is freediving the same as scuba diving?",
+    a: "No — they are fundamentally different sports. Scuba divers breathe continuously from a tank and can stay underwater for 40–60 minutes. Freedivers hold a single breath and typically spend 1–3 minutes underwater per dive. Freediving requires no heavy equipment, produces no bubbles, and allows far closer interaction with marine life. Many scuba divers take up freediving for these reasons.",
+  },
+  {
+    q: "Can I freedive if I cannot equalise?",
+    a: "You cannot safely freedive below 3–4 metres without equalising. However, equalization is a learnable skill — most beginners master basic Valsalva equalization (pinching the nose and blowing gently) on their first day. The more advanced Frenzel technique takes weeks to months to master. If you consistently cannot equalise, consult an ENT doctor to rule out anatomical issues.",
+  },
+  {
+    q: "What is the difference between AIDA, Molchanovs, SSI, and PADI freediving?",
+    a: "All four are internationally recognised freediving certification agencies. AIDA International is the oldest and most widely recognised globally, and runs the World Freediving Championships. Molchanovs (founded by world record holder Natalia Molchanova's family) is newer but highly regarded for technique. SSI and PADI freediving courses are popular because many dive shops already teach these agencies. In India, AIDA is most common.",
+  },
+  {
+    q: "What is static apnea and why should I practise it?",
+    a: "Static apnea (STA) is the discipline of floating face-down in water and holding your breath for as long as possible — no swimming, no movement. It is the single best way to train CO₂ tolerance and understand your body's response to oxygen depletion. Most AIDA 1 students hold 1:30–2:30 minutes on their first attempt. Consistent weekly practice of dry and wet statics can quickly extend this to 3–4 minutes.",
+  },
+  {
+    q: "Where are the best freediving schools in India?",
+    a: "The Andaman Islands (particularly Havelock/Swaraj Dweep) host the largest concentration of certified freediving schools in India, with year-round warm, clear water ideal for open water training. Goa has several AIDA-affiliated instructors active from October to March. Pondicherry, Lakshadweep, and Netrani Island are also popular. Check the FAI instructor directory for certified instructors near you.",
+  },
 ];
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to Start Freediving in India",
+  description:
+    "A complete 8-step guide to beginning your freediving journey in India — courses, gear, locations, and safety.",
+  step: steps.map((s) => ({
+    "@type": "HowToStep",
+    name: s.title,
+    text: s.body,
+  })),
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
 
 export default function LearnPage() {
   return (
+    <>
+      <JsonLd data={howToSchema} />
+      <JsonLd data={faqSchema} />
     <main
       className="min-h-screen pt-28 pb-24"
       style={{ position: "relative", zIndex: 10 }}
@@ -231,5 +286,6 @@ export default function LearnPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

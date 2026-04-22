@@ -9,6 +9,7 @@ import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
 type Tab = "write" | "preview";
+type PostStatus = "draft" | "submitted" | "published";
 
 function slugify(s: string) {
   return s
@@ -29,7 +30,7 @@ export default function CMSEditor() {
   const [slugManual, setSlugManual] = useState(false);
   const [metaDesc, setMetaDesc] = useState("");
   const [content, setContent]   = useState("");
-  const [isPublished, setIsPublished] = useState(false);
+  const [status, setStatus]     = useState<PostStatus>("draft");
 
   const [fetching, setFetching]   = useState(!isNew);
   const [saving, setSaving]       = useState(false);
@@ -63,7 +64,7 @@ export default function CMSEditor() {
         setSlugManual(true);
         setMetaDesc(data.meta_description ?? "");
         setContent(data.content);
-        setIsPublished(data.is_published);
+        setStatus((data.status as PostStatus) ?? "draft");
         setFetching(false);
       });
   }, [isNew, params.id, router]);
@@ -86,18 +87,20 @@ export default function CMSEditor() {
 
   useEffect(() => { checkSlug(slug); }, [slug, checkSlug]);
 
-  // ── Save (draft or publish) ───────────────────────────────────────────────
-  const save = useCallback(async (publish?: boolean) => {
+  // ── Save with explicit status ─────────────────────────────────────────────
+  const save = useCallback(async (nextStatus?: PostStatus) => {
     if (!user || !isSupabaseConfigured || slugConflict) return;
     setSaving(true);
     setSaveMsg(null);
 
+    const resolvedStatus = nextStatus ?? status;
     const payload = {
       title,
       slug,
       meta_description: metaDesc,
       content,
-      is_published: publish !== undefined ? publish : isPublished,
+      status: resolvedStatus,
+      is_published: resolvedStatus === "published",
       author_id: user.id,
     };
 
@@ -115,13 +118,14 @@ export default function CMSEditor() {
     if (error) {
       setSaveMsg(error.message);
     } else {
-      setIsPublished(payload.is_published);
+      setStatus(resolvedStatus);
       setDirty(false);
-      setSaveMsg(publish ? "Published!" : "Saved as draft.");
+      const msgs: Record<PostStatus, string> = { draft: "Saved as draft.", submitted: "Submitted for review.", published: "Published!" };
+      setSaveMsg(msgs[resolvedStatus]);
       if (isNew && newId) router.replace(`/admin/cms/write/${newId}`);
     }
     setSaving(false);
-  }, [user, title, slug, metaDesc, content, isPublished, isNew, params.id, slugConflict, router]);
+  }, [user, title, slug, metaDesc, content, status, isNew, params.id, slugConflict, router]);
 
   // ── Autosave on content change (debounced 3s) ─────────────────────────────
   useEffect(() => {
@@ -142,12 +146,12 @@ export default function CMSEditor() {
 
   return (
     <div
-      className="min-h-screen flex flex-col"
+      className="min-h-screen flex flex-col pt-20"
       style={{ background: "#060e1b", position: "relative", zIndex: 10 }}
     >
-      {/* Top bar — no site navbar inside editor */}
+      {/* Top bar — sits below the fixed site Navbar (h-20 = 80px) */}
       <header
-        className="flex items-center justify-between px-6 h-16 shrink-0"
+        className="flex items-center justify-between px-6 h-16 shrink-0 sticky top-20"
         style={{ borderBottom: "1px solid rgba(0,240,255,0.1)", background: "rgba(6,14,27,0.95)" }}
       >
         <div className="flex items-center gap-4">
@@ -187,26 +191,36 @@ export default function CMSEditor() {
             </button>
           )}
           <button
-            onClick={() => save(false)}
+            onClick={() => save("draft")}
             disabled={saving || slugConflict}
             className="font-label text-xs uppercase tracking-wider px-4 py-2 transition-all"
             style={{ background: "rgba(57,71,95,0.5)", color: "#a3abbd", border: "1px solid rgba(0,240,255,0.2)" }}
           >
             {saving ? "Saving…" : "Save Draft"}
           </button>
+          {!canPublish && status !== "submitted" && (
+            <button
+              onClick={() => save("submitted")}
+              disabled={saving || slugConflict}
+              className="font-label text-xs uppercase tracking-wider px-4 py-2 transition-all"
+              style={{ background: "rgba(255,190,60,0.12)", color: "#ffbe3c", border: "1px solid rgba(255,190,60,0.35)" }}
+            >
+              Submit for Review
+            </button>
+          )}
+          {!canPublish && status === "submitted" && (
+            <span className="font-label text-[10px] uppercase tracking-wider px-3 py-2" style={{ color: "#ffbe3c", border: "1px solid rgba(255,190,60,0.35)" }}>
+              Pending Review
+            </span>
+          )}
           {canPublish && (
             <button
-              onClick={() => save(true)}
+              onClick={() => save("published")}
               disabled={saving || slugConflict}
               className="btn-primary text-xs py-2 px-5"
             >
-              {isPublished ? "Update" : "Publish"}
+              {status === "published" ? "Update" : "Publish"}
             </button>
-          )}
-          {!canPublish && (
-            <span className="font-label text-[10px] uppercase tracking-wider px-3 py-2" style={{ color: "rgba(163,171,189,0.4)", border: "1px solid rgba(163,171,189,0.15)" }}>
-              Draft only — ask president to publish
-            </span>
           )}
         </div>
       </header>

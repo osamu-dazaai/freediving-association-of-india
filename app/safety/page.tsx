@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Freediving Safety",
@@ -69,8 +70,49 @@ const emergencySteps = [
   "Place in recovery position if conscious but unsteady.",
 ];
 
+const safetyFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is shallow-water blackout in freediving?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Shallow-water blackout is a sudden, silent loss of consciousness caused by oxygen depletion, most commonly occurring within 10 metres of the surface during ascent. It can happen to any freediver at any level. The only reliable prevention is always diving with a trained buddy who is watching the entire dive.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Why should you never freedive alone?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "An unconscious freediver will sink and drown within minutes. Shallow-water blackout gives no warning — you do not feel yourself losing consciousness. A trained buddy on the surface can enter the water immediately and rescue you. This is the single most important rule in freediving.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is hyperventilation before a freedive dangerous?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. Hyperventilation before a dive suppresses the urge to breathe by flushing out CO2, while doing nothing to increase your oxygen. This masks the warning signal for an impending blackout. AIDA International prohibits hyperventilation at all events and training sessions.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What should you do if a freediver blacks out underwater?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Enter the water immediately, support the diver's airway above the surface, remove their mask, and stimulate breathing with firm cheek taps and the verbal command 'breathe'. If they do not recover within 30 seconds, begin rescue breathing and call emergency services (112 in India).",
+      },
+    },
+  ],
+};
+
 export default function SafetyPage() {
   return (
+    <>
+      <JsonLd data={safetyFaqSchema} />
     <main
       className="min-h-screen pt-28 pb-24"
       style={{ position: "relative", zIndex: 10 }}
@@ -244,5 +286,6 @@ export default function SafetyPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

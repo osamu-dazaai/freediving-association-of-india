@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -11,13 +12,13 @@ export default function Footer() {
       }}
     >
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-        <div className="flex flex-col items-center md:items-start gap-2">
-          <div
-            className="font-headline font-black text-2xl tracking-tighter"
-            style={{ color: "#00F0FF" }}
-          >
-            FAI
-          </div>
+        <div className="flex flex-col items-center md:items-start gap-3">
+          <Image
+            src="/logo.png"
+            alt="Freediving Association of India"
+            width={80}
+            height={80}
+          />
           <p className="text-xs font-body" style={{ color: "rgba(163,171,189,0.55)" }}>
             © 2026 Freediving Association of India. Breathe deep.
           </p>

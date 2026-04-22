@@ -1,6 +1,8 @@
 import { MetadataRoute } from "next";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
+export const dynamic = "force-dynamic";
+
 const BASE = "https://freedivingindia.org";
 
 const staticRoutes: MetadataRoute.Sitemap = [
@@ -8,11 +10,18 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE}/learn`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
   { url: `${BASE}/safety`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
   { url: `${BASE}/locations`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+  { url: `${BASE}/locations/andaman`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+  { url: `${BASE}/locations/netrani`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+  { url: `${BASE}/locations/lakshadweep`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+  { url: `${BASE}/locations/goa`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+  { url: `${BASE}/locations/pondicherry`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE}/disciplines`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+  { url: `${BASE}/tools/breathing-tables`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
   { url: `${BASE}/schools`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
   { url: `${BASE}/directory`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
   { url: `${BASE}/dive`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
+  { url: `${BASE}/events`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
   { url: `${BASE}/community/leaderboard`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.6 },
   { url: `${BASE}/community/buddies`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.6 },
 ];

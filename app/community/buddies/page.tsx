@@ -1,135 +1,240 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
 interface BuddyProfile {
-  id: string;
-  display_name: string;
-  location: string;
-  bio: string;
-  looking_for_buddy: boolean;
+  id:        string;
+  full_name: string | null;
+  location:  string | null;
+  bio:       string | null;
+}
+
+interface BuddyRequest {
+  id:           string;
+  sender_id:    string;
+  recipient_id: string;
+  status:       "pending" | "accepted" | "declined";
+  sender?:      { full_name: string | null; email: string | null; location: string | null };
+  recipient?:   { full_name: string | null; email: string | null };
 }
 
 export default function BuddiesPage() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
-  const [buddies, setBuddies] = useState<BuddyProfile[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [connectSent, setConnectSent] = useState<Set<string>>(new Set());
+
+  const [buddies, setBuddies]         = useState<BuddyProfile[]>([]);
+  const [requests, setRequests]       = useState<BuddyRequest[]>([]);
+  const [sentIds, setSentIds]         = useState<Set<string>>(new Set());
+  const [loading, setLoading]         = useState(true);
+  const [actionId, setActionId]       = useState<string | null>(null);
+  const [locationFilter, setLocationFilter] = useState("");
 
   useEffect(() => {
     if (!authLoading && !user) router.push("/login");
   }, [user, authLoading, router]);
 
-  useEffect(() => {
+  const fetchData = useCallback(async () => {
     if (!user || !isSupabaseConfigured) { setLoading(false); return; }
-    supabase
-      .from("profiles")
-      .select("id, display_name, location, bio, looking_for_buddy")
-      .eq("looking_for_buddy", true)
-      .neq("id", user.id)
-      .then(({ data }) => {
-        setBuddies(data ?? []);
-        setLoading(false);
-      });
+
+    const [buddiesRes, requestsRes] = await Promise.all([
+      supabase
+        .from("profiles")
+        .select("id, full_name, location, bio")
+        .eq("looking_for_buddy", true)
+        .neq("id", user.id),
+      supabase
+        .from("buddy_requests")
+        .select("id, sender_id, recipient_id, status, sender:profiles!buddy_requests_sender_id_fkey(full_name, email, location), recipient:profiles!buddy_requests_recipient_id_fkey(full_name, email)")
+        .or(`sender_id.eq.${user.id},recipient_id.eq.${user.id}`)
+        .order("created_at", { ascending: false }),
+    ]);
+
+    setBuddies(buddiesRes.data ?? []);
+
+    const reqs = (requestsRes.data ?? []) as unknown as BuddyRequest[];
+    setRequests(reqs);
+    setSentIds(new Set(reqs.filter((r) => r.sender_id === user.id).map((r) => r.recipient_id)));
+    setLoading(false);
   }, [user]);
 
-  const handleConnect = (id: string) => {
-    setConnectSent((prev) => new Set([...prev, id]));
+  useEffect(() => { fetchData(); }, [fetchData]);
+
+  const sendRequest = async (recipientId: string) => {
+    if (!user || !isSupabaseConfigured) return;
+    setActionId(recipientId);
+    await supabase.from("buddy_requests").insert({ sender_id: user.id, recipient_id: recipientId });
+    setSentIds((prev) => new Set([...prev, recipientId]));
+    setActionId(null);
+  };
+
+  const respond = async (requestId: string, status: "accepted" | "declined") => {
+    if (!isSupabaseConfigured) return;
+    setActionId(requestId);
+    await supabase.from("buddy_requests").update({ status }).eq("id", requestId);
+    setRequests((prev) =>
+      prev.map((r) => (r.id === requestId ? { ...r, status } : r))
+    );
+    setActionId(null);
   };
 
   if (authLoading || !user) return null;
+
+  const incoming = requests.filter((r) => r.recipient_id === user.id && r.status === "pending");
+  const accepted = requests.filter((r) => r.status === "accepted");
+
+  const filtered = locationFilter
+    ? buddies.filter((b) => b.location?.toLowerCase().includes(locationFilter.toLowerCase()))
+    : buddies;
 
   return (
     <main
       className="min-h-screen pt-28 pb-20 px-6 max-w-5xl mx-auto"
       style={{ position: "relative", zIndex: 10 }}
     >
-      <div className="mb-12">
-        <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
-          style={{ color: "#00F0FF" }}
-        >
+      <div className="mb-10">
+        <span className="block font-label text-xs uppercase tracking-[0.3em] mb-2" style={{ color: "#00F0FF" }}>
           Community · Members Only
         </span>
-        <h1 className="font-headline text-5xl font-black tracking-tighter text-on-surface">
-          Find a Buddy
-        </h1>
+        <h1 className="font-headline text-5xl font-black tracking-tighter text-on-surface">Find a Buddy</h1>
         <p className="font-body text-on-surface-variant mt-2 max-w-xl">
-          Connect with freedivers who are looking for a dive buddy. Contact
-          details are shared only after mutual interest.
+          Connect with freedivers who are looking for a dive buddy. Toggle your availability from your dashboard.
         </p>
       </div>
 
-      {loading ? (
-        <p className="font-body text-on-surface-variant">Loading profiles…</p>
-      ) : !isSupabaseConfigured ? (
-        <div className="glass neon-border p-12 text-center">
-          <p className="font-body text-on-surface-variant">
-            Requires Supabase. Add env vars and a{" "}
-            <code className="text-primary">public.profiles</code> table with{" "}
-            <code className="text-primary">looking_for_buddy</code> field.
-          </p>
-        </div>
-      ) : buddies.length === 0 ? (
-        <div className="glass neon-border p-12 text-center">
-          <span
-            className="material-symbols-outlined text-4xl mb-4 block"
-            style={{ color: "#00F0FF" }}
-          >
-            scuba_diving
-          </span>
-          <p className="font-body text-on-surface-variant">
-            No one is looking for a buddy right now. Be the first!
-          </p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {buddies.map((buddy) => (
-            <div key={buddy.id} className="glass neon-border p-6 card-hover">
-              <div className="flex items-start justify-between mb-3">
-                <h3 className="font-headline text-lg font-bold text-on-surface">
-                  {buddy.display_name ?? "Anonymous Diver"}
-                </h3>
-                <div
-                  className="w-2 h-2 rounded-full"
-                  style={{ background: "#00F0FF", boxShadow: "0 0 8px #00F0FF" }}
-                />
-              </div>
-              {buddy.location && (
-                <div className="flex items-center gap-2 text-on-surface-variant text-xs mb-2">
-                  <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>
-                    location_on
-                  </span>
-                  {buddy.location}
+      {/* Incoming requests */}
+      {incoming.length > 0 && (
+        <section className="mb-10">
+          <h2 className="font-label text-xs uppercase tracking-[0.25em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
+            Buddy Requests ({incoming.length})
+          </h2>
+          <div className="flex flex-col gap-3">
+            {incoming.map((r) => (
+              <div key={r.id} className="glass neon-border p-5 flex flex-col sm:flex-row sm:items-center gap-4" style={{ borderColor: "rgba(0,240,255,0.35)" }}>
+                <div className="flex-1">
+                  <p className="font-headline font-bold text-on-surface">{r.sender?.full_name ?? "Anonymous Diver"}</p>
+                  {r.sender?.location && (
+                    <p className="font-body text-xs text-on-surface-variant mt-0.5">{r.sender.location}</p>
+                  )}
                 </div>
-              )}
-              {buddy.bio && (
-                <p className="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
-                  {buddy.bio}
-                </p>
-              )}
-              <button
-                onClick={() => handleConnect(buddy.id)}
-                disabled={connectSent.has(buddy.id)}
-                className="font-label text-xs uppercase tracking-wider px-4 py-2 transition-all"
-                style={{
-                  background: connectSent.has(buddy.id)
-                    ? "rgba(0,240,255,0.1)"
-                    : "#00F0FF",
-                  color: connectSent.has(buddy.id) ? "#00F0FF" : "#003640",
-                  border: "1px solid rgba(0,240,255,0.4)",
-                }}
-              >
-                {connectSent.has(buddy.id) ? "Request Sent ✓" : "Connect"}
-              </button>
-            </div>
-          ))}
-        </div>
+                <div className="flex gap-3">
+                  <button
+                    onClick={() => respond(r.id, "accepted")}
+                    disabled={actionId === r.id}
+                    className="btn-primary text-sm py-2 px-5"
+                  >
+                    Accept
+                  </button>
+                  <button
+                    onClick={() => respond(r.id, "declined")}
+                    disabled={actionId === r.id}
+                    className="btn-outline text-sm py-2 px-5"
+                  >
+                    Decline
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
+
+      {/* Accepted — show contact */}
+      {accepted.length > 0 && (
+        <section className="mb-10">
+          <h2 className="font-label text-xs uppercase tracking-[0.25em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
+            Connected Buddies
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {accepted.map((r) => {
+              const other = r.sender_id === user.id ? r.recipient : r.sender;
+              const otherEmail = r.sender_id === user.id
+                ? r.recipient?.email
+                : r.sender?.email;
+              return (
+                <div key={r.id} className="glass p-5" style={{ border: "1px solid rgba(0,240,255,0.2)" }}>
+                  <p className="font-headline font-bold text-on-surface">{other?.full_name ?? "Diver"}</p>
+                  <a
+                    href={`mailto:${otherEmail}`}
+                    className="font-body text-sm mt-1 block"
+                    style={{ color: "#00F0FF" }}
+                  >
+                    {otherEmail}
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Browse */}
+      <section>
+        <div className="flex items-center justify-between mb-4 gap-4 flex-wrap">
+          <h2 className="font-label text-xs uppercase tracking-[0.25em]" style={{ color: "rgba(163,171,189,0.6)" }}>
+            Available Divers
+          </h2>
+          <input
+            type="text"
+            placeholder="Filter by location…"
+            value={locationFilter}
+            onChange={(e) => setLocationFilter(e.target.value)}
+            className="fai-input text-sm py-2 px-4 w-52"
+          />
+        </div>
+
+        {loading ? (
+          <p className="font-body text-on-surface-variant">Loading…</p>
+        ) : filtered.length === 0 ? (
+          <div className="glass neon-border p-12 text-center">
+            <span className="material-symbols-outlined text-4xl mb-4 block" style={{ color: "#00F0FF" }}>
+              scuba_diving
+            </span>
+            <p className="font-body text-on-surface-variant">
+              {locationFilter ? "No divers found in that location." : "No one is listed as available right now. Toggle your status from your dashboard!"}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {filtered.map((buddy) => {
+              const alreadySent = sentIds.has(buddy.id);
+              return (
+                <div key={buddy.id} className="glass neon-border p-6 card-hover">
+                  <div className="flex items-start justify-between mb-3">
+                    <h3 className="font-headline text-lg font-bold text-on-surface">
+                      {buddy.full_name ?? "Anonymous Diver"}
+                    </h3>
+                    <div className="w-2 h-2 rounded-full mt-1.5" style={{ background: "#00F0FF", boxShadow: "0 0 8px #00F0FF" }} />
+                  </div>
+                  {buddy.location && (
+                    <div className="flex items-center gap-2 text-xs text-on-surface-variant mb-2">
+                      <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>location_on</span>
+                      {buddy.location}
+                    </div>
+                  )}
+                  {buddy.bio && (
+                    <p className="font-body text-sm text-on-surface-variant leading-relaxed mb-4">{buddy.bio}</p>
+                  )}
+                  <button
+                    onClick={() => sendRequest(buddy.id)}
+                    disabled={alreadySent || actionId === buddy.id}
+                    className="font-label text-xs uppercase tracking-wider px-4 py-2 transition-all"
+                    style={{
+                      background: alreadySent ? "rgba(0,240,255,0.1)" : "#00F0FF",
+                      color:      alreadySent ? "#00F0FF" : "#003640",
+                      border:     "1px solid rgba(0,240,255,0.4)",
+                    }}
+                  >
+                    {alreadySent ? "Request Sent ✓" : actionId === buddy.id ? "Sending…" : "Connect"}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
     </main>
   );
 }

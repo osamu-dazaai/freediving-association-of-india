@@ -4,7 +4,7 @@ import { useEffect, useState, FormEvent } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
-type Discipline = "STA" | "DYN" | "DNF";
+type Discipline = "STA" | "DYN" | "DNF" | "DYNB" | "CWT" | "CNF";
 
 interface LeaderboardEntry {
   id: string;
@@ -15,12 +15,15 @@ interface LeaderboardEntry {
   created_at: string;
 }
 
-const DISCIPLINES: Discipline[] = ["STA", "DYN", "DNF"];
+const DISCIPLINES: Discipline[] = ["STA", "DYN", "DNF", "DYNB", "CWT", "CNF"];
 
 const DISCIPLINE_META: Record<Discipline, { label: string; unit: string; placeholder: string }> = {
-  STA: { label: "Static Apnea (STA)",      unit: "time",   placeholder: "e.g. 4:30" },
-  DYN: { label: "Dynamic with Fins (DYN)", unit: "metres", placeholder: "e.g. 80m" },
-  DNF: { label: "Dynamic No Fins (DNF)",   unit: "metres", placeholder: "e.g. 50m" },
+  STA:  { label: "Static Apnea (STA)",           unit: "time",   placeholder: "e.g. 4:30" },
+  DYN:  { label: "Dynamic Bifins (DYN)",          unit: "metres", placeholder: "e.g. 80m" },
+  DNF:  { label: "Dynamic No Fins (DNF)",         unit: "metres", placeholder: "e.g. 50m" },
+  DYNB: { label: "Dynamic Monofin (DYNB)",        unit: "metres", placeholder: "e.g. 100m" },
+  CWT:  { label: "Constant Weight (CWT)",         unit: "metres", placeholder: "e.g. 30m" },
+  CNF:  { label: "Constant Weight No Fins (CNF)", unit: "metres", placeholder: "e.g. 20m" },
 };
 
 export default function CommunityLeaderboard() {
@@ -28,7 +31,7 @@ export default function CommunityLeaderboard() {
   const canManage = role === "leader" || role === "admin";
 
   const [active, setActive]     = useState<Discipline>("STA");
-  const [entries, setEntries]   = useState<Record<Discipline, LeaderboardEntry[]>>({ STA: [], DYN: [], DNF: [] });
+  const [entries, setEntries]   = useState<Record<Discipline, LeaderboardEntry[]>>({ STA: [], DYN: [], DNF: [], DYNB: [], CWT: [], CNF: [] });
   const [loading, setLoading]   = useState(true);
 
   // form state
@@ -40,7 +43,7 @@ export default function CommunityLeaderboard() {
 
   const fetchEntries = async () => {
     if (!isSupabaseConfigured) { setLoading(false); return; }
-    const all: Record<Discipline, LeaderboardEntry[]> = { STA: [], DYN: [], DNF: [] };
+    const all: Record<Discipline, LeaderboardEntry[]> = { STA: [], DYN: [], DNF: [], DYNB: [], CWT: [], CNF: [] };
     for (const d of DISCIPLINES) {
       const { data } = await supabase
         .from("community_records")
