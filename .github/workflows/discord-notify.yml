@@ -19,44 +19,30 @@ jobs:
           COMMIT_SHA: ${{ github.sha }}
           COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
-          python3 - <<'PYEOF'
-          import os, json, urllib.request
+          SHORT_SHA="${COMMIT_SHA:0:7}"
+          FIRST_LINE=$(echo "$COMMIT_MSG" | head -1)
 
-          webhook  = os.environ["DISCORD_WEBHOOK"]
-          short_sha = os.environ["COMMIT_SHA"][:7]
-          first_line = os.environ["COMMIT_MSG"].splitlines()[0]
+          # Extract first changelog entry
+          ENTRY=$(awk '/^## \[/{n++; if(n==2) exit} n==1' CHANGELOG.md | head -25)
 
-          # Extract first entry from CHANGELOG.md
-          with open("CHANGELOG.md") as f:
-              lines = f.readlines()
-
-          entry_lines, in_entry = [], False
-          for line in lines:
-              if line.startswith("## ["):
-                  if in_entry:
-                      break
-                  in_entry = True
-                  entry_lines.append(line)
-              elif in_entry:
-                  entry_lines.append(line)
-
-          entry = "".join(entry_lines[:25]).strip()[:900]
-
-          payload = {
-              "embeds": [{
-                  "title": "FAI Website Updated",
-                  "description": f"**[{short_sha}]** {first_line}",
-                  "color": 0x00F0FF,
-                  "fields": [{"name": "Changelog", "value": f"```{entry}```"}],
-                  "footer": {"text": "freedivingindia.org · main"}
+          # Build JSON with jq — handles escaping automatically
+          PAYLOAD=$(jq -n \
+            --arg title "FAI Website Updated" \
+            --arg desc "**[${SHORT_SHA}]** ${FIRST_LINE}" \
+            --arg entry "$ENTRY" \
+            '{
+              embeds: [{
+                title: $title,
+                description: $desc,
+                color: 65535,
+                fields: [{ name: "Changelog", value: ("```" + $entry[:900] + "```") }],
+                footer: { text: "freedivingindia.org · main" }
               }]
-          }
+            }')
 
-          data = json.dumps(payload).encode()
-          req = urllib.request.Request(
-              webhook, data=data,
-              headers={"Content-Type": "application/json"}
-          )
-          with urllib.request.urlopen(req) as r:
-              print(f"Discord status: {r.status}")
-          PYEOF
+          echo "Sending payload to Discord..."
+          curl -s -o /tmp/discord_resp.txt -w "%{http_code}" \
+            -X POST "$DISCORD_WEBHOOK" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" | xargs -I{} echo "HTTP status: {}"
+          cat /tmp/discord_resp.txt
