@@ -59,3 +59,4 @@ All notable changes to freedivingindia.org.
 - `EventsRegistry` component with Supabase integration
 
  
+ 
