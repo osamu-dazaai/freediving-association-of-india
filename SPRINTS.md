@@ -98,17 +98,7 @@ Tasks:
 - [ ] Add meta viewport and touch-action improvements
 - [ ] Check and fix any CLS issues on mobile hero
 
-## 🔲 Sprint 11 — Certification Verifier Tool (PENDING)
-A unique tool: enter a diver's cert number, verify their AIDA level.
-
-Tasks:
-- [ ] Create /tools/verify-cert page
-- [ ] Form: cert number + name lookup
-- [ ] Supabase table: certified_members (cert_number, name, level, issued_date, instructor)
-- [ ] Admin panel entry point to add certified members
-- [ ] JSON-LD for the tool page
-
-## 🔲 Sprint 12 — UI Polish + Dark Mode Enhancements (PENDING)
+## 🔲 Sprint 11 — UI Polish + Dark Mode Enhancements (PENDING)
 Visual upgrades across the site.
 
 Tasks:
