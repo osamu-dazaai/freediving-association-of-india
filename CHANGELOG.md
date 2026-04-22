@@ -50,3 +50,4 @@ All notable changes to freedivingindia.org.
 - `JsonLd` component added (`components/JsonLd.tsx`)
 - `BreathingTables` interactive component
 - `EventsRegistry` component with Supabase integration
+
