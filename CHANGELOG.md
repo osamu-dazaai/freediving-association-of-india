@@ -4,6 +4,13 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-22] — Cron + Discord Pipeline Live
+
+### Added
+- Autonomous sprint cron firing every 3 hours (trig_016NRmcFyouka2ejw7pQUmgi)
+- GitHub Action: Discord webhook on every CHANGELOG.md push
+- SPRINTS.md: 11-sprint roadmap with token-limit resume support
+
 ## [2026-04-22] — Cron System: Discord Notifications Test
 
 ### Added
