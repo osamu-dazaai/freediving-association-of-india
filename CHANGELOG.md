@@ -58,3 +58,4 @@ All notable changes to freedivingindia.org.
 - `BreathingTables` interactive component
 - `EventsRegistry` component with Supabase integration
 
+ 
