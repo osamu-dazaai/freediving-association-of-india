@@ -1,0 +1,53 @@
+name: Discord Changelog Notification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'CHANGELOG.md'
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Extract latest changelog entry
+        id: changelog
+        run: |
+          # Get everything between the first and second ## heading
+          ENTRY=$(awk '/^## \[/{count++; if(count==2) exit} count==1{print}' CHANGELOG.md)
+          # Truncate to Discord's 2000 char limit with some buffer
+          ENTRY="${ENTRY:0:1800}"
+          # Escape for JSON
+          ENTRY="${ENTRY//$'\\n'/\\n}"
+          ENTRY="${ENTRY//\"/\\\"}"
+          echo "entry=$ENTRY" >> $GITHUB_OUTPUT
+
+      - name: Send Discord notification
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          COMMIT_SHA="${{ github.sha }}"
+          SHORT_SHA="${COMMIT_SHA:0:7}"
+          COMMIT_MSG="${{ github.event.head_commit.message }}"
+          FIRST_LINE=$(echo "$COMMIT_MSG" | head -1)
+
+          curl -s -X POST "$DISCORD_WEBHOOK" \
+            -H "Content-Type: application/json" \
+            -d "{
+              \"embeds\": [{
+                \"title\": \"FAI Website Updated\",
+                \"description\": \"**[$SHORT_SHA]** $FIRST_LINE\",
+                \"color\": 65535,
+                \"fields\": [{
+                  \"name\": \"Latest Changelog\",
+                  \"value\": \"\`\`\`$(echo '${{ steps.changelog.outputs.entry }}' | head -20)\`\`\`\"
+                }],
+                \"footer\": {
+                  \"text\": \"freedivingindia.org · pushed to main\"
+                }
+              }]
+            }"
