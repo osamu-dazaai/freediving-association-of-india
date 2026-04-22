@@ -15,38 +15,47 @@ jobs:
       - name: Send Discord notification
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          COMMIT_SHA: ${{ github.sha }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
-          SHORT_SHA="${{ github.sha }}"
-          SHORT_SHA="${SHORT_SHA:0:7}"
-          FIRST_LINE=$(echo "${{ github.event.head_commit.message }}" | head -1)
-
-          # Extract first changelog entry (between first and second ## line)
-          ENTRY=$(awk '/^## \[/{n++; if(n==2) exit} n==1' CHANGELOG.md | head -30)
-
-          # Build payload via Python to avoid shell escaping nightmares
-          python3 - <<PYEOF
+          python3 - <<'PYEOF'
           import os, json, urllib.request
 
-          webhook = os.environ["DISCORD_WEBHOOK"]
-          entry = """$ENTRY"""
-          short_sha = "$SHORT_SHA"
-          first_line = "$FIRST_LINE"
+          webhook  = os.environ["DISCORD_WEBHOOK"]
+          short_sha = os.environ["COMMIT_SHA"][:7]
+          first_line = os.environ["COMMIT_MSG"].splitlines()[0]
+
+          # Extract first entry from CHANGELOG.md
+          with open("CHANGELOG.md") as f:
+              lines = f.readlines()
+
+          entry_lines, in_entry = [], False
+          for line in lines:
+              if line.startswith("## ["):
+                  if in_entry:
+                      break
+                  in_entry = True
+                  entry_lines.append(line)
+              elif in_entry:
+                  entry_lines.append(line)
+
+          entry = "".join(entry_lines[:25]).strip()[:900]
 
           payload = {
-            "embeds": [{
-              "title": "FAI Website Updated",
-              "description": f"**[{short_sha}]** {first_line}",
-              "color": 0x00F0FF,
-              "fields": [{
-                "name": "Changelog",
-                "value": f"```{entry[:900]}```"
-              }],
-              "footer": {"text": "freedivingindia.org · main"}
-            }]
+              "embeds": [{
+                  "title": "FAI Website Updated",
+                  "description": f"**[{short_sha}]** {first_line}",
+                  "color": 0x00F0FF,
+                  "fields": [{"name": "Changelog", "value": f"```{entry}```"}],
+                  "footer": {"text": "freedivingindia.org · main"}
+              }]
           }
 
           data = json.dumps(payload).encode()
-          req = urllib.request.Request(webhook, data=data, headers={"Content-Type": "application/json"})
+          req = urllib.request.Request(
+              webhook, data=data,
+              headers={"Content-Type": "application/json"}
+          )
           with urllib.request.urlopen(req) as r:
-            print(f"Discord response: {r.status}")
+              print(f"Discord status: {r.status}")
           PYEOF
