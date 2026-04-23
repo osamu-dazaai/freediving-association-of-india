@@ -13,6 +13,26 @@ _none — start from next PENDING sprint_
 
 ## Sprint History
 
+### 🔲 Sprint 16 — Celebration Detail + Profile PB Timeline (PENDING)
+Enhance the social layer: richer celebration UX and personal PB history on profile.
+
+Tasks:
+- [ ] Feed: show celebration sender avatars (stack up to 3 initials) under each PB entry
+- [ ] Feed: "You celebrated this" label when sentByMe is true — swap to remove reaction UX
+- [ ] Profile page: add a "My PB History" section below the form — reverse-chron list of own pb_history entries with discipline badge, value, and date
+- [ ] Notification bell: clicking a `new_pb` notification navigates to /community/feed (router.push on click)
+- [ ] /community/buddies: show buddy PB count on each accepted buddy card (count from pb_history)
+
+### 🔲 Sprint 17 — Dashboard Community Widget + Real-time Feed (PENDING)
+Bring community into the dashboard and add live updates.
+
+Tasks:
+- [ ] Dashboard: add a "Buddy Feed" widget — shows last 5 buddy PBs inline (same card design as feed, no celebrations here, just PB + name)
+- [ ] Dashboard: add notification count badge on the "Notifications" or "Feed" quick-link
+- [ ] Feed: Supabase Realtime subscription on `pb_history` — new entries from buddies appear live without page refresh
+- [ ] Feed: "Celebrate All" button at the top — sends 🎂 to all un-celebrated buddy PBs from today in one tap
+- [ ] Sitemap: add /community/feed to sitemap (auth-gated but still good for sitemap)
+
 ### ✅ Sprint 1 — Structured Data + FAQ Expansion (2026-04-22)
 - Added `JsonLd` component
 - Organization + WebSite schema on home page

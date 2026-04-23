@@ -39,6 +39,7 @@ export default function ProfilePage() {
 
   const [form, setForm]     = useState<ProfileData>({ full_name: "", bio: "", location: "", certifications: "", instagram: "" });
   const [pbs, setPbs]       = useState<PBs>({});
+  const [origPbs, setOrigPbs] = useState<PBs>({});
   const [saving, setSaving] = useState(false);
   const [saved, setSaved]   = useState(false);
   const [error, setError]   = useState<string | null>(null);
@@ -64,7 +65,9 @@ export default function ProfilePage() {
             certifications: data.certifications ?? "",
             instagram:      data.instagram      ?? "",
           });
-          setPbs((data.personal_bests as PBs) ?? {});
+          const loadedPbs = (data.personal_bests as PBs) ?? {};
+          setPbs(loadedPbs);
+          setOrigPbs(loadedPbs);
         }
         setFetched(true);
       });
@@ -83,6 +86,53 @@ export default function ProfilePage() {
     } else {
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
+
+      // Log new PBs to pb_history and notify buddies
+      const changed = DISCIPLINES.filter(({ key }) => {
+        const nv = pbs[key]?.trim();
+        return nv && nv !== origPbs[key]?.trim();
+      });
+      if (changed.length > 0) {
+        const { data: inserted } = await supabase
+          .from("pb_history")
+          .insert(changed.map(({ key, unit }) => ({
+            user_id: user.id,
+            display_name: form.full_name || user.email,
+            discipline: key,
+            value: pbs[key].trim(),
+            unit,
+          })))
+          .select("id, discipline, value");
+
+        if (inserted && inserted.length > 0) {
+          const { data: conns } = await supabase
+            .from("buddy_requests")
+            .select("sender_id, recipient_id")
+            .or(`sender_id.eq.${user.id},recipient_id.eq.${user.id}`)
+            .eq("status", "accepted");
+          const buddyIds = (conns ?? []).map((c) =>
+            c.sender_id === user.id ? c.recipient_id : c.sender_id
+          );
+          if (buddyIds.length > 0) {
+            await supabase.from("notifications").insert(
+              buddyIds.flatMap((bid) =>
+                inserted.map((pb) => ({
+                  user_id: bid,
+                  type: "new_pb",
+                  payload: {
+                    actor_id: user.id,
+                    actor_name: form.full_name || user.email,
+                    discipline: pb.discipline,
+                    value: pb.value,
+                    pb_history_id: pb.id,
+                  },
+                }))
+              )
+            );
+          }
+        }
+        setOrigPbs({ ...pbs });
+      }
     }
   };
 

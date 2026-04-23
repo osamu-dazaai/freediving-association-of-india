@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
+import NotificationBell from "@/components/NotificationBell";
 
 export default function Navbar() {
   const { user, loading, role, signOut } = useAuth();
@@ -18,6 +19,7 @@ export default function Navbar() {
   const navLinks: [string, string][] = user
     ? [
         ["/dashboard", "Dashboard"],
+        ["/community/feed", "Feed"],
         ["/events", "Events"],
         ["/learn", "Learn"],
         ["/locations", "Locations"],
@@ -132,6 +134,11 @@ export default function Navbar() {
             <>
               {user ? (
                 <>
+                  <NotificationBell userId={user.id} />
+                  <Link href="/profile" className="font-label text-xs uppercase tracking-widest transition-colors"
+                    style={{ color: "rgba(163,171,189,0.7)" }}>
+                    Profile
+                  </Link>
                   <button
                     onClick={handleSignOut}
                     className="font-label text-xs uppercase tracking-widest transition-colors"
@@ -203,6 +210,8 @@ export default function Navbar() {
           {/* Secondary mobile links */}
           <div className="mt-2 pt-2" style={{ borderTop: "1px solid rgba(0,240,255,0.08)" }}>
             {[
+              ["/community/feed", "Activity Feed"],
+              ["/community/buddies", "Find a Buddy"],
               ["/disciplines", "Disciplines"],
               ["/safety", "Safety"],
               ["/courses", "Courses"],
