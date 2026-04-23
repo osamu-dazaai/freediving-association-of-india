@@ -4,6 +4,43 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-23] — Sprints 18–20: Marine Life + Equalisation Guide + Competition Calendar
+
+### Added (Sprint 18 — Marine Life Guide)
+- **`/marine-life`** page: 24 species cards covering Indian freediving wildlife — turtles, rays, sharks, dolphins, cephalopods and more
+- **Region filter tabs** (All / Andaman / Goa / Lakshadweep / Netrani / Pondicherry) — client-side, instant filtering
+- **Depth range + best season badges** on every species card; rarity indicator (Common / Occasional / Rare)
+- **Diver tips** per species — approach guidance, safety notes, photography tips
+- **`MarineLifeClient`** component (client, split from server page to stay ≤500 lines)
+- **ItemList + Thing JSON-LD** targeting "marine life freediving india" keyword cluster
+- **Marine Life** added to desktop nav, mobile sidebar, and footer
+- **Cross-link** "Full species guide →" added to every location's Marine Life section
+- **Sitemap** updated with /marine-life
+
+### Added (Sprint 19 — Equalisation Interactive Guide)
+- **`/learn/equalisation`**: complete technique guide — Valsalva, Frenzel, Mouthfill, BTV
+- **Technique comparison table**: depth limit, learning curve, ease, typical users — all 4 techniques
+- **Technique detail cards** with how-to explanation and depth/limitation notes
+- **5-Phase Frenzel learning programme** with timeline, daily drill descriptions, and progression milestones
+- **"When NOT to Dive" warning section** — contraindications clearly listed
+- **Interactive Troubleshooter**: decision-tree UI (client component) with 11 nodes covering all common failure modes
+- **FAQPage + HowTo JSON-LD** for "valsalva vs frenzel", "how to equalize freediving" keyword cluster
+- **`EqualisationClient`** component split from server page
+- **Cross-link** added to /learn page CTA section
+- **Sitemap** updated with /learn/equalisation
+
+### Added (Sprint 20 — Competition Calendar + Results Archive)
+- **`/competitions`** page: 6 upcoming 2026 events with date, location, disciplines, registration status badges
+- **Past results archive**: National Championship podium data 2022–2025, filterable by year
+- **Tab UI**: Upcoming / Past Results with year filter buttons on results tab
+- **Register Interest CTA** linking to /events
+- **SportsEvent + ItemList JSON-LD** for upcoming competitions — eligible for Google rich event results
+- **`CompetitionsClient`** component (client, filter state)
+- **Competitions** added to mobile sidebar and footer
+- **Sitemap** updated with /competitions
+
+---
+
 ## [2026-04-23] — Sprints 12–14: Static Blog + Courses + Tools
 
 ### Added (Sprint 12 — Static Blog Articles)

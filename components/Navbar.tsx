@@ -98,6 +98,15 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
+            href="/marine-life"
+            className="font-label text-xs uppercase tracking-[0.2em] transition-colors"
+            style={{ color: "rgba(224,232,251,0.70)" }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#00F0FF")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(224,232,251,0.70)")}
+          >
+            Marine Life
+          </Link>
+          <Link
             href="/tools"
             className="font-label text-xs uppercase tracking-[0.2em] transition-colors"
             style={{ color: "rgba(224,232,251,0.70)" }}
@@ -215,6 +224,8 @@ export default function Navbar() {
               ["/disciplines", "Disciplines"],
               ["/safety", "Safety"],
               ["/courses", "Courses"],
+              ["/marine-life", "Marine Life"],
+              ["/competitions", "Competitions"],
               ["/tools", "Tools"],
               ["/tools/breathing-tables", "Breathing Tables"],
               ["/tools/depth-calculator", "Depth Calculator"],

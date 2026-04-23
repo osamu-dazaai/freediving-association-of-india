@@ -285,6 +285,9 @@ export default function LearnPage() {
             <Link href="/glossary" className="fai-btn-ghost">
               Freediving Glossary →
             </Link>
+            <Link href="/learn/equalisation" className="fai-btn-ghost">
+              Equalisation Guide →
+            </Link>
           </div>
         </div>
       </section>

@@ -11,6 +11,8 @@ const FOOTER_LINKS = [
   ["/blog", "Blog"],
   ["/directory", "Directory"],
   ["/safety", "Dive Safety"],
+  ["/marine-life", "Marine Life"],
+  ["/competitions", "Competitions"],
 ] as const;
 
 export default function Footer() {

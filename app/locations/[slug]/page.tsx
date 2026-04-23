@@ -631,7 +631,16 @@ export default async function LocationPage({
 
         {/* Marine Life */}
         <section className="px-6 max-w-4xl mx-auto mb-16 reveal">
-          <h2 className="font-headline text-3xl font-bold text-on-surface mb-6">Marine Life</h2>
+          <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
+            <h2 className="font-headline text-3xl font-bold text-on-surface">Marine Life</h2>
+            <Link
+              href={`/marine-life?region=${loc.region.split(" ")[0]}`}
+              className="font-label text-xs uppercase tracking-widest transition-colors"
+              style={{ color: "#00F0FF" }}
+            >
+              Full species guide →
+            </Link>
+          </div>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {loc.marineLife.map((animal) => (
               <li key={animal} className="flex items-center gap-3 font-body text-sm text-on-surface-variant">

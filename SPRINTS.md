@@ -11,6 +11,47 @@ _none — start from next PENDING sprint_
 
 ---
 
+## Sprint Backlog
+
+### ✅ Sprint 18 — Marine Life Guide (2026-04-23)
+Comprehensive `/marine-life` page — the definitive guide to Indian underwater wildlife seen while freediving.
+
+Tasks:
+- [x] Create `app/marine-life/page.tsx` — 24 species cards (fish, rays, turtles, cephalopods) with name, depth range, region, season, description
+- [x] Region filter tabs (All / Andaman / Goa / Lakshadweep / Netrani) — client-side filtering
+- [x] "Best season to see" badge on each card
+- [x] ItemList + Thing JSON-LD for each species
+- [x] Add Marine Life to navbar (desktop + mobile) and footer
+- [x] Sitemap updated with /marine-life
+- [x] Cross-link from /locations/[slug] pages (relevant species listed per location)
+
+### ✅ Sprint 19 — Equalisation Interactive Guide (2026-04-23)
+Comprehensive `/learn/equalisation` page — the #1 beginner pain point in freediving.
+
+Tasks:
+- [x] Create `app/learn/equalisation/page.tsx` — covers Valsalva, Frenzel, Mouthfill, BTV techniques
+- [x] Technique comparison table: ease, depth limit, learning curve, use case
+- [x] Interactive troubleshooter accordion: "Can't equalize at X depth?" → cause + fix per symptom
+- [x] 5-step Frenzel learning exercise guide with phase descriptions
+- [x] Warning signs + when NOT to dive section
+- [x] FAQPage + HowTo JSON-LD
+- [x] Add to /learn page as a featured resource card
+- [x] Sitemap updated with /learn/equalisation
+
+### ✅ Sprint 20 — Competition Calendar + Results Archive (2026-04-23)
+Dedicated `/competitions` page making FAI the go-to for Indian freediving competition info.
+
+Tasks:
+- [x] Create `app/competitions/page.tsx` — upcoming competitions (static data, 2026) with date, location, disciplines, registration status
+- [x] Past results section: National Championships 2022–2025 with podium data (static)
+- [x] Filter tabs: Upcoming / Past Results
+- [x] Register interest CTA linking to /events
+- [x] Event + ItemList JSON-LD for rich results
+- [x] Add Competitions to navbar and footer
+- [x] Sitemap updated with /competitions
+
+---
+
 ## Sprint History
 
 ### ✅ Sprint 16 — Celebration Detail + Profile PB Timeline (2026-04-23)
