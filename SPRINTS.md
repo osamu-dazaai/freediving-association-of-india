@@ -13,6 +13,42 @@ _none — start from next PENDING sprint_
 
 ## Sprint Backlog
 
+### 🔲 Sprint 25 — UI Consistency Pass (PENDING)
+Systematic visual and UX improvements across all pages to unify the look and feel.
+
+Tasks:
+- [ ] Audit all public pages for header consistency — standardise the cyan supertitle + large h1 + subtitle pattern on /gear, /training, /learn/nutrition, /competitions, /disciplines, /glossary, /records, /safety, /schools
+- [ ] Add scroll-reveal animations (ScrollReveal component already exists) to /gear, /training, /learn/nutrition, /competitions — section-by-section entrance on scroll
+- [ ] Standardise CTA sections — every content page should end with a consistent "next step" CTA (e.g. Find an Instructor → /directory, or Start Learning → /learn) with consistent glass card + neon border styling
+- [ ] Audit and fix mobile layouts on /gear, /training, /learn/nutrition — test grid breakpoints, overflow, text scaling
+- [ ] Fix button class inconsistency — public pages use `fai-btn`; ensure no page mixes `btn-primary` and `fai-btn` in the same public context
+- [ ] Improve empty state styling on /events (currently shows "Calendar Being Finalised") — add an interest registration prompt above the fold instead of below
+- [ ] Add depth-counter animation (already on hero) as a subtle decorative element on /records page to reinforce brand identity
+- [ ] Audit /dive (Abyss) page — verify content, header, and CTAs are consistent with rest of site
+
+### 🔲 Sprint 26 — Blog Experience Enhancement (PENDING)
+Improve blog readability, discoverability, and time-on-page.
+
+Tasks:
+- [ ] Add reading time estimate to each blog post card on /blog and at the top of each /blog/[slug] article
+- [ ] Add "Related Articles" section at the bottom of each blog post — 3 cards, matched by keyword overlap from post title/slug (static logic)
+- [ ] Blog index: add category filter tabs (All / Technique / Destinations / Gear / Training / Certification) — client-side filter on post title/tags
+- [ ] Add a sticky "Table of Contents" sidebar on long blog posts — auto-generated from ## headings in the markdown content
+- [ ] Add share buttons (copy link + WhatsApp) at the bottom of each blog post
+- [ ] Blog SEO: ensure all Supabase-stored posts have meta_description filled; show a warning badge in /admin/cms for posts missing meta description
+
+### 🔲 Sprint 27 — Public Member Profiles + Community Discovery (PENDING)
+Make the community visible and encourage connection.
+
+Tasks:
+- [ ] Create `/members/[id]` public profile page — shows name, location, certifications, bio, discipline PBs, and a "Connect as buddy" button (auth-gated)
+- [ ] Leaderboard: link each entry name to their /members/[id] public profile
+- [ ] Find-a-Buddy page: show verified PB count badge on each buddy card (count from pb_history)
+- [ ] Community stats banner on /community/leaderboard — total members registered, total PBs logged, top discipline by entry count (aggregate query, read-only)
+- [ ] Add opt-in public profile toggle to /profile settings — "Make my profile publicly visible" stored in profiles table
+- [ ] Sitemap: add /members as a section reference (individual profiles excluded — auth-gated)
+
+
 ### ✅ Sprint 24 — Content Cleanup + Events Admin (2026-04-23)
 Blog content fixes, Goa→Bhogwe replacements across the site, events admin UI, marine-life page restore.
 
