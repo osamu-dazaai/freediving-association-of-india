@@ -257,3 +257,15 @@ a, button, [role="button"], select, label, summary, [tabindex="0"] {
   text-align: center;
 }
 .fai-btn-ghost:hover { border-color: rgba(0,240,255,0.5); color: #00F0FF; }
+
+/* ── Depth counter badge (records page) ── */
+@keyframes depth-pulse {
+  0%, 100% { box-shadow: 0 0 40px rgba(0,240,255,0.1), inset 0 0 30px rgba(0,240,255,0.04); border-color: rgba(0,240,255,0.3); }
+  50%       { box-shadow: 0 0 60px rgba(0,240,255,0.25), inset 0 0 40px rgba(0,240,255,0.08); border-color: rgba(0,240,255,0.6); }
+}
+@keyframes depth-counter-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.depth-badge { animation: depth-pulse 3s ease-in-out infinite; }
+.depth-counter-anim { animation: depth-counter-fade 1.2s ease-out forwards; }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "Freediving Gear Guide India — Masks, Fins, Wetsuits & More",
@@ -232,17 +233,18 @@ export default function GearPage() {
     <>
       <JsonLd data={faqJsonLd} />
       <JsonLd data={itemListJsonLd} />
+      <ScrollReveal />
       <main className="min-h-screen pt-28 pb-24" style={{ background: "#060e1b" }}>
         {/* Hero */}
-        <section className="max-w-4xl mx-auto px-6 mb-16 text-center">
-          <p className="font-label text-xs uppercase tracking-[0.2em] mb-4" style={{ color: "#00F0FF" }}>
+        <section className="max-w-4xl mx-auto px-6 mb-16 text-center reveal">
+          <p className="font-label text-xs uppercase tracking-[0.3em] mb-3" style={{ color: "#00F0FF" }}>
             Equipment
           </p>
-          <h1 className="font-headline text-4xl md:text-5xl font-black text-white mb-6">
+          <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
             Freediving Gear Guide
             <span style={{ color: "#00F0FF" }}> India</span>
           </h1>
-          <p className="font-body text-lg max-w-2xl mx-auto leading-relaxed" style={{ color: "#a3abbd" }}>
+          <p className="font-body text-xl max-w-2xl mx-auto leading-relaxed text-on-surface-variant">
             The right gear makes every dive safer and more efficient. This guide covers every category
             with INR prices for three budgets — so you know exactly what to buy and why.
           </p>
@@ -283,7 +285,7 @@ export default function GearPage() {
         {/* Gear categories */}
         <div className="max-w-5xl mx-auto px-6 space-y-20">
           {CATEGORIES.map((cat) => (
-            <section key={cat.id} id={cat.id}>
+            <section key={cat.id} id={cat.id} className="reveal">
               <div className="flex items-center gap-3 mb-4">
                 <span className="material-symbols-outlined text-3xl" style={{ color: "#00F0FF" }}>
                   {cat.icon}

@@ -78,19 +78,62 @@ export default function EventsRegistry() {
           ))}
         </div>
       ) : events.length === 0 ? (
-        <div className="glass neon-border p-16 text-center max-w-2xl mx-auto mb-12">
-          <span
-            className="material-symbols-outlined text-5xl block mb-4"
-            style={{ color: "rgba(0,240,255,0.3)" }}
+        <div className="mb-12">
+          {/* Interest prompt — above the fold */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+            <div className="glass neon-border p-8">
+              <span
+                className="material-symbols-outlined text-3xl mb-4 block"
+                style={{ color: "#00F0FF" }}
+              >
+                notifications_active
+              </span>
+              <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">
+                Be First to Know
+              </h2>
+              <p className="font-body text-on-surface-variant mb-4 leading-relaxed">
+                Leave your details and we&apos;ll notify you the moment registration opens for any FAI event — competitions, workshops, and ocean expeditions.
+              </p>
+              <a href="#register-form" className="fai-btn text-sm inline-block">
+                Register Interest Below ↓
+              </a>
+            </div>
+            <div className="glass p-8" style={{ border: "1px solid rgba(0,240,255,0.08)" }}>
+              <h3 className="font-headline text-lg font-bold text-on-surface mb-4">What&apos;s Coming</h3>
+              <ul className="space-y-3">
+                {[
+                  { icon: "emoji_events", label: "National Championships" },
+                  { icon: "school", label: "Instructor Workshops" },
+                  { icon: "group", label: "Community Meetups" },
+                  { icon: "waves", label: "Ocean Expeditions" },
+                ].map(({ icon, label }) => (
+                  <li key={label} className="flex items-center gap-3">
+                    <span className="material-symbols-outlined text-lg" style={{ color: "#00F0FF" }}>{icon}</span>
+                    <span className="font-body text-sm text-on-surface-variant">{label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          {/* Calendar notice */}
+          <div
+            className="flex items-center gap-4 p-5 max-w-2xl"
+            style={{
+              background: "rgba(0,240,255,0.04)",
+              border: "1px solid rgba(0,240,255,0.12)",
+              borderRadius: 8,
+            }}
           >
-            event
-          </span>
-          <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">
-            Calendar Being Finalised
-          </h2>
-          <p className="font-body text-on-surface-variant mb-6 leading-relaxed">
-            We are finalising our 2026–2027 event calendar. Register your interest below and be the first to receive event announcements, registration links, and early-bird pricing.
-          </p>
+            <span
+              className="material-symbols-outlined text-2xl shrink-0"
+              style={{ color: "rgba(0,240,255,0.5)" }}
+            >
+              event
+            </span>
+            <p className="font-body text-sm text-on-surface-variant leading-relaxed">
+              <span className="font-bold text-on-surface">Calendar being finalised</span> — we are confirming venues and dates for the 2026–2027 season. Events will appear here once confirmed.
+            </p>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
@@ -154,7 +197,7 @@ export default function EventsRegistry() {
       )}
 
       {/* General interest form (always shown) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-4">
+      <div id="register-form" className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-4">
         <div>
           <h2 className="font-headline text-2xl font-bold text-on-surface mb-2">
             {selectedEvent ? `Register for ${selectedEvent.title}` : "Register Interest"}

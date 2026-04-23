@@ -4,6 +4,19 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-23] — Sprint 25: UI Consistency Pass
+
+### Changed
+- **Headers** — standardised `tracking-[0.3em]` supertitle + `text-5xl md:text-7xl font-black tracking-tighter text-on-surface leading-none` h1 + `text-xl text-on-surface-variant` subtitle pattern across `/gear`, `/training`, `/learn/nutrition`, `/competitions`, `/glossary`, `/records`
+- **Scroll-reveal** — added `<ScrollReveal />` and `.reveal` classes to all major sections on `/gear`, `/training`, `/learn/nutrition`, `/competitions`
+- **CTA sections** — standardised glass neon-border CTA section on `/glossary` (was an unstyled link block); `/competitions` bottom CTA now uses a full glass card with three links
+- **Button classes** — `CompetitionsClient` updated from `btn-primary`/`btn-outline` → `fai-btn`/`fai-btn-ghost` to match all other public pages
+- **Events empty state** — rearranged `/events` empty state: interest registration CTA ("Be First to Know") now appears above the fold, with a compact calendar-notice below; form anchor `#register-form` added
+- **Records depth counter** — decorative animated `−73m` depth badge added to `/records` header with `depth-pulse` CSS animation (pulsing glow ring)
+- **`/dive` audit** — confirmed consistent with immersive-experience pattern (no standard header needed)
+
+---
+
 ## [2026-04-23] — Sprints 21–23: Gear Guide, Training Plans, Nutrition Guide
 
 ### Added

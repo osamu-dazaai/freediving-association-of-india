@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import ScrollReveal from "@/components/ScrollReveal";
 
 type Tab = "upcoming" | "results";
 
@@ -231,25 +232,20 @@ export default function CompetitionsClient() {
       className="min-h-screen pt-28 pb-24 px-4 md:px-8"
       style={{ background: "#060e1b" }}
     >
+      <ScrollReveal />
       <div className="max-w-5xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-14">
-          <p
-            className="font-label text-xs uppercase tracking-[0.3em] mb-4"
+        <div className="text-center mb-14 reveal">
+          <span
+            className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
             style={{ color: "#00F0FF" }}
           >
             Official FAI
-          </p>
-          <h1
-            className="font-headline text-4xl md:text-6xl font-black mb-5"
-            style={{ color: "#e0e8fb" }}
-          >
+          </span>
+          <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
             Competition Calendar
           </h1>
-          <p
-            className="font-body text-lg max-w-2xl mx-auto leading-relaxed"
-            style={{ color: "#a3abbd" }}
-          >
+          <p className="font-body text-xl max-w-2xl mx-auto leading-relaxed text-on-surface-variant">
             Upcoming Indian freediving competitions and national championship
             results from 2022 to present. Register interest via the Events page.
           </p>
@@ -379,7 +375,7 @@ export default function CompetitionsClient() {
               >
                 Want to be notified when registration opens? Register your interest on the Events page.
               </p>
-              <Link href="/events" className="btn-primary text-sm py-3 px-8">
+              <Link href="/events" className="fai-btn text-sm py-3 px-8">
                 Register Interest
               </Link>
             </div>
@@ -483,13 +479,24 @@ export default function CompetitionsClient() {
         )}
 
         {/* Bottom CTA */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mt-16">
-          <Link href="/records" className="btn-primary text-sm py-3 px-8 text-center">
-            National Records
-          </Link>
-          <Link href="/directory" className="btn-outline text-sm py-3 px-8 text-center">
-            Find an Instructor
-          </Link>
+        <div className="glass neon-border p-8 text-center mt-16 reveal">
+          <h2 className="font-headline text-xl font-bold text-on-surface mb-3">
+            Ready to Compete?
+          </h2>
+          <p className="font-body text-on-surface-variant mb-6 max-w-lg mx-auto">
+            View India&apos;s national records, find a certified instructor, or register your interest in upcoming events.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/records" className="fai-btn text-sm py-3 px-8 text-center">
+              National Records
+            </Link>
+            <Link href="/events" className="fai-btn-ghost text-sm py-3 px-8 text-center">
+              Register Interest →
+            </Link>
+            <Link href="/directory" className="fai-btn-ghost text-sm py-3 px-8 text-center">
+              Find an Instructor →
+            </Link>
+          </div>
         </div>
       </div>
     </main>

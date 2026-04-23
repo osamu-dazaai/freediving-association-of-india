@@ -325,10 +325,10 @@ export default function GlossaryPage() {
             >
               Reference
             </span>
-            <h1 className="font-headline text-5xl font-black tracking-tighter text-on-surface">
+            <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface leading-none">
               Freediving Glossary
             </h1>
-            <p className="font-body text-on-surface-variant mt-2 max-w-xl">
+            <p className="font-body text-xl text-on-surface-variant mt-3 max-w-xl">
               {TERMS.length}+ terms covering disciplines, physiology, techniques, and equipment.
               Cross-linked to relevant pages.
             </p>
@@ -428,45 +428,24 @@ export default function GlossaryPage() {
             ))}
           </div>
 
-          {/* Cross-links */}
-          <div
-            className="mt-14 p-6 flex gap-4 flex-wrap"
-            style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.12)", borderRadius: 8 }}
-          >
-            <span
-              className="material-symbols-outlined text-base mt-0.5 flex-shrink-0"
-              style={{ color: "#00F0FF" }}
-            >
-              auto_stories
-            </span>
-            <div>
-              <p
-                className="font-body text-sm mb-3"
-                style={{ color: "rgba(163,171,189,0.8)" }}
-              >
-                Ready to go deeper? Explore these resources:
-              </p>
-              <div className="flex flex-wrap gap-3">
-                {[
-                  { href: "/learn", label: "Learn Freediving" },
-                  { href: "/disciplines", label: "Disciplines" },
-                  { href: "/safety", label: "Safety Guide" },
-                  { href: "/tools/breathing-tables", label: "Breathing Tables" },
-                ].map(({ href, label }) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    className="font-label text-xs uppercase tracking-wider px-3 py-1.5 transition-all"
-                    style={{
-                      background: "rgba(0,240,255,0.08)",
-                      color: "#00F0FF",
-                      border: "1px solid rgba(0,240,255,0.2)",
-                    }}
-                  >
-                    {label}
-                  </Link>
-                ))}
-              </div>
+          {/* CTA */}
+          <div className="glass neon-border p-10 text-center mt-14">
+            <h2 className="font-headline text-2xl font-bold text-on-surface mb-4">
+              Ready to Start Learning?
+            </h2>
+            <p className="font-body text-on-surface-variant mb-8 max-w-lg mx-auto">
+              Put these terms into practice with a certified freediving course, or explore our full learning library.
+            </p>
+            <div className="flex gap-4 justify-center flex-wrap">
+              <Link href="/learn" className="fai-btn">
+                Start Learning →
+              </Link>
+              <Link href="/directory" className="fai-btn-ghost">
+                Find an Instructor →
+              </Link>
+              <Link href="/disciplines" className="fai-btn-ghost">
+                Explore Disciplines →
+              </Link>
             </div>
           </div>
         </div>

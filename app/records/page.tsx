@@ -87,20 +87,47 @@ export default function RecordsPage() {
       >
         <div className="max-w-5xl mx-auto">
           {/* Header */}
-          <div className="mb-12">
-            <span
-              className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
-              style={{ color: "#00F0FF" }}
+          <div className="mb-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+            <div>
+              <span
+                className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
+                style={{ color: "#00F0FF" }}
+              >
+                AIDA India · Official
+              </span>
+              <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface leading-none">
+                National Records
+              </h1>
+              <p className="font-body text-on-surface-variant mt-3 max-w-xl">
+                India&apos;s finest depths and breath-holds, ratified under AIDA International rules.
+                Updated as records are set and officially confirmed.
+              </p>
+            </div>
+            {/* Decorative depth counter */}
+            <div
+              className="depth-badge shrink-0 flex flex-col items-center justify-center"
+              style={{
+                width: 120,
+                height: 120,
+                borderRadius: "50%",
+                border: "2px solid rgba(0,240,255,0.3)",
+                background: "radial-gradient(circle at center, rgba(0,240,255,0.06) 0%, transparent 70%)",
+                boxShadow: "0 0 40px rgba(0,240,255,0.1), inset 0 0 30px rgba(0,240,255,0.04)",
+              }}
             >
-              AIDA India · Official
-            </span>
-            <h1 className="font-headline text-5xl font-black tracking-tighter text-on-surface">
-              National Records
-            </h1>
-            <p className="font-body text-on-surface-variant mt-2 max-w-xl">
-              India&apos;s finest depths and breath-holds, ratified under AIDA International rules.
-              Updated as records are set and officially confirmed.
-            </p>
+              <span
+                className="font-headline font-black leading-none depth-counter-anim"
+                style={{ fontSize: "2.2rem", color: "#00F0FF" }}
+              >
+                −73m
+              </span>
+              <span
+                className="font-label text-[9px] uppercase tracking-widest mt-1"
+                style={{ color: "rgba(0,240,255,0.6)" }}
+              >
+                CWT Record
+              </span>
+            </div>
           </div>
 
           {/* Records grid — Men + Women side by side on desktop */}

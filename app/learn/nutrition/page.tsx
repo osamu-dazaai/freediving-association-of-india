@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "Freediving Nutrition & Recovery Guide for Indian Freedivers | FAI",
@@ -213,17 +214,18 @@ export default function NutritionPage() {
   return (
     <>
       <JsonLd data={faqSchema} />
+      <ScrollReveal />
       <main className="min-h-screen pt-28 pb-24" style={{ background: "#060e1b" }}>
         {/* Hero */}
-        <section className="max-w-4xl mx-auto px-6 mb-16 text-center">
-          <p className="font-label text-xs uppercase tracking-[0.2em] mb-4" style={{ color: "#00F0FF" }}>
+        <section className="max-w-4xl mx-auto px-6 mb-16 text-center reveal">
+          <p className="font-label text-xs uppercase tracking-[0.3em] mb-3" style={{ color: "#00F0FF" }}>
             Nutrition & Recovery
           </p>
-          <h1 className="font-headline text-4xl md:text-5xl font-black text-white mb-6">
+          <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
             Freediving Nutrition
             <span style={{ color: "#00F0FF" }}> for Indian Freedivers</span>
           </h1>
-          <p className="font-body text-lg max-w-2xl mx-auto leading-relaxed" style={{ color: "#a3abbd" }}>
+          <p className="font-body text-xl max-w-2xl mx-auto leading-relaxed text-on-surface-variant">
             What you eat before diving directly affects your breath-hold, equalization, and safety.
             This guide covers timing, foods to avoid, India-specific options, and post-dive recovery.
           </p>
@@ -248,7 +250,7 @@ export default function NutritionPage() {
         </section>
 
         {/* Timing guide */}
-        <section id="timing" className="max-w-5xl mx-auto px-6 mb-24">
+        <section id="timing" className="max-w-5xl mx-auto px-6 mb-24 reveal">
           <h2 className="font-headline text-3xl font-bold text-white mb-3">Pre-Dive Nutrition Timing</h2>
           <p className="font-body mb-10" style={{ color: "#a3abbd", maxWidth: "60ch" }}>
             The timing of your last meal is as important as what you eat. Too soon and you compete
@@ -284,7 +286,7 @@ export default function NutritionPage() {
         </section>
 
         {/* Foods to avoid */}
-        <section id="avoid" className="max-w-5xl mx-auto px-6 mb-24">
+        <section id="avoid" className="max-w-5xl mx-auto px-6 mb-24 reveal">
           <h2 className="font-headline text-3xl font-bold text-white mb-3">Foods That Impair Breath-Hold</h2>
           <p className="font-body mb-10" style={{ color: "#a3abbd", maxWidth: "60ch" }}>
             These foods either restrict lung volume, increase O₂ consumption, mask warning signals,
@@ -312,7 +314,7 @@ export default function NutritionPage() {
         </section>
 
         {/* India-specific foods */}
-        <section id="india" className="max-w-5xl mx-auto px-6 mb-24">
+        <section id="india" className="max-w-5xl mx-auto px-6 mb-24 reveal">
           <h2 className="font-headline text-3xl font-bold text-white mb-3">
             Indian Foods That Work Well
           </h2>
@@ -372,7 +374,7 @@ export default function NutritionPage() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="max-w-3xl mx-auto px-6 mb-24">
+        <section id="faq" className="max-w-3xl mx-auto px-6 mb-24 reveal">
           <h2 className="font-headline text-3xl font-bold text-white mb-10 text-center">
             Frequently Asked Questions
           </h2>

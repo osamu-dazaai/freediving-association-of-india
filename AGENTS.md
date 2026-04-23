@@ -4,6 +4,16 @@ This file is for AI agents (Claude, Codex, Copilot, etc.) contributing to the FA
 
 ---
 
+## Navbar Rules (STRICT)
+
+The navbar is owner-approved. **Never add, remove, or reorder links in `components/Navbar.tsx` without explicit instruction.**
+
+Approved desktop nav (do not change):
+- Logged out: Abyss · Events · Records · Safety · Blog · Directory
+- Logged in: Dashboard · Feed · Abyss · Events · Records · Safety · Blog · Directory · (CMS for admin only)
+
+---
+
 ## Critical: This is Next.js 16 App Router
 
 - **No Pages Router** — all pages live in `app/`, not `pages/`

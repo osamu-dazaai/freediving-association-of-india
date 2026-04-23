@@ -128,3 +128,26 @@ Sprint run started: 2026-04-23 16:00 UTC
 From github.com:osamu-dazaai/freediving-association-of-india
  * branch            main       -> FETCH_HEAD
 Already up to date.
+All 3 sprints done and pushed. Here's what was shipped:
+
+**Sprint 21 — Freediving Gear Guide (`/gear`)**
+- Already-existing page confirmed complete: 6 gear categories (Masks, Fins, Wetsuits, Dive Computers, Weight Systems, Safety Gear) with 3 budget tiers and INR prices, buying tips, FAQ, FAQPage + ItemList JSON-LD
+- Added `/gear` to sitemap, mobile sidebar, and cross-links from `/courses` and `/learn`
+
+**Sprint 22 — Training Plans & Drills Library (`/training`)**
+- New page: 4-week beginner programme (phased with milestones), CO₂ tolerance tables (3 levels), O₂ training tables (3 levels), 6 dry drills with durations, 10-rule safety checklist, HowTo + FAQPage JSON-LD
+- Added to footer, mobile sidebar, sitemap, and cross-linked from `/tools`
+
+**Sprint 23 — Nutrition & Recovery Guide (`/learn/nutrition`)**
+- New page: pre-dive timing guide (3h/1h/30min windows), 6 foods-to-avoid with explanations, 8 India-specific foods (coconut water, idli, banana, etc.), post-dive recovery protocol with electrolyte guidance, FAQPage JSON-LD
+- Added to sitemap, cross-linked from `/learn` and `/safety`
+
+Build passed cleanly (50 static pages), committed and pushed to main. Remember to rebuild production: `npm run build && npx next start -p 8888`.
+Sprint run finished: 2026-04-23 16:06 UTC
+
+========================================
+Sprint run started: 2026-04-23 19:00 UTC
+========================================
+From github.com:osamu-dazaai/freediving-association-of-india
+ * branch            main       -> FETCH_HEAD
+Already up to date.

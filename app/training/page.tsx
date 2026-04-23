@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "Freediving Training Plans & Drills — Beginner to Intermediate | FAI",
@@ -295,17 +296,18 @@ export default function TrainingPage() {
     <>
       <JsonLd data={howToSchema} />
       <JsonLd data={faqSchema} />
+      <ScrollReveal />
       <main className="min-h-screen pt-28 pb-24" style={{ background: "#060e1b" }}>
         {/* Hero */}
-        <section className="max-w-4xl mx-auto px-6 mb-20 text-center">
-          <p className="font-label text-xs uppercase tracking-[0.2em] mb-4" style={{ color: "#00F0FF" }}>
+        <section className="max-w-4xl mx-auto px-6 mb-20 text-center reveal">
+          <p className="font-label text-xs uppercase tracking-[0.3em] mb-3" style={{ color: "#00F0FF" }}>
             Training
           </p>
-          <h1 className="font-headline text-4xl md:text-5xl font-black text-white mb-6">
+          <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
             Freediving Training Plans
             <span style={{ color: "#00F0FF" }}> & Drills</span>
           </h1>
-          <p className="font-body text-lg max-w-2xl mx-auto leading-relaxed" style={{ color: "#a3abbd" }}>
+          <p className="font-body text-xl max-w-2xl mx-auto leading-relaxed text-on-surface-variant">
             Structured programmes for beginner and intermediate freedivers. Follow these plans to
             build CO₂ tolerance, increase your breath-hold, and dive deeper — safely.
           </p>
@@ -353,7 +355,7 @@ export default function TrainingPage() {
 
         {/* Programmes */}
         {PROGRAMMES.map((prog) => (
-          <section key={prog.id} id={prog.id} className="max-w-5xl mx-auto px-6 mb-24">
+          <section key={prog.id} id={prog.id} className="max-w-5xl mx-auto px-6 mb-24 reveal">
             <div className="flex items-center gap-3 mb-3">
               <span className="material-symbols-outlined text-3xl" style={{ color: prog.color }}>
                 {prog.icon}
@@ -423,7 +425,7 @@ export default function TrainingPage() {
         ))}
 
         {/* Dry Drills */}
-        <section id="drills" className="max-w-5xl mx-auto px-6 mb-24">
+        <section id="drills" className="max-w-5xl mx-auto px-6 mb-24 reveal">
           <h2 className="font-headline text-3xl font-bold text-white mb-3">Dry Training Drills</h2>
           <p className="font-body mb-10" style={{ color: "#a3abbd", maxWidth: "60ch" }}>
             Land-based training you can do anywhere. These drills build the physical foundation — lung
