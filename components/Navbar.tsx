@@ -96,7 +96,7 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
-            href="/tools/breathing-tables"
+            href="/tools"
             className="font-label text-xs uppercase tracking-[0.2em] transition-colors"
             style={{ color: "rgba(224,232,251,0.70)" }}
             onMouseEnter={(e) => (e.currentTarget.style.color = "#00F0FF")}
@@ -206,7 +206,9 @@ export default function Navbar() {
               ["/disciplines", "Disciplines"],
               ["/safety", "Safety"],
               ["/courses", "Courses"],
+              ["/tools", "Tools"],
               ["/tools/breathing-tables", "Breathing Tables"],
+              ["/tools/depth-calculator", "Depth Calculator"],
               ["/community/leaderboard", "Leaderboard"],
               ["/glossary", "Glossary"],
             ].map(([href, label]) => (
