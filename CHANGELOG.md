@@ -4,6 +4,29 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-23] — Sprints 12–14: Static Blog + Courses + Tools
+
+### Added (Sprint 12 — Static Blog Articles)
+- **`lib/staticPosts.ts`**: 5 SEO-targeted static articles — Andaman Islands guide, Frenzel vs Valsalva equalization, AIDA 2 India, freediving vs scuba, top 5 fins for beginners
+- **Blog index** always shows static articles (no Supabase required); Supabase CMS posts appear in a separate section beneath
+- **Blog slug page**: resolves static posts first, then falls back to Supabase; `generateStaticParams` pre-renders all 5 articles as SSG; Article JSON-LD added
+- **Sitemap**: 5 static blog post routes added
+
+### Added (Sprint 13 — Freediving Courses Guide)
+- **`/courses`** page: compare AIDA 1★–4★ and Molchanovs Wave 1–2 with prerequisites, skills covered, certification requirements, INR cost ranges, and best-for notes
+- **Where to train** section: Andaman (premier), Goa (accessible), Pondicherry (beginner-friendly)
+- **ItemList + FAQPage JSON-LD** for course comparison rich results
+- **Courses** added to desktop nav and mobile sidebar; sitemap updated
+
+### Added (Sprint 14 — Tools Hub + Depth Calculator)
+- **`/tools`** index page: hub listing all tools with icons and descriptions
+- **`/tools/depth-calculator`**: interactive client-side calculator — depth unit conversion (m/ft/msw), absolute pressure (ATM/bar/PSI), lung volume compression via Boyle's law, blood shift indicator, squeeze risk (low/moderate/high), reference table for key freediving depths (0–40m)
+- **FAQPage JSON-LD** on depth calculator targeting "pressure at depth", "lung squeeze freediving" keywords
+- **Navbar** 'Tools' link now points to /tools hub; mobile sidebar adds Tools hub + Depth Calculator
+- **Sitemap** updated with /tools and /tools/depth-calculator routes
+
+---
+
 ## [2026-04-23] — Sprints 10–11: Performance + UI Polish
 
 ### Added (Sprint 10 — Performance + Core Web Vitals)

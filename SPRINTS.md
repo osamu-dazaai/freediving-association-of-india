@@ -99,6 +99,35 @@ Tasks:
 - [x] Add meta viewport and touch-action improvements (Viewport export, touch-action:manipulation on all interactive elements)
 - [x] Check and fix any CLS issues on mobile hero (min-height: 100svh on #hero)
 
+### ✅ Sprint 12 — Static Blog Articles (2026-04-23)
+Add 5 hardcoded SEO articles so the blog has live, indexable content without requiring Supabase.
+
+Tasks:
+- [x] Create lib/staticPosts.ts with 5 SEO-targeted articles (Andaman guide, equalisation, AIDA 2, freediving vs scuba, fins for beginners)
+- [x] Update blog/page.tsx to always render static posts; Supabase CMS posts in a second "From the Community" section
+- [x] Update blog/[slug]/page.tsx: resolve static posts first then Supabase; add generateStaticParams for SSG + Article JSON-LD
+- [x] Sitemap updated with all 5 static blog post routes
+
+### ✅ Sprint 13 — Freediving Courses Guide (2026-04-23)
+Comprehensive /courses page covering AIDA 1★–4★ and Molchanovs Wave 1–2.
+
+Tasks:
+- [x] Create /courses/page.tsx with course cards: prerequisites, skills, cert requirements, cost ranges (INR), best-for
+- [x] Where to train in India section (Andaman, Goa, Pondicherry)
+- [x] ItemList + FAQPage JSON-LD for course comparison SEO
+- [x] Courses added to desktop navbar and mobile sidebar
+- [x] Sitemap updated with /courses route
+
+### ✅ Sprint 14 — Tools Hub + Depth & Pressure Calculator (2026-04-23)
+Tools index page and interactive depth/pressure calculator.
+
+Tasks:
+- [x] Create /tools/page.tsx — hub listing all tools with icons
+- [x] Create /tools/depth-calculator — depth unit converter (m/ft/msw), pressure (ATM/bar/PSI), lung volume compression (Boyle's law), blood shift indicator, squeeze risk, reference table
+- [x] FAQPage JSON-LD on depth calculator for "pressure at depth" keywords
+- [x] Navbar 'Tools' link updated to /tools hub; mobile sidebar adds Tools + Depth Calculator
+- [x] Sitemap updated with /tools and /tools/depth-calculator
+
 ### ✅ Sprint 11 — UI Polish + Dark Mode Enhancements (2026-04-23)
 Visual upgrades across the site.
 
