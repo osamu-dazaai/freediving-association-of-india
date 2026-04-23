@@ -13,7 +13,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 pb-28"
+      className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-36 pb-28"
       style={{ zIndex: 10 }}
     >
       {/* Rope depth markers */}
