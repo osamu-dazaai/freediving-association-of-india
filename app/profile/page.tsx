@@ -21,7 +21,20 @@ const DISCIPLINES = [
   { key: "DYNB", label: "Dynamic Monofin (DYNB)",        unit: "metres", placeholder: "e.g. 100m" },
   { key: "CWT",  label: "Constant Weight (CWT)",         unit: "metres", placeholder: "e.g. 25m" },
   { key: "CNF",  label: "CWT No Fins (CNF)",             unit: "metres", placeholder: "e.g. 15m" },
+  { key: "FIM",  label: "Free Immersion (FIM)",          unit: "metres", placeholder: "e.g. 30m" },
 ];
+
+const DISC_COLOR: Record<string, string> = {
+  STA: "#a78bfa", DYN: "#60a5fa", DNF: "#4ade80",
+  DYNB: "#818cf8", CWT: "#00F0FF", CNF: "#2dd4bf", FIM: "#fb923c",
+};
+
+interface PbHistoryEntry {
+  id: string;
+  discipline: string;
+  value: string;
+  created_at: string;
+}
 
 interface ProfileData {
   full_name:      string;
@@ -44,6 +57,7 @@ export default function ProfilePage() {
   const [saved, setSaved]   = useState(false);
   const [error, setError]   = useState<string | null>(null);
   const [fetched, setFetched] = useState(false);
+  const [pbHistory, setPbHistory] = useState<PbHistoryEntry[]>([]);
 
   useEffect(() => {
     if (!loading && !user) router.push("/login");
@@ -71,6 +85,17 @@ export default function ProfilePage() {
         }
         setFetched(true);
       });
+  }, [user]);
+
+  useEffect(() => {
+    if (!user || !isSupabaseConfigured) return;
+    supabase
+      .from("pb_history")
+      .select("id, discipline, value, created_at")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(20)
+      .then(({ data }) => setPbHistory(data ?? []));
   }, [user]);
 
   const handleSave = async () => {
@@ -262,6 +287,38 @@ export default function ProfilePage() {
             ← Dashboard
           </button>
         </div>
+
+        {/* PB History */}
+        {pbHistory.length > 0 && (
+          <div className="mt-10">
+            <h2 className="font-label text-xs uppercase tracking-[0.25em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
+              My PB History
+            </h2>
+            <div className="flex flex-col gap-2">
+              {pbHistory.map((entry) => {
+                const dc = DISC_COLOR[entry.discipline] ?? "#00F0FF";
+                return (
+                  <div
+                    key={entry.id}
+                    className="glass px-4 py-3 flex items-center gap-3"
+                    style={{ border: "1px solid rgba(0,240,255,0.08)", borderRadius: 8 }}
+                  >
+                    <span
+                      className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5 flex-shrink-0"
+                      style={{ background: `${dc}12`, color: dc, border: `1px solid ${dc}33`, borderRadius: 4 }}
+                    >
+                      {entry.discipline}
+                    </span>
+                    <span className="font-headline text-sm font-bold text-on-surface flex-1">{entry.value}</span>
+                    <span className="font-label text-[10px]" style={{ color: "rgba(163,171,189,0.35)" }}>
+                      {new Date(entry.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Info callout */}
         <div

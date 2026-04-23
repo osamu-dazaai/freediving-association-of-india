@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
 interface Notification {
@@ -36,6 +37,7 @@ export default function NotificationBell({ userId }: { userId: string }) {
   const [notifs, setNotifs] = useState<Notification[]>([]);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -103,20 +105,35 @@ export default function NotificationBell({ userId }: { userId: string }) {
             </div>
           ) : (
             <div className="max-h-80 overflow-y-auto">
-              {notifs.map((n) => (
-                <div key={n.id} className="px-4 py-3 flex items-start gap-3"
-                  style={{ borderBottom: "1px solid rgba(255,255,255,0.04)", background: n.read ? "transparent" : "rgba(0,240,255,0.03)" }}>
-                  {!n.read && (
-                    <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: "#00F0FF" }} />
-                  )}
-                  <div className={n.read ? "" : ""} style={{ paddingLeft: n.read ? "0.875rem" : undefined }}>
-                    <p className="font-body text-xs text-on-surface leading-relaxed">{notifText(n)}</p>
-                    <p className="font-label text-[9px] mt-0.5" style={{ color: "rgba(163,171,189,0.4)" }}>
-                      {timeAgo(n.created_at)}
-                    </p>
+              {notifs.map((n) => {
+                const clickable = n.type === "new_pb";
+                return (
+                  <div
+                    key={n.id}
+                    className="px-4 py-3 flex items-start gap-3 transition-colors"
+                    style={{
+                      borderBottom: "1px solid rgba(255,255,255,0.04)",
+                      background: n.read ? "transparent" : "rgba(0,240,255,0.03)",
+                      cursor: clickable ? "pointer" : "default",
+                    }}
+                    onClick={() => {
+                      if (!clickable) return;
+                      setOpen(false);
+                      router.push("/community/feed");
+                    }}
+                  >
+                    {!n.read && (
+                      <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: "#00F0FF" }} />
+                    )}
+                    <div style={{ paddingLeft: n.read ? "0.875rem" : undefined }}>
+                      <p className="font-body text-xs text-on-surface leading-relaxed">{notifText(n)}</p>
+                      <p className="font-label text-[9px] mt-0.5" style={{ color: "rgba(163,171,189,0.4)" }}>
+                        {timeAgo(n.created_at)}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

@@ -31,6 +31,7 @@ export default function BuddiesPage() {
   const [loading, setLoading]         = useState(true);
   const [actionId, setActionId]       = useState<string | null>(null);
   const [locationFilter, setLocationFilter] = useState("");
+  const [pbCountMap, setPbCountMap]   = useState<Record<string, number>>({});
 
   useEffect(() => {
     if (!authLoading && !user) router.push("/login");
@@ -57,6 +58,20 @@ export default function BuddiesPage() {
     const reqs = (requestsRes.data ?? []) as unknown as BuddyRequest[];
     setRequests(reqs);
     setSentIds(new Set(reqs.filter((r) => r.sender_id === user.id).map((r) => r.recipient_id)));
+
+    const acceptedIds = reqs
+      .filter((r) => r.status === "accepted")
+      .map((r) => (r.sender_id === user.id ? r.recipient_id : r.sender_id));
+    if (acceptedIds.length > 0) {
+      const { data: pbRows } = await supabase
+        .from("pb_history")
+        .select("user_id")
+        .in("user_id", acceptedIds);
+      const countMap: Record<string, number> = {};
+      for (const row of pbRows ?? []) countMap[row.user_id] = (countMap[row.user_id] ?? 0) + 1;
+      setPbCountMap(countMap);
+    }
+
     setLoading(false);
   }, [user]);
 
@@ -150,15 +165,23 @@ export default function BuddiesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {accepted.map((r) => {
               const other = r.sender_id === user.id ? r.recipient : r.sender;
-              const otherEmail = r.sender_id === user.id
-                ? r.recipient?.email
-                : r.sender?.email;
+              const otherEmail = r.sender_id === user.id ? r.recipient?.email : r.sender?.email;
+              const otherId = r.sender_id === user.id ? r.recipient_id : r.sender_id;
+              const pbCount = pbCountMap[otherId] ?? 0;
               return (
                 <div key={r.id} className="glass p-5" style={{ border: "1px solid rgba(0,240,255,0.2)" }}>
-                  <p className="font-headline font-bold text-on-surface">{other?.full_name ?? "Diver"}</p>
+                  <div className="flex items-start justify-between gap-2 mb-1">
+                    <p className="font-headline font-bold text-on-surface">{other?.full_name ?? "Diver"}</p>
+                    {pbCount > 0 && (
+                      <span className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5 shrink-0"
+                        style={{ background: "rgba(0,240,255,0.08)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)", borderRadius: 4 }}>
+                        {pbCount} PB{pbCount !== 1 ? "s" : ""}
+                      </span>
+                    )}
+                  </div>
                   <a
                     href={`mailto:${otherEmail}`}
-                    className="font-body text-sm mt-1 block"
+                    className="font-body text-sm block"
                     style={{ color: "#00F0FF" }}
                   >
                     {otherEmail}

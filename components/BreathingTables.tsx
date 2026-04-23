@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import BreathingTableTimer, { type TableSet } from "./BreathingTableTimer";
+import { loadHistory, type SessionRecord } from "@/utils/breathingTableHistory";
 
 interface Protocol {
   key: string;
@@ -27,9 +28,9 @@ const PRESETS: Protocol[] = [
       { hold_s: 60, rest_s: 90 },
       { hold_s: 60, rest_s: 75 },
       { hold_s: 60, rest_s: 60 },
-      { hold_s: 60, rest_s: 50 },
       { hold_s: 60, rest_s: 45 },
-      { hold_s: 60, rest_s: 45 },
+      { hold_s: 60, rest_s: 30 },
+      { hold_s: 60, rest_s: 30 },
     ],
   },
   {
@@ -45,9 +46,9 @@ const PRESETS: Protocol[] = [
       { hold_s: 90, rest_s: 120 },
       { hold_s: 90, rest_s: 105 },
       { hold_s: 90, rest_s: 90 },
-      { hold_s: 90, rest_s: 75 },
-      { hold_s: 90, rest_s: 65 },
-      { hold_s: 90, rest_s: 60 },
+      { hold_s: 90, rest_s: 45 },
+      { hold_s: 90, rest_s: 30 },
+      { hold_s: 90, rest_s: 30 },
     ],
   },
   {
@@ -107,7 +108,7 @@ function generateCo2(pb: number): TableSet[] {
   const hold = Math.round(pb * 0.6);
   return Array.from({ length: 8 }, (_, i) => ({
     hold_s: hold,
-    rest_s: Math.max(30, hold * 2 - i * 15),
+    rest_s: Math.max(30, 120 - i * 15),
   }));
 }
 
@@ -140,6 +141,18 @@ export default function BreathingTables() {
   // Active session
   const [sessionProtocol, setSessionProtocol] = useState<{ sets: TableSet[]; name: string; isO2: boolean } | null>(null);
 
+  // History
+  const [history, setHistory] = useState<SessionRecord[]>([]);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setHistory(loadHistory());
+  }, []);
+
+  function refreshHistory() {
+    setHistory(loadHistory());
+  }
+
   function getEffectiveSets(p: Protocol): TableSet[] {
     return overrides[p.key] ?? p.sets;
   }
@@ -166,7 +179,7 @@ export default function BreathingTables() {
         sets={sessionProtocol.sets}
         protocolName={sessionProtocol.name}
         isO2={sessionProtocol.isO2}
-        onExit={() => setSessionProtocol(null)}
+        onExit={() => { setSessionProtocol(null); refreshHistory(); }}
       />
     );
   }
@@ -345,6 +358,87 @@ export default function BreathingTables() {
           </>
         )}
       </div>
+      {/* Session History */}
+      {history.length > 0 && (
+        <div className="mt-4">
+          <h2 className="font-headline text-2xl font-bold text-on-surface mb-4">Session History</h2>
+          <div className="space-y-3">
+            {history.map((rec) => {
+              const isExpanded = expandedId === rec.id;
+              const date = new Date(rec.date);
+              const dateStr = date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+              const timeStr = date.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+              const totalCx = rec.holdResults.reduce((sum, h) => sum + (h.contractions ?? 0), 0);
+              const accentColor = rec.isO2 ? "#00F0FF" : "#f97316";
+
+              return (
+                <div key={rec.id} className="glass neon-border p-4" style={{ borderColor: `${accentColor}25` }}>
+                  <button
+                    className="w-full flex items-center gap-3 text-left"
+                    onClick={() => setExpandedId(isExpanded ? null : rec.id)}
+                  >
+                    <span className="font-label text-[9px] uppercase tracking-widest px-2 py-0.5 flex-shrink-0"
+                      style={{ background: `${accentColor}12`, color: accentColor, border: `1px solid ${accentColor}30`, borderRadius: 4 }}>
+                      {rec.isO2 ? "O₂" : "CO₂"}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <span className="font-headline text-sm font-bold text-on-surface block truncate">{rec.protocolName}</span>
+                      <span className="font-body text-[10px]" style={{ color: "rgba(163,171,189,0.5)" }}>
+                        {dateStr} · {timeStr}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-4 flex-shrink-0 text-right">
+                      <div>
+                        <div className="font-headline text-xs font-bold text-on-surface">{rec.holdsCompleted}/{rec.totalSets}</div>
+                        <div className="font-body text-[9px]" style={{ color: "rgba(163,171,189,0.4)" }}>holds</div>
+                      </div>
+                      <div>
+                        <div className="font-headline text-xs font-bold" style={{ color: accentColor }}>
+                          {Math.floor(rec.totalHoldTime / 60)}:{(rec.totalHoldTime % 60).toString().padStart(2, "0")}
+                        </div>
+                        <div className="font-body text-[9px]" style={{ color: "rgba(163,171,189,0.4)" }}>hold time</div>
+                      </div>
+                      {totalCx > 0 && (
+                        <div>
+                          <div className="font-headline text-xs font-bold text-on-surface">{totalCx}</div>
+                          <div className="font-body text-[9px]" style={{ color: "rgba(163,171,189,0.4)" }}>cx</div>
+                        </div>
+                      )}
+                      <span className="material-symbols-outlined text-sm" style={{ color: "rgba(163,171,189,0.4)", transform: isExpanded ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>
+                        expand_more
+                      </span>
+                    </div>
+                  </button>
+
+                  {isExpanded && (
+                    <div className="mt-4 pt-4" style={{ borderTop: "1px solid rgba(0,240,255,0.08)" }}>
+                      <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                        {rec.holdResults.map((h, i) => (
+                          <div key={i} className="flex flex-col items-center px-2 py-2 rounded"
+                            style={{ background: h.completed ? `${accentColor}08` : "rgba(255,113,108,0.06)", border: `1px solid ${h.completed ? accentColor + "20" : "rgba(255,113,108,0.2)"}` }}>
+                            <span className="font-label text-[8px] font-bold mb-1" style={{ color: h.completed ? accentColor : "#ff716c" }}>#{i + 1}</span>
+                            <span className="font-headline text-xs font-bold text-on-surface">
+                              {Math.floor(h.hold_s / 60)}:{(h.hold_s % 60).toString().padStart(2, "0")}
+                            </span>
+                            {(h.contractions ?? 0) > 0 && (
+                              <span className="font-body text-[9px] mt-0.5" style={{ color: "rgba(163,171,189,0.5)" }}>
+                                {h.contractions}cx
+                              </span>
+                            )}
+                            {!h.completed && (
+                              <span className="font-body text-[8px] mt-0.5" style={{ color: "#ff716c" }}>skip</span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

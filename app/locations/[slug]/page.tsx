@@ -339,6 +339,81 @@ const locations: Record<string, LocationDetail> = {
     ],
   },
 
+  bhogwe: {
+    slug: "bhogwe",
+    name: "Bhogwe (Divers of Vingoria)",
+    region: "Sindhudurg, Maharashtra",
+    tagline: "India's most authentic grassroots freediving community — on the wild Konkan coast.",
+    depth: "10–25m",
+    visibility: "8–18m",
+    temperature: "26–29°C",
+    bestSeason: "October – April",
+    level: "Intermediate",
+    keywords: [
+      "freediving Bhogwe",
+      "Divers of Vingoria freediving",
+      "freediving Sindhudurg",
+      "freediving Maharashtra",
+      "freediving Konkan coast",
+    ],
+    intro:
+      "Bhogwe is a small fishing village on the Sindhudurg coastline of Maharashtra, where the rocky Konkan shoreline meets clear Arabian Sea water. It is home to the Divers of Vingoria — one of India's most dedicated grassroots freediving communities, organising regular group dives, training sessions, and ocean cleanups. Unlike commercial freediving destinations, Bhogwe offers an immersive community experience: local freedivers know every reef, cave, and seasonal sighting. The dive season runs October to April, with guitar sharks, rays, and rich macro life found along the rocky reefs. Its proximity to Goa (2 hours) makes it an easy extension of any Goa trip, and several Divers of Vingoria members can guide you to the best spots along this largely unexplored stretch of coastline.",
+    diveSites: [
+      {
+        name: "Bhogwe Rock Reef",
+        depth: "8–20m",
+        description:
+          "The main local dive site — a rocky reef running parallel to the shore with gorgonian fans, nudibranchs, and resident moray eels. The reef structure creates natural channels that concentrate fish life. Best dived at high tide with minimal swell.",
+      },
+      {
+        name: "Konkan Caves",
+        depth: "10–18m",
+        description:
+          "A series of submerged rock overhangs and small cave systems known to local divers. Lobsters, sleeping nurse sharks, and octopus are commonly encountered here. Entry is best arranged through local community members.",
+      },
+      {
+        name: "Pelagic Blue",
+        depth: "15–25m",
+        description:
+          "An offshore drift site used by experienced local freedivers during the calm season (Oct–Feb). Rays and open-water fish are common. Requires calm sea state and is reached by local fishing boat. Not suitable for beginners.",
+      },
+    ],
+    marineLife: [
+      "Guitar sharks (rhinobatids)",
+      "Stingrays and eagle rays",
+      "Moray eels and octopus",
+      "Nudibranchs (excellent macro life)",
+      "Lobsters and crabs",
+      "Reef fish: groupers, snappers, batfish",
+    ],
+    conditions: [
+      { month: "Jan", rating: "good" },
+      { month: "Feb", rating: "good" },
+      { month: "Mar", rating: "good" },
+      { month: "Apr", rating: "good" },
+      { month: "May", rating: "poor" },
+      { month: "Jun", rating: "poor" },
+      { month: "Jul", rating: "poor" },
+      { month: "Aug", rating: "poor" },
+      { month: "Sep", rating: "poor" },
+      { month: "Oct", rating: "ok" },
+      { month: "Nov", rating: "good" },
+      { month: "Dec", rating: "good" },
+    ],
+    gettingThere:
+      "Drive from Goa (approximately 2 hours north via NH66) or from Mumbai (6–7 hours south). The nearest railway station is Kudal, 20km from Bhogwe — take a local auto or taxi from there. The village is accessible by road year-round. Contact the Divers of Vingoria community in advance to coordinate dive logistics and local guides.",
+    whereToStay:
+      "Bhogwe has simple guesthouses and homestays operated by local families. Accommodation is basic but authentic — expect home-cooked Malvani seafood and warm hospitality. Tarkarli (10km south) has more resort options for those who prefer greater comfort. Book ahead during peak season (Nov–Jan).",
+    courses:
+      "The Divers of Vingoria community welcomes visiting freedivers of all levels and can connect you with local guides for reef dives. Structured AIDA courses are best completed in Goa or Mumbai before visiting Bhogwe — the site is ideal for those with at least AIDA 2 certification looking for authentic community diving rather than a formal course.",
+    tips: [
+      "Connect with the Divers of Vingoria community before arriving — they are the key to accessing the best local sites",
+      "Bring all your own equipment; rental options do not exist here",
+      "A 3mm full wetsuit is comfortable October through March",
+      "The Konkan coast swell can pick up quickly; always check sea state and dive with locals who know the conditions",
+    ],
+  },
+
   pondicherry: {
     slug: "pondicherry",
     name: "Pondicherry (Auroville Coast)",

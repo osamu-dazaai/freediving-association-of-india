@@ -1,12 +1,33 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
-import Link from "next/link";
 
 const EMOJIS = ["🎂", "🔥", "🤿", "💪"];
+
+const PALETTE: [string, string][] = [
+  ["rgba(0,61,64,0.8)",   "#00F0FF"],
+  ["rgba(45,10,92,0.8)",  "#a78bfa"],
+  ["rgba(6,40,20,0.8)",   "#4ade80"],
+  ["rgba(60,15,30,0.8)",  "#f87171"],
+  ["rgba(50,35,5,0.8)",   "#fbbf24"],
+  ["rgba(5,25,55,0.8)",   "#60a5fa"],
+];
+
+const DISC_COLOR: Record<string, string> = {
+  STA: "#a78bfa", DYN: "#60a5fa", DNF: "#4ade80",
+  DYNB: "#818cf8", CWT: "#00F0FF", CNF: "#2dd4bf", FIM: "#fb923c",
+};
+
+interface CelebGroup {
+  emoji: string;
+  count: number;
+  sentByMe: boolean;
+  senderNames: string[];
+}
 
 interface PbEntry {
   id: string;
@@ -16,8 +37,17 @@ interface PbEntry {
   value: string;
   unit: string;
   created_at: string;
-  celebrations: { emoji: string; count: number; sentByMe: boolean }[];
+  celebrations: CelebGroup[];
 }
+
+function nameColor(name: string | null): [string, string] {
+  if (!name) return PALETTE[0];
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % PALETTE.length;
+  return PALETTE[h];
+}
+
+function discColor(d: string): string { return DISC_COLOR[d] ?? "#00F0FF"; }
 
 function timeAgo(iso: string): string {
   const diff = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -32,12 +62,19 @@ function initials(name: string | null): string {
   return name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2);
 }
 
+function isToday(iso: string): boolean {
+  const d = new Date(iso), n = new Date();
+  return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+}
+
 export default function FeedPage() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [entries, setEntries] = useState<PbEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [celebrating, setCelebrating] = useState<string | null>(null);
+  const [celebratingAll, setCelebratingAll] = useState(false);
+  const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
 
   useEffect(() => {
     if (!authLoading && !user) router.push("/login");
@@ -46,7 +83,6 @@ export default function FeedPage() {
   const loadFeed = useCallback(async () => {
     if (!user || !isSupabaseConfigured) { setLoading(false); return; }
 
-    // Get accepted buddy IDs
     const { data: conns } = await supabase
       .from("buddy_requests")
       .select("sender_id, recipient_id")
@@ -57,13 +93,12 @@ export default function FeedPage() {
       c.sender_id === user.id ? c.recipient_id : c.sender_id
     );
 
-    // Include own PBs too
-    const feedUserIds = [user.id, ...buddyIds];
+    if (buddyIds.length === 0) { setLoading(false); return; }
 
     const { data: pbs } = await supabase
       .from("pb_history")
       .select("id, user_id, display_name, discipline, value, unit, created_at")
-      .in("user_id", feedUserIds)
+      .in("user_id", buddyIds)
       .order("created_at", { ascending: false })
       .limit(40);
 
@@ -75,16 +110,28 @@ export default function FeedPage() {
       .select("pb_history_id, emoji, sender_id")
       .in("pb_history_id", pbIds);
 
-    const celebMap: Record<string, { emoji: string; count: number; sentByMe: boolean }[]> = {};
+    const senderIds = [...new Set((celebs ?? []).map((c) => c.sender_id))];
+    const senderNameMap: Record<string, string | null> = {};
+    if (senderIds.length > 0) {
+      const { data: profiles } = await supabase
+        .from("profiles")
+        .select("id, full_name")
+        .in("id", senderIds);
+      for (const p of profiles ?? []) senderNameMap[p.id] = p.full_name;
+    }
+
+    const celebMap: Record<string, CelebGroup[]> = {};
     for (const pb of pbs) {
       const pbCelebs = (celebs ?? []).filter((c) => c.pb_history_id === pb.id);
-      const emojiGroups: Record<string, { count: number; sentByMe: boolean }> = {};
+      const groups: Record<string, CelebGroup> = {};
       for (const c of pbCelebs) {
-        if (!emojiGroups[c.emoji]) emojiGroups[c.emoji] = { count: 0, sentByMe: false };
-        emojiGroups[c.emoji].count++;
-        if (c.sender_id === user.id) emojiGroups[c.emoji].sentByMe = true;
+        if (!groups[c.emoji]) groups[c.emoji] = { emoji: c.emoji, count: 0, sentByMe: false, senderNames: [] };
+        groups[c.emoji].count++;
+        if (c.sender_id === user.id) groups[c.emoji].sentByMe = true;
+        const name = senderNameMap[c.sender_id] ?? null;
+        if (name && groups[c.emoji].senderNames.length < 3) groups[c.emoji].senderNames.push(name);
       }
-      celebMap[pb.id] = Object.entries(emojiGroups).map(([emoji, v]) => ({ emoji, ...v }));
+      celebMap[pb.id] = Object.values(groups);
     }
 
     setEntries(pbs.map((pb) => ({ ...pb, celebrations: celebMap[pb.id] ?? [] })));
@@ -93,50 +140,99 @@ export default function FeedPage() {
 
   useEffect(() => { loadFeed(); }, [loadFeed]);
 
+  useEffect(() => {
+    if (!user || !isSupabaseConfigured) return;
+    const ch = supabase
+      .channel("pb_feed_rt")
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "pb_history" }, () => loadFeed())
+      .subscribe();
+    channelRef.current = ch;
+    return () => { ch.unsubscribe(); };
+  }, [user, loadFeed]);
+
   const celebrate = async (pbId: string, emoji: string) => {
     if (!user || !isSupabaseConfigured) return;
-    setCelebrating(`${pbId}-${emoji}`);
-
-    const existing = entries.find((e) => e.id === pbId)
-      ?.celebrations.find((c) => c.emoji === emoji && c.sentByMe);
-
+    const key = `${pbId}-${emoji}`;
+    setCelebrating(key);
+    const existing = entries.find((e) => e.id === pbId)?.celebrations.find((c) => c.emoji === emoji && c.sentByMe);
     if (existing) {
-      await supabase.from("celebrations").delete()
-        .eq("pb_history_id", pbId).eq("sender_id", user.id).eq("emoji", emoji);
+      await supabase.from("celebrations").delete().eq("pb_history_id", pbId).eq("sender_id", user.id).eq("emoji", emoji);
     } else {
       await supabase.from("celebrations").insert({ pb_history_id: pbId, sender_id: user.id, emoji });
     }
-
-    // Optimistic update
     setEntries((prev) => prev.map((e) => {
       if (e.id !== pbId) return e;
-      const has = e.celebrations.find((c) => c.emoji === emoji);
+      const cel = e.celebrations.find((c) => c.emoji === emoji);
       if (existing) {
         return { ...e, celebrations: e.celebrations.map((c) =>
           c.emoji === emoji ? { ...c, count: c.count - 1, sentByMe: false } : c
         ).filter((c) => c.count > 0) };
       }
-      if (has) {
-        return { ...e, celebrations: e.celebrations.map((c) =>
-          c.emoji === emoji ? { ...c, count: c.count + 1, sentByMe: true } : c
-        )};
-      }
-      return { ...e, celebrations: [...e.celebrations, { emoji, count: 1, sentByMe: true }] };
+      if (cel) return { ...e, celebrations: e.celebrations.map((c) =>
+        c.emoji === emoji ? { ...c, count: c.count + 1, sentByMe: true } : c
+      )};
+      return { ...e, celebrations: [...e.celebrations, { emoji, count: 1, sentByMe: true, senderNames: [] }] };
     }));
-
     setCelebrating(null);
+  };
+
+  const celebrateAll = async () => {
+    if (!user || !isSupabaseConfigured) return;
+    setCelebratingAll(true);
+    const targets = entries.filter((e) =>
+      isToday(e.created_at) && !e.celebrations.some((c) => c.emoji === "🎂" && c.sentByMe)
+    );
+    await Promise.all(targets.map((e) =>
+      supabase.from("celebrations").insert({ pb_history_id: e.id, sender_id: user.id, emoji: "🎂" })
+    ));
+    setEntries((prev) => prev.map((e) => {
+      if (!targets.find((t) => t.id === e.id)) return e;
+      const cel = e.celebrations.find((c) => c.emoji === "🎂");
+      if (cel) return { ...e, celebrations: e.celebrations.map((c) => c.emoji === "🎂" ? { ...c, count: c.count + 1, sentByMe: true } : c) };
+      return { ...e, celebrations: [...e.celebrations, { emoji: "🎂", count: 1, sentByMe: true, senderNames: [] }] };
+    }));
+    setCelebratingAll(false);
   };
 
   if (authLoading || !user) return null;
 
+  const todayUncelebrated = entries.filter((e) =>
+    isToday(e.created_at) && !e.celebrations.some((c) => c.emoji === "🎂" && c.sentByMe)
+  ).length;
+
   return (
-    <main className="min-h-screen pt-28 pb-20 px-6 max-w-2xl mx-auto" style={{ position: "relative", zIndex: 10 }}>
-      <div className="mb-10">
-        <span className="block font-label text-xs uppercase tracking-[0.3em] mb-2" style={{ color: "#00F0FF" }}>
-          Community
-        </span>
-        <h1 className="font-headline text-5xl font-black tracking-tighter text-on-surface">Activity Feed</h1>
-        <p className="font-body text-on-surface-variant mt-2">New PBs from you and your buddies.</p>
+    <main className="min-h-screen pt-28 pb-20 px-4 max-w-[520px] mx-auto" style={{ position: "relative", zIndex: 10 }}>
+      {/* Header */}
+      <div className="mb-8 flex items-end justify-between gap-4 flex-wrap">
+        <div>
+          <span className="block font-label text-xs uppercase tracking-[0.3em] mb-2" style={{ color: "#00F0FF" }}>
+            Community
+          </span>
+          <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface">Activity Feed</h1>
+          <p className="font-body text-sm mt-1" style={{ color: "rgba(163,171,189,0.5)" }}>
+            Live PBs from your dive buddies
+          </p>
+        </div>
+        {todayUncelebrated > 0 && (
+          <button
+            onClick={celebrateAll}
+            disabled={celebratingAll}
+            className="flex items-center gap-2 px-4 py-2 font-label text-xs uppercase tracking-wider shrink-0"
+            style={{
+              background: "rgba(0,240,255,0.06)",
+              border: "1px solid rgba(0,240,255,0.25)",
+              color: "#00F0FF",
+              borderRadius: 8,
+              cursor: "pointer",
+              opacity: celebratingAll ? 0.6 : 1,
+            }}
+          >
+            🎂 Celebrate All{" "}
+            <span style={{ background: "#00F0FF", color: "#003640", borderRadius: 99, padding: "1px 7px", fontWeight: 900 }}>
+              {todayUncelebrated}
+            </span>
+          </button>
+        )}
       </div>
 
       {loading ? (
@@ -144,79 +240,155 @@ export default function FeedPage() {
           <div className="w-6 h-6 rounded-full animate-pulse" style={{ background: "#00F0FF" }} />
         </div>
       ) : entries.length === 0 ? (
-        <div className="glass neon-border p-12 text-center">
+        <div className="glass neon-border p-12 text-center" style={{ borderRadius: 16 }}>
           <span className="text-4xl block mb-4">🤿</span>
-          <p className="font-headline text-lg font-bold text-on-surface mb-2">Feed is empty</p>
+          <p className="font-headline text-lg font-bold text-on-surface mb-2">No buddy activity yet</p>
           <p className="font-body text-sm text-on-surface-variant mb-6">
-            Connect with buddies and save your PBs from your profile — they&apos;ll show up here.
+            Connect with buddies — their PBs will appear here.
           </p>
-          <div className="flex gap-3 justify-center flex-wrap">
-            <Link href="/community/buddies" className="btn-primary text-sm">Find Buddies</Link>
-            <Link href="/profile" className="btn-outline text-sm">Update My PBs</Link>
-          </div>
+          <Link href="/community/buddies" className="btn-primary text-sm">Find Buddies</Link>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="flex flex-col gap-4">
           {entries.map((entry) => {
-            const isOwn = entry.user_id === user.id;
+            const [avatarBg, avatarText] = nameColor(entry.display_name);
+            const dc = discColor(entry.discipline);
+            const allCelebSenders = entry.celebrations
+              .flatMap((c) => c.senderNames)
+              .filter((v, i, arr) => arr.indexOf(v) === i)
+              .slice(0, 3);
+            const totalCelebs = entry.celebrations.reduce((s, c) => s + c.count, 0);
+            const iCelebrated = entry.celebrations.some((c) => c.sentByMe);
             return (
-              <div key={entry.id} className="glass neon-border p-5" style={{ borderColor: isOwn ? "rgba(0,240,255,0.3)" : "rgba(0,240,255,0.1)" }}>
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center font-headline text-sm font-black flex-shrink-0"
-                    style={{ background: "rgba(0,240,255,0.12)", border: "1px solid rgba(0,240,255,0.25)", color: "#00F0FF" }}>
-                    {initials(entry.display_name)}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline gap-2 flex-wrap">
-                      <span className="font-headline text-sm font-bold text-on-surface">
-                        {isOwn ? "You" : (entry.display_name ?? "A diver")}
-                      </span>
-                      <span className="font-body text-xs text-on-surface-variant">set a new PB</span>
-                      <span className="font-label text-[9px] uppercase tracking-widest ml-auto flex-shrink-0" style={{ color: "rgba(163,171,189,0.4)" }}>
-                        {timeAgo(entry.created_at)}
-                      </span>
-                    </div>
+              <article
+                key={entry.id}
+                style={{
+                  background: "rgba(13,22,38,0.95)",
+                  border: "1px solid rgba(255,255,255,0.07)",
+                  borderRadius: 16,
+                  overflow: "hidden",
+                  boxShadow: "0 4px 32px rgba(0,0,0,0.35)",
+                }}
+              >
+                {/* Discipline colour strip */}
+                <div style={{ height: 3, background: `linear-gradient(90deg, ${dc}cc 0%, ${dc}00 100%)` }} />
 
-                    <div className="mt-2 flex items-center gap-3">
-                      <span className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5"
-                        style={{ background: "rgba(0,240,255,0.08)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)", borderRadius: 4 }}>
+                <div className="p-5">
+                  {/* Header row */}
+                  <div className="flex items-center gap-3 mb-4">
+                    <div
+                      className="w-11 h-11 rounded-full flex items-center justify-center font-headline text-sm font-black flex-shrink-0"
+                      style={{ background: avatarBg, border: `2px solid ${avatarText}55`, color: avatarText }}
+                    >
+                      {initials(entry.display_name)}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-headline text-sm font-bold text-on-surface leading-tight truncate">
+                        {entry.display_name ?? "A diver"}
+                      </p>
+                      <p className="font-body text-xs mt-0.5" style={{ color: "rgba(163,171,189,0.45)" }}>
+                        set a new personal best
+                      </p>
+                    </div>
+                    <span className="font-label text-[10px] shrink-0" style={{ color: "rgba(163,171,189,0.3)" }}>
+                      {timeAgo(entry.created_at)}
+                    </span>
+                  </div>
+
+                  {/* PB card */}
+                  <div
+                    className="rounded-xl px-5 py-4 mb-4 flex items-center justify-between"
+                    style={{ background: `${dc}0d`, border: `1px solid ${dc}28` }}
+                  >
+                    <div>
+                      <span
+                        className="font-label text-[10px] uppercase tracking-[0.18em] block mb-1"
+                        style={{ color: `${dc}bb` }}
+                      >
                         {entry.discipline}
                       </span>
-                      <span className="font-headline text-2xl font-black" style={{ color: "#00F0FF" }}>
+                      <span className="font-headline text-4xl font-black" style={{ color: dc }}>
                         {entry.value}
                       </span>
                     </div>
-
-                    {/* Celebrations */}
-                    <div className="flex flex-wrap gap-2 mt-3">
-                      {EMOJIS.map((emoji) => {
-                        const cel = entry.celebrations.find((c) => c.emoji === emoji);
-                        const active = cel?.sentByMe ?? false;
-                        const count = cel?.count ?? 0;
-                        const key = `${entry.id}-${emoji}`;
-                        return (
-                          <button key={emoji}
-                            onClick={() => celebrate(entry.id, emoji)}
-                            disabled={celebrating === key}
-                            className="flex items-center gap-1 px-2.5 py-1 transition-all"
-                            style={{
-                              background: active ? "rgba(0,240,255,0.12)" : "rgba(255,255,255,0.04)",
-                              border: `1px solid ${active ? "rgba(0,240,255,0.4)" : "rgba(255,255,255,0.08)"}`,
-                              borderRadius: 20,
-                            }}>
-                            <span className="text-sm">{emoji}</span>
-                            {count > 0 && (
-                              <span className="font-label text-[10px]" style={{ color: active ? "#00F0FF" : "rgba(163,171,189,0.5)" }}>
-                                {count}
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
+                    <span className="text-3xl select-none" style={{ opacity: 0.35 }}>🏅</span>
                   </div>
+
+                  {/* Reactions */}
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    {EMOJIS.map((emoji) => {
+                      const cel = entry.celebrations.find((c) => c.emoji === emoji);
+                      const active = cel?.sentByMe ?? false;
+                      const count = cel?.count ?? 0;
+                      const busy = celebrating === `${entry.id}-${emoji}`;
+                      return (
+                        <button
+                          key={emoji}
+                          onClick={() => celebrate(entry.id, emoji)}
+                          disabled={busy}
+                          title={active ? "Remove reaction" : "React"}
+                          className="flex items-center gap-1.5 px-3 py-1.5 transition-all"
+                          style={{
+                            background: active ? "rgba(0,240,255,0.1)" : "rgba(255,255,255,0.04)",
+                            border: `1px solid ${active ? "rgba(0,240,255,0.4)" : "rgba(255,255,255,0.08)"}`,
+                            borderRadius: 99,
+                            cursor: busy ? "not-allowed" : "pointer",
+                            opacity: busy ? 0.6 : 1,
+                            transform: active ? "scale(1.05)" : "scale(1)",
+                          }}
+                        >
+                          <span className="text-base leading-none">{emoji}</span>
+                          {count > 0 && (
+                            <span
+                              className="font-label text-[11px] font-bold"
+                              style={{ color: active ? "#00F0FF" : "rgba(163,171,189,0.5)" }}
+                            >
+                              {count}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Celebration footer */}
+                  {totalCelebs > 0 && (
+                    <div
+                      className="flex items-center gap-2 pt-3"
+                      style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}
+                    >
+                      {allCelebSenders.length > 0 && (
+                        <div className="flex -space-x-1.5">
+                          {allCelebSenders.map((name, i) => {
+                            const [bg, tc] = nameColor(name);
+                            return (
+                              <div
+                                key={i}
+                                className="w-5 h-5 rounded-full flex items-center justify-center font-headline font-black"
+                                style={{
+                                  fontSize: 7,
+                                  background: bg,
+                                  border: "1.5px solid rgba(13,22,38,0.95)",
+                                  color: tc,
+                                  zIndex: 3 - i,
+                                }}
+                              >
+                                {initials(name)}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                      <span className="font-body text-[11px]" style={{ color: "rgba(163,171,189,0.4)" }}>
+                        {totalCelebs === 1 ? "1 celebration" : `${totalCelebs} celebrations`}
+                        {iCelebrated && (
+                          <span style={{ color: "#00F0FF" }}> · You celebrated this</span>
+                        )}
+                      </span>
+                    </div>
+                  )}
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

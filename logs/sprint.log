@@ -28,3 +28,65 @@ Sprint run started: 2026-04-23 03:00 UTC
 From github.com:osamu-dazaai/freediving-association-of-india
  * branch            main       -> FETCH_HEAD
 Already up to date.
+Both sprints committed and pushed. Here's a summary of what was done:
+
+**Sprint 10 — Performance + Core Web Vitals** ✅
+- **OceanCanvas mobile**: 4 000 particles on mobile (down from 20 000), pixel ratio capped at 1, antialiasing off, fewer bubbles — dramatically reduces GPU load on phones
+- **Code splitting**: `OceanCanvas` (Three.js, ~600KB) and `Events` loaded via `next/dynamic` so they don't block the initial bundle
+- **Viewport export**: explicit `Viewport` metadata with `themeColor`, `device-width`, `initialScale`
+- **DNS prefetch** for fonts.googleapis.com
+- **`touch-action: manipulation`** on all `a`/`button`/`[role=button]` — removes 300ms iOS tap delay
+- **CLS fix**: `#hero` gets `min-height: 100svh` preventing layout shift before JS hydrates
+- **Default OG image** added to root layout metadata
+
+**Sprint 11 — UI Polish** ✅
+- **`ScrollReveal` component**: lightweight client component that wires up `.reveal` scroll animations on non-homepage pages
+- **Location sub-pages**: all major sections (intro, dive sites, season, marine life, logistics, tips, CTA) animate in on scroll
+- **BackToTop button**: fixed cyan FAB in root layout, appears after 400px scroll on every page
+- **Footer**: all placeholder `#` links replaced with real routes — Learn, Locations, Events, Records, Glossary, Breathing Tables, Blog, Directory, Safety
+- **RecordsTable mobile**: stacked card layout (discipline + holder on left, record value on right) — no more horizontal overflow
+- **`fai-btn`** and **`fai-btn-ghost`** CSS classes added to `globals.css`
+Sprint run finished: 2026-04-23 03:06 UTC
+
+========================================
+Sprint run started: 2026-04-23 06:00 UTC
+========================================
+From github.com:osamu-dazaai/freediving-association-of-india
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+All 3 sprints complete and pushed. Here's what was shipped:
+
+---
+
+**Sprint 12 — Static Blog Articles** (`c15e108`)
+- `lib/staticPosts.ts`: 5 fully-written SEO articles (Andaman guide, Frenzel vs Valsalva, AIDA 2 India, freediving vs scuba, top 5 fins)
+- Blog index always shows them — no Supabase required
+- Blog `[slug]` page: SSG pre-rendering + Article JSON-LD + static-first resolution
+
+**Sprint 13 — Freediving Courses Guide** (`cd45833`)
+- `/courses`: AIDA 1★–4★ and Molchanovs Wave 1–2 comparison cards with prerequisites, skills, cert requirements, INR cost ranges
+- Where-to-train section (Andaman / Goa / Pondicherry)
+- ItemList + FAQPage JSON-LD; added to desktop nav and mobile sidebar
+
+**Sprint 14 — Tools Hub + Depth Calculator** (`80b74fc`)
+- `/tools`: hub page listing all tools
+- `/tools/depth-calculator`: interactive client-side calculator — depth unit conversion (m/ft/msw), pressure (ATM/bar/PSI), lung volume via Boyle's law, blood shift indicator, squeeze risk rating, reference table
+- Navbar "Tools" link points to hub; sitemap updated
+
+**Reminder:** rebuild needed on the production server before the new pages go live (`npm run build && npx next start -p 8888`).
+Sprint run finished: 2026-04-23 06:11 UTC
+
+========================================
+Sprint run started: 2026-04-23 08:00 UTC
+========================================
+From github.com:osamu-dazaai/freediving-association-of-india
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+You've hit your limit · resets 9:10am (UTC)
+
+========================================
+Sprint run started: 2026-04-23 11:00 UTC
+========================================
+From github.com:osamu-dazaai/freediving-association-of-india
+ * branch            main       -> FETCH_HEAD
+Already up to date.

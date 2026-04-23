@@ -211,8 +211,11 @@ body {
 }
 .fai-input::placeholder { color: rgba(163, 171, 189, 0.5); }
 
-/* ── Touch optimisations ── */
-a, button, [role="button"] { touch-action: manipulation; }
+/* ── Touch optimisations + pointer cursor ── */
+a, button, [role="button"], select, label, summary, [tabindex="0"] {
+  touch-action: manipulation;
+  cursor: pointer;
+}
 
 /* ── CLS: reserve hero height on mobile ── */
 #hero { min-height: 100svh; }

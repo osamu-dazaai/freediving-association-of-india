@@ -71,6 +71,7 @@ function getSections(role: UserRole): Section[] {
       {
         title: "Community",
         cards: [
+          { href: "/community/feed", icon: "dynamic_feed", label: "Activity Feed", desc: "Live PBs and celebrations from your buddy network.", accent: true },
           { href: "/community/leaderboard", icon: "leaderboard", label: "Leaderboard", desc: "Manage and approve community records." },
           { href: "/directory", icon: "badge", label: "Member Directory", desc: "Browse certified instructors and members." },
           { href: "/community/buddies", icon: "group", label: "Find a Buddy", desc: "Connect with freedivers near you." },
@@ -95,6 +96,7 @@ function getSections(role: UserRole): Section[] {
       {
         title: "Community",
         cards: [
+          { href: "/community/feed", icon: "dynamic_feed", label: "Activity Feed", desc: "Live PBs from your buddy network.", accent: true },
           { href: "/community/leaderboard", icon: "leaderboard", label: "Leaderboard", desc: "View community records." },
           { href: "/community/buddies", icon: "group", label: "Find a Buddy", desc: "Connect with freedivers near you." },
         ],
@@ -117,6 +119,7 @@ function getSections(role: UserRole): Section[] {
       {
         title: "Community",
         cards: [
+          { href: "/community/feed", icon: "dynamic_feed", label: "Activity Feed", desc: "Live PBs from your buddy network.", accent: true },
           { href: "/community/leaderboard", icon: "leaderboard", label: "Leaderboard", desc: "View and submit personal bests." },
           { href: "/directory", icon: "badge", label: "Member Directory", desc: "Browse certified instructors." },
           { href: "/community/buddies", icon: "group", label: "Find a Buddy", desc: "Connect with freedivers near you." },
@@ -148,6 +151,7 @@ function getSections(role: UserRole): Section[] {
       {
         title: "Community",
         cards: [
+          { href: "/community/feed", icon: "dynamic_feed", label: "Activity Feed", desc: "Live PBs from your buddy network.", accent: true },
           { href: "/community/buddies", icon: "group", label: "Find a Buddy", desc: "Connect with freedivers near you." },
         ],
       },
@@ -170,7 +174,8 @@ function getSections(role: UserRole): Section[] {
     {
       title: "Community",
       cards: [
-        { href: "/community/leaderboard", icon: "leaderboard", label: "Submit a PB", desc: "Log your personal best and see the leaderboard.", accent: true },
+        { href: "/community/feed", icon: "dynamic_feed", label: "Activity Feed", desc: "Live PBs from your buddy network.", accent: true },
+        { href: "/community/leaderboard", icon: "leaderboard", label: "Submit a PB", desc: "Log your personal best and see the leaderboard." },
         { href: "/community/buddies", icon: "group", label: "Find a Buddy", desc: "Connect with freedivers near you." },
         { href: "/directory", icon: "badge", label: "Instructor Directory", desc: "Find certified FAI instructors." },
       ],
@@ -187,6 +192,89 @@ function getSections(role: UserRole): Section[] {
       cards: [profileCard],
     },
   ];
+}
+
+function tAgo(iso: string): string {
+  const diff = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (diff < 60) return "just now";
+  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+  return `${Math.floor(diff / 86400)}d ago`;
+}
+
+function BuddyFeedWidget({ userId }: { userId: string }) {
+  const [items, setItems] = useState<{
+    id: string; display_name: string | null; discipline: string; value: string; created_at: string;
+  }[]>([]);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    (async () => {
+      const { data: conns } = await supabase
+        .from("buddy_requests")
+        .select("sender_id, recipient_id")
+        .or(`sender_id.eq.${userId},recipient_id.eq.${userId}`)
+        .eq("status", "accepted");
+      const buddyIds = (conns ?? []).map((c) =>
+        c.sender_id === userId ? c.recipient_id : c.sender_id
+      );
+      if (buddyIds.length === 0) return;
+      const { data } = await supabase
+        .from("pb_history")
+        .select("id, display_name, discipline, value, created_at")
+        .in("user_id", buddyIds)
+        .order("created_at", { ascending: false })
+        .limit(5);
+      setItems(data ?? []);
+    })();
+  }, [userId]);
+
+  if (items.length === 0) return null;
+
+  return (
+    <div className="mb-10">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="font-label text-xs uppercase tracking-[0.25em]" style={{ color: "rgba(163,171,189,0.6)" }}>
+          Buddy Feed
+        </h2>
+        <Link
+          href="/community/feed"
+          className="font-label text-xs uppercase tracking-wider"
+          style={{ color: "#00F0FF" }}
+        >
+          See all →
+        </Link>
+      </div>
+      <div className="flex flex-col gap-2">
+        {items.map((item) => {
+          const inits = (item.display_name ?? "?").split(" ").map((w: string) => w[0]).join("").toUpperCase().slice(0, 2);
+          return (
+            <div
+              key={item.id}
+              className="glass px-4 py-3 flex items-center gap-3"
+              style={{ border: "1px solid rgba(0,240,255,0.1)", borderRadius: 8 }}
+            >
+              <div
+                className="w-8 h-8 rounded-full flex items-center justify-center font-headline text-xs font-black flex-shrink-0"
+                style={{ background: "rgba(0,240,255,0.1)", color: "#00F0FF" }}
+              >
+                {inits}
+              </div>
+              <div className="flex-1 min-w-0">
+                <span className="font-headline text-sm font-bold text-on-surface">{item.display_name ?? "A diver"}</span>
+                <span className="font-body text-xs ml-2" style={{ color: "rgba(163,171,189,0.5)" }}>
+                  {item.discipline} · {item.value}
+                </span>
+              </div>
+              <span className="font-label text-[10px] shrink-0" style={{ color: "rgba(163,171,189,0.3)" }}>
+                {tAgo(item.created_at)}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 function BuddyToggle({ userId }: { userId: string }) {
@@ -287,6 +375,8 @@ export default function DashboardPage() {
       </div>
 
       <BuddyToggle userId={user.id} />
+
+      <BuddyFeedWidget userId={user.id} />
 
       {/* Sections */}
       <div className="flex flex-col gap-10">

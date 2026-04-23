@@ -43,6 +43,7 @@ interface Location {
 const seasonCalendar: Record<string, boolean[]> = {
   andaman:     [true, true, true, true, false, false, false, false, false, false, true, true],
   neil:        [true, true, true, true, false, false, false, false, false, false, true, true],
+  bhogwe:      [true, true, true, true, false, false, false, false, false, true,  true, true],
   netrani:     [true, true, true, true, true,  false, false, false, false, true,  true, true],
   lakshadweep: [true, true, true, true, true,  false, false, false, false, true,  true, true],
   pondicherry: [true, true, true, true, false, false, false, false, false, false, false, false],
@@ -89,6 +90,26 @@ const locations: Location[] = [
       "Neil Island is quieter than Havelock and favoured by freedivers who want more space and less boat traffic. The coral gardens at K-Rock and Bharatpur Beach are in excellent condition, and the visibility is consistently high. Neil is particularly good for freediving photography due to the abundant marine life at medium depths. It sits 40km from Port Blair and is easily combined with a Havelock trip.",
     gettingThere:
       "Ferry from Port Blair (1.5 hours) or from Havelock (45 minutes). Boats run daily in season.",
+  },
+  {
+    name: "Bhogwe (Divers of Vingoria)",
+    key: "bhogwe",
+    region: "Sindhudurg, Maharashtra",
+    depth: "10–25m",
+    visibility: "8–18m",
+    temperature: "26–29°C",
+    level: "Intermediate",
+    tag: "Community Hub",
+    highlights: [
+      "Home of the Divers of Vingoria — one of India's most active freediving communities",
+      "Rocky reefs and underwater caves along the Konkan coast",
+      "Guitar sharks and rays along the rocky Konkan reefs",
+      "Accessible from Mumbai (6 hours) and Goa (2 hours)",
+    ],
+    description:
+      "Bhogwe is a quiet fishing village on the Sindhudurg coast of Maharashtra, and home to the Divers of Vingoria — one of India's most grassroots and dedicated freediving communities. The rocky Konkan coastline features natural reef formations, underwater caves, and seasonal pelagic visitors including whale sharks. It is a genuine local diving culture with none of the commercial tourism of Goa or the Andamans, making it ideal for freedivers who want a real community experience.",
+    gettingThere:
+      "Drive from Goa (approximately 2 hours north via NH66) or from Mumbai (6–7 hours). The nearest railway station is Kudal (20km). Local transport from Kudal to Bhogwe by auto or taxi.",
   },
   {
     name: "Netrani Island",
@@ -294,7 +315,7 @@ export default function LocationsPage() {
       <section className="px-6 max-w-6xl mx-auto mb-20">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { label: "Destinations", value: "5+" },
+            { label: "Destinations", value: "6+" },
             { label: "Best Season", value: "Oct–May" },
             { label: "Max Visibility", value: "40m" },
             { label: "Water Temp", value: "26–30°C" },

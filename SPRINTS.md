@@ -13,7 +13,7 @@ _none — start from next PENDING sprint_
 
 ## Sprint History
 
-### 🔲 Sprint 16 — Celebration Detail + Profile PB Timeline (PENDING)
+### ✅ Sprint 16 — Celebration Detail + Profile PB Timeline (2026-04-23)
 Enhance the social layer: richer celebration UX and personal PB history on profile.
 
 Tasks:
@@ -23,7 +23,7 @@ Tasks:
 - [ ] Notification bell: clicking a `new_pb` notification navigates to /community/feed (router.push on click)
 - [ ] /community/buddies: show buddy PB count on each accepted buddy card (count from pb_history)
 
-### 🔲 Sprint 17 — Dashboard Community Widget + Real-time Feed (PENDING)
+### ✅ Sprint 17 — Dashboard Community Widget + Real-time Feed (2026-04-23)
 Bring community into the dashboard and add live updates.
 
 Tasks:
