@@ -10,7 +10,7 @@ const FOOTER_LINKS = [
   ["/records", "Records"],
   ["/blog", "Blog"],
   ["/directory", "Directory"],
-  ["/marine-life", "Marine Life"],
+
   ["/gear", "Gear Guide"],
   ["/tools", "Tools"],
   ["/glossary", "Glossary"],
