@@ -21,12 +21,14 @@ export default function Navbar() {
         ["/events", "Events"],
         ["/learn", "Learn"],
         ["/locations", "Locations"],
+        ["/courses", "Courses"],
         ["/blog", "Blog"],
         ["/directory", "Directory"],
       ]
     : [
         ["/learn", "Learn"],
         ["/locations", "Locations"],
+        ["/courses", "Courses"],
         ["/events", "Events"],
         ["/blog", "Blog"],
         ["/directory", "Directory"],
@@ -203,6 +205,7 @@ export default function Navbar() {
             {[
               ["/disciplines", "Disciplines"],
               ["/safety", "Safety"],
+              ["/courses", "Courses"],
               ["/tools/breathing-tables", "Breathing Tables"],
               ["/community/leaderboard", "Leaderboard"],
               ["/glossary", "Glossary"],

@@ -27,6 +27,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE}/community/buddies`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.6 },
   { url: `${BASE}/glossary`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE}/records`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+  { url: `${BASE}/courses`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
 ];
 
 function slugify(name: string): string {
