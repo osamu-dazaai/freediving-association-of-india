@@ -59,14 +59,16 @@ export default function BuddiesPage() {
     setRequests(reqs);
     setSentIds(new Set(reqs.filter((r) => r.sender_id === user.id).map((r) => r.recipient_id)));
 
-    const acceptedIds = reqs
-      .filter((r) => r.status === "accepted")
-      .map((r) => (r.sender_id === user.id ? r.recipient_id : r.sender_id));
-    if (acceptedIds.length > 0) {
+    // PB counts for accepted buddies + all available divers
+    const allIds = Array.from(new Set([
+      ...reqs.filter((r) => r.status === "accepted").map((r) => (r.sender_id === user.id ? r.recipient_id : r.sender_id)),
+      ...(buddiesRes.data ?? []).map((b) => b.id),
+    ]));
+    if (allIds.length > 0) {
       const { data: pbRows } = await supabase
         .from("pb_history")
         .select("user_id")
-        .in("user_id", acceptedIds);
+        .in("user_id", allIds);
       const countMap: Record<string, number> = {};
       for (const row of pbRows ?? []) countMap[row.user_id] = (countMap[row.user_id] ?? 0) + 1;
       setPbCountMap(countMap);
@@ -223,13 +225,24 @@ export default function BuddiesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filtered.map((buddy) => {
               const alreadySent = sentIds.has(buddy.id);
+              const pbCount = pbCountMap[buddy.id] ?? 0;
               return (
                 <div key={buddy.id} className="glass neon-border p-6 card-hover">
                   <div className="flex items-start justify-between mb-3">
                     <h3 className="font-headline text-lg font-bold text-on-surface">
                       {buddy.full_name ?? "Anonymous Diver"}
                     </h3>
-                    <div className="w-2 h-2 rounded-full mt-1.5" style={{ background: "#00F0FF", boxShadow: "0 0 8px #00F0FF" }} />
+                    <div className="flex items-center gap-2">
+                      {pbCount > 0 && (
+                        <span
+                          className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5"
+                          style={{ background: "rgba(0,240,255,0.08)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)", borderRadius: 4 }}
+                        >
+                          {pbCount} PB{pbCount !== 1 ? "s" : ""}
+                        </span>
+                      )}
+                      <div className="w-2 h-2 rounded-full" style={{ background: "#00F0FF", boxShadow: "0 0 8px #00F0FF" }} />
+                    </div>
                   </div>
                   {buddy.location && (
                     <div className="flex items-center gap-2 text-xs text-on-surface-variant mb-2">

@@ -53,6 +53,7 @@ export default function ProfilePage() {
   const [form, setForm]     = useState<ProfileData>({ full_name: "", bio: "", location: "", certifications: "", instagram: "" });
   const [pbs, setPbs]       = useState<PBs>({});
   const [origPbs, setOrigPbs] = useState<PBs>({});
+  const [isPublic, setIsPublic] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved]   = useState(false);
   const [error, setError]   = useState<string | null>(null);
@@ -67,7 +68,7 @@ export default function ProfilePage() {
     if (!user || !isSupabaseConfigured) return;
     supabase
       .from("profiles")
-      .select("full_name, bio, location, certifications, instagram, personal_bests")
+      .select("full_name, bio, location, certifications, instagram, personal_bests, is_public")
       .eq("id", user.id)
       .single()
       .then(({ data }) => {
@@ -82,6 +83,7 @@ export default function ProfilePage() {
           const loadedPbs = (data.personal_bests as PBs) ?? {};
           setPbs(loadedPbs);
           setOrigPbs(loadedPbs);
+          setIsPublic(data.is_public ?? false);
         }
         setFetched(true);
       });
@@ -104,7 +106,7 @@ export default function ProfilePage() {
     setError(null);
     const { error: err } = await supabase
       .from("profiles")
-      .upsert({ id: user.id, email: user.email, ...form, personal_bests: pbs }, { onConflict: "id" });
+      .upsert({ id: user.id, email: user.email, ...form, personal_bests: pbs, is_public: isPublic }, { onConflict: "id" });
     setSaving(false);
     if (err) {
       setError(err.message);
@@ -234,6 +236,34 @@ export default function ProfilePage() {
                 placeholder="Tell the community about your freediving journey…"
                 className="fai-input w-full resize-none"
               />
+            </div>
+
+            {/* Public profile toggle */}
+            <div
+              className="flex items-center justify-between p-4 rounded"
+              style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.1)" }}
+            >
+              <div>
+                <p className="font-label text-xs uppercase tracking-widest text-on-surface">Public Profile</p>
+                <p className="font-body text-xs mt-0.5" style={{ color: "rgba(163,171,189,0.6)" }}>
+                  {isPublic ? "Your profile is visible to logged-in members" : "Your profile is private"}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsPublic((v) => !v)}
+                className="relative w-11 h-6 rounded-full transition-all flex-shrink-0"
+                style={{ background: isPublic ? "#00F0FF" : "rgba(163,171,189,0.2)" }}
+                aria-pressed={isPublic}
+              >
+                <span
+                  className="absolute top-0.5 w-5 h-5 rounded-full transition-all"
+                  style={{
+                    background: isPublic ? "#003640" : "#a3abbd",
+                    left: isPublic ? "calc(100% - 1.375rem)" : "0.125rem",
+                  }}
+                />
+              </button>
             </div>
           </div>
 

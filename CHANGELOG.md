@@ -4,6 +4,18 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-23] — Sprint 27: Public Member Profiles + Community Discovery
+
+### Added
+- **`/members/[id]`** — auth-gated public member profile page: name, location, bio, certifications, discipline PBs grid (colour-coded per discipline), total logged PBs badge, "Connect as Buddy" button (3 states: connect / request sent / already connected), "Edit Profile" link when viewing own profile, 404-style not-found card for private/missing profiles
+- **Community stats banner** on `/community/leaderboard` — 3-stat glass strip showing total members registered, total PBs logged, and top discipline by entry count (aggregate queries on `profiles` + `pb_history` + `community_records`)
+- **PB count badges** on Find-a-Buddy "Available Divers" cards — count sourced from `pb_history`, shown for both available divers and connected buddies
+- **Public profile toggle** on `/profile` — toggle switch ("Make my profile publicly visible") stored as `is_public` in `profiles`; fetched and saved alongside other profile fields
+- **Leaderboard entry links** — each diver name in the community leaderboard now links to `/members/{user_id}`
+- **Sitemap** — `/members` and `/marine-life` added to static routes
+
+---
+
 ## [2026-04-23] — Sprint 26: Blog Experience Enhancement
 
 ### Added

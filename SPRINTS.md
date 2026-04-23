@@ -37,16 +37,16 @@ Tasks:
 - [x] Add share buttons (copy link + WhatsApp) at the bottom of each blog post
 - [x] Blog SEO: ensure all Supabase-stored posts have meta_description filled; show a warning badge in /admin/cms for posts missing meta description
 
-### 🔲 Sprint 27 — Public Member Profiles + Community Discovery (PENDING)
+### ✅ Sprint 27 — Public Member Profiles + Community Discovery (2026-04-23)
 Make the community visible and encourage connection.
 
 Tasks:
-- [ ] Create `/members/[id]` public profile page — shows name, location, certifications, bio, discipline PBs, and a "Connect as buddy" button (auth-gated)
-- [ ] Leaderboard: link each entry name to their /members/[id] public profile
-- [ ] Find-a-Buddy page: show verified PB count badge on each buddy card (count from pb_history)
-- [ ] Community stats banner on /community/leaderboard — total members registered, total PBs logged, top discipline by entry count (aggregate query, read-only)
-- [ ] Add opt-in public profile toggle to /profile settings — "Make my profile publicly visible" stored in profiles table
-- [ ] Sitemap: add /members as a section reference (individual profiles excluded — auth-gated)
+- [x] Create `/members/[id]` public profile page — shows name, location, certifications, bio, discipline PBs, and a "Connect as buddy" button (auth-gated)
+- [x] Leaderboard: link each entry name to their /members/[id] public profile
+- [x] Find-a-Buddy page: show verified PB count badge on each buddy card (count from pb_history)
+- [x] Community stats banner on /community/leaderboard — total members registered, total PBs logged, top discipline by entry count (aggregate query, read-only)
+- [x] Add opt-in public profile toggle to /profile settings — "Make my profile publicly visible" stored in profiles table
+- [x] Sitemap: add /members as a section reference (individual profiles excluded — auth-gated)
 
 
 ### ✅ Sprint 24 — Content Cleanup + Events Admin (2026-04-23)

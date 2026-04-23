@@ -36,6 +36,8 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE}/gear`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
   { url: `${BASE}/training`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE}/learn/nutrition`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+  { url: `${BASE}/marine-life`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+  { url: `${BASE}/members`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.5 },
 ];
 
 function slugify(name: string): string {

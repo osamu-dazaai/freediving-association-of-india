@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, FormEvent } from "react";
+import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
@@ -33,6 +34,7 @@ export default function CommunityLeaderboard() {
   const [active, setActive]     = useState<Discipline>("STA");
   const [entries, setEntries]   = useState<Record<Discipline, LeaderboardEntry[]>>({ STA: [], DYN: [], DNF: [], DYNB: [], CWT: [], CNF: [] });
   const [loading, setLoading]   = useState(true);
+  const [stats, setStats]       = useState<{ memberCount: number; totalPbs: number; topDiscipline: string } | null>(null);
 
   // form state
   const [editId, setEditId]           = useState<string | null>(null);
@@ -54,6 +56,25 @@ export default function CommunityLeaderboard() {
       all[d] = data ?? [];
     }
     setEntries(all);
+
+    // Community aggregate stats
+    const [{ count: memberCount }, { count: totalPbs }] = await Promise.all([
+      supabase.from("profiles").select("id", { count: "exact", head: true }),
+      supabase.from("pb_history").select("id", { count: "exact", head: true }),
+    ]);
+
+    // Top discipline by number of community_records entries
+    let topDiscipline = "STA";
+    let topCount = 0;
+    for (const d of DISCIPLINES) {
+      const { count } = await supabase
+        .from("community_records")
+        .select("id", { count: "exact", head: true })
+        .eq("discipline", d);
+      if ((count ?? 0) > topCount) { topCount = count ?? 0; topDiscipline = d; }
+    }
+
+    setStats({ memberCount: memberCount ?? 0, totalPbs: totalPbs ?? 0, topDiscipline });
     setLoading(false);
   };
 
@@ -108,6 +129,26 @@ export default function CommunityLeaderboard() {
 
   return (
     <section className="max-w-5xl mx-auto">
+      {/* Community stats banner */}
+      {stats && (
+        <div className="grid grid-cols-3 gap-4 mb-8">
+          {[
+            { label: "Members", value: stats.memberCount.toLocaleString() },
+            { label: "PBs Logged", value: stats.totalPbs.toLocaleString() },
+            { label: "Top Discipline", value: stats.topDiscipline },
+          ].map(({ label, value }) => (
+            <div
+              key={label}
+              className="glass text-center py-4 px-3"
+              style={{ border: "1px solid rgba(0,240,255,0.12)" }}
+            >
+              <div className="font-headline text-xl font-black" style={{ color: "#00F0FF" }}>{value}</div>
+              <div className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant mt-0.5">{label}</div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* Discipline tabs */}
       <div className="flex gap-2 mb-8 flex-wrap">
         {DISCIPLINES.map((d) => (
@@ -171,7 +212,12 @@ export default function CommunityLeaderboard() {
                   <span className="font-headline text-sm font-bold" style={{ color: i === 0 ? "#00F0FF" : "#a3abbd" }}>
                     {i + 1}
                   </span>
-                  <span className="font-body text-sm text-on-surface">{entry.display_name}</span>
+                  <Link
+                    href={`/members/${entry.user_id}`}
+                    className="font-body text-sm text-on-surface hover:text-primary transition-colors"
+                  >
+                    {entry.display_name}
+                  </Link>
                   <span className="font-headline text-sm font-black" style={{ color: "#00F0FF" }}>
                     {entry.result}
                   </span>
