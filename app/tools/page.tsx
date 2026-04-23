@@ -41,6 +41,15 @@ const tools = [
     tag: "Planning",
     tagColor: "#7B61FF",
   },
+  {
+    href: "/tools/dive-log",
+    title: "Dive Log",
+    description:
+      "Track your freediving sessions locally in your browser. Log depth, duration, discipline, and notes. Export your history as CSV anytime.",
+    icon: "history",
+    tag: "Tracking",
+    tagColor: "#22c55e",
+  },
 ];
 
 export default function ToolsPage() {
@@ -143,7 +152,7 @@ export default function ToolsPage() {
         }}
       >
         <p className="font-body text-on-surface-variant text-sm mb-4">
-          More tools coming soon — surface interval planner, equalisation depth tracker, and dive log export.
+          More tools coming soon — surface interval planner and equalisation depth tracker.
         </p>
         <div className="flex flex-wrap justify-center gap-4 mt-2">
           <Link href="/training" className="font-label text-xs uppercase tracking-wider" style={{ color: "#00F0FF" }}>

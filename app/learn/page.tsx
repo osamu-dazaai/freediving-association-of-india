@@ -294,6 +294,12 @@ export default function LearnPage() {
             <Link href="/learn/nutrition" className="fai-btn-ghost">
               Nutrition Guide →
             </Link>
+            <Link href="/learn/physiology" className="fai-btn-ghost">
+              Physiology Guide →
+            </Link>
+            <Link href="/learn/rescue" className="fai-btn-ghost">
+              Rescue Guide →
+            </Link>
           </div>
         </div>
       </section>

@@ -13,6 +13,52 @@ _none — start from next PENDING sprint_
 
 ## Sprint Backlog
 
+### ✅ Sprint 30 — Buddy Rescue & Emergency Response Guide (2026-04-23)
+Definitive in-water rescue guide for Indian freedivers — LMC/BO identification, step-by-step rescue, CPR reference.
+
+Tasks:
+- [x] Create `app/learn/rescue/page.tsx` — sections: LMC vs BO identification table, 7-step in-water rescue procedure, CPR fundamentals, when to call ambulance, common scenarios
+- [x] Add rescue-specific FAQPage JSON-LD
+- [x] Cross-link from /safety page (add "Rescue Guide →" CTA)
+- [x] Add /learn/rescue to sitemap
+- [x] Add "Rescue Guide" card to /learn page resource grid
+
+### ✅ Sprint 29 — Dive Log Tool (2026-04-23)
+Client-side localStorage dive logger — members can track sessions, PBs, and dive history without a DB.
+
+Tasks:
+- [x] Create `app/tools/dive-log/page.tsx` + `app/tools/dive-log/DiveLogClient.tsx` — "use client" component
+- [x] Add dive form: date, depth (m), duration (mm:ss), discipline, location, conditions, notes
+- [x] Table view of all logged dives (reverse-chron), with delete per row
+- [x] Stats strip: total dives, deepest dive, longest breath-hold, PB per discipline
+- [x] Export to CSV button (client-side blob download)
+- [x] Add Dive Log to /tools hub page and sitemap
+
+### ✅ Sprint 28 — Freediving Physiology & Depth Zones Guide (2026-04-23)
+Comprehensive `/learn/physiology` page — what happens to the body during a freedive, depth by depth.
+
+Tasks:
+- [x] Create `app/learn/physiology/page.tsx` — server component
+- [x] Section 1: Mammalian Dive Reflex (bradycardia, peripheral vasoconstriction, spleen contraction)
+- [x] Section 2: Blood Shift — plasma fills lung compression space at depth
+- [x] Section 3: Lung Compression — Boyle's law, TLC → RV, squeeze risk zones
+- [x] Section 4: Hypoxia & Blackout — O₂ depletion curve, LMC vs BO, warning signs
+- [x] Section 5: Depth Zone Table — 0m → 100m, 10 zones, key physiology per zone
+- [x] Section 6: Training adaptations — how the body improves with regular diving
+- [x] FAQPage + Article JSON-LD
+- [x] Add /learn/physiology to sitemap + /learn page "Resources" links
+
+### ✅ Sprint 27 — Public Member Profiles + Community Discovery (2026-04-23)
+Make the community visible and encourage connection.
+
+Tasks:
+- [x] Create `/members/[id]` public profile page — shows name, location, certifications, bio, discipline PBs, and a "Connect as buddy" button (auth-gated)
+- [x] Leaderboard: link each entry name to their /members/[id] public profile
+- [x] Find-a-Buddy page: show verified PB count badge on each buddy card (count from pb_history)
+- [x] Community stats banner on /community/leaderboard — total members registered, total PBs logged, top discipline by entry count (aggregate query, read-only)
+- [x] Add opt-in public profile toggle to /profile settings — "Make my profile publicly visible" stored in profiles table
+- [x] Sitemap: add /members as a section reference (individual profiles excluded — auth-gated)
+
 ### ✅ Sprint 25 — UI Consistency Pass (2026-04-23)
 Systematic visual and UX improvements across all pages to unify the look and feel.
 

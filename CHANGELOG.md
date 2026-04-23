@@ -4,6 +4,15 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-23] — Sprints 28–30: Physiology Guide, Dive Log Tool, Rescue Guide
+
+### Added
+- **`/learn/physiology`** — Comprehensive freediving physiology guide: Mammalian Dive Reflex (bradycardia, peripheral vasoconstriction, spleen contraction), Blood Shift mechanics, Lung Compression with Boyle's Law depth table (surface → 70m), Hypoxia & Blackout section (why blackout happens on ascent, LMC vs BO cards), 7-zone Depth Zone Table (0–100m with risk ratings), Training Adaptations section (6 adaptations with timeline estimates), 8-question FAQ, FAQPage + Article JSON-LD. Added to /learn CTA links and sitemap.
+- **`/tools/dive-log`** — Browser-based dive logger (localStorage, no account needed): add-dive form with date, depth, duration (mm:ss), discipline (11 options), location, conditions, notes; reverse-chronological dive table with per-row delete; stats strip (total dives, deepest, longest hold, discipline count); personal bests per discipline; notes panel for dives with notes; CSV export via client-side blob download. Added to /tools hub and sitemap.
+- **`/learn/rescue`** — Definitive in-water rescue guide: LMC vs Blackout identification table (7 comparative rows), 7-step rescue procedure with icons, buddy roles (in-water + surface), 6 emergency scenarios with severity ratings and specific responses, CPR quick reference (rate/depth/ratio), 7-question FAQ. FAQPage + Article JSON-LD. Cross-linked from /safety CTA and /learn links. Added to sitemap.
+
+---
+
 ## [2026-04-23] — Sprint 27: Public Member Profiles + Community Discovery
 
 ### Added
