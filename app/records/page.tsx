@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { mensRecords, womensRecords } from "@/lib/data";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "Indian National Freediving Records | Freediving Association of India",
@@ -79,6 +80,7 @@ export default function RecordsPage() {
     <>
       <JsonLd data={orgSchema} />
       <JsonLd data={recordsSchema} />
+      <ScrollReveal />
       <main
         className="min-h-screen pt-28 pb-20 px-6"
         style={{ position: "relative", zIndex: 10 }}

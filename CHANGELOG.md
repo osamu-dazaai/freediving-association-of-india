@@ -4,6 +4,29 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-23] — Sprints 10–11: Performance + UI Polish
+
+### Added (Sprint 10 — Performance + Core Web Vitals)
+- **OceanCanvas mobile optimisation**: reduced particle count from 20 000 → 4 000 on screens ≤768 px; pixel ratio capped at 1 on mobile; antialiasing disabled on mobile; bubble count halved
+- **Dynamic code splitting**: `OceanCanvas` and `Events` loaded via `next/dynamic` to split Three.js from the main bundle
+- **Viewport export**: explicit `Viewport` metadata object (`themeColor`, `device-width`, `initialScale`) added to root layout
+- **DNS prefetch**: `dns-prefetch` hint for `fonts.googleapis.com` added to `<head>`
+- **touch-action: manipulation** applied globally to `a`, `button`, `[role="button"]` — eliminates 300 ms tap delay on iOS
+- **CLS fix**: `#hero` gets `min-height: 100svh` to reserve hero space before JS loads
+- **Default OG image**: `og:image` metadata pointing to `/og-default.png` added to root layout
+
+### Added (Sprint 11 — UI Polish)
+- **ScrollReveal component** (`components/ScrollReveal.tsx`): lightweight client component that wires up the `.reveal` scroll trigger on pages that don't have `OceanCanvas`
+- **Scroll-reveal on location pages**: all major sections (`/locations/[slug]`) now animate in with `.reveal` classes via `ScrollReveal`
+- **ScrollReveal on `/records`**: milestones and table sections now animate on scroll
+- **BackToTop button** (`components/BackToTop.tsx`): fixed cyan button appears after 400 px scroll on all pages; smooth scroll back to top
+- **Footer redesign**: replaced placeholder `#` links with real routes — Learn, Locations, Events, Records, Glossary, Breathing Tables, Blog, Directory, Dive Safety; layout updated to `items-start` for multi-row wrapping
+- **RecordsTable mobile stacked layout**: on `sm` breakpoints the table switches to a 2-column card (discipline + holder on the left, record value on the right), eliminating horizontal overflow
+- **`fai-btn` CSS class**: primary action button class added to `globals.css` (used in location page CTAs)
+- **`fai-btn-ghost` CSS class**: ghost variant added to `globals.css`
+
+---
+
 ## [2026-04-22] — Sprints 7–9 + Bug Fixes
 
 ### Fixed

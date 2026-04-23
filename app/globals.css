@@ -210,3 +210,47 @@ body {
   box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.1);
 }
 .fai-input::placeholder { color: rgba(163, 171, 189, 0.5); }
+
+/* ── Touch optimisations ── */
+a, button, [role="button"] { touch-action: manipulation; }
+
+/* ── CLS: reserve hero height on mobile ── */
+#hero { min-height: 100svh; }
+
+/* ── fai-btn (primary action button) ── */
+.fai-btn {
+  background: linear-gradient(180deg, #00F0FF 0%, #0061a5 100%);
+  color: #003640;
+  font-family: var(--font-headline);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.875rem 2rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 28px rgba(0,240,255,0.3);
+  transition: box-shadow 0.3s, transform 0.2s;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+.fai-btn:hover { box-shadow: 0 0 55px rgba(0,240,255,0.5); transform: translateY(-2px); }
+
+/* ── fai-btn ghost variant ── */
+.fai-btn-ghost {
+  background: transparent;
+  color: rgba(163,171,189,0.85);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.875rem 2rem;
+  border: 1px solid rgba(0,240,255,0.2);
+  transition: border-color 0.3s, color 0.3s;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+.fai-btn-ghost:hover { border-color: rgba(0,240,255,0.5); color: #00F0FF; }

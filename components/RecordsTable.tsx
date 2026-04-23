@@ -34,8 +34,9 @@ function RecordSection({
       </div>
 
       <div className="glass neon-border overflow-hidden">
+        {/* Desktop header — hidden on mobile */}
         <div
-          className="grid grid-cols-3 px-5 py-3"
+          className="hidden sm:grid grid-cols-3 px-5 py-3"
           style={{ borderBottom: "1px solid rgba(0,240,255,0.1)" }}
         >
           {["Discipline", "Record", "Holder"].map((h) => (
@@ -49,22 +50,26 @@ function RecordSection({
         </div>
 
         {records.map(({ discipline, record, holder }) => (
-          <div
-            key={discipline}
-            className="rec-row grid grid-cols-3 px-5 py-4 items-center"
-          >
-            <span className="font-headline text-sm font-bold text-on-surface">
-              {discipline}
-            </span>
-            <span
-              className="font-headline text-xl font-black"
-              style={{ color: "#00F0FF" }}
-            >
-              {record}
-            </span>
-            <span className="font-body text-xs text-on-surface-variant">
-              {holder}
-            </span>
+          <div key={discipline} className="rec-row px-5 py-4">
+            {/* Mobile: stacked card layout */}
+            <div className="sm:hidden flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="font-headline text-sm font-bold text-on-surface leading-tight">{discipline}</div>
+                <div className="font-body text-xs text-on-surface-variant mt-0.5 truncate">{holder}</div>
+              </div>
+              <span
+                className="font-headline text-xl font-black shrink-0"
+                style={{ color: "#00F0FF" }}
+              >
+                {record}
+              </span>
+            </div>
+            {/* Desktop: 3-col grid */}
+            <div className="hidden sm:grid grid-cols-3 items-center">
+              <span className="font-headline text-sm font-bold text-on-surface">{discipline}</span>
+              <span className="font-headline text-xl font-black" style={{ color: "#00F0FF" }}>{record}</span>
+              <span className="font-body text-xs text-on-surface-variant">{holder}</span>
+            </div>
           </div>
         ))}
       </div>

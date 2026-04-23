@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import ScrollReveal from "@/components/ScrollReveal";
 
 interface LocationDetail {
   slug: string;
@@ -468,6 +469,7 @@ export default async function LocationPage({
   return (
     <>
       <JsonLd data={schema} />
+      <ScrollReveal />
       <main className="min-h-screen pt-28 pb-24" style={{ position: "relative", zIndex: 10 }}>
         {/* Breadcrumb */}
         <section className="px-6 max-w-4xl mx-auto mb-8">
@@ -506,12 +508,12 @@ export default async function LocationPage({
         </section>
 
         {/* Intro */}
-        <section className="px-6 max-w-4xl mx-auto mb-16">
+        <section className="px-6 max-w-4xl mx-auto mb-16 reveal">
           <p className="font-body text-base text-on-surface-variant leading-relaxed">{loc.intro}</p>
         </section>
 
         {/* Dive Sites */}
-        <section className="px-6 max-w-5xl mx-auto mb-16">
+        <section className="px-6 max-w-5xl mx-auto mb-16 reveal">
           <h2 className="font-headline text-3xl font-bold text-on-surface mb-8">Dive Sites</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {loc.diveSites.map((site) => (
@@ -529,7 +531,7 @@ export default async function LocationPage({
         </section>
 
         {/* Season calendar */}
-        <section className="px-6 max-w-4xl mx-auto mb-16">
+        <section className="px-6 max-w-4xl mx-auto mb-16 reveal d2">
           <h2 className="font-headline text-3xl font-bold text-on-surface mb-8">Season Calendar</h2>
           <div className="grid grid-cols-12 gap-2">
             {loc.conditions.map(({ month, rating }) => (
@@ -553,7 +555,7 @@ export default async function LocationPage({
         </section>
 
         {/* Marine Life */}
-        <section className="px-6 max-w-4xl mx-auto mb-16">
+        <section className="px-6 max-w-4xl mx-auto mb-16 reveal">
           <h2 className="font-headline text-3xl font-bold text-on-surface mb-6">Marine Life</h2>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {loc.marineLife.map((animal) => (
@@ -566,7 +568,7 @@ export default async function LocationPage({
         </section>
 
         {/* Getting There + Stay + Courses */}
-        <section className="px-6 max-w-5xl mx-auto mb-16">
+        <section className="px-6 max-w-5xl mx-auto mb-16 reveal">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               { icon: "flight", title: "Getting There", body: loc.gettingThere },
@@ -585,7 +587,7 @@ export default async function LocationPage({
         </section>
 
         {/* Tips */}
-        <section className="px-6 max-w-4xl mx-auto mb-16">
+        <section className="px-6 max-w-4xl mx-auto mb-16 reveal">
           <h2 className="font-headline text-3xl font-bold text-on-surface mb-6">Local Tips</h2>
           <ul className="space-y-3">
             {loc.tips.map((tip) => (
@@ -598,7 +600,7 @@ export default async function LocationPage({
         </section>
 
         {/* CTA */}
-        <section className="px-6 max-w-4xl mx-auto text-center">
+        <section className="px-6 max-w-4xl mx-auto text-center reveal d3">
           <div className="glass neon-border p-10" style={{ borderRadius: 12 }}>
             <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">
               Ready to Dive {loc.name}?

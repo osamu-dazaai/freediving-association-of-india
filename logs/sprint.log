@@ -1,0 +1,30 @@
+
+========================================
+Sprint run started: 2026-04-23 00:00 UTC
+========================================
+From github.com:osamu-dazaai/freediving-association-of-india
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+Sprint 6 complete. Here's what was done:
+
+**Sprint 6 — SEO Blog Content** (`2026-04-23`)
+
+5 high-quality blog posts (700–900 words each) written and added to `scripts/seed.sql`:
+
+| Post | Target keyword | Slug |
+|------|---------------|------|
+| Freediving in Andaman Islands — The Complete Guide | "freediving andaman" | `freediving-andaman-islands-guide` |
+| How to Equalise for Freediving — Frenzel vs Valsalva | "freediving equalization india" | `freediving-equalization-frenzel-valsalva` |
+| AIDA 2 Course India — What to Expect | "aida 2 course india" | `aida-2-course-india-what-to-expect` |
+| Freediving vs Scuba Diving — Key Differences | "freediving vs scuba india" | `freediving-vs-scuba-diving-india` |
+| Top 5 Freediving Fins for Beginners in India | "freediving fins india" | `best-freediving-fins-beginners-india` |
+
+**To publish the posts:** Open the Supabase SQL Editor at `https://supabase.com/dashboard/project/dypxiteqclbxdeyislec/editor` and run the Sprint 6 section of `scripts/seed.sql` (the block starting with `-- ── 6. Sprint 6 SEO blog posts`). The insert uses `ON CONFLICT (slug) DO NOTHING` so it's safe to run multiple times.
+Sprint run finished: 2026-04-23 00:11 UTC
+
+========================================
+Sprint run started: 2026-04-23 03:00 UTC
+========================================
+From github.com:osamu-dazaai/freediving-association-of-india
+ * branch            main       -> FETCH_HEAD
+Already up to date.

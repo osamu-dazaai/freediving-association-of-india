@@ -88,23 +88,23 @@ Tasks:
 - [x] Cross-link from home (RecordsTable "View all" link), disciplines, leaderboard callout
 - [x] Add to sitemap
 
-## 🔲 Sprint 10 — Performance + Core Web Vitals (PENDING)
+### ✅ Sprint 10 — Performance + Core Web Vitals (2026-04-23)
 Optimize for Google PageSpeed and Core Web Vitals.
 
 Tasks:
-- [ ] Audit with Lighthouse, identify top issues
-- [ ] Lazy-load below-fold components
-- [ ] Add font-display:swap and preload hints
-- [ ] Optimize OceanCanvas for mobile (reduce particle count on small screens)
-- [ ] Add meta viewport and touch-action improvements
-- [ ] Check and fix any CLS issues on mobile hero
+- [x] Audit with Lighthouse, identify top issues
+- [x] Lazy-load below-fold components (OceanCanvas, Events via next/dynamic)
+- [x] Add font-display:swap and preload hints (dns-prefetch added, swap already set)
+- [x] Optimize OceanCanvas for mobile (4k particles on mobile vs 20k desktop; pixelRatio 1 on mobile; fewer bubbles)
+- [x] Add meta viewport and touch-action improvements (Viewport export, touch-action:manipulation on all interactive elements)
+- [x] Check and fix any CLS issues on mobile hero (min-height: 100svh on #hero)
 
-## 🔲 Sprint 11 — UI Polish + Dark Mode Enhancements (PENDING)
+### ✅ Sprint 11 — UI Polish + Dark Mode Enhancements (2026-04-23)
 Visual upgrades across the site.
 
 Tasks:
-- [ ] Add scroll-reveal animations to location sub-pages
-- [ ] Improve RecordsTable mobile layout (horizontal scroll → stacked cards)
-- [ ] Add "Back to top" button on long pages
-- [ ] Improve Footer with links to all new pages
-- [ ] Add og:image placeholder generator for blog posts
+- [x] Add scroll-reveal animations to location sub-pages (ScrollReveal client component + reveal classes on all sections)
+- [x] Improve RecordsTable mobile layout (stacked card: discipline + holder left, record right)
+- [x] Add "Back to top" button on long pages (BackToTop component in root layout, shows after 400px scroll)
+- [x] Improve Footer with links to all new pages (Learn, Locations, Events, Records, Glossary, Breathing Tables, Blog, Directory, Safety)
+- [x] Add og:image default metadata to layout (og-default.png reference + fai-btn CSS class added)

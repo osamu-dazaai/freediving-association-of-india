@@ -1,6 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
 
+const FOOTER_LINKS = [
+  ["/learn", "Learn"],
+  ["/locations", "Locations"],
+  ["/events", "Events"],
+  ["/records", "Records"],
+  ["/glossary", "Glossary"],
+  ["/tools/breathing-tables", "Breathing Tables"],
+  ["/blog", "Blog"],
+  ["/directory", "Directory"],
+  ["/safety", "Dive Safety"],
+] as const;
+
 export default function Footer() {
   return (
     <footer
@@ -11,8 +23,8 @@ export default function Footer() {
         zIndex: 10,
       }}
     >
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-        <div className="flex flex-col items-center md:items-start gap-3">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-10">
+        <div className="flex flex-col items-center md:items-start gap-3 shrink-0">
           <Image
             src="/logo.png"
             alt="Freediving Association of India"
@@ -24,15 +36,8 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav className="flex flex-wrap justify-center gap-8 font-headline font-bold text-[10px] uppercase tracking-widest">
-          {[
-            ["#", "Privacy Protocol"],
-            ["#", "Dive Safety"],
-            ["#", "Affiliates"],
-            ["#", "Contact"],
-            ["/blog", "Blog"],
-            ["/directory", "Directory"],
-          ].map(([href, label]) => (
+        <nav className="flex flex-wrap justify-center md:justify-start gap-x-8 gap-y-3 font-headline font-bold text-[10px] uppercase tracking-widest max-w-lg">
+          {FOOTER_LINKS.map(([href, label]) => (
             <Link
               key={label}
               href={href}
@@ -45,7 +50,7 @@ export default function Footer() {
         </nav>
 
         <div
-          className="text-xs flex items-center gap-1"
+          className="text-xs flex items-center gap-1 shrink-0"
           style={{ color: "rgba(163,171,189,0.55)" }}
         >
           Made with{" "}

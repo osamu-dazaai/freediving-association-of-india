@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Manrope } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import Navbar from "@/components/Navbar";
+import BackToTop from "@/components/BackToTop";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -17,6 +18,12 @@ const manrope = Manrope({
 });
 
 const BASE_URL = "https://freedivingindia.org";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#060e1b",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -50,6 +57,7 @@ export const metadata: Metadata = {
     url: BASE_URL,
     type: "website",
     locale: "en_IN",
+    images: [{ url: `${BASE_URL}/og-default.png`, width: 1200, height: 630, alt: "Freediving Association of India" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -78,6 +86,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
@@ -87,6 +96,7 @@ export default function RootLayout({
         <AuthProvider>
           <Navbar />
           {children}
+          <BackToTop />
         </AuthProvider>
       </body>
     </html>

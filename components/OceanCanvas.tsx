@@ -42,20 +42,22 @@ export default function OceanCanvas() {
     const container = particleLayerRef.current;
     if (!container) return;
 
+    const isMobile = window.innerWidth <= 768;
+
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x050510, 0.004);
 
     const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
     camera.position.set(0, 0, 160);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, alpha: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1 : 2));
     renderer.setClearColor(0x000000, 0);
     renderer.domElement.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
     container.appendChild(renderer.domElement);
 
-    const count = 20000;
+    const count = isMobile ? 4000 : 20000;
     const geometry = new THREE.BufferGeometry();
     const positions = new Float32Array(count * 3);
     const cols      = new Float32Array(count * 3);
@@ -196,7 +198,8 @@ export default function OceanCanvas() {
     const bubbleContainer = bubblesRef.current;
     if (!bubbleContainer) return;
 
-    const BUBBLE_COUNT = 12;
+    const isMobile = window.innerWidth <= 768;
+    const BUBBLE_COUNT = isMobile ? 5 : 12;
     for (let i = 0; i < BUBBLE_COUNT; i++) {
       const b = document.createElement("div");
       b.className = "bubble";

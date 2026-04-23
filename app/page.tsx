@@ -1,12 +1,14 @@
-import OceanCanvas from "@/components/OceanCanvas";
+import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import TeamGrid from "@/components/TeamGrid";
 import RecordsTable from "@/components/RecordsTable";
-import Events from "@/components/Events";
 import JoinCTA from "@/components/JoinCTA";
 import Footer from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+
+const OceanCanvas = dynamic(() => import("@/components/OceanCanvas"));
+const Events = dynamic(() => import("@/components/Events"));
 
 const organizationSchema = {
   "@context": "https://schema.org",
