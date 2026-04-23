@@ -259,11 +259,14 @@ export default function CommunityLeaderboard() {
           ) : user ? (
             <div className="glass neon-border p-6 text-center">
               <span className="material-symbols-outlined text-3xl mb-3 block" style={{ color: "#00F0FF" }}>
-                leaderboard
+                person
               </span>
-              <p className="font-body text-sm text-on-surface-variant">
-                Leaderboard entries are verified and submitted by FAI community leaders.
+              <p className="font-body text-sm text-on-surface-variant mb-4">
+                Log your personal bests in your profile. Leaders review and add standout performances to this leaderboard.
               </p>
+              <a href="/profile" className="btn-primary text-sm">
+                Update My Profile
+              </a>
             </div>
           ) : (
             <div className="glass neon-border p-6 text-center">

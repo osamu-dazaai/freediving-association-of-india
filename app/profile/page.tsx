@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth, UserRole } from "@/context/AuthContext";
+import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
 const ROLE_LABEL: Record<string, string> = {
@@ -14,21 +14,34 @@ const ROLE_LABEL: Record<string, string> = {
   member:              "Member",
 };
 
+const DISCIPLINES = [
+  { key: "STA",  label: "Static Apnea (STA)",           unit: "time",   placeholder: "e.g. 3:45" },
+  { key: "DYN",  label: "Dynamic Bifins (DYN)",          unit: "metres", placeholder: "e.g. 75m" },
+  { key: "DNF",  label: "Dynamic No Fins (DNF)",         unit: "metres", placeholder: "e.g. 45m" },
+  { key: "DYNB", label: "Dynamic Monofin (DYNB)",        unit: "metres", placeholder: "e.g. 100m" },
+  { key: "CWT",  label: "Constant Weight (CWT)",         unit: "metres", placeholder: "e.g. 25m" },
+  { key: "CNF",  label: "CWT No Fins (CNF)",             unit: "metres", placeholder: "e.g. 15m" },
+];
+
 interface ProfileData {
-  full_name:       string;
-  bio:             string;
-  location:        string;
-  certifications:  string;
+  full_name:      string;
+  bio:            string;
+  location:       string;
+  certifications: string;
+  instagram:      string;
 }
+
+type PBs = Record<string, string>;
 
 export default function ProfilePage() {
   const { user, loading, role } = useAuth();
   const router = useRouter();
 
-  const [form, setForm]       = useState<ProfileData>({ full_name: "", bio: "", location: "", certifications: "" });
-  const [saving, setSaving]   = useState(false);
-  const [saved, setSaved]     = useState(false);
-  const [error, setError]     = useState<string | null>(null);
+  const [form, setForm]     = useState<ProfileData>({ full_name: "", bio: "", location: "", certifications: "", instagram: "" });
+  const [pbs, setPbs]       = useState<PBs>({});
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved]   = useState(false);
+  const [error, setError]   = useState<string | null>(null);
   const [fetched, setFetched] = useState(false);
 
   useEffect(() => {
@@ -39,17 +52,19 @@ export default function ProfilePage() {
     if (!user || !isSupabaseConfigured) return;
     supabase
       .from("profiles")
-      .select("full_name, bio, location, certifications")
+      .select("full_name, bio, location, certifications, instagram, personal_bests")
       .eq("id", user.id)
       .single()
       .then(({ data }) => {
         if (data) {
           setForm({
-            full_name:      data.full_name ?? "",
-            bio:            data.bio ?? "",
-            location:       data.location ?? "",
+            full_name:      data.full_name      ?? "",
+            bio:            data.bio            ?? "",
+            location:       data.location       ?? "",
             certifications: data.certifications ?? "",
+            instagram:      data.instagram      ?? "",
           });
+          setPbs((data.personal_bests as PBs) ?? {});
         }
         setFetched(true);
       });
@@ -61,7 +76,7 @@ export default function ProfilePage() {
     setError(null);
     const { error: err } = await supabase
       .from("profiles")
-      .upsert({ id: user.id, ...form }, { onConflict: "id" });
+      .upsert({ id: user.id, email: user.email, ...form, personal_bests: pbs }, { onConflict: "id" });
     setSaving(false);
     if (err) {
       setError(err.message);
@@ -71,85 +86,146 @@ export default function ProfilePage() {
     }
   };
 
-  if (loading || !user || !fetched) return null;
-
-  const field = (key: keyof ProfileData, label: string, placeholder: string, multiline?: boolean) => (
-    <div>
-      <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
-        {label}
-      </label>
-      {multiline ? (
-        <textarea
-          rows={3}
-          value={form[key]}
-          onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
-          placeholder={placeholder}
-          className="fai-input w-full resize-none"
-        />
-      ) : (
-        <input
-          type="text"
-          value={form[key]}
-          onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
-          placeholder={placeholder}
-          className="fai-input w-full"
-        />
-      )}
-    </div>
+  if (loading || !user || !fetched) return (
+    <main className="min-h-screen pt-28 flex items-center justify-center" style={{ zIndex: 10 }}>
+      <div className="w-6 h-6 rounded-full animate-pulse" style={{ background: "#00F0FF" }} />
+    </main>
   );
+
+  const initials = form.full_name
+    ? form.full_name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2)
+    : user.email?.[0]?.toUpperCase() ?? "?";
 
   return (
     <main
-      className="min-h-screen pt-28 pb-20 px-6 max-w-2xl mx-auto"
+      className="min-h-screen pt-28 pb-20 px-6"
       style={{ position: "relative", zIndex: 10 }}
     >
-      <div className="mb-10">
-        <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
-          style={{ color: "#00F0FF" }}
-        >
-          {role ? (ROLE_LABEL[role] ?? role) : "Member"}
-        </span>
-        <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface">
-          My Profile
-        </h1>
-        <p className="font-body text-xs mt-1" style={{ color: "rgba(163,171,189,0.5)" }}>
-          {user.email}
-        </p>
-      </div>
+      <div className="max-w-4xl mx-auto">
+        {/* Header */}
+        <div className="flex items-center gap-6 mb-10">
+          <div
+            className="w-16 h-16 rounded-full flex items-center justify-center font-headline text-2xl font-black flex-shrink-0"
+            style={{ background: "rgba(0,240,255,0.12)", border: "2px solid rgba(0,240,255,0.3)", color: "#00F0FF" }}
+          >
+            {initials}
+          </div>
+          <div>
+            <span className="block font-label text-xs uppercase tracking-[0.3em] mb-1" style={{ color: "#00F0FF" }}>
+              {role ? (ROLE_LABEL[role] ?? role) : "Member"}
+            </span>
+            <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface leading-none">
+              {form.full_name || "My Profile"}
+            </h1>
+            <p className="font-body text-xs mt-1" style={{ color: "rgba(163,171,189,0.5)" }}>
+              {user.email}
+            </p>
+          </div>
+        </div>
 
-      <div className="glass neon-border p-8 flex flex-col gap-6">
-        {field("full_name", "Full Name", "Your full name")}
-        {field("location", "Location", "City, State")}
-        {field("certifications", "Certifications", "e.g. AIDA 2, PADI Freediver")}
-        {field("bio", "Bio", "Tell the community about yourself…", true)}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Left — Basic info */}
+          <div className="glass neon-border p-7 flex flex-col gap-5">
+            <h2 className="font-headline text-lg font-bold text-on-surface">Basic Info</h2>
 
-        {error && (
-          <p className="font-body text-sm" style={{ color: "#ff716c" }}>{error}</p>
-        )}
+            {([
+              { key: "full_name",      label: "Full Name",        placeholder: "Your full name" },
+              { key: "location",       label: "Location",         placeholder: "City, State" },
+              { key: "certifications", label: "Certifications",   placeholder: "e.g. AIDA 2★, Molchanovs Wave 2" },
+              { key: "instagram",      label: "Instagram Handle", placeholder: "@yourhandle" },
+            ] as { key: keyof ProfileData; label: string; placeholder: string }[]).map(({ key, label, placeholder }) => (
+              <div key={key}>
+                <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
+                  {label}
+                </label>
+                <input
+                  type="text"
+                  value={form[key]}
+                  onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
+                  placeholder={placeholder}
+                  className="fai-input w-full"
+                />
+              </div>
+            ))}
 
-        <div className="flex items-center gap-4">
+            <div>
+              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
+                Bio
+              </label>
+              <textarea
+                rows={4}
+                value={form.bio}
+                onChange={(e) => setForm((f) => ({ ...f, bio: e.target.value }))}
+                placeholder="Tell the community about your freediving journey…"
+                className="fai-input w-full resize-none"
+              />
+            </div>
+          </div>
+
+          {/* Right — Personal bests */}
+          <div className="glass neon-border p-7 flex flex-col gap-5">
+            <div>
+              <h2 className="font-headline text-lg font-bold text-on-surface mb-1">Personal Bests</h2>
+              <p className="font-body text-xs" style={{ color: "rgba(163,171,189,0.6)" }}>
+                Your PBs are visible on your public profile. Outstanding performances may be featured on the community leaderboard by FAI leaders.
+              </p>
+            </div>
+
+            {DISCIPLINES.map(({ key, label, placeholder }) => (
+              <div key={key}>
+                <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
+                  {label}
+                </label>
+                <input
+                  type="text"
+                  value={pbs[key] ?? ""}
+                  onChange={(e) => setPbs((p) => ({ ...p, [key]: e.target.value }))}
+                  placeholder={placeholder}
+                  className="fai-input w-full"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Save */}
+        <div className="mt-6 flex items-center gap-4">
           <button
             onClick={handleSave}
             disabled={saving}
-            className="btn-primary text-sm py-3 px-8"
+            className="btn-primary text-sm py-3 px-10"
           >
-            {saving ? "Saving…" : "Save Changes"}
+            {saving ? "Saving…" : "Save Profile"}
           </button>
           {saved && (
             <span className="font-label text-xs uppercase tracking-widest" style={{ color: "#00F0FF" }}>
-              Saved
+              ✓ Saved
             </span>
           )}
+          {error && (
+            <span className="font-body text-xs" style={{ color: "#ff716c" }}>{error}</span>
+          )}
+          <button
+            onClick={() => router.push("/dashboard")}
+            className="ml-auto btn-outline text-sm"
+          >
+            ← Dashboard
+          </button>
+        </div>
+
+        {/* Info callout */}
+        <div
+          className="mt-8 p-5 flex gap-3 items-start"
+          style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.12)", borderRadius: 8 }}
+        >
+          <span className="material-symbols-outlined text-base mt-0.5 flex-shrink-0" style={{ color: "#00F0FF" }}>
+            info
+          </span>
+          <p className="font-body text-xs leading-relaxed" style={{ color: "rgba(163,171,189,0.7)" }}>
+            The <a href="/community/leaderboard" style={{ color: "#00F0FF" }}>community leaderboard</a> shows the top 10 verified PBs per discipline, curated by FAI leaders. Add your bests here — if they&apos;re among the top performances, a leader will add them to the leaderboard.
+          </p>
         </div>
       </div>
-
-      <button
-        onClick={() => router.push("/dashboard")}
-        className="mt-8 btn-outline text-sm"
-      >
-        ← Back to Dashboard
-      </button>
     </main>
   );
 }

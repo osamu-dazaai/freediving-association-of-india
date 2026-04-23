@@ -22,8 +22,10 @@ export default function LeaderboardPage() {
           Recreational Leaderboard
         </h1>
         <p className="font-body text-on-surface-variant mt-2 max-w-xl">
-          Top 10 personal bests per discipline from the FAI community. Submit
-          your own verified PB.
+          Top 10 verified personal bests per discipline from the FAI community.
+          Record your own PBs in your{" "}
+          <a href="/profile" style={{ color: "#00F0FF" }}>member profile</a>
+          {" "}— leaders review and feature standout performances here.
         </p>
       </div>
       <CommunityLeaderboard />
