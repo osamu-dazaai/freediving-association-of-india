@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import { STATIC_POSTS } from "@/lib/staticPosts";
 
 interface Post {
   id: string;
@@ -120,26 +121,58 @@ export default async function BlogPage() {
         </div>
       </section>
 
-      {/* Articles from Supabase */}
-      <section>
+      {/* Static SEO articles — always shown */}
+      <section className="mb-16">
         <h2 className="font-headline text-xl font-bold text-on-surface mb-6">
-          Articles
+          Guides &amp; Articles
         </h2>
-        {posts.length === 0 ? (
-          <div className="glass neon-border p-12 text-center">
-            <p className="font-body text-on-surface-variant text-lg">
-              {isSupabaseConfigured
-                ? "No posts published yet. Run scripts/seed.sql in the Supabase SQL Editor to publish starter articles."
-                : "Blog requires Supabase configuration. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local"}
-            </p>
-          </div>
-        ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {STATIC_POSTS.map((post) => (
+            <Link
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              className="glass neon-border p-8 block card-hover"
+            >
+              <time
+                className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
+                dateTime={post.publishedAt}
+              >
+                {new Date(post.publishedAt).toLocaleDateString("en-IN", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </time>
+              <h2 className="font-headline text-xl font-bold text-on-surface mt-2 mb-3">
+                {post.title}
+              </h2>
+              <p className="font-body text-sm text-on-surface-variant leading-relaxed line-clamp-2">
+                {post.metaDescription}
+              </p>
+              <span
+                className="mt-4 inline-flex items-center gap-1 font-label text-xs uppercase tracking-wider"
+                style={{ color: "#00F0FF" }}
+              >
+                Read article
+                <span className="material-symbols-outlined text-sm">arrow_forward</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Additional articles from Supabase CMS */}
+      {posts.length > 0 && (
+        <section>
+          <h2 className="font-headline text-xl font-bold text-on-surface mb-6">
+            From the Community
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {posts.map((post) => (
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
-                className="glass neon-border p-8 block"
+                className="glass neon-border p-8 block card-hover"
               >
                 <time
                   className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
@@ -169,8 +202,8 @@ export default async function BlogPage() {
               </Link>
             ))}
           </div>
-        )}
-      </section>
+        </section>
+      )}
     </main>
   );
 }

@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import { STATIC_POSTS } from "@/lib/staticPosts";
 
 export const dynamic = "force-dynamic";
 
@@ -57,5 +58,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   }
 
-  return [...staticRoutes, ...blogRoutes, ...instructorRoutes];
+  const staticBlogRoutes: MetadataRoute.Sitemap = STATIC_POSTS.map((p) => ({
+    url: `${BASE}/blog/${p.slug}`,
+    lastModified: new Date(p.publishedAt),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...staticBlogRoutes, ...blogRoutes, ...instructorRoutes];
 }

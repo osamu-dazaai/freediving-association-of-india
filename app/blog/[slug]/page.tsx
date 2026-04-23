@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import { getStaticPost, STATIC_POSTS } from "@/lib/staticPosts";
+import { JsonLd } from "@/components/JsonLd";
 
-interface Post {
+interface DbPost {
   id: string;
   title: string;
   slug: string;
@@ -13,15 +15,45 @@ interface Post {
   created_at: string;
 }
 
-async function getPost(slug: string): Promise<Post | null> {
+interface ResolvedPost {
+  title: string;
+  slug: string;
+  metaDescription: string;
+  content: string;
+  publishedAt: string;
+}
+
+async function resolvePost(slug: string): Promise<ResolvedPost | null> {
+  const staticPost = getStaticPost(slug);
+  if (staticPost) {
+    return {
+      title: staticPost.title,
+      slug: staticPost.slug,
+      metaDescription: staticPost.metaDescription,
+      content: staticPost.content,
+      publishedAt: staticPost.publishedAt,
+    };
+  }
+
   if (!isSupabaseConfigured) return null;
   const { data } = await supabase
     .from("posts")
     .select("*")
     .eq("slug", slug)
     .eq("is_published", true)
-    .single();
-  return data ?? null;
+    .single<DbPost>();
+  if (!data) return null;
+  return {
+    title: data.title,
+    slug: data.slug,
+    metaDescription: data.meta_description,
+    content: data.content,
+    publishedAt: data.created_at,
+  };
+}
+
+export async function generateStaticParams() {
+  return STATIC_POSTS.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -30,16 +62,19 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPost(slug);
+  const post = await resolvePost(slug);
   if (!post) return { title: "Post Not Found | FAI" };
+  const BASE = "https://freedivingindia.org";
   return {
     title: `${post.title} | FAI Blog`,
-    description: post.meta_description,
+    description: post.metaDescription,
+    alternates: { canonical: `${BASE}/blog/${post.slug}` },
     openGraph: {
       title: post.title,
-      description: post.meta_description,
+      description: post.metaDescription,
       type: "article",
-      publishedTime: post.created_at,
+      publishedTime: post.publishedAt,
+      url: `${BASE}/blog/${post.slug}`,
     },
   };
 }
@@ -50,19 +85,35 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await getPost(slug);
+  const post = await resolvePost(slug);
   if (!post) notFound();
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.metaDescription,
+    datePublished: post.publishedAt,
+    publisher: {
+      "@type": "Organization",
+      name: "Freediving Association of India",
+      url: "https://freedivingindia.org",
+    },
+    mainEntityOfPage: `https://freedivingindia.org/blog/${post.slug}`,
+  };
 
   return (
     <main
       className="min-h-screen pt-28 pb-20 px-6 max-w-3xl mx-auto"
       style={{ position: "relative", zIndex: 10 }}
     >
+      <JsonLd data={articleSchema} />
+
       <time
         className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-4"
-        dateTime={post.created_at}
+        dateTime={post.publishedAt}
       >
-        {new Date(post.created_at).toLocaleDateString("en-IN", {
+        {new Date(post.publishedAt).toLocaleDateString("en-IN", {
           year: "numeric",
           month: "long",
           day: "numeric",
@@ -73,12 +124,12 @@ export default async function BlogPostPage({
         {post.title}
       </h1>
 
-      {post.meta_description && (
+      {post.metaDescription && (
         <p
           className="font-body text-xl text-on-surface-variant mb-12 leading-relaxed"
           style={{ borderLeft: "2px solid rgba(0,240,255,0.4)", paddingLeft: "1rem" }}
         >
-          {post.meta_description}
+          {post.metaDescription}
         </p>
       )}
 
