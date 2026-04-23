@@ -1,10 +1,13 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import type React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import Link from "next/link";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
-import { getStaticPost, STATIC_POSTS } from "@/lib/staticPosts";
+import { getStaticPost, STATIC_POSTS, readingTime, extractHeadings } from "@/lib/staticPosts";
 import { JsonLd } from "@/components/JsonLd";
+import BlogShareButtons from "@/components/BlogShareButtons";
 
 interface DbPost {
   id: string;
@@ -79,6 +82,21 @@ export async function generateMetadata({
   };
 }
 
+function slugifyHeading(text: string): string {
+  return String(text).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+// Custom heading renderers that inject id anchors for ToC navigation
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const mdComponents: Record<string, any> = {
+  h2: ({ children }: { children: React.ReactNode }) => (
+    <h2 id={slugifyHeading(String(children))}>{children}</h2>
+  ),
+  h3: ({ children }: { children: React.ReactNode }) => (
+    <h3 id={slugifyHeading(String(children))}>{children}</h3>
+  ),
+};
+
 export default async function BlogPostPage({
   params,
 }: {
@@ -87,6 +105,19 @@ export default async function BlogPostPage({
   const { slug } = await params;
   const post = await resolvePost(slug);
   if (!post) notFound();
+
+  const mins = readingTime(post.content);
+  const headings = extractHeadings(post.content);
+  const showToc = headings.length >= 3;
+
+  const staticPost = STATIC_POSTS.find((p) => p.slug === slug);
+  const related = STATIC_POSTS
+    .filter((p) => p.slug !== slug && staticPost && p.category === staticPost.category)
+    .slice(0, 3)
+    .concat(
+      STATIC_POSTS.filter((p) => p.slug !== slug && !(staticPost && p.category === staticPost.category))
+    )
+    .slice(0, 3);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -104,38 +135,136 @@ export default async function BlogPostPage({
 
   return (
     <main
-      className="min-h-screen pt-28 pb-20 px-6 max-w-3xl mx-auto"
-      style={{ position: "relative", zIndex: 10 }}
+      className="min-h-screen pt-28 pb-20 px-6"
+      style={{ position: "relative", zIndex: 10, maxWidth: showToc ? 1100 : 768, margin: "0 auto" }}
     >
       <JsonLd data={articleSchema} />
 
-      <time
-        className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-4"
-        dateTime={post.publishedAt}
-      >
-        {new Date(post.publishedAt).toLocaleDateString("en-IN", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        })}
-      </time>
+      <div className={showToc ? "grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-12 items-start" : ""}>
+        {/* Main content */}
+        <div>
+          {/* Header */}
+          <div className="mb-10">
+            <div className="flex items-center gap-4 mb-4">
+              <time
+                className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
+                dateTime={post.publishedAt}
+              >
+                {new Date(post.publishedAt).toLocaleDateString("en-IN", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </time>
+              <span
+                className="font-label text-[9px] uppercase tracking-widest px-2 py-0.5"
+                style={{
+                  background: "rgba(0,240,255,0.07)",
+                  color: "#00F0FF",
+                  border: "1px solid rgba(0,240,255,0.18)",
+                  borderRadius: 3,
+                }}
+              >
+                {mins} min read
+              </span>
+            </div>
 
-      <h1 className="font-headline text-4xl md:text-6xl font-black tracking-tighter text-on-surface mb-4 glow">
-        {post.title}
-      </h1>
+            <h1 className="font-headline text-4xl md:text-6xl font-black tracking-tighter text-on-surface mb-4 glow">
+              {post.title}
+            </h1>
 
-      {post.metaDescription && (
-        <p
-          className="font-body text-xl text-on-surface-variant mb-12 leading-relaxed"
-          style={{ borderLeft: "2px solid rgba(0,240,255,0.4)", paddingLeft: "1rem" }}
-        >
-          {post.metaDescription}
-        </p>
-      )}
+            {post.metaDescription && (
+              <p
+                className="font-body text-xl text-on-surface-variant leading-relaxed"
+                style={{ borderLeft: "2px solid rgba(0,240,255,0.4)", paddingLeft: "1rem" }}
+              >
+                {post.metaDescription}
+              </p>
+            )}
+          </div>
 
-      <article className="font-body text-on-surface leading-relaxed prose prose-invert prose-headings:font-headline prose-headings:tracking-tight prose-a:text-cyan-400 prose-strong:text-on-surface prose-table:text-sm max-w-none">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
-      </article>
+          {/* Article content */}
+          <article className="font-body text-on-surface leading-relaxed prose prose-invert prose-headings:font-headline prose-headings:tracking-tight prose-a:text-cyan-400 prose-strong:text-on-surface prose-table:text-sm max-w-none">
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>{post.content}</ReactMarkdown>
+          </article>
+
+          {/* Share buttons */}
+          <div
+            className="mt-14 pt-8"
+            style={{ borderTop: "1px solid rgba(0,240,255,0.1)" }}
+          >
+            <BlogShareButtons title={post.title} slug={post.slug} />
+          </div>
+
+          {/* Related articles */}
+          {related.length > 0 && (
+            <div className="mt-14">
+              <h2 className="font-headline text-xl font-bold text-on-surface mb-6">Related Articles</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {related.map((r) => (
+                  <Link
+                    key={r.slug}
+                    href={`/blog/${r.slug}`}
+                    className="glass neon-border p-5 block card-hover"
+                  >
+                    <span
+                      className="font-label text-[9px] uppercase tracking-widest px-2 py-0.5 mb-2 inline-block"
+                      style={{
+                        background: "rgba(0,240,255,0.06)",
+                        color: "#00F0FF",
+                        border: "1px solid rgba(0,240,255,0.15)",
+                        borderRadius: 3,
+                      }}
+                    >
+                      {r.category}
+                    </span>
+                    <h3 className="font-headline text-sm font-bold text-on-surface mb-2 line-clamp-2">
+                      {r.title}
+                    </h3>
+                    <span
+                      className="inline-flex items-center gap-1 font-label text-[10px] uppercase tracking-wider"
+                      style={{ color: "#00F0FF" }}
+                    >
+                      Read
+                      <span className="material-symbols-outlined text-xs">arrow_forward</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Sticky Table of Contents */}
+        {showToc && (
+          <aside className="hidden lg:block">
+            <div
+              className="sticky"
+              style={{ top: "7rem" }}
+            >
+              <div className="glass p-5" style={{ border: "1px solid rgba(0,240,255,0.12)" }}>
+                <p className="font-label text-[10px] uppercase tracking-widest mb-4" style={{ color: "#00F0FF" }}>
+                  Contents
+                </p>
+                <nav>
+                  <ul className="space-y-2">
+                    {headings.map((h) => (
+                      <li key={h.id} style={{ paddingLeft: h.level === 3 ? "0.75rem" : 0 }}>
+                        <a
+                          href={`#${h.id}`}
+                          className="font-body text-xs text-on-surface-variant hover:text-on-surface transition-colors leading-snug block"
+                        >
+                          {h.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </aside>
+        )}
+      </div>
     </main>
   );
 }

@@ -1,3 +1,5 @@
+export type PostCategory = "Technique" | "Destinations" | "Gear" | "Training" | "Certification" | "General";
+
 export interface StaticPost {
   title: string;
   slug: string;
@@ -5,12 +7,33 @@ export interface StaticPost {
   content: string;
   publishedAt: string;
   tags: string[];
+  category: PostCategory;
+}
+
+export function readingTime(content: string): number {
+  const words = content.trim().split(/\s+/).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
+export function extractHeadings(content: string): { id: string; text: string; level: number }[] {
+  const lines = content.split("\n");
+  const headings: { id: string; text: string; level: number }[] = [];
+  for (const line of lines) {
+    const m = line.match(/^(#{2,3})\s+(.+)/);
+    if (m) {
+      const text = m[2].replace(/\*+/g, "").trim();
+      const id = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      headings.push({ id, text, level: m[1].length });
+    }
+  }
+  return headings;
 }
 
 export const STATIC_POSTS: StaticPost[] = [
   {
     title: "Freediving in the Andaman Islands — The Complete Guide",
     slug: "freediving-andaman-islands-guide",
+    category: "Destinations" as PostCategory,
     metaDescription:
       "Planning a freediving trip to the Andaman Islands? This complete guide covers the best dive spots, season calendar, how to get there, courses available, and practical tips for beginners and advanced freedivers.",
     publishedAt: "2026-01-15",
@@ -66,6 +89,7 @@ The Andamans reward you for getting there. Few places on earth offer the combina
   {
     title: "How to Equalise for Freediving — Frenzel vs Valsalva",
     slug: "freediving-equalisation-frenzel-valsalva",
+    category: "Technique" as PostCategory,
     metaDescription:
       "Equalisation is the most common limiting factor for new freedivers. This guide explains the difference between Valsalva and Frenzel techniques, when each applies, and how to train Frenzel without a pool.",
     publishedAt: "2026-01-22",
@@ -122,6 +146,7 @@ Equalisation is a technique, not a talent. Train it dry, practise it consistentl
   {
     title: "AIDA 2 Course India — What to Expect",
     slug: "aida-2-course-india",
+    category: "Certification" as PostCategory,
     metaDescription:
       "Considering an AIDA 2 freediving course in India? This guide covers prerequisites, what you will learn, certification requirements, where to take the course, and typical costs in 2026.",
     publishedAt: "2026-02-01",
@@ -185,6 +210,7 @@ Most recreational freedivers are happy at AIDA 2 or 3. The AIDA certification is
   {
     title: "Freediving vs Scuba Diving — Key Differences for Indian Divers",
     slug: "freediving-vs-scuba-diving-india",
+    category: "Technique" as PostCategory,
     metaDescription:
       "Choosing between freediving and scuba diving in India? This guide breaks down the key differences in equipment, cost, experience, and learning curve to help you decide which suits you.",
     publishedAt: "2026-02-10",
@@ -246,6 +272,7 @@ Many serious underwater enthusiasts do both — scuba for extended exploration, 
   {
     title: "Top 5 Freediving Fins for Beginners in India (2026)",
     slug: "freediving-fins-beginners-india",
+    category: "Gear" as PostCategory,
     metaDescription:
       "The right pair of freediving fins can transform your diving. This guide reviews the top 5 fins available in India for beginners — from budget options to the best price-to-performance choices.",
     publishedAt: "2026-02-18",

@@ -4,6 +4,18 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-23] — Sprint 26: Blog Experience Enhancement
+
+### Added
+- **Reading time** — `readingTime()` utility added to `lib/staticPosts.ts`; shown on every post card on `/blog` and in the post header on `/blog/[slug]`
+- **Category filter tabs** — `/blog` now shows "All / Technique / Destinations / Gear / Training / Certification" filter tabs powered by `BlogFilterClient.tsx`; each static post assigned a category
+- **Sticky Table of Contents** — `/blog/[slug]` shows a sticky ToC sidebar (desktop only) auto-generated from `##` and `###` headings when 3+ headings are present; heading anchors injected via custom ReactMarkdown components
+- **Related Articles** — 3 related post cards at the bottom of every blog post, matched by same category first, then any other posts
+- **Share buttons** — copy-link (clipboard) + WhatsApp share buttons below each blog post via `BlogShareButtons.tsx`
+- **CMS meta_description warning** — `/admin/cms` now fetches `meta_description` and shows an amber "No SEO desc" badge for posts missing it
+
+---
+
 ## [2026-04-23] — Sprint 25: UI Consistency Pass
 
 ### Changed

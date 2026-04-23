@@ -26,16 +26,16 @@ Tasks:
 - [x] Add depth-counter animation (already on hero) as a subtle decorative element on /records page to reinforce brand identity
 - [x] Audit /dive (Abyss) page — verify content, header, and CTAs are consistent with rest of site
 
-### 🔲 Sprint 26 — Blog Experience Enhancement (PENDING)
+### ✅ Sprint 26 — Blog Experience Enhancement (2026-04-23)
 Improve blog readability, discoverability, and time-on-page.
 
 Tasks:
-- [ ] Add reading time estimate to each blog post card on /blog and at the top of each /blog/[slug] article
-- [ ] Add "Related Articles" section at the bottom of each blog post — 3 cards, matched by keyword overlap from post title/slug (static logic)
-- [ ] Blog index: add category filter tabs (All / Technique / Destinations / Gear / Training / Certification) — client-side filter on post title/tags
-- [ ] Add a sticky "Table of Contents" sidebar on long blog posts — auto-generated from ## headings in the markdown content
-- [ ] Add share buttons (copy link + WhatsApp) at the bottom of each blog post
-- [ ] Blog SEO: ensure all Supabase-stored posts have meta_description filled; show a warning badge in /admin/cms for posts missing meta description
+- [x] Add reading time estimate to each blog post card on /blog and at the top of each /blog/[slug] article
+- [x] Add "Related Articles" section at the bottom of each blog post — 3 cards, matched by keyword overlap from post title/slug (static logic)
+- [x] Blog index: add category filter tabs (All / Technique / Destinations / Gear / Training / Certification) — client-side filter on post title/tags
+- [x] Add a sticky "Table of Contents" sidebar on long blog posts — auto-generated from ## headings in the markdown content
+- [x] Add share buttons (copy link + WhatsApp) at the bottom of each blog post
+- [x] Blog SEO: ensure all Supabase-stored posts have meta_description filled; show a warning badge in /admin/cms for posts missing meta description
 
 ### 🔲 Sprint 27 — Public Member Profiles + Community Discovery (PENDING)
 Make the community visible and encourage connection.

@@ -9,12 +9,13 @@ import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 type PostStatus = "draft" | "submitted" | "published";
 
 interface Post {
-  id:         string;
-  title:      string;
-  slug:       string;
-  status:     PostStatus;
-  created_at: string;
-  updated_at: string;
+  id:               string;
+  title:            string;
+  slug:             string;
+  status:           PostStatus;
+  meta_description: string | null;
+  created_at:       string;
+  updated_at:       string;
 }
 
 const STATUS_STYLE: Record<PostStatus, { bg: string; color: string; border: string; label: string }> = {
@@ -43,7 +44,7 @@ export default function CMSDashboard() {
     if (!user || !canAccess || !isSupabaseConfigured) { setFetching(false); return; }
     supabase
       .from("posts")
-      .select("id, title, slug, status, created_at, updated_at")
+      .select("id, title, slug, status, meta_description, created_at, updated_at")
       .order("created_at", { ascending: false })
       .then(({ data }) => { setPosts((data as Post[]) ?? []); setFetching(false); });
   }, [user, role, canAccess]);
@@ -114,7 +115,18 @@ export default function CMSDashboard() {
             return (
               <div key={post.id} className="rec-row grid px-6 py-4 items-center gap-2" style={{ gridTemplateColumns: "1fr 9rem 9rem 9rem 10rem" }}>
                 <div>
-                  <p className="font-body text-sm text-on-surface font-medium truncate max-w-xs">{post.title}</p>
+                  <div className="flex items-center gap-2">
+                    <p className="font-body text-sm text-on-surface font-medium truncate max-w-xs">{post.title}</p>
+                    {!post.meta_description && (
+                      <span
+                        className="font-label text-[8px] uppercase tracking-widest px-1.5 py-0.5 shrink-0"
+                        style={{ background: "rgba(255,190,60,0.12)", color: "#ffbe3c", border: "1px solid rgba(255,190,60,0.35)", borderRadius: 3 }}
+                        title="Missing meta description — add one for better SEO"
+                      >
+                        No SEO desc
+                      </span>
+                    )}
+                  </div>
                   <p className="font-body text-xs text-on-surface-variant mt-0.5">/{post.slug}</p>
                 </div>
 

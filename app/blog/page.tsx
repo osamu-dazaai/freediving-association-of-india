@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 import { STATIC_POSTS } from "@/lib/staticPosts";
+import BlogFilterClient from "@/components/BlogFilterClient";
 
 interface Post {
   id: string;
@@ -121,89 +122,13 @@ export default async function BlogPage() {
         </div>
       </section>
 
-      {/* Static SEO articles — always shown */}
-      <section className="mb-16">
+      {/* Filterable articles — static + community posts */}
+      <section>
         <h2 className="font-headline text-xl font-bold text-on-surface mb-6">
           Guides &amp; Articles
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {STATIC_POSTS.map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="glass neon-border p-8 block card-hover"
-            >
-              <time
-                className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
-                dateTime={post.publishedAt}
-              >
-                {new Date(post.publishedAt).toLocaleDateString("en-IN", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </time>
-              <h2 className="font-headline text-xl font-bold text-on-surface mt-2 mb-3">
-                {post.title}
-              </h2>
-              <p className="font-body text-sm text-on-surface-variant leading-relaxed line-clamp-2">
-                {post.metaDescription}
-              </p>
-              <span
-                className="mt-4 inline-flex items-center gap-1 font-label text-xs uppercase tracking-wider"
-                style={{ color: "#00F0FF" }}
-              >
-                Read article
-                <span className="material-symbols-outlined text-sm">arrow_forward</span>
-              </span>
-            </Link>
-          ))}
-        </div>
+        <BlogFilterClient staticPosts={STATIC_POSTS} dbPosts={posts} />
       </section>
-
-      {/* Additional articles from Supabase CMS */}
-      {posts.length > 0 && (
-        <section>
-          <h2 className="font-headline text-xl font-bold text-on-surface mb-6">
-            From the Community
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {posts.map((post) => (
-              <Link
-                key={post.id}
-                href={`/blog/${post.slug}`}
-                className="glass neon-border p-8 block card-hover"
-              >
-                <time
-                  className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
-                  dateTime={post.created_at}
-                >
-                  {new Date(post.created_at).toLocaleDateString("en-IN", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </time>
-                <h2 className="font-headline text-xl font-bold text-on-surface mt-2 mb-3">
-                  {post.title}
-                </h2>
-                {post.meta_description && (
-                  <p className="font-body text-sm text-on-surface-variant leading-relaxed line-clamp-2">
-                    {post.meta_description}
-                  </p>
-                )}
-                <span
-                  className="mt-4 inline-flex items-center gap-1 font-label text-xs uppercase tracking-wider"
-                  style={{ color: "#00F0FF" }}
-                >
-                  Read more
-                  <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
     </main>
   );
 }
