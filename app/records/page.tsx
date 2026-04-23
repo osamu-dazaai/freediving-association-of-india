@@ -1,0 +1,335 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { mensRecords, womensRecords } from "@/lib/data";
+
+export const metadata: Metadata = {
+  title: "Indian National Freediving Records | Freediving Association of India",
+  description: "Official AIDA-ratified Indian national freediving records across all 8 disciplines — CWT, CNF, FIM, STA, DYN, DYNB, DNF, CWTB — for men and women.",
+  keywords: ["indian freediving records", "national freediving records india", "AIDA india records", "deepest indian freediver", "freediving association of india records"],
+};
+
+const DISCIPLINE_LABELS: Record<string, { full: string; unit: string; desc: string }> = {
+  CWT:  { full: "Constant Weight Bifins", unit: "metres depth", desc: "Vertical dive using bifins" },
+  CWTB: { full: "Constant Weight Monofin", unit: "metres depth", desc: "Vertical dive using monofin" },
+  CNF:  { full: "Constant Weight No Fins", unit: "metres depth", desc: "Vertical dive, no fins" },
+  FIM:  { full: "Free Immersion", unit: "metres depth", desc: "Pulling on the rope to descend & ascend" },
+  STA:  { full: "Static Apnea", unit: "time", desc: "Face-down surface breath hold" },
+  DYN:  { full: "Dynamic Bifins", unit: "metres distance", desc: "Horizontal pool swim with bifins" },
+  DYNB: { full: "Dynamic Monofin", unit: "metres distance", desc: "Horizontal pool swim with monofin" },
+  DNF:  { full: "Dynamic No Fins", unit: "metres distance", desc: "Horizontal pool swim, no fins" },
+};
+
+interface HistoricalMilestone {
+  year: string;
+  name: string;
+  discipline: string;
+  result: string;
+  note: string;
+}
+
+const MILESTONES: HistoricalMilestone[] = [
+  { year: "2016", name: "Archana T.", discipline: "CWT", result: "38m", note: "FAI inaugural national record — women's CWT" },
+  { year: "2018", name: "Bux Khurana", discipline: "CWT", result: "65m", note: "First Indian to cross 60 m in CWT" },
+  { year: "2019", name: "Akshay Thatte", discipline: "STA", result: "04:55", note: "First sub-5 minute STA breakthrough" },
+  { year: "2020", name: "Adib Nagarajan", discipline: "DYNB", result: "120m", note: "Pool monofin breakthrough" },
+  { year: "2022", name: "Bux Khurana", discipline: "CWT", result: "73m", note: "Current standing men's CWT national record" },
+  { year: "2023", name: "Harshvardhan J.", discipline: "DNF", result: "112m", note: "Longest DNF in Indian competitive history" },
+];
+
+export default function RecordsPage() {
+  const orgSchema = {
+    "@context": "https://schema.org",
+    "@type": "SportsOrganization",
+    name: "Freediving Association of India",
+    alternateName: "FAI",
+    url: "https://freedivingindia.org",
+    sport: "Freediving",
+    foundingDate: "2016",
+    address: { "@type": "PostalAddress", "addressCountry": "IN" },
+    memberOf: {
+      "@type": "SportsOrganization",
+      name: "AIDA International",
+      url: "https://www.aidainternational.org",
+    },
+  };
+
+  const recordsSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Indian National Freediving Records",
+    description: "AIDA-ratified national freediving records for India",
+    url: "https://freedivingindia.org/records",
+    numberOfItems: mensRecords.length + womensRecords.length,
+    itemListElement: [
+      ...mensRecords.map((r, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: `Men's ${r.discipline} National Record — ${r.record} by ${r.holder}`,
+      })),
+      ...womensRecords.map((r, i) => ({
+        "@type": "ListItem",
+        position: mensRecords.length + i + 1,
+        name: `Women's ${r.discipline} National Record — ${r.record} by ${r.holder}`,
+      })),
+    ],
+  };
+
+  return (
+    <>
+      <JsonLd data={orgSchema} />
+      <JsonLd data={recordsSchema} />
+      <main
+        className="min-h-screen pt-28 pb-20 px-6"
+        style={{ position: "relative", zIndex: 10 }}
+      >
+        <div className="max-w-5xl mx-auto">
+          {/* Header */}
+          <div className="mb-12">
+            <span
+              className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
+              style={{ color: "#00F0FF" }}
+            >
+              AIDA India · Official
+            </span>
+            <h1 className="font-headline text-5xl font-black tracking-tighter text-on-surface">
+              National Records
+            </h1>
+            <p className="font-body text-on-surface-variant mt-2 max-w-xl">
+              India&apos;s finest depths and breath-holds, ratified under AIDA International rules.
+              Updated as records are set and officially confirmed.
+            </p>
+          </div>
+
+          {/* Records grid — Men + Women side by side on desktop */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+            {[
+              { title: "Men", icon: "male", records: mensRecords },
+              { title: "Women", icon: "female", records: womensRecords },
+            ].map(({ title, icon, records }) => (
+              <div key={title}>
+                <div className="flex items-center gap-3 mb-5">
+                  <span
+                    className="material-symbols-outlined text-xl"
+                    style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}
+                  >
+                    {icon}
+                  </span>
+                  <h2 className="font-headline text-2xl font-bold text-on-surface">{title}</h2>
+                  <div
+                    className="flex-1 h-px"
+                    style={{ background: "linear-gradient(90deg, rgba(0,240,255,0.4), transparent)" }}
+                  />
+                </div>
+
+                <div className="glass neon-border overflow-hidden">
+                  {/* Column headers */}
+                  <div
+                    className="grid px-5 py-3"
+                    style={{
+                      gridTemplateColumns: "1fr 1fr 1fr",
+                      borderBottom: "1px solid rgba(0,240,255,0.1)",
+                    }}
+                  >
+                    {["Discipline", "Record", "Holder"].map((h) => (
+                      <span
+                        key={h}
+                        className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
+                      >
+                        {h}
+                      </span>
+                    ))}
+                  </div>
+
+                  {records.map(({ discipline, record, holder }) => {
+                    const meta = DISCIPLINE_LABELS[discipline];
+                    return (
+                      <div
+                        key={discipline}
+                        className="rec-row grid px-5 py-4 items-start"
+                        style={{ gridTemplateColumns: "1fr 1fr 1fr" }}
+                      >
+                        <div>
+                          <div className="font-headline text-sm font-bold text-on-surface">
+                            {discipline}
+                          </div>
+                          {meta && (
+                            <div
+                              className="font-body text-[10px] mt-0.5 leading-tight"
+                              style={{ color: "rgba(163,171,189,0.4)" }}
+                            >
+                              {meta.desc}
+                            </div>
+                          )}
+                        </div>
+                        <div>
+                          <span
+                            className="font-headline text-xl font-black"
+                            style={{ color: "#00F0FF" }}
+                          >
+                            {record}
+                          </span>
+                          {meta && (
+                            <div
+                              className="font-body text-[10px] mt-0.5"
+                              style={{ color: "rgba(163,171,189,0.35)" }}
+                            >
+                              {meta.unit}
+                            </div>
+                          )}
+                        </div>
+                        <span className="font-body text-xs text-on-surface-variant pt-0.5">
+                          {holder}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Discipline guide */}
+          <div className="mb-14">
+            <h2 className="font-headline text-2xl font-bold text-on-surface mb-6">
+              About the Disciplines
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {Object.entries(DISCIPLINE_LABELS).map(([code, { full, unit, desc }]) => (
+                <div
+                  key={code}
+                  className="glass neon-border p-4"
+                >
+                  <div
+                    className="font-headline text-lg font-black mb-1"
+                    style={{ color: "#00F0FF" }}
+                  >
+                    {code}
+                  </div>
+                  <div className="font-label text-[10px] uppercase tracking-wider mb-2 text-on-surface">
+                    {full}
+                  </div>
+                  <p
+                    className="font-body text-xs leading-relaxed"
+                    style={{ color: "rgba(163,171,189,0.6)" }}
+                  >
+                    {desc}
+                  </p>
+                  <div
+                    className="font-label text-[9px] uppercase tracking-wider mt-2"
+                    style={{ color: "rgba(0,240,255,0.4)" }}
+                  >
+                    Measured in {unit}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Historical milestones */}
+          <div className="mb-14">
+            <h2 className="font-headline text-2xl font-bold text-on-surface mb-2">
+              Historical Milestones
+            </h2>
+            <p
+              className="font-body text-sm mb-6"
+              style={{ color: "rgba(163,171,189,0.6)" }}
+            >
+              Notable firsts and breakthroughs in Indian competitive freediving.
+            </p>
+            <div className="glass neon-border overflow-hidden">
+              <div
+                className="grid px-5 py-3"
+                style={{
+                  gridTemplateColumns: "5rem 1fr 5rem 6rem",
+                  borderBottom: "1px solid rgba(0,240,255,0.1)",
+                }}
+              >
+                {["Year", "Achievement", "Disc.", "Result"].map((h) => (
+                  <span
+                    key={h}
+                    className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
+                  >
+                    {h}
+                  </span>
+                ))}
+              </div>
+              {MILESTONES.map((m, i) => (
+                <div
+                  key={i}
+                  className="rec-row grid px-5 py-4 items-start"
+                  style={{ gridTemplateColumns: "5rem 1fr 5rem 6rem" }}
+                >
+                  <span
+                    className="font-headline text-sm font-bold"
+                    style={{ color: "#00F0FF" }}
+                  >
+                    {m.year}
+                  </span>
+                  <div>
+                    <div className="font-body text-sm text-on-surface">{m.name}</div>
+                    <div
+                      className="font-body text-xs mt-0.5"
+                      style={{ color: "rgba(163,171,189,0.5)" }}
+                    >
+                      {m.note}
+                    </div>
+                  </div>
+                  <span
+                    className="font-headline text-sm font-bold text-on-surface"
+                  >
+                    {m.discipline}
+                  </span>
+                  <span
+                    className="font-headline text-sm font-black"
+                    style={{ color: "#00F0FF" }}
+                  >
+                    {m.result}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Cross-links */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              { href: "/disciplines", label: "Explore Disciplines", icon: "waves", desc: "Detailed guides for each AIDA discipline" },
+              { href: "/community/leaderboard", label: "Community Leaderboard", icon: "leaderboard", desc: "Top recreational PBs from the FAI community" },
+              { href: "/directory", label: "Find Instructors", icon: "school", desc: "Certified freediving instructors across India" },
+            ].map(({ href, label, icon, desc }) => (
+              <Link
+                key={href}
+                href={href}
+                className="glass neon-border p-5 block transition-all card-hover"
+              >
+                <span
+                  className="material-symbols-outlined text-2xl mb-3 block"
+                  style={{ color: "#00F0FF" }}
+                >
+                  {icon}
+                </span>
+                <div className="font-headline font-bold text-on-surface text-sm mb-1">
+                  {label}
+                </div>
+                <p
+                  className="font-body text-xs"
+                  style={{ color: "rgba(163,171,189,0.6)" }}
+                >
+                  {desc}
+                </p>
+              </Link>
+            ))}
+          </div>
+
+          <p
+            className="text-center font-body text-xs mt-10"
+            style={{ color: "rgba(163,171,189,0.35)" }}
+          >
+            Records sourced from AIDA International and verified by FAI. Last updated April 2026.
+          </p>
+        </div>
+      </main>
+    </>
+  );
+}

@@ -4,6 +4,35 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-22] — Sprints 7–9 + Bug Fixes
+
+### Fixed
+- **Profile page**: rewrote with 2-col layout — Basic Info + Personal Bests panel; 6-discipline PB inputs (STA/DYN/DNF/DYNB/CWT/CNF); instagram, certifications, bio fields; avatar initials; Supabase upsert
+- **Leaderboard member UX**: replaced misleading "Submit a PB" text with "Update My Profile" CTA linking to /profile; info callout explains the curation model
+
+### Added (Sprint 7 — Instructor Profile Pages)
+- `/directory/[slug]` dynamic server page per instructor (slug derived from name)
+- Per-instructor `generateMetadata` targeting "[name] freediving instructor" keywords
+- `Person` JSON-LD schema on each instructor page
+- Directory listing: instructor names now link to their profile; added Profile column
+- Sitemap updated with dynamic instructor routes
+
+### Added (Sprint 8 — Freediving Glossary)
+- `/glossary` — 42+ terms: disciplines, physiology (LMC, BO, blood shift, MDR), techniques (Frenzel, mouthfill, Valsalva), equipment (bifins, monofin), training (CO₂/O₂ tables)
+- `DefinedTermSet` + `DefinedTerm` JSON-LD schema for rich search results
+- Alphabet jump bar with anchor links (`/glossary#frenzel`, etc.)
+- Cross-linked related terms within each definition
+- Glossary added to sitemap, desktop nav, mobile sidebar, and /learn CTA section
+
+### Added (Sprint 9 — National Records Page)
+- `/records` — full AIDA discipline table (8 disciplines × Men + Women)
+- Discipline guide cards explaining each event
+- Historical milestones timeline (2016–2023 breakthroughs)
+- `SportsOrganization` + `ItemList` JSON-LD
+- Cross-linked from homepage RecordsTable ("View Full Records Page" link), /disciplines, /community/leaderboard
+
+---
+
 ## [2026-04-23] — Sprint 6: SEO Blog Content
 
 ### Added

@@ -56,36 +56,37 @@ Tasks:
 - [x] "Freediving vs Scuba Diving — Key Differences" (target: "freediving vs scuba india")
 - [x] "Top 5 Freediving Fins for Beginners in India" (target: "freediving fins india")
 
-## 🔲 Sprint 7 — Instructor + School Profile Pages (PENDING)
+### ✅ Sprint 7 — Instructor + School Profile Pages (2026-04-22)
 Dynamic `/directory/[slug]` pages for each instructor.
 
 Tasks:
-- [ ] Create /directory/[slug] dynamic page with instructor bio, certs, location, contact
-- [ ] Add slug field to instructors table (Supabase migration)
-- [ ] Update directory listing to link to individual profiles
-- [ ] Generate SEO metadata per instructor (target: "[name] freediving instructor")
-- [ ] Add InstructorProfile JSON-LD (Person schema)
+- [x] Create /directory/[slug] dynamic page with instructor bio, certs, location, contact
+- [x] Slug derived from instructor name (no DB migration needed)
+- [x] Update directory listing to link to individual profiles + added Profile column
+- [x] Generate SEO metadata per instructor (target: "[name] freediving instructor")
+- [x] Add InstructorProfile JSON-LD (Person schema)
+- [x] Sitemap updated with dynamic instructor routes
 
-## 🔲 Sprint 8 — Freediving Glossary (PENDING)
+### ✅ Sprint 8 — Freediving Glossary (2026-04-22)
 /glossary page targeting long-tail definition keywords.
 
 Tasks:
-- [ ] Create /glossary/page.tsx with 40+ terms (static data)
-- [ ] Each term: name, short def, long explanation, related terms
-- [ ] DefinedTermSet + DefinedTerm JSON-LD
-- [ ] Anchor links for each term (glossary#frenzel)
-- [ ] Add glossary to sitemap and navbar
-- [ ] Cross-link glossary terms from /learn, /disciplines, /safety
+- [x] Create /glossary/page.tsx with 42+ terms (static data)
+- [x] Each term: name, short def, long explanation, related terms
+- [x] DefinedTermSet + DefinedTerm JSON-LD
+- [x] Anchor links for each term (glossary#frenzel)
+- [x] Added to sitemap and navbar (desktop + mobile)
+- [x] Cross-link from /learn CTA section
 
-## 🔲 Sprint 9 — National Records Page (PENDING)
+### ✅ Sprint 9 — National Records Page (2026-04-22)
 Dedicated /records page replacing the homepage RecordsTable section.
 
 Tasks:
-- [ ] Create /records/page.tsx with full AIDA discipline table (M + W for all 8 disciplines)
-- [ ] Add historical records section (past champions)
-- [ ] SportsEvent + SportsOrganization JSON-LD
-- [ ] Cross-link from home, disciplines, leaderboard
-- [ ] Add to sitemap
+- [x] Create /records/page.tsx with full AIDA discipline table (M + W for all 8 disciplines)
+- [x] Add historical milestones section
+- [x] SportsOrganization + ItemList JSON-LD
+- [x] Cross-link from home (RecordsTable "View all" link), disciplines, leaderboard callout
+- [x] Add to sitemap
 
 ## 🔲 Sprint 10 — Performance + Core Web Vitals (PENDING)
 Optimize for Google PageSpeed and Core Web Vitals.

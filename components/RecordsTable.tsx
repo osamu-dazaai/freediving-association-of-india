@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { womensRecords, mensRecords, type Record } from "@/lib/data";
 
 function RecordSection({
@@ -115,9 +116,19 @@ export default function RecordsTable() {
         />
       </div>
 
-      <p className="text-center text-on-surface-variant/50 text-xs font-body mt-8 reveal">
-        Records sourced from AIDA International. Last updated April 2026.
-      </p>
+      <div className="text-center mt-10 reveal">
+        <Link
+          href="/records"
+          className="inline-flex items-center gap-2 font-label text-xs uppercase tracking-widest transition-colors"
+          style={{ color: "#00F0FF" }}
+        >
+          View Full Records Page
+          <span className="material-symbols-outlined text-sm">arrow_forward</span>
+        </Link>
+        <p className="text-on-surface-variant/40 text-xs font-body mt-3">
+          Records sourced from AIDA International. Last updated April 2026.
+        </p>
+      </div>
     </section>
   );
 }
