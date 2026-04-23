@@ -58,6 +58,7 @@ function getSections(role: UserRole): Section[] {
         cards: [
           { href: "/admin/users", icon: "group", label: "Member Management", desc: "View all members, search, and assign roles.", accent: true },
           { href: "/admin/instructors", icon: "school", label: "Manage Instructors", desc: "Add or remove instructors from the directory.", accent: true },
+          { href: "/admin/events", icon: "event", label: "Manage Events", desc: "Create, edit, and delete events on the public calendar.", accent: true },
           { href: "/admin/cms", icon: "edit_note", label: "Blog CMS", desc: "Manage and publish blog posts.", accent: true },
           { href: "/admin/ai-import", icon: "smart_toy", label: "AI Import", desc: "Paste an AI article and publish instantly.", accent: true },
         ],

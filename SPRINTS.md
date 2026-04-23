@@ -13,6 +13,59 @@ _none — start from next PENDING sprint_
 
 ## Sprint Backlog
 
+### ✅ Sprint 24 — Content Cleanup + Events Admin (2026-04-23)
+Blog content fixes, Goa→Bhogwe replacements across the site, events admin UI, marine-life page restore.
+
+Tasks:
+- [x] Blog: Remove all whale shark mentions (3 posts updated in Supabase)
+- [x] Blog: Replace Goa promotions with Bhogwe across all posts
+- [x] courses/page.tsx: Replace Goa location card with Bhogwe/Divers of Vingoria
+- [x] courses/page.tsx: Replace Goa FAQ answers with Bhogwe
+- [x] learn/page.tsx: Replace Goa destination/school mentions with Bhogwe
+- [x] locations/page.tsx: Remove whale shark from Bhogwe description
+- [x] locations/[slug]/page.tsx: Change "complete AIDA in Goa" → Andamans/Pondicherry
+- [x] Build `/admin/events` page — list, create, edit, delete events (admin/president only)
+- [x] Dashboard: Add "Manage Events" card for admin/president
+- [x] marine-life/page.tsx: Restore from redirect→blog to proper page using MarineLifeClient
+- [x] Footer: Add /courses, /gear, /tools, /competitions; reorder links
+
+### 🔲 Sprint 21 — Freediving Gear Guide (PENDING)
+Comprehensive `/gear` page — the definitive India-focused buyer's guide to freediving equipment.
+
+Tasks:
+- [ ] Create `app/gear/page.tsx` — sections: Masks, Fins, Wetsuits, Dive Computers, Weight Systems, Safety Gear
+- [ ] Budget tiers on each category: Beginner (<₹5k), Intermediate (₹5–20k), Advanced (₹20k+)
+- [ ] Top picks per tier with INR price ranges and brief notes
+- [ ] FAQ section: buying gear in India, customs, local shops
+- [ ] FAQPage + ItemList JSON-LD
+- [ ] Add /gear to footer, mobile sidebar, sitemap
+- [ ] Cross-link from /courses and /learn
+
+### 🔲 Sprint 22 — Training Plans & Drills Library (PENDING)
+Dedicated `/training` page — structured programmes for beginner and intermediate freedivers.
+
+Tasks:
+- [ ] Create `app/training/page.tsx` — sections: 4-Week Beginner Programme, CO₂ Tolerance Training, O₂ Training, Dry Drills
+- [ ] Phase/week breakdown with goals, activities, and progression milestones for each programme
+- [ ] Dry training drills section: diaphragm conditioning, yoga poses, stretches with descriptions
+- [ ] Safety checklist: rules to follow during every training session
+- [ ] HowTo + FAQPage JSON-LD
+- [ ] Add /training to footer, mobile sidebar, sitemap
+- [ ] Cross-link from /tools (breathing tables link to training page)
+
+### 🔲 Sprint 23 — Freediving Nutrition & Recovery Guide (PENDING)
+Dedicated `/learn/nutrition` page — pre-dive nutrition, hydration, and recovery for Indian freedivers.
+
+Tasks:
+- [ ] Create `app/learn/nutrition/page.tsx` — sections: Pre-Dive Nutrition, Foods to Avoid, Hydration, Post-Dive Recovery, Indian Meal Examples
+- [ ] Timing guide: what to eat 3h / 1h / 30min before diving
+- [ ] Foods that impair breath-hold (heavy carbs, alcohol, caffeine, dairy) with explanations
+- [ ] India-specific foods that work well (coconut water, banana, rice, etc.)
+- [ ] Post-dive recovery foods and electrolyte guidance
+- [ ] FAQPage JSON-LD
+- [ ] Add /learn/nutrition to sitemap
+- [ ] Cross-link from /learn page and /safety page
+
 ### ✅ Sprint 18 — Marine Life Guide (2026-04-23)
 Comprehensive `/marine-life` page — the definitive guide to Indian underwater wildlife seen while freediving.
 

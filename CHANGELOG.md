@@ -4,6 +4,25 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-23] — Sprint 24: Content Cleanup + Events Admin
+
+### Fixed
+- **Marine Life page** restored — was accidentally overwritten with a redirect to /blog; now correctly renders `MarineLifeClient` with 24 species cards
+- **Whale shark mentions removed** from 3 Supabase blog posts (`scuba-diving-vs-freediving-india`, `freediving-andaman-islands-india`, `aida-vs-molchanov-vs-padi-vs-ssi-freediving-india`) and Bhogwe location description
+
+### Changed (Goa → Bhogwe across the site)
+- **`/courses`** — Goa location card replaced with Bhogwe (Divers of Vingoria); FAQ answers updated
+- **`/learn`** — Goa location and school recommendations replaced with Bhogwe / Konkan coast
+- **`/locations`** — Bhogwe description no longer mentions whale sharks
+- **`/locations/bhogwe`** — Course recommendation changed from "complete AIDA in Goa" to Andamans/Pondicherry
+
+### Added
+- **`/admin/events`** — Admin-only events management page: list all events with status badges, create/edit modal, delete with confirmation. Accessible to admin and president roles
+- **Dashboard** — "Manage Events" card added to admin/president Overview section
+- **Footer** — Added `/courses`, `/gear`, `/tools`, `/competitions`; links reordered by user journey
+
+---
+
 ## [2026-04-23] — Sprints 18–20: Marine Life + Equalisation Guide + Competition Calendar
 
 ### Added (Sprint 18 — Marine Life Guide)

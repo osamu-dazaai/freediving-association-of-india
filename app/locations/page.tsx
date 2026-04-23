@@ -107,7 +107,7 @@ const locations: Location[] = [
       "Accessible from Mumbai (6 hours) and Goa (2 hours)",
     ],
     description:
-      "Bhogwe is a quiet fishing village on the Sindhudurg coast of Maharashtra, and home to the Divers of Vingoria — one of India's most grassroots and dedicated freediving communities. The rocky Konkan coastline features natural reef formations, underwater caves, and seasonal pelagic visitors including whale sharks. It is a genuine local diving culture with none of the commercial tourism of Goa or the Andamans, making it ideal for freedivers who want a real community experience.",
+      "Bhogwe is a quiet fishing village on the Sindhudurg coast of Maharashtra, and home to the Divers of Vingoria — one of India's most grassroots and dedicated freediving communities. The rocky Konkan coastline features natural reef formations, underwater caves, and seasonal pelagic visitors including rays, guitarfish, and open-water species. It is a genuine local diving culture with none of the commercial tourism of the Andamans, making it ideal for freedivers who want a real community experience.",
     gettingThere:
       "Drive from Goa (approximately 2 hours north via NH66) or from Mumbai (6–7 hours). The nearest railway station is Kudal (20km). Local transport from Kudal to Bhogwe by auto or taxi.",
   },

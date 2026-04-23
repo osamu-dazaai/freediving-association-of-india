@@ -405,7 +405,7 @@ const locations: Record<string, LocationDetail> = {
     whereToStay:
       "Bhogwe has simple guesthouses and homestays operated by local families. Accommodation is basic but authentic — expect home-cooked Malvani seafood and warm hospitality. Tarkarli (10km south) has more resort options for those who prefer greater comfort. Book ahead during peak season (Nov–Jan).",
     courses:
-      "The Divers of Vingoria community welcomes visiting freedivers of all levels and can connect you with local guides for reef dives. Structured AIDA courses are best completed in Goa or Mumbai before visiting Bhogwe — the site is ideal for those with at least AIDA 2 certification looking for authentic community diving rather than a formal course.",
+      "The Divers of Vingoria community welcomes visiting freedivers of all levels and can connect you with local guides for reef dives. Structured AIDA courses are best completed in the Andamans or Pondicherry before visiting Bhogwe — the site is ideal for those with at least AIDA 2 certification looking for authentic community diving rather than a formal course.",
     tips: [
       "Connect with the Divers of Vingoria community before arriving — they are the key to accessing the best local sites",
       "Bring all your own equipment; rental options do not exist here",

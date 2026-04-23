@@ -184,7 +184,7 @@ const faqs = [
   {
     question: "Which certification is most widely recognised in India?",
     answer:
-      "AIDA International is the primary governing body for freediving worldwide and in India. AIDA certifications are accepted by freediving operators across the Andamans, Goa, and internationally. Molchanovs is a respected alternative with growing presence.",
+      "AIDA International is the primary governing body for freediving worldwide and in India. AIDA certifications are accepted by freediving operators across the Andamans, Bhogwe (Konkan coast), and internationally. Molchanovs is a respected alternative with growing presence.",
   },
   {
     question: "Can I do an AIDA 2 course without doing AIDA 1 first?",
@@ -199,7 +199,7 @@ const faqs = [
   {
     question: "Where in India can I take an AIDA course?",
     answer:
-      "Havelock Island (Andaman) is the best location for open-water training due to visibility and depth access. Goa and Pondicherry also have certified instructors; conditions are more variable. Check the FAI Directory for verified instructors.",
+      "Havelock Island (Andaman) is the best location for open-water training due to visibility and depth access. Bhogwe (Divers of Vingoria, Konkan coast) and Pondicherry also have certified instructors; conditions are more variable. Check the FAI Directory for verified instructors.",
   },
 ];
 
@@ -424,12 +424,12 @@ export default function CoursesPage() {
               highlight: "Premier",
             },
             {
-              location: "Goa",
-              detail: "Year-round courses; monsoon season limits open-water depth",
+              location: "Bhogwe, Maharashtra",
+              detail: "Divers of Vingoria — personalised one-on-one instruction on the Konkan coast",
               season: "Oct – May",
-              courses: ["AIDA 2★", "PADI Freediver"],
-              operators: ["Goa Diving", "Various operators"],
-              highlight: "Accessible",
+              courses: ["SSI Freediving", "Guided freediving"],
+              operators: ["Divers of Vingoria"],
+              highlight: "Konkan",
             },
             {
               location: "Pondicherry",

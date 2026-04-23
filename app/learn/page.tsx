@@ -44,7 +44,7 @@ const steps = [
   {
     number: "04",
     title: "Pick the Right Location",
-    body: "The Andaman Islands — particularly Havelock (Swaraj Dweep) — are the top destination for learning to freedive in India. Visibility regularly exceeds 20 metres, water temperature stays between 27–30°C, and the marine life is extraordinary. Goa, Lakshadweep, and Karnataka's Netrani Island are also popular. For pool training, most major Indian cities have freediving workshops run by certified instructors.",
+    body: "The Andaman Islands — particularly Havelock (Swaraj Dweep) — are the top destination for learning to freedive in India. Visibility regularly exceeds 20 metres, water temperature stays between 27–30°C, and the marine life is extraordinary. Bhogwe on the Konkan coast, Lakshadweep, and Karnataka's Netrani Island are also popular. For pool training, most major Indian cities have freediving workshops run by certified instructors.",
   },
   {
     number: "05",
@@ -87,7 +87,7 @@ const faqs = [
   },
   {
     q: "What is the best time of year to freedive in India?",
-    a: "October to May is the best season for the Andaman Islands — calm seas, excellent visibility, and warm water. June to September brings the southwest monsoon, which can make open water diving difficult. Lakshadweep is best from October to April. Goa and the west coast are good October–March.",
+    a: "October to May is the best season for the Andaman Islands — calm seas, excellent visibility, and warm water. June to September brings the southwest monsoon, which can make open water diving difficult. Lakshadweep is best from October to April. Bhogwe and the Konkan coast are good October–March.",
   },
   {
     q: "Is there a minimum age for freediving courses?",
@@ -119,7 +119,7 @@ const faqs = [
   },
   {
     q: "Where are the best freediving schools in India?",
-    a: "The Andaman Islands (particularly Havelock/Swaraj Dweep) host the largest concentration of certified freediving schools in India, with year-round warm, clear water ideal for open water training. Goa has several AIDA-affiliated instructors active from October to March. Pondicherry, Lakshadweep, and Netrani Island are also popular. Check the FAI instructor directory for certified instructors near you.",
+    a: "The Andaman Islands (particularly Havelock/Swaraj Dweep) host the largest concentration of certified freediving schools in India, with year-round warm, clear water ideal for open water training. Bhogwe (Divers of Vingoria) on the Konkan coast has certified instructors active from October to March. Pondicherry, Lakshadweep, and Netrani Island are also popular. Check the FAI instructor directory for certified instructors near you.",
   },
 ];
 

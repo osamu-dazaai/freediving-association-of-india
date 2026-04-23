@@ -3,16 +3,18 @@ import Image from "next/image";
 
 const FOOTER_LINKS = [
   ["/learn", "Learn"],
+  ["/courses", "Courses"],
   ["/locations", "Locations"],
   ["/events", "Events"],
+  ["/competitions", "Competitions"],
   ["/records", "Records"],
-  ["/glossary", "Glossary"],
-  ["/tools/breathing-tables", "Breathing Tables"],
   ["/blog", "Blog"],
   ["/directory", "Directory"],
-  ["/safety", "Dive Safety"],
   ["/marine-life", "Marine Life"],
-  ["/competitions", "Competitions"],
+  ["/gear", "Gear Guide"],
+  ["/tools", "Tools"],
+  ["/glossary", "Glossary"],
+  ["/safety", "Dive Safety"],
 ] as const;
 
 export default function Footer() {
