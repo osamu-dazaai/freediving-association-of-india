@@ -3,18 +3,21 @@ import BreathingTables from "@/components/BreathingTables";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Freediving Breathing Table Generator — CO₂ & O₂ Tables",
+  title: "Freediving Breathing Table Generator — CO₂ & O₂ Tables | FAI",
   description:
-    "Generate personalised CO₂ and O₂ training tables for freediving. Enter your max breath hold and get a structured 8-step training programme. Free tool from FAI.",
+    "Free interactive CO₂ and O₂ breathing table generator for freediving. 4 preset protocols (beginner to intermediate) + custom tables from your STA PB. Built-in timer with hook breathing guide, contraction counter, and coach notes. FAI India.",
   keywords: [
     "CO2 table freediving",
     "O2 table freediving",
     "freediving breathing table generator",
-    "breath hold training table",
+    "breath hold training table india",
     "static apnea training programme",
     "freediving breathe up table",
     "apnea training tables India",
     "CO2 tolerance training freediving",
+    "freediving timer",
+    "hook breathing freediving",
+    "freediving training app",
   ],
   alternates: { canonical: "https://freedivingindia.org/tools/breathing-tables" },
   openGraph: {
@@ -81,7 +84,7 @@ export default function BreathingTablesPage() {
             Breathing<br />Table Generator
           </h1>
           <p className="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl">
-            Enter your personal best static breath hold and generate a structured CO₂ or O₂ training table. Used by competitive freedivers worldwide.
+            4 preset protocols (beginner → intermediate) or generate a custom table from your STA PB. Built-in timer with hook breathing guide, contraction counter, and post-session coach note.
           </p>
         </section>
 

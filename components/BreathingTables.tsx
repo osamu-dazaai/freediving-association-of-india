@@ -1,14 +1,92 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState } from "react";
+import BreathingTableTimer, { type TableSet } from "./BreathingTableTimer";
 
-type TableType = "co2" | "o2";
-
-interface Round {
-  round: number;
-  holdSecs: number;
-  recoverySecs: number;
+interface Protocol {
+  key: string;
+  type: "co2" | "o2";
+  name: string;
+  desc: string;
+  detail: string;
+  color: string;
+  sets: TableSet[];
 }
+
+const PRESETS: Protocol[] = [
+  {
+    key: "co2-starter",
+    type: "co2",
+    name: "CO₂ Starter",
+    desc: "Fixed 1:00 holds with gradually shorter recovery.",
+    detail: "Builds CO₂ tolerance. Hold is constant — you train your urge-to-breathe reflex, not max effort.",
+    color: "#f97316",
+    sets: [
+      { hold_s: 60, rest_s: 120 },
+      { hold_s: 60, rest_s: 105 },
+      { hold_s: 60, rest_s: 90 },
+      { hold_s: 60, rest_s: 75 },
+      { hold_s: 60, rest_s: 60 },
+      { hold_s: 60, rest_s: 50 },
+      { hold_s: 60, rest_s: 45 },
+      { hold_s: 60, rest_s: 45 },
+    ],
+  },
+  {
+    key: "co2-intermediate",
+    type: "co2",
+    name: "CO₂ Intermediate",
+    desc: "1:30 holds with recovery dropping from 2:30 to 1:00.",
+    detail: "Forces your body to clear CO₂ faster over the session. Do not hyperventilate between rounds.",
+    color: "#f97316",
+    sets: [
+      { hold_s: 90, rest_s: 150 },
+      { hold_s: 90, rest_s: 135 },
+      { hold_s: 90, rest_s: 120 },
+      { hold_s: 90, rest_s: 105 },
+      { hold_s: 90, rest_s: 90 },
+      { hold_s: 90, rest_s: 75 },
+      { hold_s: 90, rest_s: 65 },
+      { hold_s: 90, rest_s: 60 },
+    ],
+  },
+  {
+    key: "o2-starter",
+    type: "o2",
+    name: "O₂ Starter",
+    desc: "Progressive holds from 1:00 to 2:00, constant 2:00 recovery.",
+    detail: "Trains hypoxic tolerance by extending each hold. Each round pushes a little closer to your limit.",
+    color: "#00F0FF",
+    sets: [
+      { hold_s: 60, rest_s: 120 },
+      { hold_s: 70, rest_s: 120 },
+      { hold_s: 80, rest_s: 120 },
+      { hold_s: 90, rest_s: 120 },
+      { hold_s: 100, rest_s: 120 },
+      { hold_s: 110, rest_s: 120 },
+      { hold_s: 120, rest_s: 120 },
+      { hold_s: 135, rest_s: 120 },
+    ],
+  },
+  {
+    key: "o2-intermediate",
+    type: "o2",
+    name: "O₂ Intermediate",
+    desc: "Progressive holds from 1:30 to 3:15, constant 2:00 recovery.",
+    detail: "High-intensity. Only when well-rested. Always train with a buddy in water. Risk of blackout is real.",
+    color: "#00F0FF",
+    sets: [
+      { hold_s: 90, rest_s: 120 },
+      { hold_s: 105, rest_s: 120 },
+      { hold_s: 120, rest_s: 120 },
+      { hold_s: 135, rest_s: 120 },
+      { hold_s: 150, rest_s: 120 },
+      { hold_s: 165, rest_s: 120 },
+      { hold_s: 180, rest_s: 120 },
+      { hold_s: 195, rest_s: 120 },
+    ],
+  },
+];
 
 function parseMmSs(raw: string): number | null {
   const cleaned = raw.trim().replace(/[^0-9:]/g, "");
@@ -25,290 +103,248 @@ function parseMmSs(raw: string): number | null {
   return null;
 }
 
-function fmtSecs(s: number): string {
+function generateCo2(pb: number): TableSet[] {
+  const hold = Math.round(pb * 0.6);
+  return Array.from({ length: 8 }, (_, i) => ({
+    hold_s: hold,
+    rest_s: Math.max(30, hold * 2 - i * 15),
+  }));
+}
+
+function generateO2(pb: number): TableSet[] {
+  const start = Math.round(pb * 0.5);
+  const step = Math.max(5, Math.round(pb * 0.07));
+  return Array.from({ length: 8 }, (_, i) => ({
+    hold_s: start + i * step,
+    rest_s: 120,
+  }));
+}
+
+function fmt(s: number): string {
   const m = Math.floor(s / 60);
-  const rem = s % 60;
-  return `${m}:${rem.toString().padStart(2, "0")}`;
+  return `${m}:${(s % 60).toString().padStart(2, "0")}`;
 }
-
-function generateCo2Table(pbSecs: number): Round[] {
-  const holdSecs = Math.round(pbSecs * 0.6);
-  const rounds: Round[] = [];
-  for (let i = 0; i < 8; i++) {
-    const recoverySecs = Math.max(30, holdSecs * 2 - i * 15);
-    rounds.push({ round: i + 1, holdSecs, recoverySecs });
-  }
-  return rounds;
-}
-
-function generateO2Table(pbSecs: number): Round[] {
-  const startHold = Math.round(pbSecs * 0.5);
-  const recoverySecs = 120;
-  const step = Math.round(pbSecs * 0.07);
-  const rounds: Round[] = [];
-  for (let i = 0; i < 8; i++) {
-    rounds.push({ round: i + 1, holdSecs: startHold + i * step, recoverySecs });
-  }
-  return rounds;
-}
-
-type Phase = "idle" | "hold" | "recovery" | "done";
 
 export default function BreathingTables() {
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [customType, setCustomType] = useState<"co2" | "o2">("co2");
   const [pbInput, setPbInput] = useState("");
-  const [tableType, setTableType] = useState<TableType>("co2");
-  const [rounds, setRounds] = useState<Round[]>([]);
-  const [generated, setGenerated] = useState(false);
-  const [error, setError] = useState("");
+  const [pbError, setPbError] = useState("");
+  const [customSets, setCustomSets] = useState<TableSet[] | null>(null);
 
-  // Timer state
-  const [running, setRunning] = useState(false);
-  const [currentRound, setCurrentRound] = useState(0);
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [timeLeft, setTimeLeft] = useState(0);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Per-protocol set overrides
+  const [overrides, setOverrides] = useState<Record<string, TableSet[]>>({});
+  const [editingKey, setEditingKey] = useState<string | null>(null);
+  const [editSets, setEditSets] = useState<TableSet[]>([]);
 
-  const clearTimer = () => {
-    if (timerRef.current) clearInterval(timerRef.current);
-  };
+  // Active session
+  const [sessionProtocol, setSessionProtocol] = useState<{ sets: TableSet[]; name: string; isO2: boolean } | null>(null);
 
-  const handleGenerate = () => {
-    setError("");
+  function getEffectiveSets(p: Protocol): TableSet[] {
+    return overrides[p.key] ?? p.sets;
+  }
+
+  function totalMinutes(sets: TableSet[]): number {
+    return Math.ceil(sets.reduce((s, r) => s + r.hold_s + r.rest_s, 0) / 60);
+  }
+
+  function startCustom() {
     const pb = parseMmSs(pbInput);
-    if (!pb || pb < 10) {
-      setError("Enter a valid PB time, e.g. 2:30 or 150");
-      return;
-    }
-    const table = tableType === "co2" ? generateCo2Table(pb) : generateO2Table(pb);
-    setRounds(table);
-    setGenerated(true);
-    setRunning(false);
-    setCurrentRound(0);
-    setPhase("idle");
-    clearTimer();
-  };
+    if (!pb || pb < 10) { setPbError("Enter a valid PB, e.g. 2:30"); return; }
+    setPbError("");
+    const sets = customType === "co2" ? generateCo2(pb) : generateO2(pb);
+    setCustomSets(sets);
+  }
 
-  const startTimer = useCallback(() => {
-    if (rounds.length === 0) return;
-    setRunning(true);
-    setCurrentRound(0);
-    setPhase("hold");
-    setTimeLeft(rounds[0].holdSecs);
-  }, [rounds]);
+  function launchSession(sets: TableSet[], name: string, isO2: boolean) {
+    setSessionProtocol({ sets, name, isO2 });
+  }
 
-  const stopTimer = () => {
-    clearTimer();
-    setRunning(false);
-    setPhase("idle");
-    setCurrentRound(0);
-    setTimeLeft(0);
-  };
-
-  useEffect(() => {
-    if (!running || phase === "idle" || phase === "done") return;
-
-    timerRef.current = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timerRef.current!);
-          // Transition
-          setPhase((p) => {
-            if (p === "hold") {
-              setCurrentRound((r) => {
-                const nextRound = r;
-                const recovery = rounds[nextRound]?.recoverySecs ?? 0;
-                setTimeLeft(recovery);
-                timerRef.current = setInterval(() => {
-                  setTimeLeft((t) => {
-                    if (t <= 1) {
-                      clearInterval(timerRef.current!);
-                      setCurrentRound((rr) => {
-                        const next = rr + 1;
-                        if (next >= rounds.length) {
-                          setPhase("done");
-                          setRunning(false);
-                          return rr;
-                        }
-                        setPhase("hold");
-                        setTimeLeft(rounds[next].holdSecs);
-                        return next;
-                      });
-                      return 0;
-                    }
-                    return t - 1;
-                  });
-                }, 1000);
-                return nextRound;
-              });
-              return "recovery";
-            }
-            return p;
-          });
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timerRef.current!);
-  }, [running, phase, rounds]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const phaseColor = phase === "hold" ? "#ff716c" : phase === "recovery" ? "#00F0FF" : "#a3abbd";
-  const phaseLabel = phase === "hold" ? "HOLD" : phase === "recovery" ? "BREATHE" : phase === "done" ? "DONE" : "";
+  if (sessionProtocol) {
+    return (
+      <BreathingTableTimer
+        sets={sessionProtocol.sets}
+        protocolName={sessionProtocol.name}
+        isO2={sessionProtocol.isO2}
+        onExit={() => setSessionProtocol(null)}
+      />
+    );
+  }
 
   return (
     <section className="px-6 max-w-4xl mx-auto">
-      {/* Input card */}
-      <div className="glass neon-border p-8 mb-8">
-        <h2 className="font-headline text-xl font-bold text-on-surface mb-6">Generate Your Table</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      {/* Safety warning */}
+      <div className="mb-8 p-4 flex items-start gap-3"
+        style={{ background: "rgba(255,90,90,0.06)", border: "1px solid rgba(255,90,90,0.25)", borderRadius: 8 }}>
+        <span className="material-symbols-outlined text-xl mt-0.5 flex-shrink-0" style={{ color: "#ff716c", fontVariationSettings: "'FILL' 1" }}>warning</span>
+        <p className="font-body text-xs text-on-surface-variant leading-relaxed">
+          <strong style={{ color: "#ff716c" }}>Safety first:</strong> Never perform breath-hold exercises alone in water. O₂ tables carry blackout risk — always train in water with a trained safety buddy. Dry statics on land are safe solo.
+        </p>
+      </div>
+
+      {/* Preset protocol cards */}
+      <h2 className="font-headline text-2xl font-bold text-on-surface mb-4">Preset Protocols</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+        {PRESETS.map((p) => {
+          const eSets = getEffectiveSets(p);
+          const isSelected = selectedKey === p.key;
+          const isO2 = p.type === "o2";
+          const isEditing = editingKey === p.key;
+
+          return (
+            <div key={p.key} className="glass neon-border p-5"
+              style={{ borderColor: isSelected ? `${p.color}50` : undefined }}>
+              {/* Header */}
+              <div className="flex items-start gap-3 mb-3">
+                <div>
+                  <span className="font-label text-[9px] uppercase tracking-widest mb-1 block" style={{ color: p.color }}>
+                    {isO2 ? "O₂ — HYPOXIC" : "CO₂ — TOLERANCE"}
+                  </span>
+                  <h3 className="font-headline text-base font-bold text-on-surface">{p.name}</h3>
+                  <p className="font-body text-xs mt-0.5" style={{ color: "rgba(163,171,189,0.6)" }}>{p.desc}</p>
+                </div>
+                <span className="ml-auto font-label text-[10px] uppercase tracking-wider px-2 py-1 flex-shrink-0"
+                  style={{ background: `${p.color}12`, color: p.color, border: `1px solid ${p.color}30` }}>
+                  ~{totalMinutes(eSets)} min
+                </span>
+              </div>
+
+              <p className="font-body text-[11px] leading-relaxed mb-4" style={{ color: "rgba(163,171,189,0.5)" }}>{p.detail}</p>
+
+              {/* Set chips */}
+              <div className="flex gap-1.5 flex-wrap mb-4">
+                {eSets.map((s, i) => (
+                  <div key={i} className="flex flex-col items-center px-2 py-1.5"
+                    style={{ border: "1px solid rgba(0,240,255,0.1)", borderRadius: 6, minWidth: 44 }}>
+                    <span className="font-label text-[8px] font-bold mb-0.5" style={{ color: p.color }}>{i + 1}</span>
+                    <span className="font-headline text-xs font-bold text-on-surface">{fmt(s.hold_s)}</span>
+                    <span className="font-body text-[9px]" style={{ color: "rgba(163,171,189,0.4)" }}>{fmt(s.rest_s)}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Inline set editor */}
+              {isEditing && (
+                <div className="mb-4 p-3" style={{ background: "rgba(0,0,0,0.2)", borderRadius: 8, border: "1px solid rgba(0,240,255,0.1)" }}>
+                  <div className="grid gap-2">
+                    {editSets.map((s, i) => (
+                      <div key={i} className="flex items-center gap-3">
+                        <span className="font-label text-[9px] w-4 text-center" style={{ color: p.color }}>{i + 1}</span>
+                        <div className="flex items-center gap-1 flex-1">
+                          <button onClick={() => { const n = [...editSets]; n[i] = { ...n[i], hold_s: Math.max(5, n[i].hold_s - 5) }; setEditSets(n); }}
+                            className="w-6 h-6 flex items-center justify-center" style={{ border: "1px solid rgba(255,113,108,0.3)", borderRadius: 4, color: "#ff716c", fontSize: 16 }}>−</button>
+                          <span className="font-headline text-xs font-bold text-on-surface w-12 text-center">{fmt(s.hold_s)}</span>
+                          <button onClick={() => { const n = [...editSets]; n[i] = { ...n[i], hold_s: Math.min(600, n[i].hold_s + 5) }; setEditSets(n); }}
+                            className="w-6 h-6 flex items-center justify-center" style={{ border: "1px solid rgba(255,113,108,0.3)", borderRadius: 4, color: "#ff716c", fontSize: 16 }}>+</button>
+                        </div>
+                        <div className="flex items-center gap-1 flex-1">
+                          <button onClick={() => { const n = [...editSets]; n[i] = { ...n[i], rest_s: Math.max(5, n[i].rest_s - 5) }; setEditSets(n); }}
+                            className="w-6 h-6 flex items-center justify-center" style={{ border: "1px solid rgba(0,240,255,0.3)", borderRadius: 4, color: "#00F0FF", fontSize: 16 }}>−</button>
+                          <span className="font-headline text-xs font-bold w-12 text-center" style={{ color: "#00F0FF" }}>{fmt(s.rest_s)}</span>
+                          <button onClick={() => { const n = [...editSets]; n[i] = { ...n[i], rest_s: Math.min(600, n[i].rest_s + 5) }; setEditSets(n); }}
+                            className="w-6 h-6 flex items-center justify-center" style={{ border: "1px solid rgba(0,240,255,0.3)", borderRadius: 4, color: "#00F0FF", fontSize: 16 }}>+</button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex gap-2 mt-3">
+                    {overrides[p.key] && (
+                      <button onClick={() => { const next = { ...overrides }; delete next[p.key]; setOverrides(next); setEditingKey(null); }}
+                        className="font-label text-[10px] uppercase tracking-wider px-3 py-1.5" style={{ color: "rgba(163,171,189,0.4)" }}>
+                        Reset
+                      </button>
+                    )}
+                    <button onClick={() => setEditingKey(null)} className="font-label text-[10px] uppercase tracking-wider px-3 py-1.5"
+                      style={{ color: "rgba(163,171,189,0.5)" }}>Cancel</button>
+                    <button onClick={() => { setOverrides((prev) => ({ ...prev, [p.key]: editSets })); setEditingKey(null); }}
+                      className="ml-auto font-label text-[10px] uppercase tracking-wider px-4 py-1.5"
+                      style={{ background: `${p.color}15`, color: p.color, border: `1px solid ${p.color}40`, borderRadius: 6 }}>
+                      Save
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Actions */}
+              <div className="flex gap-2">
+                {!isEditing && (
+                  <button
+                    onClick={() => { setEditSets(eSets.map((s) => ({ ...s }))); setEditingKey(p.key); }}
+                    className="font-label text-[10px] uppercase tracking-wider px-3 py-2 flex items-center gap-1"
+                    style={{ border: "1px dashed rgba(0,240,255,0.2)", color: "rgba(163,171,189,0.5)", borderRadius: 6 }}>
+                    <span className="material-symbols-outlined text-xs">tune</span>
+                    {overrides[p.key] ? "Edit" : "Customize"}
+                  </button>
+                )}
+                <button
+                  onClick={() => launchSession(eSets, p.name, isO2)}
+                  className="ml-auto font-label text-xs uppercase tracking-wider px-5 py-2 flex items-center gap-1.5"
+                  style={{ background: `${p.color}18`, color: p.color, border: `1px solid ${p.color}50`, borderRadius: 8, fontWeight: 700 }}>
+                  <span className="material-symbols-outlined text-sm">play_arrow</span>
+                  Start Session
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Custom table generator */}
+      <div className="glass neon-border p-6 mb-8">
+        <h2 className="font-headline text-xl font-bold text-on-surface mb-1">Custom Table</h2>
+        <p className="font-body text-xs mb-5" style={{ color: "rgba(163,171,189,0.6)" }}>
+          Generate a personalised table from your STA personal best.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
           <div>
-            <label className="font-label text-xs uppercase tracking-wider text-on-surface-variant block mb-2">
-              Your PB Static Hold
+            <label className="font-label text-xs uppercase tracking-wider block mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
+              Your STA PB
             </label>
-            <input
-              className="fai-input w-full"
-              placeholder="e.g. 2:30"
-              value={pbInput}
-              onChange={(e) => { setPbInput(e.target.value); setError(""); }}
-              onKeyDown={(e) => e.key === "Enter" && handleGenerate()}
-            />
-            {error && <p className="font-body text-xs mt-1" style={{ color: "#ff716c" }}>{error}</p>}
+            <input className="fai-input w-full" placeholder="e.g. 2:30" value={pbInput}
+              onChange={(e) => { setPbInput(e.target.value); setPbError(""); }}
+              onKeyDown={(e) => e.key === "Enter" && startCustom()} />
+            {pbError && <p className="font-body text-xs mt-1" style={{ color: "#ff716c" }}>{pbError}</p>}
           </div>
           <div>
-            <label className="font-label text-xs uppercase tracking-wider text-on-surface-variant block mb-2">
+            <label className="font-label text-xs uppercase tracking-wider block mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
               Table Type
             </label>
             <div className="flex gap-2 h-10">
-              {(["co2", "o2"] as TableType[]).map((t) => (
-                <button
-                  key={t}
-                  onClick={() => setTableType(t)}
-                  className="flex-1 font-label text-xs uppercase tracking-wider rounded transition-all"
-                  style={{
-                    background: tableType === t ? "#00F0FF" : "rgba(0,240,255,0.06)",
-                    color: tableType === t ? "#060e1b" : "#a3abbd",
-                    border: `1px solid ${tableType === t ? "#00F0FF" : "rgba(0,240,255,0.2)"}`,
-                    fontWeight: tableType === t ? 700 : 400,
-                  }}
-                >
-                  {t.toUpperCase()} Table
+              {(["co2", "o2"] as const).map((t) => (
+                <button key={t} onClick={() => { setCustomType(t); setCustomSets(null); }}
+                  className="flex-1 font-label text-xs uppercase tracking-wider transition-all"
+                  style={{ background: customType === t ? "#00F0FF" : "rgba(0,240,255,0.06)", color: customType === t ? "#060e1b" : "#a3abbd", border: `1px solid ${customType === t ? "#00F0FF" : "rgba(0,240,255,0.2)"}` }}>
+                  {t.toUpperCase()}
                 </button>
               ))}
             </div>
           </div>
           <div className="flex items-end">
-            <button onClick={handleGenerate} className="fai-btn w-full">
-              Generate
-            </button>
+            <button onClick={startCustom} className="btn-primary w-full text-sm">Generate</button>
           </div>
         </div>
-      </div>
 
-      {generated && rounds.length > 0 && (
-        <>
-          {/* Live timer */}
-          {running || phase === "done" ? (
-            <div
-              className="glass neon-border p-8 mb-8 text-center"
-              style={{ borderColor: phaseColor + "60" }}
-            >
-              {phase === "done" ? (
-                <>
-                  <div className="font-headline text-4xl font-black text-on-surface mb-2">Session Complete</div>
-                  <p className="font-body text-on-surface-variant mb-4">Well done. Rest 5–10 minutes before your next session.</p>
-                  <button onClick={stopTimer} className="fai-btn-ghost">Reset</button>
-                </>
-              ) : (
-                <>
-                  <div className="font-label text-xs uppercase tracking-[0.3em] mb-2" style={{ color: phaseColor }}>
-                    Round {currentRound + 1} of {rounds.length} — {phaseLabel}
-                  </div>
-                  <div
-                    className="font-headline text-8xl font-black mb-4 tabular-nums"
-                    style={{ color: phaseColor }}
-                  >
-                    {fmtSecs(timeLeft)}
-                  </div>
-                  <p className="font-body text-sm text-on-surface-variant mb-6">
-                    {phase === "hold" ? `Hold for ${fmtSecs(rounds[currentRound]?.holdSecs ?? 0)}` : `Breathe for ${fmtSecs(rounds[currentRound]?.recoverySecs ?? 0)}`}
-                  </p>
-                  <button onClick={stopTimer} className="fai-btn-ghost">Stop</button>
-                </>
-              )}
-            </div>
-          ) : (
-            <div className="flex justify-between items-center mb-4 px-1">
-              <h2 className="font-headline text-2xl font-bold text-on-surface">
-                {tableType === "co2" ? "CO₂" : "O₂"} Table — {rounds.length} Rounds
-              </h2>
-              <button onClick={startTimer} className="fai-btn">
-                Start Timer
-              </button>
-            </div>
-          )}
-
-          {/* Table grid */}
-          {!running && phase !== "done" && (
-            <div className="space-y-2 mb-8">
-              {/* Header */}
-              <div className="grid grid-cols-4 px-4">
-                {["Round", "Hold", "Recovery", "Total"].map((h) => (
-                  <span key={h} className="font-label text-xs uppercase tracking-wider" style={{ color: "#a3abbd" }}>
-                    {h}
-                  </span>
-                ))}
-              </div>
-              {rounds.map((r) => (
-                <div
-                  key={r.round}
-                  className="grid grid-cols-4 glass neon-border px-4 py-3 items-center"
-                  style={{ borderRadius: 8 }}
-                >
-                  <span className="font-headline text-base font-bold text-on-surface">
-                    #{r.round}
-                  </span>
-                  <span className="font-body text-sm font-medium" style={{ color: "#ff716c" }}>
-                    {fmtSecs(r.holdSecs)}
-                  </span>
-                  <span className="font-body text-sm font-medium" style={{ color: "#00F0FF" }}>
-                    {fmtSecs(r.recoverySecs)}
-                  </span>
-                  <span className="font-body text-sm text-on-surface-variant">
-                    {fmtSecs(r.holdSecs + r.recoverySecs)}
-                  </span>
+        {customSets && (
+          <>
+            <div className="flex flex-wrap gap-2 mb-4">
+              {customSets.map((s, i) => (
+                <div key={i} className="flex flex-col items-center px-2.5 py-2"
+                  style={{ border: "1px solid rgba(0,240,255,0.15)", borderRadius: 6, minWidth: 48 }}>
+                  <span className="font-label text-[8px] font-bold mb-0.5" style={{ color: "#00F0FF" }}>{i + 1}</span>
+                  <span className="font-headline text-xs font-bold text-on-surface">{fmt(s.hold_s)}</span>
+                  <span className="font-body text-[9px]" style={{ color: "rgba(163,171,189,0.4)" }}>{fmt(s.rest_s)}</span>
                 </div>
               ))}
-              {/* Summary */}
-              <div className="grid grid-cols-4 px-4 py-3 mt-2" style={{ borderTop: "1px solid rgba(0,240,255,0.1)" }}>
-                <span className="font-label text-xs uppercase tracking-wider text-on-surface-variant col-span-3">
-                  Total Session Time
-                </span>
-                <span className="font-body text-sm font-bold text-on-surface">
-                  {fmtSecs(rounds.reduce((acc, r) => acc + r.holdSecs + r.recoverySecs, 0))}
-                </span>
-              </div>
             </div>
-          )}
-
-          {/* Safety reminder */}
-          <div
-            className="p-4 flex items-start gap-3"
-            style={{
-              background: "rgba(255,90,90,0.06)",
-              border: "1px solid rgba(255,90,90,0.25)",
-              borderRadius: 8,
-            }}
-          >
-            <span className="material-symbols-outlined text-xl mt-0.5 flex-shrink-0" style={{ color: "#ff716c", fontVariationSettings: "'FILL' 1" }}>
-              warning
-            </span>
-            <p className="font-body text-xs text-on-surface-variant leading-relaxed">
-              <strong style={{ color: "#ff716c" }}>Safety:</strong> Never perform breath-hold exercises alone in water. Dry statics (on land) are safe to do solo. Always train in water with a trained buddy watching. If you feel dizzy or lightheaded, breathe immediately and stop the session.
-            </p>
-          </div>
-        </>
-      )}
+            <button
+              onClick={() => launchSession(customSets, `Custom ${customType.toUpperCase()} Table`, customType === "o2")}
+              className="btn-primary text-sm px-8">
+              <span className="material-symbols-outlined text-sm mr-1" style={{ verticalAlign: "middle" }}>play_arrow</span>
+              Start Custom Session
+            </button>
+          </>
+        )}
+      </div>
     </section>
   );
 }
