@@ -142,17 +142,21 @@ export default function ToolsPage() {
           borderRadius: 12,
         }}
       >
-        <p className="font-body text-on-surface-variant text-sm">
+        <p className="font-body text-on-surface-variant text-sm mb-4">
           More tools coming soon — surface interval planner, equalisation depth tracker, and dive log export.
-          <br />
+        </p>
+        <div className="flex flex-wrap justify-center gap-4 mt-2">
+          <Link href="/training" className="font-label text-xs uppercase tracking-wider" style={{ color: "#00F0FF" }}>
+            Training Plans & Drills →
+          </Link>
           <a
             href="/#join"
-            className="font-label text-xs uppercase tracking-wider mt-3 inline-block"
-            style={{ color: "#00F0FF" }}
+            className="font-label text-xs uppercase tracking-wider"
+            style={{ color: "rgba(163,171,189,0.6)" }}
           >
             Join FAI to get notified
           </a>
-        </p>
+        </div>
       </div>
     </main>
   );

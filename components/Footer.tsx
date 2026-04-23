@@ -12,6 +12,8 @@ const FOOTER_LINKS = [
   ["/directory", "Directory"],
 
   ["/gear", "Gear Guide"],
+  ["/training", "Training"],
+  ["/learn/nutrition", "Nutrition"],
   ["/tools", "Tools"],
   ["/glossary", "Glossary"],
   ["/safety", "Dive Safety"],

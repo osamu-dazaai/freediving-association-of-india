@@ -4,6 +4,24 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-23] — Sprints 21–23: Gear Guide, Training Plans, Nutrition Guide
+
+### Added
+- **`/gear`** — Comprehensive freediving gear buyer's guide: 6 categories (Masks, Fins, Wetsuits, Dive Computers, Weight Systems, Safety Gear), 3 budget tiers per category with INR prices, buying tips, FAQ, FAQPage + ItemList JSON-LD
+- **`/training`** — Structured training plans and drills library: 4-week beginner programme, CO₂ tolerance tables (beginner/intermediate/advanced), O₂ training tables, 6 dry drills (breathwork, Frenzel, yoga), safety checklist, HowTo + FAQPage JSON-LD
+- **`/learn/nutrition`** — Pre-dive nutrition, hydration, and post-dive recovery guide for Indian freedivers: timing guide (3h/1h/30min windows), foods to avoid (6 categories with explanations), India-specific foods (8 entries), post-dive recovery protocol, FAQPage JSON-LD
+
+### Changed
+- **Sitemap** — Added `/gear`, `/training`, `/learn/nutrition` routes
+- **Footer** — Added Training and Nutrition links
+- **Mobile sidebar (Navbar)** — Added Gear Guide and Training links
+- **`/courses`** — CTA section now cross-links to `/gear`
+- **`/learn`** — CTA section now cross-links to `/gear` and `/learn/nutrition`
+- **`/tools`** — Cross-link to `/training` added in the tools hub
+- **`/safety`** — CTA section now cross-links to `/learn/nutrition`
+
+---
+
 ## [2026-04-23] — Sprint 24: Content Cleanup + Events Admin
 
 ### Fixed

@@ -29,42 +29,42 @@ Tasks:
 - [x] marine-life/page.tsx: Restore from redirect→blog to proper page using MarineLifeClient
 - [x] Footer: Add /courses, /gear, /tools, /competitions; reorder links
 
-### 🔲 Sprint 21 — Freediving Gear Guide (PENDING)
+### ✅ Sprint 21 — Freediving Gear Guide (2026-04-23)
 Comprehensive `/gear` page — the definitive India-focused buyer's guide to freediving equipment.
 
 Tasks:
-- [ ] Create `app/gear/page.tsx` — sections: Masks, Fins, Wetsuits, Dive Computers, Weight Systems, Safety Gear
-- [ ] Budget tiers on each category: Beginner (<₹5k), Intermediate (₹5–20k), Advanced (₹20k+)
-- [ ] Top picks per tier with INR price ranges and brief notes
-- [ ] FAQ section: buying gear in India, customs, local shops
-- [ ] FAQPage + ItemList JSON-LD
-- [ ] Add /gear to footer, mobile sidebar, sitemap
-- [ ] Cross-link from /courses and /learn
+- [x] Create `app/gear/page.tsx` — sections: Masks, Fins, Wetsuits, Dive Computers, Weight Systems, Safety Gear
+- [x] Budget tiers on each category: Beginner (<₹5k), Intermediate (₹5–20k), Advanced (₹20k+)
+- [x] Top picks per tier with INR price ranges and brief notes
+- [x] FAQ section: buying gear in India, customs, local shops
+- [x] FAQPage + ItemList JSON-LD
+- [x] Add /gear to footer, mobile sidebar, sitemap
+- [x] Cross-link from /courses and /learn
 
-### 🔲 Sprint 22 — Training Plans & Drills Library (PENDING)
+### ✅ Sprint 22 — Training Plans & Drills Library (2026-04-23)
 Dedicated `/training` page — structured programmes for beginner and intermediate freedivers.
 
 Tasks:
-- [ ] Create `app/training/page.tsx` — sections: 4-Week Beginner Programme, CO₂ Tolerance Training, O₂ Training, Dry Drills
-- [ ] Phase/week breakdown with goals, activities, and progression milestones for each programme
-- [ ] Dry training drills section: diaphragm conditioning, yoga poses, stretches with descriptions
-- [ ] Safety checklist: rules to follow during every training session
-- [ ] HowTo + FAQPage JSON-LD
-- [ ] Add /training to footer, mobile sidebar, sitemap
-- [ ] Cross-link from /tools (breathing tables link to training page)
+- [x] Create `app/training/page.tsx` — sections: 4-Week Beginner Programme, CO₂ Tolerance Training, O₂ Training, Dry Drills
+- [x] Phase/week breakdown with goals, activities, and progression milestones for each programme
+- [x] Dry training drills section: diaphragm conditioning, yoga poses, stretches with descriptions
+- [x] Safety checklist: rules to follow during every training session
+- [x] HowTo + FAQPage JSON-LD
+- [x] Add /training to footer, mobile sidebar, sitemap
+- [x] Cross-link from /tools (breathing tables link to training page)
 
-### 🔲 Sprint 23 — Freediving Nutrition & Recovery Guide (PENDING)
+### ✅ Sprint 23 — Freediving Nutrition & Recovery Guide (2026-04-23)
 Dedicated `/learn/nutrition` page — pre-dive nutrition, hydration, and recovery for Indian freedivers.
 
 Tasks:
-- [ ] Create `app/learn/nutrition/page.tsx` — sections: Pre-Dive Nutrition, Foods to Avoid, Hydration, Post-Dive Recovery, Indian Meal Examples
-- [ ] Timing guide: what to eat 3h / 1h / 30min before diving
-- [ ] Foods that impair breath-hold (heavy carbs, alcohol, caffeine, dairy) with explanations
-- [ ] India-specific foods that work well (coconut water, banana, rice, etc.)
-- [ ] Post-dive recovery foods and electrolyte guidance
-- [ ] FAQPage JSON-LD
-- [ ] Add /learn/nutrition to sitemap
-- [ ] Cross-link from /learn page and /safety page
+- [x] Create `app/learn/nutrition/page.tsx` — sections: Pre-Dive Nutrition, Foods to Avoid, Hydration, Post-Dive Recovery, Indian Meal Examples
+- [x] Timing guide: what to eat 3h / 1h / 30min before diving
+- [x] Foods that impair breath-hold (heavy carbs, alcohol, caffeine, dairy) with explanations
+- [x] India-specific foods that work well (coconut water, banana, rice, etc.)
+- [x] Post-dive recovery foods and electrolyte guidance
+- [x] FAQPage JSON-LD
+- [x] Add /learn/nutrition to sitemap
+- [x] Cross-link from /learn page and /safety page
 
 ### ✅ Sprint 18 — Marine Life Guide (2026-04-23)
 Comprehensive `/marine-life` page — the definitive guide to Indian underwater wildlife seen while freediving.

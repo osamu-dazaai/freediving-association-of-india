@@ -20,18 +20,18 @@ export default function Navbar() {
     ? [
         ["/dashboard", "Dashboard"],
         ["/community/feed", "Feed"],
+        ["/dive", "Abyss"],
         ["/events", "Events"],
-        ["/learn", "Learn"],
-        ["/locations", "Locations"],
-        ["/courses", "Courses"],
+        ["/records", "Records"],
+        ["/safety", "Safety"],
         ["/blog", "Blog"],
         ["/directory", "Directory"],
       ]
     : [
-        ["/learn", "Learn"],
-        ["/locations", "Locations"],
-        ["/courses", "Courses"],
+        ["/dive", "Abyss"],
         ["/events", "Events"],
+        ["/records", "Records"],
+        ["/safety", "Safety"],
         ["/blog", "Blog"],
         ["/directory", "Directory"],
       ];
@@ -97,33 +97,6 @@ export default function Navbar() {
               {label}
             </Link>
           ))}
-          <Link
-            href="/marine-life"
-            className="font-label text-xs uppercase tracking-[0.2em] transition-colors"
-            style={{ color: "rgba(224,232,251,0.70)" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#00F0FF")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(224,232,251,0.70)")}
-          >
-            Marine Life
-          </Link>
-          <Link
-            href="/tools"
-            className="font-label text-xs uppercase tracking-[0.2em] transition-colors"
-            style={{ color: "rgba(224,232,251,0.70)" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#00F0FF")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(224,232,251,0.70)")}
-          >
-            Tools
-          </Link>
-          <Link
-            href="/glossary"
-            className="font-label text-xs uppercase tracking-[0.2em] transition-colors"
-            style={{ color: "rgba(224,232,251,0.70)" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#00F0FF")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(224,232,251,0.70)")}
-          >
-            Glossary
-          </Link>
           {role === "admin" && (
             <Link
               href="/admin/cms"
@@ -165,8 +138,8 @@ export default function Navbar() {
                   >
                     Login
                   </Link>
-                  <Link href="/#join" className="btn-primary text-sm py-3 px-6">
-                    Dive In
+                  <Link href="/signup" className="btn-primary text-sm py-3 px-6">
+                    Sign Up
                   </Link>
                 </>
               )}
@@ -221,16 +194,11 @@ export default function Navbar() {
             {[
               ["/community/feed", "Activity Feed"],
               ["/community/buddies", "Find a Buddy"],
-              ["/disciplines", "Disciplines"],
-              ["/safety", "Safety"],
-              ["/courses", "Courses"],
-              ["/marine-life", "Marine Life"],
-              ["/competitions", "Competitions"],
-              ["/tools", "Tools"],
-              ["/tools/breathing-tables", "Breathing Tables"],
-              ["/tools/depth-calculator", "Depth Calculator"],
               ["/community/leaderboard", "Leaderboard"],
-              ["/glossary", "Glossary"],
+              ["/safety", "Safety"],
+              ["/tools", "Tools"],
+              ["/gear", "Gear Guide"],
+              ["/training", "Training"],
             ].map(([href, label]) => (
               <Link
                 key={href}

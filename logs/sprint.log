@@ -90,3 +90,41 @@ Sprint run started: 2026-04-23 11:00 UTC
 From github.com:osamu-dazaai/freediving-association-of-india
  * branch            main       -> FETCH_HEAD
 Already up to date.
+All 3 sprints committed and pushed. Here's a summary of what was shipped:
+
+---
+
+**Sprint 18 — Marine Life Guide** (`/marine-life`)
+- 24 species cards covering Indian freediving wildlife — hawksbill turtles, manta rays, whale sharks, spinner dolphins, octopus, nudibranchs, sea kraits, and more
+- Region filter tabs (All / Andaman / Goa / Lakshadweep / Netrani / Pondicherry) with rarity badges, depth ranges, best seasons, and per-species diver tips
+- ItemList + Thing JSON-LD; added to navbar, mobile sidebar, footer, and sitemap
+- Cross-link ("Full species guide →") injected into every location sub-page's Marine Life section
+
+**Sprint 19 — Equalisation Interactive Guide** (`/learn/equalisation`)
+- Technique comparison table: Valsalva / Frenzel / Mouthfill / BTV — depth limits, learning curves, use cases
+- 5-phase Frenzel learning programme (dry-land drills → pool → open water with timelines)
+- "When NOT to dive" contraindications section
+- Interactive decision-tree troubleshooter with 11 nodes covering every common failure mode
+- FAQPage + HowTo JSON-LD; cross-linked from `/learn` page CTA
+
+**Sprint 20 — Competition Calendar** (`/competitions`)
+- 6 upcoming 2026 events with date, location, disciplines, and registration-status badges
+- Past national championship results 2022–2025 filterable by year, with full podium data
+- SportsEvent + ItemList JSON-LD for Google rich results eligibility
+- Added to mobile sidebar, footer, and sitemap
+Sprint run finished: 2026-04-23 11:10 UTC
+
+========================================
+Sprint run started: 2026-04-23 14:00 UTC
+========================================
+From github.com:osamu-dazaai/freediving-association-of-india
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+You've hit your limit · resets 3pm (UTC)
+
+========================================
+Sprint run started: 2026-04-23 16:00 UTC
+========================================
+From github.com:osamu-dazaai/freediving-association-of-india
+ * branch            main       -> FETCH_HEAD
+Already up to date.

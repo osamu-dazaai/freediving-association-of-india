@@ -282,6 +282,9 @@ export default function SafetyPage() {
             <Link href="/learn" className="fai-btn-ghost">
               Beginner&apos;s Guide
             </Link>
+            <Link href="/learn/nutrition" className="fai-btn-ghost">
+              Nutrition Guide →
+            </Link>
           </div>
         </div>
       </section>

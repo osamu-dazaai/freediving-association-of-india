@@ -288,6 +288,12 @@ export default function LearnPage() {
             <Link href="/learn/equalisation" className="fai-btn-ghost">
               Equalisation Guide →
             </Link>
+            <Link href="/gear" className="fai-btn-ghost">
+              Gear Guide →
+            </Link>
+            <Link href="/learn/nutrition" className="fai-btn-ghost">
+              Nutrition Guide →
+            </Link>
           </div>
         </div>
       </section>
