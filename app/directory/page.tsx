@@ -8,6 +8,10 @@ import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 interface Instructor {
   id: string; name: string; agency: string; location: string; contact: string; bio: string;
 }
+
+function slugify(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
 interface Athlete {
   id: string; name: string; nationality: string; disciplines: string[];
   certifications: string; bio: string; image_url: string; instagram: string;
@@ -213,7 +217,7 @@ export default function DirectoryPage() {
                   <table className="w-full" style={{ borderCollapse: "separate", borderSpacing: "0 8px" }}>
                     <thead>
                       <tr>
-                        {["Instructor", "Certification", "Location", "Contact"].map(h => (
+                        {["Instructor", "Certification", "Location", "Contact", ""].map(h => (
                           <th key={h} className="font-label text-[10px] uppercase tracking-[0.2em] pb-3 text-left" style={{ color: "rgba(0,240,255,0.5)", borderBottom: "1px solid rgba(0,240,255,0.1)", paddingRight: "1.5rem" }}>
                             {h}
                           </th>
@@ -227,7 +231,7 @@ export default function DirectoryPage() {
                             <div className="flex items-center gap-3">
                               <Avatar name={i.name} size={40} />
                               <div>
-                                <div className="font-headline font-bold text-on-surface" style={{ fontSize: "0.95rem" }}>{i.name}</div>
+                                <Link href={`/directory/${slugify(i.name)}`} className="font-headline font-bold text-on-surface hover:text-primary transition-colors" style={{ fontSize: "0.95rem" }}>{i.name}</Link>
                                 {i.bio && <div className="font-body text-xs text-on-surface-variant mt-0.5 max-w-xs truncate">{i.bio}</div>}
                               </div>
                             </div>
@@ -252,6 +256,12 @@ export default function DirectoryPage() {
                             ) : (
                               <span className="font-label text-xs" style={{ color: "rgba(163,171,189,0.3)" }}>—</span>
                             )}
+                          </td>
+                          <td style={{ padding: "1rem 1rem 1rem 0", verticalAlign: "middle" }}>
+                            <Link href={`/directory/${slugify(i.name)}`} className="font-label text-xs uppercase tracking-wider inline-flex items-center gap-1" style={{ color: "rgba(0,240,255,0.7)" }}>
+                              Profile
+                              <span className="material-symbols-outlined text-sm">person</span>
+                            </Link>
                           </td>
                         </tr>
                       ))}

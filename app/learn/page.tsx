@@ -282,6 +282,9 @@ export default function LearnPage() {
             <Link href="/locations" className="fai-btn-ghost">
               Best Dive Spots →
             </Link>
+            <Link href="/glossary" className="fai-btn-ghost">
+              Freediving Glossary →
+            </Link>
           </div>
         </div>
       </section>

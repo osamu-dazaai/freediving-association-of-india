@@ -102,6 +102,15 @@ export default function Navbar() {
           >
             Tools
           </Link>
+          <Link
+            href="/glossary"
+            className="font-label text-xs uppercase tracking-[0.2em] transition-colors"
+            style={{ color: "rgba(224,232,251,0.70)" }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#00F0FF")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(224,232,251,0.70)")}
+          >
+            Glossary
+          </Link>
           {role === "admin" && (
             <Link
               href="/admin/cms"
@@ -196,6 +205,7 @@ export default function Navbar() {
               ["/safety", "Safety"],
               ["/tools/breathing-tables", "Breathing Tables"],
               ["/community/leaderboard", "Leaderboard"],
+              ["/glossary", "Glossary"],
             ].map(([href, label]) => (
               <Link
                 key={href}
