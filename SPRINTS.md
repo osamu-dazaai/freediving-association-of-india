@@ -45,16 +45,16 @@ _none — start from next PENDING sprint_
 
 ---
 
-## 🔲 Sprint 6 — SEO Blog Content (PENDING)
+### ✅ Sprint 6 — SEO Blog Content (2026-04-23)
 Write 5 high-quality SEO blog posts targeting top Indian freediving keywords.
-Each post: 600-900 words, proper metadata, published via Supabase admin insert.
+Each post: 600-900 words, proper metadata, added to scripts/seed.sql for Supabase admin insert.
 
 Tasks:
-- [ ] "Freediving in Andaman Islands — The Complete Guide" (target: "freediving andaman")
-- [ ] "How to Equalise for Freediving — Frenzel vs Valsalva" (target: "freediving equalization india")
-- [ ] "AIDA 2 Course India — What to Expect" (target: "aida 2 course india")
-- [ ] "Freediving vs Scuba Diving — Key Differences" (target: "freediving vs scuba india")
-- [ ] "Top 5 Freediving Fins for Beginners in India" (target: "freediving fins india")
+- [x] "Freediving in Andaman Islands — The Complete Guide" (target: "freediving andaman")
+- [x] "How to Equalise for Freediving — Frenzel vs Valsalva" (target: "freediving equalization india")
+- [x] "AIDA 2 Course India — What to Expect" (target: "aida 2 course india")
+- [x] "Freediving vs Scuba Diving — Key Differences" (target: "freediving vs scuba india")
+- [x] "Top 5 Freediving Fins for Beginners in India" (target: "freediving fins india")
 
 ## 🔲 Sprint 7 — Instructor + School Profile Pages (PENDING)
 Dynamic `/directory/[slug]` pages for each instructor.

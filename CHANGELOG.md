@@ -4,6 +4,19 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-23] — Sprint 6: SEO Blog Content
+
+### Added
+- **5 high-quality SEO blog posts** added to `scripts/seed.sql` (ready to insert via Supabase SQL Editor):
+  - "Freediving in Andaman Islands — The Complete Guide" — dive sites, seasons, courses, getting there (target: "freediving andaman")
+  - "How to Equalise for Freediving — Frenzel vs Valsalva" — physiology, step-by-step Frenzel technique (target: "freediving equalization india")
+  - "AIDA 2 Course India — What to Expect" — certification requirements, course structure, how to prepare (target: "aida 2 course india")
+  - "Freediving vs Scuba Diving — Key Differences Explained" — equipment, experience, cost breakdown for India (target: "freediving vs scuba india")
+  - "Top 5 Freediving Fins for Beginners in India" — Cressi, Mares, Salvimar, Beuchat, Picasso reviews with INR pricing (target: "freediving fins india")
+- Each post: 700–900 words, `is_published: true`, idempotent `ON CONFLICT (slug) DO NOTHING` insert
+
+---
+
 ## [2026-04-22] — Cron + Discord Pipeline Live
 
 ### Added
