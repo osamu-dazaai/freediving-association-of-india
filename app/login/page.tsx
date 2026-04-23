@@ -20,7 +20,7 @@ export default function LoginPage() {
     setGoogleLoading(true);
     await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${SITE_URL}/dashboard` },
+      options: { redirectTo: `${SITE_URL}/auth/callback` },
     });
     setGoogleLoading(false);
   };
