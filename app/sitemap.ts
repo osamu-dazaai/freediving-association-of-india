@@ -47,6 +47,9 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE}/tools/breath-hold-tracker`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
   { url: `${BASE}/learn/mental-training`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
   { url: `${BASE}/plan`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+  { url: `${BASE}/tools/weight-calculator`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+  { url: `${BASE}/learn/spearfishing`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+  { url: `${BASE}/learn/underwater-photography`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
 ];
 
 function slugify(name: string): string {

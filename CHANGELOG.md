@@ -4,6 +4,20 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-24] — Sprints 37–39: Weight Calculator, Spearfishing Guide, Underwater Photography Guide
+
+### Added
+- **`/tools/weight-calculator`** — Interactive ballast weight calculator: inputs for body weight (kg), wetsuit thickness (0/1.5/3/5/7mm), neoprene material (Standard/Yamamoto), and water type (Salt/Brackish/Fresh). Calculates recommended ballast with min/max range and a per-factor breakdown. Wetsuit thickness guide table for all 5 Indian dive sites (Andaman, Lakshadweep, Pondicherry, Netrani, Bhogwe) with water temperature ranges. Neoprene vs Yamamoto comparison card. Three weighting tips cards (neutral at 10m, never over-weight, 0.5 kg increments). FAQPage JSON-LD (6 questions). Added to /tools hub and sitemap.
+- **`/learn/spearfishing`** — Comprehensive spearfishing guide for India (7 sections): Wildlife Protection Act 1972 legal framework, Marine Protected Areas summary, scuba ban, fully-protected species table (8 species with legal citation), ethical guidelines (6 principles: one-shot rule, size limits, reef respect, no invasive exceptions, violation reporting, photography first), gear overview (6 items with cost ranges in INR), 4 hunting techniques (Ambush/Stalking/Burley/Blue Water with difficulty levels), 5-location guide with legal status badges, 8 safety rules, 6 target species (legal) with ID notes. Legal warning banner. FAQPage + Article JSON-LD. Cross-linked from /learn. Added to sitemap.
+- **`/learn/underwater-photography`** — Full underwater photography guide for freedivers (6 sections): 3-tier camera system guide (action cam / compact / mirrorless with pros, cons, INR cost ranges), camera settings reference table (shutter, aperture, ISO, white balance, drive mode, AF), breath-control technique section (photographer's paradox + 5 shooting tips), 6 composition techniques (rule of thirds, shoot upward, get close, incorporate human, silhouettes, patience), 6-step post-processing workflow (white balance, clarity/dehaze, HSL reds, backscatter healing, selective sharpening, export), 5-location guide with visibility ratings and 5-star photo quality score. FAQPage + Article JSON-LD (8 questions). Cross-linked from /learn. Added to sitemap.
+
+### Changed
+- **`/tools/page.tsx`** — Added Weight & Wetsuit Calculator card (cyan-2 accent)
+- **`/learn/page.tsx`** — Added Spearfishing Guide and Underwater Photography links to CTA resource list
+- **`app/sitemap.ts`** — Added /tools/weight-calculator, /learn/spearfishing, /learn/underwater-photography
+
+---
+
 ## [2026-04-24] — Sprints 34–36: Breath-Hold Tracker, Mental Training Guide, Season Planner
 
 ### Added

@@ -151,3 +151,104 @@ Sprint run started: 2026-04-23 19:00 UTC
 From github.com:osamu-dazaai/freediving-association-of-india
  * branch            main       -> FETCH_HEAD
 Already up to date.
+Sprint 27 is complete and pushed. Here's what was delivered:
+
+**Sprint 27 — Public Member Profiles + Community Discovery**
+
+- **`/members/[id]`** — auth-gated profile page showing name, location, bio, certifications, discipline PBs grid, total PBs badge, and a 3-state buddy connect button; own profile shows "Edit Profile" link
+- **Community stats banner** on the leaderboard — member count, total PBs logged, top discipline by entry count
+- **Leaderboard diver names** now link to `/members/{user_id}`
+- **Find-a-Buddy** available divers cards now show PB count badges (same `pb_history` query extended to cover all visible divers)
+- **Profile `is_public` toggle** — pill-style toggle switch persisted to `profiles.is_public`
+- **Sitemap** updated with `/members` and `/marine-life`
+
+Rebuild required on the production server: `npm run build && npx next start -p 8888`
+Sprint run finished: 2026-04-23 19:20 UTC
+
+========================================
+Sprint run started: 2026-04-23 22:00 UTC
+========================================
+From github.com:osamu-dazaai/freediving-association-of-india
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+All 3 sprints committed and pushed. Here's what was shipped:
+
+**Sprint 28 — `/learn/physiology`**
+Comprehensive freediving physiology guide: Mammalian Dive Reflex (bradycardia, vasoconstriction, spleen contraction), Blood Shift mechanics, Boyle's Law lung compression table, Hypoxia/LMC/Blackout explanation (why blackout happens on ascent), 7-zone depth table from 0–100m with risk ratings, Training Adaptations with timelines, 8-question FAQ, FAQPage + Article JSON-LD.
+
+**Sprint 29 — `/tools/dive-log`**
+Browser-based dive log (localStorage, zero backend): form with date/depth/duration/discipline/location/conditions/notes, live stats strip (total dives, deepest, longest hold, discipline count), personal bests per discipline, reverse-chron table with delete, notes panel, one-click CSV export. Third tool added to /tools hub.
+
+**Sprint 30 — `/learn/rescue`**
+Definitive in-water rescue guide: LMC vs Blackout comparison table, 7-step rescue procedure with icons, active buddy vs surface buddy roles, 6 emergency scenario cards with severity ratings, CPR quick reference (rate/depth/ratio), 7-question FAQ. Cross-linked from /safety and /learn.
+
+Build: 54 routes, zero TypeScript errors, pushed to `main`.
+Sprint run finished: 2026-04-23 22:09 UTC
+
+========================================
+Sprint run started: 2026-04-24 00:00 UTC
+========================================
+From github.com:osamu-dazaai/freediving-association-of-india
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+All 3 sprints committed and pushed (`be903d4`). Here's the summary:
+
+---
+
+**Sprint 31 — FAQ Hub (`/faq`)**
+- 40+ questions across 6 categories: Getting Started, Courses & Certification, Safety, Gear, Locations, Training
+- Client-side accordion (`FaqAccordion.tsx`) with smooth open/close
+- Full FAQPage JSON-LD (Google rich result eligible)
+- Category anchor nav, footer link, cross-linked from /learn
+
+**Sprint 32 — Pre-Dive Safety Checklist (`/tools/safety-checklist`)**
+- 37 checklist items across 5 categories (Buddy, Conditions, Personal Readiness, Gear, Emergency)
+- Risk badges: Critical / Important / Recommended
+- Sticky readiness strip: colour-coded status + progress bar
+- localStorage persistence, per-category reset, Reset All, Print button
+- Print-friendly CSS layout (controls hidden when printing)
+
+**Sprint 33 — Certification Path Guide (`/learn/certification`)**
+- AIDA 1★–4★ and Molchanovs Wave 1–4: full cards with prerequisites, skills, depth limits, INR costs, duration, best-for
+- Agency comparison table: AIDA vs Molchanovs vs SSI/PADI across 6 dimensions
+- India location cards: Andamans, Bhogwe, Pondicherry
+- 8-question FAQ + HowTo + FAQPage JSON-LD
+- Cross-linked from /courses and /learn CTAs
+
+Build passed cleanly (57 pages). Remember to rebuild production: `npm run build && npx next start -p 8888`.
+Sprint run finished: 2026-04-24 00:09 UTC
+
+========================================
+Sprint run started: 2026-04-24 03:00 UTC
+========================================
+From github.com:osamu-dazaai/freediving-association-of-india
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+All 3 sprints complete and pushed. Here's the summary:
+
+---
+
+**Sprint 34 — Breath-Hold Progress Tracker** (`/tools/breath-hold-tracker`)
+- localStorage STA session logger (date, hold time mm:ss, rest, notes)
+- Pure SVG sparkline chart of last 20 sessions with gradient fill
+- Stats strip: PB, session count, 7-day average, recent trend (+/- vs prior 7)
+- PB badge on table rows, CSV export, safety reminder
+
+**Sprint 35 — Mental Training & Visualization Guide** (`/learn/mental-training`)
+- 7 sections: why mental training matters, 6-step pre-dive relaxation protocol, visualization types + full descent script, panic cycle vs. relaxation cycle, equalization anxiety reframing, competition mindset, 6 daily practices
+- FAQPage + Article JSON-LD; cross-linked from `/training` and `/learn`
+
+**Sprint 36 — India Season Planner** (`/plan`)
+- Month × Location grid (Andaman, Bhogwe, Netrani, Lakshadweep, Pondicherry) colour-coded Best/Good/Fair/Avoid with water temp + visibility per cell
+- Best-season callout per location, 12×5 summary table, packing guide by season
+- 8-question FAQPage JSON-LD; added to footer, sitemap, `/locations` and `/courses` CTAs
+
+Build: **60/60 pages, zero TypeScript errors.** Committed `0840dcb` and pushed to `main`.
+Sprint run finished: 2026-04-24 03:10 UTC
+
+========================================
+Sprint run started: 2026-04-24 06:00 UTC
+========================================
+From github.com:osamu-dazaai/freediving-association-of-india
+ * branch            main       -> FETCH_HEAD
+Already up to date.

@@ -68,6 +68,15 @@ const tools = [
     tag: "Progress",
     tagColor: "#f59e0b",
   },
+  {
+    href: "/tools/weight-calculator",
+    title: "Weight & Wetsuit Calculator",
+    description:
+      "Calculate your ideal ballast weight for freediving based on body weight, wetsuit thickness, and water type. Includes a wetsuit thickness guide for all Indian dive sites.",
+    icon: "monitor_weight",
+    tag: "Planning",
+    tagColor: "#22d3ee",
+  },
 ];
 
 export default function ToolsPage() {

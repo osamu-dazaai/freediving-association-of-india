@@ -13,6 +13,50 @@ _none — start from next PENDING sprint_
 
 ## Sprint Backlog
 
+### ✅ Sprint 39 — Underwater Photography Guide (2026-04-24)
+Guide to capturing stunning freediving photos and videos in Indian waters.
+
+Tasks:
+- [x] Create `app/learn/underwater-photography/page.tsx` — server component
+- [x] Section 1: Gear guide — camera housings, action cams, strobes, lenses for freediving
+- [x] Section 2: Camera settings — shutter speed, ISO, white balance, manual vs auto for underwater
+- [x] Section 3: Technique — breath control while shooting, positioning, buoyancy for photos
+- [x] Section 4: Composition tips — rule of thirds, light rays, silhouettes, wide angle techniques
+- [x] Section 5: Post-processing — colour correction for underwater, removing blue cast, RAW vs JPEG
+- [x] Section 6: India-specific opportunities — best locations and subjects per region
+- [x] FAQPage + Article JSON-LD (8 questions)
+- [x] Add to /learn page resources grid and sitemap
+- [x] Cross-link from /locations
+
+### ✅ Sprint 38 — Spearfishing in India Guide (2026-04-24)
+Comprehensive guide to spearfishing regulations, ethics, and practice in Indian waters.
+
+Tasks:
+- [x] Create `app/learn/spearfishing/page.tsx` — server component
+- [x] Section 1: Legal framework — Indian Wildlife Protection Act, state-by-state regulations, protected species list
+- [x] Section 2: Ethical guidelines — sustainable practices, size limits, bag limits, no-take zones
+- [x] Section 3: Gear overview — spearguns vs polespears, wetsuits, fins, gloves, float lines
+- [x] Section 4: Technique — stalking, breath-hold depth, shot placement, fish handling
+- [x] Section 5: Best locations in India — Andaman, Lakshadweep regulations, Bhogwe/Netrani notes
+- [x] Section 6: Safety — never spearfish alone, buddy protocol, boat traffic awareness
+- [x] Section 7: Target species (legal) — common edible fish in Indian waters with ID tips
+- [x] FAQPage + Article JSON-LD (8 questions)
+- [x] Add to /learn page resources grid and sitemap
+
+### ✅ Sprint 37 — Ballast Weight & Wetsuit Guide (2026-04-24)
+Interactive weight calculator and comprehensive wetsuit selection guide for Indian conditions.
+
+Tasks:
+- [x] Create `app/tools/weight-calculator/page.tsx` — server wrapper
+- [x] Create `app/tools/weight-calculator/WeightCalculatorClient.tsx` — "use client" interactive tool
+- [x] Inputs: body weight (kg), wetsuit thickness (mm), water type (salt/fresh/brackish), suit material (neoprene/Yamamoto), discipline (pool/open water)
+- [x] Output: recommended ballast (kg) with explanation + safety margin note
+- [x] Wetsuit guide section: temperature vs thickness chart for all Indian dive sites
+- [x] Per-location water temperature reference (Andaman, Bhogwe, Netrani, Lakshadweep, Pondicherry)
+- [x] Neoprene vs Yamamoto comparison card
+- [x] FAQPage JSON-LD (6 questions)
+- [x] Add to /tools hub and sitemap
+
 ### ✅ Sprint 36 — India Freediving Season Planner (2026-04-24)
 Visual month-by-month season guide for every Indian freediving destination.
 
