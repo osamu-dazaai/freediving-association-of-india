@@ -530,6 +530,7 @@ export default function CoursesPage() {
           <a href="/locations/andaman" className="fai-btn-ghost">Plan an Andaman Trip</a>
           <a href="/learn/certification" className="fai-btn-ghost">Certification Path Guide →</a>
           <a href="/gear" className="fai-btn-ghost">Gear Guide →</a>
+          <a href="/plan" className="fai-btn-ghost">Season Planner →</a>
         </div>
       </section>
     </main>

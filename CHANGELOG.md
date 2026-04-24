@@ -4,6 +4,24 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-24] — Sprints 34–36: Breath-Hold Tracker, Mental Training Guide, Season Planner
+
+### Added
+- **`/tools/breath-hold-tracker`** — localStorage static apnea session logger: log date, hold time (mm:ss), rest duration, and notes; stats strip (PB, session count, 7-day average, recent trend vs previous 7 sessions); pure SVG sparkline chart of last 20 sessions with area fill; PB badge on table rows; CSV export; safety reminder linking to /safety. Added to /tools hub and sitemap.
+- **`/learn/mental-training`** — Comprehensive freediving psychology guide: why mental training matters (70–80% of advanced performance), 6-step pre-dive relaxation protocol (body scan, slow breathing, visualization sequence), three visualization techniques (internal/external/outcome) with a full descent script, panic cycle vs. relaxation cycle comparison, equalization anxiety reframing with 4 actionable techniques, competition & performance mindset (OT ritual, process goals, arousal reframing), 6 daily practice cards (meditation, PMR, yoga nidra, box breathing, journalling, dry static). FAQPage + Article JSON-LD. Cross-linked from /training CTA and /learn resources grid. Added to sitemap.
+- **`/plan`** — India Freediving Season Planner: month-by-month colour-coded condition grid (Best/Good/Fair/Avoid) for all 5 locations (Andaman, Bhogwe, Netrani, Lakshadweep, Pondicherry); per-cell tooltips with water temp and visibility; "Best season" callout per location with contextual explanation; 12×5 summary table for at-a-glance month planning; packing guide by season (peak/shoulder/monsoon); 8-question FAQPage JSON-LD. Added to footer, sitemap, /locations CTA, and /courses CTA.
+
+### Changed
+- **`/tools/page.tsx`** — added Breath-Hold Tracker card (amber accent)
+- **`/learn/page.tsx`** — added Mental Training Guide link to resources section
+- **`/training/page.tsx`** — added Mental Training link to CTA
+- **`/locations/page.tsx`** — added Season Planner link to CTA
+- **`/courses/page.tsx`** — added Season Planner link to CTA
+- **`components/Footer.tsx`** — added Season Planner link
+- **`app/sitemap.ts`** — added /tools/breath-hold-tracker, /learn/mental-training, /plan
+
+---
+
 ## [2026-04-24] — Sprints 31–33: FAQ Hub, Safety Checklist Tool, Certification Path Guide
 
 ### Added

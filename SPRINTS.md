@@ -13,6 +13,48 @@ _none — start from next PENDING sprint_
 
 ## Sprint Backlog
 
+### ✅ Sprint 36 — India Freediving Season Planner (2026-04-24)
+Visual month-by-month season guide for every Indian freediving destination.
+
+Tasks:
+- [x] Create `app/plan/page.tsx` — server component
+- [x] Month × Location grid (Jan–Dec vs Andaman / Bhogwe / Netrani / Lakshadweep / Pondicherry) — colour-coded Best / Good / Fair / Avoid cells
+- [x] Per-location data: water temp range, visibility, crowd level, monsoon window
+- [x] "Best Month" recommendation card per location with top pick + why
+- [x] "When should I go?" decision helper — consolidated summary table + packing guide by season
+- [x] FAQPage JSON-LD (8 questions about Indian freediving seasons)
+- [x] Add /plan to sitemap + footer
+- [x] Cross-link from /locations, /courses
+
+### ✅ Sprint 35 — Mental Training & Visualization Guide (2026-04-24)
+Dedicated `/learn/mental-training` page — the psychological side of freediving.
+
+Tasks:
+- [x] Create `app/learn/mental-training/page.tsx` — server component
+- [x] Section 1: Why mental training matters in freediving (focus, relaxation, panic management)
+- [x] Section 2: Pre-dive relaxation protocol — 6-step body-scan + breathing sequence
+- [x] Section 3: Visualization techniques — descent script, turn script, ascent script
+- [x] Section 4: Managing the urge to breathe — contractions explained, CO₂ tolerance mindset
+- [x] Section 5: Dealing with equalization anxiety — fear cycle + reframing
+- [x] Section 6: Competition & performance mindset — pre-dive routine, warm-up psychology
+- [x] Section 7: Daily practices — dry training habits (meditation, yoga nidra, box breathing)
+- [x] FAQPage JSON-LD (8 questions) + Article JSON-LD
+- [x] Add /learn/mental-training to sitemap
+- [x] Cross-link from /training and /learn page resources grid
+
+### ✅ Sprint 34 — Breath-Hold Progress Tracker (2026-04-24)
+localStorage tool to log static apnea sessions and chart breath-hold improvement over time.
+
+Tasks:
+- [x] Create `app/tools/breath-hold-tracker/page.tsx` — server wrapper
+- [x] Create `app/tools/breath-hold-tracker/BreathHoldTrackerClient.tsx` — "use client"
+- [x] Log form: date, hold duration (mm:ss), rest time before (minutes), notes
+- [x] Session table: reverse-chron list with delete per row
+- [x] Stats strip: personal best, session count, weekly average, improvement vs last 7 sessions
+- [x] SVG sparkline chart of last 20 session durations (pure SVG, no chart lib)
+- [x] localStorage persistence (key: `fai_breath_hold_v1`) + Export CSV button
+- [x] Add Breath-Hold Tracker to /tools hub page and sitemap
+
 ### ✅ Sprint 33 — Certification Path Visual Guide (2026-04-24)
 Visual guide through AIDA 1★→4★ and Molchanovs Wave 1–4 certification paths.
 

@@ -18,6 +18,7 @@ const FOOTER_LINKS = [
   ["/glossary", "Glossary"],
   ["/safety", "Dive Safety"],
   ["/faq", "FAQ"],
+  ["/plan", "Season Planner"],
 ] as const;
 
 export default function Footer() {

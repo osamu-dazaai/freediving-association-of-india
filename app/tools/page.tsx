@@ -59,6 +59,15 @@ const tools = [
     tag: "Safety",
     tagColor: "#ff716c",
   },
+  {
+    href: "/tools/breath-hold-tracker",
+    title: "Breath-Hold Progress Tracker",
+    description:
+      "Log your static apnea sessions and track personal bests over time. Sparkline chart shows your progression at a glance. Export to CSV anytime.",
+    icon: "air",
+    tag: "Progress",
+    tagColor: "#f59e0b",
+  },
 ];
 
 export default function ToolsPage() {

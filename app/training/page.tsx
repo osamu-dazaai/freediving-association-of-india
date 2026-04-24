@@ -507,6 +507,9 @@ export default function TrainingPage() {
               <Link href="/learn/equalisation" className="fai-btn-ghost">
                 Equalisation Guide →
               </Link>
+              <Link href="/learn/mental-training" className="fai-btn-ghost">
+                Mental Training →
+              </Link>
             </div>
           </div>
         </section>

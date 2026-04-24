@@ -479,6 +479,9 @@ export default function LocationsPage() {
             <Link href="/disciplines" className="fai-btn-ghost">
               Freediving Disciplines →
             </Link>
+            <Link href="/plan" className="fai-btn-ghost">
+              Season Planner →
+            </Link>
           </div>
         </div>
       </section>
