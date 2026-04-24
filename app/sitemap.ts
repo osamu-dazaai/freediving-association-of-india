@@ -41,6 +41,9 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE}/learn/physiology`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
   { url: `${BASE}/learn/rescue`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
   { url: `${BASE}/tools/dive-log`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
+  { url: `${BASE}/faq`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+  { url: `${BASE}/tools/safety-checklist`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
+  { url: `${BASE}/learn/certification`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
 ];
 
 function slugify(name: string): string {

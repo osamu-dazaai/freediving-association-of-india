@@ -50,6 +50,15 @@ const tools = [
     tag: "Tracking",
     tagColor: "#22c55e",
   },
+  {
+    href: "/tools/safety-checklist",
+    title: "Pre-Dive Safety Checklist",
+    description:
+      "Run through 30+ critical safety checks before every session — buddy, conditions, gear, and personal readiness. Printable and saved between visits.",
+    icon: "checklist",
+    tag: "Safety",
+    tagColor: "#ff716c",
+  },
 ];
 
 export default function ToolsPage() {

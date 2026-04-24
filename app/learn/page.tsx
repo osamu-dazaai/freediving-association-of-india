@@ -300,6 +300,12 @@ export default function LearnPage() {
             <Link href="/learn/rescue" className="fai-btn-ghost">
               Rescue Guide →
             </Link>
+            <Link href="/faq" className="fai-btn-ghost">
+              Full FAQ →
+            </Link>
+            <Link href="/learn/certification" className="fai-btn-ghost">
+              Certification Guide →
+            </Link>
           </div>
         </div>
       </section>

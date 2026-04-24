@@ -4,6 +4,19 @@ All notable changes to freedivingindia.org.
 
 ---
 
+## [2026-04-24] — Sprints 31–33: FAQ Hub, Safety Checklist Tool, Certification Path Guide
+
+### Added
+- **`/faq`** — Comprehensive 40+ question FAQ hub across 6 categories (Getting Started, Courses & Certification, Safety, Gear, Locations, Training). Client-side accordion component (`FaqAccordion.tsx`). Full FAQPage JSON-LD with all questions for Google rich results. Linked from /learn CTA and footer.
+- **`/tools/safety-checklist`** — Interactive pre-dive safety checklist tool: 5 categories (Buddy & Supervision, Conditions Assessment, Personal Readiness, Gear Check, Emergency Preparedness), 37 items with Critical/Important/Recommended risk badges. Sticky readiness status strip (colour-coded: Not Safe / Almost Ready / Ready). localStorage persistence, per-category reset, Reset All, and Print button. Print-friendly CSS layout with hidden controls. Added to /tools hub and sitemap.
+- **`/learn/certification`** — Visual certification path guide: full AIDA 1★–4★ and Molchanovs Wave 1–4 breakdowns (prerequisites, skills taught, depth limit, INR cost range, duration, best-for blurb). Agency comparison table (AIDA vs Molchanovs vs SSI/PADI) across 6 dimensions. India-specific location cards (Andamans, Bhogwe, Pondicherry). 8-question FAQ with HowTo + FAQPage JSON-LD. Cross-linked from /courses CTA and /learn CTA.
+
+### Changed
+- **Footer** — added FAQ link
+- **Sitemap** — added /faq, /tools/safety-checklist, /learn/certification
+
+---
+
 ## [2026-04-23] — Sprints 28–30: Physiology Guide, Dive Log Tool, Rescue Guide
 
 ### Added

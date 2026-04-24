@@ -528,6 +528,7 @@ export default function CoursesPage() {
         <div className="flex flex-wrap justify-center gap-4">
           <a href="/directory" className="fai-btn">Find an Instructor</a>
           <a href="/locations/andaman" className="fai-btn-ghost">Plan an Andaman Trip</a>
+          <a href="/learn/certification" className="fai-btn-ghost">Certification Path Guide →</a>
           <a href="/gear" className="fai-btn-ghost">Gear Guide →</a>
         </div>
       </section>

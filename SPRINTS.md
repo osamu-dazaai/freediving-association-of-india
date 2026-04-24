@@ -13,6 +13,43 @@ _none — start from next PENDING sprint_
 
 ## Sprint Backlog
 
+### ✅ Sprint 33 — Certification Path Visual Guide (2026-04-24)
+Visual guide through AIDA 1★→4★ and Molchanovs Wave 1–4 certification paths.
+
+Tasks:
+- [x] Create `app/learn/certification/page.tsx` — server component
+- [x] AIDA path: 1★ → 4★ cards with prerequisites, skills taught, depth limit, INR cost range, duration
+- [x] Molchanovs path: Wave 1 → Wave 4 cards with same structure
+- [x] Comparison table: AIDA vs Molchanovs vs SSI — recognition, focus, availability in India
+- [x] India-specific notes section: where to do each cert, best schools per level
+- [x] FAQ section (8 questions) + FAQPage + HowTo JSON-LD
+- [x] Add /learn/certification to sitemap
+- [x] Cross-link from /learn page and /courses page
+
+### ✅ Sprint 32 — Pre-Dive Safety Checklist Tool (2026-04-24)
+Interactive, printable pre-dive safety checklist for freedivers.
+
+Tasks:
+- [x] Create `app/tools/safety-checklist/page.tsx` + `SafetyChecklistClient.tsx` — "use client"
+- [x] 5 checklist categories: Buddy & Supervision, Conditions Assessment, Personal Readiness, Gear Check, Emergency Preparedness
+- [x] 30+ checklist items with risk level badges (critical/important/recommended)
+- [x] Progress indicator (x/total checked) with colour-coded readiness status
+- [x] localStorage persistence — checklist state saved across sessions
+- [x] Reset button per category + Reset All
+- [x] Print-friendly layout (hidden controls in print CSS)
+- [x] Add to /tools hub page and sitemap
+
+### ✅ Sprint 31 — Site-wide FAQ Hub (2026-04-24)
+Comprehensive /faq page aggregating all common questions about freediving in India.
+
+Tasks:
+- [x] Create `app/faq/page.tsx` — server component with 40+ FAQs across 6 categories
+- [x] Categories: Getting Started, Courses & Certification, Safety, Gear, Locations, Training
+- [x] Accordion-style answers with cross-links to relevant pages
+- [x] FAQPage JSON-LD with all questions (Google rich result eligible)
+- [x] Add /faq to footer, sitemap
+- [x] Cross-link from homepage, /learn, /safety
+
 ### ✅ Sprint 30 — Buddy Rescue & Emergency Response Guide (2026-04-23)
 Definitive in-water rescue guide for Indian freedivers — LMC/BO identification, step-by-step rescue, CPR reference.
 
