@@ -1,1 +1,0 @@
-{"nodes": [{"id": "recordstable", "label": "RecordsTable.tsx", "file_type": "code", "source_file": "fai-website/components/RecordsTable.tsx", "source_location": "L1"}], "edges": [{"source": "recordstable", "target": "data", "relation": "imports_from", "confidence": "EXTRACTED", "source_file": "fai-website/components/RecordsTable.tsx", "source_location": "L1", "weight": 1.0}]}

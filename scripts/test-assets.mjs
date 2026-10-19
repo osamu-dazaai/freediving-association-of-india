@@ -11,7 +11,7 @@
  * Usage:
  *   node scripts/test-assets.mjs [base_url]
  *   node scripts/test-assets.mjs http://localhost:8888
- *   node scripts/test-assets.mjs http://37.27.201.10
+ *   node scripts/test-assets.mjs https://freedivingindia.org
  */
 
 const BASE = process.argv[2] ?? "http://localhost:8888";

@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node scripts/test-assets.mjs http://localhost:8888",
-    "test:prod": "node scripts/test-assets.mjs http://37.27.201.10"
+    "test:prod": "node scripts/test-assets.mjs ${FAI_PROD_URL:-https://freedivingindia.org}"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.101.1",
