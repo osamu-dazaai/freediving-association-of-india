@@ -36,60 +36,32 @@ npm run build && npx next start -p 8888
 
 ## Database Schema (Supabase / PostgreSQL)
 
-### `profiles`
-```sql
-id         uuid PRIMARY KEY REFERENCES auth.users
-email      text
-name       text
-role       text CHECK (role = ANY (ARRAY[
-             'member','leader','admin','president',
-             'foundational_member','content_leader'
-           ]))
-created_at timestamptz DEFAULT now()
-```
+**Do not trust a schema written out by hand — read the migrations.**
 
-### `posts`
-```sql
-id               uuid PRIMARY KEY DEFAULT gen_random_uuid()
-title            text NOT NULL
-slug             text UNIQUE NOT NULL
-meta_description text
-content          text          -- Markdown
-is_published     boolean DEFAULT false
-author_id        uuid REFERENCES profiles
-created_at       timestamptz DEFAULT now()
-updated_at       timestamptz DEFAULT now()
-```
+| File | What it holds |
+|------|---------------|
+| `supabase/migrations/0001_schema.sql` | Every table and column. Generated from the live database by `scripts/dump-schema.mjs`; never hand-edited. |
+| `supabase/migrations/0002_rls.sql` | Row-level security policies, each verified against production. |
+| `supabase/migrations/0003_inferred_constraints.sql` | UNIQUE/CHECK/index definitions that introspection cannot see, so they are reasoned rather than read. |
+| `supabase/seed.sql` | Invented sample data for local work. |
 
-### `polls`
-```sql
-id          uuid PRIMARY KEY DEFAULT gen_random_uuid()
-title       text NOT NULL
-description text
-type        text CHECK (type IN ('poll','election'))
-options     text[]
-ends_at     timestamptz
-created_by  uuid REFERENCES profiles
-created_at  timestamptz DEFAULT now()
-```
+There are 19 tables. An earlier version of this file documented four of them
+from memory and had drifted from production (it listed a `profiles.name` column
+that does not exist and omitted the `instructor` role), which is why the
+generated file is now authoritative.
 
-### `poll_votes`
-```sql
-id         uuid PRIMARY KEY DEFAULT gen_random_uuid()
-poll_id    uuid REFERENCES polls ON DELETE CASCADE
-voter_id   uuid REFERENCES profiles
-choice     text
-created_at timestamptz DEFAULT now()
-UNIQUE (poll_id, voter_id)
-```
+`profiles.role` is one of: `member`, `leader`, `admin`, `president`,
+`foundational_member`, `content_leader`, `instructor`.
 
-### RLS summary
-- `profiles`: authenticated users read all; write own row only
-- `posts`: anyone reads published; `admin/president/content_leader` read all; `admin/president/content_leader` write
-- `polls`: authenticated read all; `admin/president` write
-- `poll_votes`: authenticated read all; `admin/president/foundational_member` insert own vote
+Five tables hold personal data and are closed to anonymous reads: `profiles`,
+`buddy_requests`, `course_registrations`, `course_waitlist`,
+`event_registrations`, plus `notifications`. `course_registrations` and
+`course_waitlist` also carry a `cancel_token` that works as a bearer
+credential. Never widen a policy on these without being asked.
 
----
+Writes to the course sign-up tables go through `SECURITY DEFINER` functions
+(`register_for_course`, `join_course_waitlist`, `cancel_by_token`), not direct
+inserts.
 
 ## Auth & Roles
 
