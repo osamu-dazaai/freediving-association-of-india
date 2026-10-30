@@ -71,7 +71,13 @@ let registryCache: { mtimeMs: number; sites: RawSite[] } | null = null;
 
 async function rawSites(): Promise<RawSite[]> {
   const file = path.join(VIZ_HOME, "sites.json");
-  const stat = await fs.stat(file);
+  // No pipeline on this machine (CI, a contributor's checkout): no destinations,
+  // rather than a build that dies prerendering /tools/visibility.
+  const stat = await fs.stat(file).catch((e: NodeJS.ErrnoException) => {
+    if (e.code === "ENOENT") return null;
+    throw e;
+  });
+  if (!stat) return [];
   if (registryCache && registryCache.mtimeMs === stat.mtimeMs) {
     return registryCache.sites;
   }
