@@ -214,7 +214,7 @@ export default function LocationsPage() {
           Best Freediving<br />Locations in India
         </h1>
         <p className="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl">
-          India's coastline spans 7,500km across the Arabian Sea, Bay of
+          India&apos;s coastline spans 7,500km across the Arabian Sea, Bay of
           Bengal, and Indian Ocean. Here are the finest destinations for
           breath-hold diving — from beginner reefs to advanced wall dives.
         </p>

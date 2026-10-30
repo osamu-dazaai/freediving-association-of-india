@@ -28,7 +28,7 @@ export default function PrivacyPage() {
             The Freediving Association of India (FAI) is a non-profit organisation promoting the sport of
             freediving in India. This policy explains how we handle personal data collected through our
             website at <span style={{ color: "#00F0FF" }}>freedivingassociation.org</span> and related
-            subdomains (the "Site").
+            subdomains (the &quot;Site&quot;).
           </p>
         </section>
 

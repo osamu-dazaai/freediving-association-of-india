@@ -54,7 +54,7 @@ export default function CourseBookingSection({
 }) {
   const [courses, setCourses] = useState<Course[]>([]);
   const [counts, setCounts] = useState<Record<string, CountRow>>({});
-  const [fetching, setFetching] = useState(true);
+  const [fetching, setFetching] = useState(isSupabaseConfigured);
   const [openFor, setOpenFor] = useState<Course | null>(null);
   const [mode, setMode] = useState<"register" | "waitlist">("register");
   const [form, setForm] = useState({ name: "", whatsapp: "", email: "" });
@@ -64,7 +64,7 @@ export default function CourseBookingSection({
   const [view, setView] = useState<"list" | "calendar">("list");
 
   useEffect(() => {
-    if (!isSupabaseConfigured) { setFetching(false); return; }
+    if (!isSupabaseConfigured) return;
     (async () => {
       const { data: cs } = await supabase
         .from("courses")

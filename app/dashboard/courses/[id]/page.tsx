@@ -95,6 +95,7 @@ export default function CourseDetailPage({ params }: { params: Promise<{ id: str
 
   useEffect(() => {
     if (loading || !user) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
     refresh();
 
   }, [user, loading, id]);

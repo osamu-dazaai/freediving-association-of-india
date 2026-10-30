@@ -33,7 +33,7 @@ export default function CommunityLeaderboard() {
 
   const [active, setActive]     = useState<Discipline>("STA");
   const [entries, setEntries]   = useState<Record<Discipline, LeaderboardEntry[]>>({ STA: [], DYN: [], DNF: [], DYNB: [], CWT: [], CNF: [] });
-  const [loading, setLoading]   = useState(true);
+  const [loading, setLoading]   = useState(isSupabaseConfigured);
   const [stats, setStats]       = useState<{ memberCount: number; totalPbs: number; topDiscipline: string } | null>(null);
 
   // form state
@@ -44,7 +44,7 @@ export default function CommunityLeaderboard() {
   const [submitMsg, setSubmitMsg]     = useState<string | null>(null);
 
   const fetchEntries = async () => {
-    if (!isSupabaseConfigured) { setLoading(false); return; }
+    if (!isSupabaseConfigured) return;
     const all: Record<Discipline, LeaderboardEntry[]> = { STA: [], DYN: [], DNF: [], DYNB: [], CWT: [], CNF: [] };
     for (const d of DISCIPLINES) {
       const { data } = await supabase
@@ -78,7 +78,10 @@ export default function CommunityLeaderboard() {
     setLoading(false);
   };
 
-  useEffect(() => { fetchEntries(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
+    fetchEntries();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const resetForm = () => { setEditId(null); setFormName(""); setFormResult(""); setSubmitMsg(null); };
 

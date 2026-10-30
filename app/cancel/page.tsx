@@ -6,7 +6,6 @@ import { useSearchParams } from "next/navigation";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
 type State =
-  | { status: "idle" }
   | { status: "loading" }
   | { status: "success"; courseTitle?: string; entryType: "registration" | "waitlist" }
   | { status: "error"; message: string };
@@ -33,18 +32,16 @@ export default function CancelPageWrapper() {
 function CancelPage() {
   const params = useSearchParams();
   const token = params.get("token");
-  const [state, setState] = useState<State>({ status: "idle" });
+  const [state, setState] = useState<State>(() =>
+    !token
+      ? { status: "error", message: "No cancel token provided. Please use the link from your registration confirmation." }
+      : !isSupabaseConfigured
+        ? { status: "error", message: "Booking system is not configured." }
+        : { status: "loading" }
+  );
 
   useEffect(() => {
-    if (!token) {
-      setState({ status: "error", message: "No cancel token provided. Please use the link from your registration confirmation." });
-      return;
-    }
-    if (!isSupabaseConfigured) {
-      setState({ status: "error", message: "Booking system is not configured." });
-      return;
-    }
-    setState({ status: "loading" });
+    if (!token || !isSupabaseConfigured) return;
     supabase
       .rpc("cancel_by_token", { p_token: token })
       .then(({ data, error }) => {
@@ -127,12 +124,6 @@ function CancelPage() {
                 Back to directory
               </Link>
             </>
-          )}
-
-          {state.status === "idle" && (
-            <p className="font-body text-sm" style={{ color: "rgba(163,171,189,0.6)" }}>
-              Preparing…
-            </p>
           )}
         </div>
       </div>

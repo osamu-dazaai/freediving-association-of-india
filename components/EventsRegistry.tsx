@@ -15,7 +15,7 @@ interface Event {
 
 export default function EventsRegistry() {
   const [events, setEvents] = useState<Event[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
 
   // Registration form state
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
@@ -27,7 +27,7 @@ export default function EventsRegistry() {
   const [submitMsg, setSubmitMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!isSupabaseConfigured) { setLoading(false); return; }
+    if (!isSupabaseConfigured) return;
     supabase
       .from("events")
       .select("*")

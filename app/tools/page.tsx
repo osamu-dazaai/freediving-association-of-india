@@ -194,13 +194,13 @@ export default function ToolsPage() {
           <Link href="/training" className="font-label text-xs uppercase tracking-wider" style={{ color: "#00F0FF" }}>
             Training Plans & Drills →
           </Link>
-          <a
+          <Link
             href="/#join"
             className="font-label text-xs uppercase tracking-wider"
             style={{ color: "rgba(163,171,189,0.6)" }}
           >
             Join FAI to get notified
-          </a>
+          </Link>
         </div>
       </div>
     </main>

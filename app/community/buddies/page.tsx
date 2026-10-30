@@ -29,7 +29,7 @@ export default function BuddiesPage() {
   const [buddies, setBuddies]         = useState<BuddyProfile[]>([]);
   const [requests, setRequests]       = useState<BuddyRequest[]>([]);
   const [sentIds, setSentIds]         = useState<Set<string>>(new Set());
-  const [loading, setLoading]         = useState(true);
+  const [loading, setLoading]         = useState(isSupabaseConfigured);
   const [actionId, setActionId]       = useState<string | null>(null);
   const [locationFilter, setLocationFilter] = useState("");
   const [pbCountMap, setPbCountMap]   = useState<Record<string, number>>({});
@@ -39,7 +39,7 @@ export default function BuddiesPage() {
   }, [user, authLoading, router]);
 
   const fetchData = useCallback(async () => {
-    if (!user || !isSupabaseConfigured) { setLoading(false); return; }
+    if (!user || !isSupabaseConfigured) return;
 
     const [buddiesRes, requestsRes] = await Promise.all([
       supabase
@@ -78,6 +78,7 @@ export default function BuddiesPage() {
     setLoading(false);
   }, [user]);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
   useEffect(() => { fetchData(); }, [fetchData]);
 
   const sendRequest = async (recipientId: string) => {

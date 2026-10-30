@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -528,10 +529,10 @@ export default function CoursesPage() {
           India&apos;s premier freediving destination.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <a href="/directory" className="fai-btn">Find an Instructor</a>
-          <a href="/locations/andaman" className="fai-btn-ghost">Plan an Andaman Trip</a>
-          <a href="/learn/certification" className="fai-btn-ghost">Certification Path Guide →</a>
-          <a href="/gear" className="fai-btn-ghost">Gear Guide →</a>
+          <Link href="/directory" className="fai-btn">Find an Instructor</Link>
+          <Link href="/locations/andaman" className="fai-btn-ghost">Plan an Andaman Trip</Link>
+          <Link href="/learn/certification" className="fai-btn-ghost">Certification Path Guide →</Link>
+          <Link href="/gear" className="fai-btn-ghost">Gear Guide →</Link>
           <a href="/plan" className="fai-btn-ghost">Season Planner →</a>
         </div>
       </section>
