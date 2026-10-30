@@ -92,7 +92,7 @@ export default function EventsRegistry() {
                 Be First to Know
               </h2>
               <p className="font-body text-on-surface-variant mb-4 leading-relaxed">
-                Leave your details and we&apos;ll notify you the moment registration opens for any FAI event — competitions, workshops, and ocean expeditions.
+                Leave your details and we&apos;ll notify you the moment registration opens for any FAI event — competitions, workshops, and community meetups.
               </p>
               <a href="#register-form" className="fai-btn text-sm inline-block">
                 Register Interest Below ↓
@@ -105,7 +105,6 @@ export default function EventsRegistry() {
                   { icon: "emoji_events", label: "National Championships" },
                   { icon: "school", label: "Instructor Workshops" },
                   { icon: "group", label: "Community Meetups" },
-                  { icon: "waves", label: "Ocean Expeditions" },
                 ].map(({ icon, label }) => (
                   <li key={label} className="flex items-center gap-3">
                     <span className="material-symbols-outlined text-lg" style={{ color: "#00F0FF" }}>{icon}</span>
@@ -300,7 +299,6 @@ export default function EventsRegistry() {
               { icon: "emoji_events", title: "National Championships", body: "AIDA-format pool and depth competitions with national rankings and record opportunities." },
               { icon: "school", title: "Instructor Workshops", body: "Advanced clinics run by international instructors — equalization, freefall, rescue." },
               { icon: "group", title: "Community Meetups", body: "Informal freediving sessions, buddy matchmaking, and technique clinics at key locations." },
-              { icon: "waves", title: "Ocean Expeditions", body: "Guided group trips to Andaman, Netrani, and Lakshadweep with expert supervision." },
             ].map(({ icon, title, body }) => (
               <li key={title} className="flex gap-3">
                 <span className="material-symbols-outlined text-xl flex-shrink-0 mt-0.5" style={{ color: "#00F0FF" }}>

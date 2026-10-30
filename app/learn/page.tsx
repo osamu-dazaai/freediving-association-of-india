@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "freediving for beginners India",
     "learn freediving India",
     "freediving certification India",
-    "AIDA freediving course India",
+    "Molchanovs freediving course India",
     "freediving Andaman beginners",
   ],
   alternates: { canonical: "https://www.freedivingassociation.org/learn" },
@@ -34,12 +34,12 @@ const steps = [
   {
     number: "02",
     title: "Know the Prerequisites",
-    body: "You do not need to be an elite swimmer to start freediving, but you must be comfortable in water. Most certification agencies require that you can swim 200 metres continuously without stopping, and tread water for 10 minutes. You should be in reasonable physical health, free from conditions like asthma, severe ear problems, or cardiac conditions. If in doubt, consult a doctor before enrolling. You also must be at least 18 years old for most AIDA courses (16 with parental consent in some cases).",
+    body: "You do not need to be an elite swimmer to start freediving, but you must be comfortable in water. Most certification agencies require that you can swim 200 metres continuously without stopping, and tread water for 10 minutes. You should be in reasonable physical health, free from conditions like asthma, severe ear problems, or cardiac conditions. If in doubt, consult a doctor before enrolling. You also must be at least 18 years old for most Molchanovs courses (16 with parental consent in some cases).",
   },
   {
     number: "03",
     title: "Choose a Certification Course",
-    body: "In India, the main certification bodies are AIDA International, Molchanovs, SSI, and PADI. All are globally recognised. AIDA 1 (or equivalent) is a one-day pool course — theory, breathing techniques, basic static apnea, and dynamic swimming. AIDA 2 is a 2–3 day course covering open water depth dives to 20m. Most beginners in India start with an AIDA 1 or AIDA 2 in a single package. Expect to pay ₹8,000–₹18,000 for a beginner course depending on the school and location.",
+    body: "In India, the main certification bodies are Molchanovs, AIDA International, SSI, and PADI. All are globally recognised. Molchanovs Wave 1 is a one-day pool course — theory, breathing techniques, basic static apnea, and dynamic swimming. Molchanovs Wave 2 is a 2–3 day course covering open water depth dives to 20m. Most beginners in India start with Wave 1 or Wave 2 in a single package. Expect to pay ₹8,000–₹16,000 for a pool (lap) course, or ₹25,000–₹35,000 for an open water Wave course, depending on the school and location.",
   },
   {
     number: "04",
@@ -71,7 +71,7 @@ const steps = [
 const faqs = [
   {
     q: "How long does it take to learn freediving?",
-    a: "A basic certification (AIDA 1 or equivalent) takes one day. An AIDA 2, which qualifies you for open water depth dives, takes 2–3 days. Most people are comfortable diving to 15–20m within their first weekend of open water training. Reaching deeper depths (30m+) takes months of consistent practice.",
+    a: "A basic certification (Molchanovs Wave 1) takes one day. Molchanovs Wave 2, which qualifies you for open water depth dives, takes 2–3 days. Most people are comfortable diving to 15–20m within their first weekend of open water training. Reaching deeper depths (30m+) takes months of consistent practice.",
   },
   {
     q: "Is freediving dangerous?",
@@ -95,7 +95,7 @@ const faqs = [
   },
   {
     q: "How much does a freediving course cost in India?",
-    a: "An AIDA 1 pool course typically costs ₹5,000–₹8,000. An AIDA 2 open water course costs ₹12,000–₹22,000 depending on location — Andaman courses are at the higher end due to travel costs. Most schools include equipment rental and certification fees in the price.",
+    a: "A Molchanovs Wave 1 pool (lap) course typically costs ₹8,000–₹16,000. A Molchanovs Wave 2 open water course costs ₹25,000–₹35,000 depending on location — Andaman courses are at the higher end due to travel costs. Most schools include equipment rental and certification fees in the price.",
   },
   {
     q: "What equipment do I need to start?",
@@ -111,11 +111,11 @@ const faqs = [
   },
   {
     q: "What is the difference between AIDA, Molchanovs, SSI, and PADI freediving?",
-    a: "All four are internationally recognised freediving certification agencies. AIDA International is the oldest and most widely recognised globally, and runs the World Freediving Championships. Molchanovs (founded by world record holder Natalia Molchanova's family) is newer but highly regarded for technique. SSI and PADI freediving courses are popular because many dive shops already teach these agencies. In India, AIDA is most common.",
+    a: "All four are internationally recognised freediving certification agencies. Molchanovs (founded by world record holder Natalia Molchanovs and continued by her son Alexey Molchanovs) is widely regarded as the gold standard for technique and education. AIDA International is the oldest body and runs the World Freediving Championships. SSI and PADI freediving courses are popular because many dive shops already teach these agencies. FAI recommends Molchanovs for the depth and quality of its curriculum.",
   },
   {
     q: "What is static apnea and why should I practise it?",
-    a: "Static apnea (STA) is the discipline of floating face-down in water and holding your breath for as long as possible — no swimming, no movement. It is the single best way to train CO₂ tolerance and understand your body's response to oxygen depletion. Most AIDA 1 students hold 1:30–2:30 minutes on their first attempt. Consistent weekly practice of dry and wet statics can quickly extend this to 3–4 minutes.",
+    a: "Static apnea (STA) is the discipline of floating face-down in water and holding your breath for as long as possible — no swimming, no movement. It is the single best way to train CO₂ tolerance and understand your body's response to oxygen depletion. Most Molchanovs Wave 1 students hold 1:30–2:30 minutes on their first attempt. Consistent weekly practice of dry and wet statics can quickly extend this to 3–4 minutes.",
   },
   {
     q: "Where are the best freediving schools in India?",
@@ -217,15 +217,14 @@ export default function LearnPage() {
           Certification Levels at a Glance
         </h2>
         <p className="font-body text-on-surface-variant mb-10 max-w-2xl">
-          Most agencies follow a similar progression. AIDA International is the
-          most widely recognised in India.
+          Most agencies follow a similar progression. FAI recommends Molchanovs for the quality and depth of its curriculum.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
-            { level: "AIDA 1", duration: "1 day", depth: "Pool only", focus: "Theory, static apnea, dynamic swimming. No open water." },
-            { level: "AIDA 2", duration: "2–3 days", depth: "Up to 20m", focus: "Open water descent, FIM & CWT to 20m, rescue basics." },
-            { level: "AIDA 3", duration: "3–4 days", depth: "Up to 40m", focus: "Advanced equalization, dive reflex, deeper depth work." },
-            { level: "AIDA 4", duration: "4–5 days", depth: "Up to 60m", focus: "Expert-level depth, mouthfill, competitive preparation." },
+            { level: "Wave 1", duration: "1 day", depth: "Pool only", focus: "Theory, breathing, static apnea, dynamic swimming. No open water." },
+            { level: "Wave 2", duration: "2–3 days", depth: "Up to 20m", focus: "Open water descent, FIM & CWT to 20m, rescue basics." },
+            { level: "Wave 3", duration: "3–4 days", depth: "Up to 30m", focus: "Advanced equalisation, dive reflex, mouthfill introduction." },
+            { level: "Wave 4", duration: "4–5 days", depth: "Up to 40m+", focus: "Expert depth, mouthfill mastery, competitive preparation." },
           ].map(({ level, duration, depth, focus }) => (
             <div key={level} className="glass neon-border p-6">
               <div
@@ -271,7 +270,7 @@ export default function LearnPage() {
             Ready to Dive Deeper?
           </h2>
           <p className="font-body text-on-surface-variant mb-8 max-w-xl mx-auto leading-relaxed">
-            Find a certified AIDA or Molchanovs instructor in India, explore the
+            Find a certified Molchanovs or AIDA instructor in India, explore the
             best freediving locations, or join the FAI community to connect with
             other freedivers.
           </p>

@@ -5,16 +5,29 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
-const CERTIFICATIONS = ["Molchanov", "AIDA", "SSI", "PADI"] as const;
+const CERTIFICATIONS = ["Molchanovs", "AIDA", "SSI", "PADI"] as const;
 type Certification = typeof CERTIFICATIONS[number];
 
 interface Instructor {
   id:       string;
   name:     string;
+  slug:     string;
   agency:   string;
   location: string;
   contact:  string;
   bio:      string;
+}
+
+function slugify(name: string): string {
+  return name.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+// instructors.slug is NOT NULL and drives /directory/<slug>; suffix on collision.
+function uniqueSlug(name: string, taken: string[]): string {
+  const base = slugify(name) || "instructor";
+  let slug = base;
+  for (let n = 2; taken.includes(slug); n++) slug = `${base}-${n}`;
+  return slug;
 }
 
 const EMPTY_FORM = { name: "", agency: "AIDA" as Certification, location: "", contact: "", bio: "" };
@@ -35,7 +48,7 @@ export default function InstructorsAdminPage() {
 
   useEffect(() => {
     if (!loading && !user) { router.push("/login"); return; }
-    if (!loading && !canAccess) router.push("/dashboard");
+    if (!loading && role && !canAccess) router.push("/dashboard");
   }, [user, loading, canAccess, router]);
 
   useEffect(() => {
@@ -60,7 +73,7 @@ export default function InstructorsAdminPage() {
     setError(null);
     const { data, error: err } = await supabase
       .from("instructors")
-      .insert({ name: form.name.trim(), agency: form.agency, location: form.location.trim(), contact: form.contact.trim(), bio: form.bio.trim() })
+      .insert({ name: form.name.trim(), slug: uniqueSlug(form.name, instructors.map((i) => i.slug)), agency: form.agency, location: form.location.trim(), contact: form.contact.trim(), bio: form.bio.trim() })
       .select()
       .single();
     if (err) {
@@ -76,8 +89,11 @@ export default function InstructorsAdminPage() {
 
   const handleDelete = async (id: string) => {
     setDeleting(id);
-    await supabase.from("instructors").delete().eq("id", id);
-    setInstructors((prev) => prev.filter((i) => i.id !== id));
+    setError(null);
+    const { data, error: err } = await supabase.from("instructors").delete().eq("id", id).select("id");
+    if (err) setError(err.message);
+    else if (!data?.length) setError("Instructor was not removed — you may not have permission.");
+    else setInstructors((prev) => prev.filter((i) => i.id !== id));
     setDeleting(null);
   };
 

@@ -70,7 +70,7 @@ const CATEGORIES: GearCategory[] = [
     icon: "pool",
     title: "Freediving Fins",
     intro:
-      "Long blade fins are the single biggest efficiency upgrade. Bifins for versatile ocean diving; monofins for pool and competitive depth work. Longer blades = fewer kicks = lower O₂ consumption.",
+      "Long blade fins are the single biggest efficiency upgrade. Bifins for versatile ocean diving; monofins for pool and competitive depth work. Longer blades = fewer kicks = lower O₂ consumption. For serious training, Molchanovs SPORT Bifins 3 Carbon are the benchmark — the choice of world record holders.",
     budget: [
       { name: "Cressi Gara 3000 HF", priceRange: "₹4,000–₹5,500", note: "Fibreglass-reinforced thermoplastic, great beginner upgrade" },
       { name: "Beuchat Mundial Elite", priceRange: "₹4,500–₹6,000", note: "Soft blade, comfortable for long sessions" },
@@ -80,11 +80,12 @@ const CATEGORIES: GearCategory[] = [
       { name: "Salvimar Metal", priceRange: "₹9,000–₹12,000", note: "Fibreglass blade with reliable foot pocket" },
     ],
     advanced: [
-      { name: "Leaderfins Pure Carbon", priceRange: "₹18,000–₹28,000", note: "Carbon blade, lightning response, preferred by competitive freedivers" },
-      { name: "Molchanovs Flow Carbon", priceRange: "₹30,000–₹40,000", note: "Premium performance, optimised blade stiffness for depth" },
+      { name: "Molchanovs SPORT Bifins 3 Carbon", priceRange: "₹38,000–₹42,000", note: "Full carbon bifin set (blades + foot pockets) from the world's top freediving brand — FAI's top fin recommendation for serious depth training" },
+      { name: "Molchanovs SPORT Bifins Blades 3 Carbon", priceRange: "₹28,000–₹32,000", note: "Blades only — pair with your existing foot pockets, or upgrade blades without replacing pockets" },
+      { name: "Leaderfins Pure Carbon", priceRange: "₹18,000–₹28,000", note: "Carbon blade at a lower price point — solid performance for competitive freedivers" },
     ],
     buyingTip:
-      "Foot-pocket fit is critical — blisters at depth are a real hazard. Sizes run large; order half a size down. Softer blades are easier for beginners; stiffer carbon blades reward good technique.",
+        "Foot-pocket fit is critical — blisters at depth are a real hazard. Sizes run large; order half a size down. Softer blades are easier for beginners; stiffer carbon blades reward good technique. When ready to invest, the Molchanovs SPORT Bifins 3 Carbon is the gold standard.",
   },
   {
     id: "wetsuits",
@@ -183,7 +184,7 @@ const FAQ = [
   },
   {
     q: "What gear do I absolutely need as a beginner?",
-    a: "The essentials are: low-volume mask, long blade fins, a rubber weight belt with quick-release buckle, and a dive buoy + line. A wetsuit is useful in cooler months but optional in Andaman/Goa in summer. Everything else can wait until you've completed at least an AIDA 2 course.",
+    a: "The essentials are: low-volume mask, long blade fins, a rubber weight belt with quick-release buckle, and a dive buoy + line. A wetsuit is useful in cooler months but optional in Andaman/Goa in summer. Everything else can wait until you've completed at least a Molchanovs Wave 2 course.",
   },
   {
     q: "Carbon vs fibreglass fins — which should I start with?",

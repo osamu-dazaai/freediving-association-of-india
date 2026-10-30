@@ -10,7 +10,7 @@ import {
 import type { User, Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
-export type UserRole = "member" | "leader" | "admin" | "president" | "foundational_member" | "content_leader" | null;
+export type UserRole = "member" | "leader" | "admin" | "president" | "foundational_member" | "content_leader" | "instructor" | null;
 
 interface AuthContextValue {
   user: User | null;

@@ -37,6 +37,7 @@ interface Location {
   description: string;
   gettingThere: string;
   tag?: string;
+  noGuide?: boolean; // no /locations/<key> detail page exists yet
 }
 
 // months: 0=Jan … 11=Dec, true = dive season (good conditions)
@@ -75,6 +76,7 @@ const locations: Location[] = [
   {
     name: "Neil Island (Shaheed Dweep)",
     key: "neil",
+    noGuide: true,
     region: "Andaman & Nicobar Islands",
     depth: "15–30m",
     visibility: "15–25m",
@@ -450,14 +452,14 @@ export default function LocationsPage() {
                 </p>
               </div>
             </div>
-            <Link
+            {!loc.noGuide && <Link
               href={`/locations/${loc.key}`}
               className="font-label text-xs uppercase tracking-wider inline-flex items-center gap-1"
               style={{ color: "#00F0FF" }}
             >
               Full Guide — Dive Sites, Season & Tips
               <span className="material-symbols-outlined text-sm">arrow_forward</span>
-            </Link>
+            </Link>}
           </div>
         ))}
       </section>

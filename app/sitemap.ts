@@ -52,10 +52,6 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE}/learn/underwater-photography`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
 ];
 
-function slugify(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-}
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let blogRoutes: MetadataRoute.Sitemap = [];
   let instructorRoutes: MetadataRoute.Sitemap = [];
@@ -63,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (isSupabaseConfigured) {
     const [{ data: posts }, { data: instructors }] = await Promise.all([
       supabase.from("posts").select("slug, created_at").eq("is_published", true),
-      supabase.from("instructors").select("name"),
+      supabase.from("instructors").select("slug"),
     ]);
 
     blogRoutes = (posts ?? []).map((post) => ({
@@ -73,8 +69,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
-    instructorRoutes = (instructors ?? []).map((i: { name: string }) => ({
-      url: `${BASE}/directory/${slugify(i.name)}`,
+    instructorRoutes = (instructors ?? []).map((i: { slug: string }) => ({
+      url: `${BASE}/directory/${i.slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.6,

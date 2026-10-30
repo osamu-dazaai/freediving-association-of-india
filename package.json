@@ -8,12 +8,16 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node scripts/test-assets.mjs http://localhost:8888",
-    "test:prod": "node scripts/test-assets.mjs ${FAI_PROD_URL:-https://freedivingindia.org}"
+    "test:prod": "node scripts/test-assets.mjs ${FAI_PROD_URL:-https://freedivingindia.org}",
+    "sync:records": "node scripts/sync-aida.mjs",
+    "sync:records:dry": "node scripts/sync-aida.mjs --dry-run"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.101.1",
     "@tailwindcss/typography": "^0.5.19",
+    "@types/leaflet": "^1.9.20",
     "@types/three": "^0.183.1",
+    "leaflet": "^1.9.4",
     "next": "16.2.2",
     "react": "19.2.4",
     "react-dom": "19.2.4",

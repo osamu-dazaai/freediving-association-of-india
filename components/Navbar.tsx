@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
@@ -23,6 +24,7 @@ export default function Navbar() {
         ["/dive", "Abyss"],
         ["/events", "Events"],
         ["/records", "Records"],
+        ["/tools/visibility", "Visibility"],
         ["/safety", "Safety"],
         ["/blog", "Blog"],
         ["/directory", "Directory"],
@@ -31,6 +33,7 @@ export default function Navbar() {
         ["/dive", "Abyss"],
         ["/events", "Events"],
         ["/records", "Records"],
+        ["/tools/visibility", "Visibility"],
         ["/safety", "Safety"],
         ["/blog", "Blog"],
         ["/directory", "Directory"],
@@ -74,13 +77,26 @@ export default function Navbar() {
           />
         </button>
 
-        {/* Logo — left on desktop, center on mobile */}
+        {/* Logo — left on desktop, center on mobile.
+            The mark is navy-on-white, so it needs a light plate to read on the
+            dark bar; the asset itself stays transparent. */}
         <Link
           href="/"
-          className="text-2xl font-black tracking-tighter font-headline md:mr-0 absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0"
-          style={{ color: "var(--color-primary)" }}
+          aria-label="Freediving Association of India — home"
+          className="flex items-center gap-2.5 md:mr-0 absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0"
         >
-          FAI
+          <span
+            className="rounded-full bg-white flex items-center justify-center shrink-0"
+            style={{ width: 34, height: 34, padding: 2 }}
+          >
+            <Image src="/logo.png" alt="" width={30} height={30} priority />
+          </span>
+          <span
+            className="text-2xl font-black tracking-tighter font-headline"
+            style={{ color: "var(--color-primary)" }}
+          >
+            FAI
+          </span>
         </Link>
 
         {/* Desktop nav */}

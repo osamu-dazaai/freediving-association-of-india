@@ -22,8 +22,8 @@ const DISC_COLOR: Record<string, string> = {
 };
 
 const DISC_LABEL: Record<string, string> = {
-  STA: "Static Apnea", DYN: "Dynamic Bifins", DNF: "Dynamic No Fins",
-  DYNB: "Dynamic Monofin", CWT: "Constant Weight", CNF: "CWT No Fins", FIM: "Free Immersion",
+  STA: "Static Apnea", DYN: "Dynamic Monofin", DNF: "Dynamic No Fins",
+  DYNB: "Dynamic Bifins", CWT: "Constant Weight", CNF: "CWT No Fins", FIM: "Free Immersion",
 };
 
 export default function MemberProfilePage() {

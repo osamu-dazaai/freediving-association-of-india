@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { womensRecords, mensRecords, type Record } from "@/lib/data";
+import {
+  getNationalRecords,
+  formatHolders,
+  formatSyncedAt,
+  type NationalRecord,
+} from "@/lib/records";
 
 function RecordSection({
   title,
@@ -9,7 +14,7 @@ function RecordSection({
 }: {
   title: string;
   icon: string;
-  records: Record[];
+  records: NationalRecord[];
   className?: string;
 }) {
   return (
@@ -49,7 +54,10 @@ function RecordSection({
           ))}
         </div>
 
-        {records.map(({ discipline, record, holder }) => (
+        {records.map(({ discipline, result, holders }) => {
+          const record = result;
+          const holder = formatHolders(holders);
+          return (
           <div key={discipline} className="rec-row px-5 py-4">
             {/* Mobile: stacked card layout */}
             <div className="sm:hidden flex items-center justify-between gap-3">
@@ -71,13 +79,16 @@ function RecordSection({
               <span className="font-body text-xs text-on-surface-variant">{holder}</span>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
 }
 
-export default function RecordsTable() {
+export default async function RecordsTable() {
+  const { men, women, syncedAt } = await getNationalRecords();
+
   return (
     <section
       id="records"
@@ -110,13 +121,13 @@ export default function RecordsTable() {
         <RecordSection
           title="Men"
           icon="male"
-          records={mensRecords}
+          records={men}
           className="reveal-left"
         />
         <RecordSection
           title="Women"
           icon="female"
-          records={womensRecords}
+          records={women}
           className="reveal-right"
         />
       </div>
@@ -131,7 +142,7 @@ export default function RecordsTable() {
           <span className="material-symbols-outlined text-sm">arrow_forward</span>
         </Link>
         <p className="text-on-surface-variant/40 text-xs font-body mt-3">
-          Records sourced from AIDA International. Last updated April 2026.
+          Records sourced from AIDA International. {formatSyncedAt(syncedAt)}
         </p>
       </div>
     </section>

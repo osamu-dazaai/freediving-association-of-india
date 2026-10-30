@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import CitySelect from "@/components/CitySelect";
 
 interface BuddyProfile {
   id:        string;
@@ -81,6 +82,16 @@ export default function BuddiesPage() {
 
   const sendRequest = async (recipientId: string) => {
     if (!user || !isSupabaseConfigured) return;
+    // Guard: skip if a request already exists in either direction
+    const { data: existing } = await supabase
+      .from("buddy_requests")
+      .select("id")
+      .or(`and(sender_id.eq.${user.id},recipient_id.eq.${recipientId}),and(sender_id.eq.${recipientId},recipient_id.eq.${user.id})`)
+      .limit(1);
+    if (existing && existing.length > 0) {
+      setSentIds((prev) => new Set([...prev, recipientId]));
+      return;
+    }
     setActionId(recipientId);
     await supabase.from("buddy_requests").insert({ sender_id: user.id, recipient_id: recipientId });
     setSentIds((prev) => new Set([...prev, recipientId]));
@@ -100,10 +111,20 @@ export default function BuddiesPage() {
   if (authLoading || !user) return null;
 
   const incoming = requests.filter((r) => r.recipient_id === user.id && r.status === "pending");
-  const accepted = requests.filter((r) => r.status === "accepted");
+  // Deduplicate accepted by partner ID — mutual requests produce two rows, only show one
+  const accepted = (() => {
+    const seen = new Set<string>();
+    return requests.filter((r) => {
+      if (r.status !== "accepted") return false;
+      const partnerId = r.sender_id === user.id ? r.recipient_id : r.sender_id;
+      if (seen.has(partnerId)) return false;
+      seen.add(partnerId);
+      return true;
+    });
+  })();
 
   const filtered = locationFilter
-    ? buddies.filter((b) => b.location?.toLowerCase().includes(locationFilter.toLowerCase()))
+    ? buddies.filter((b) => b.location === locationFilter)
     : buddies;
 
   return (
@@ -201,13 +222,13 @@ export default function BuddiesPage() {
           <h2 className="font-label text-xs uppercase tracking-[0.25em]" style={{ color: "rgba(163,171,189,0.6)" }}>
             Available Divers
           </h2>
-          <input
-            type="text"
-            placeholder="Filter by location…"
-            value={locationFilter}
-            onChange={(e) => setLocationFilter(e.target.value)}
-            className="fai-input text-sm py-2 px-4 w-52"
-          />
+          <div className="w-52">
+            <CitySelect
+              value={locationFilter}
+              onChange={setLocationFilter}
+              placeholder="Filter by city…"
+            />
+          </div>
         </div>
 
         {loading ? (

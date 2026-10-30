@@ -77,6 +77,15 @@ const tools = [
     tag: "Planning",
     tagColor: "#22d3ee",
   },
+  {
+    href: "/tools/visibility",
+    title: "Underwater Visibility Outlook",
+    description:
+      "Three-day visibility forecast for Indian dive sites from Copernicus and Sentinel-2 satellite data. Six popular destinations, or tap any point on the coast.",
+    icon: "visibility",
+    tag: "Conditions",
+    tagColor: "#00F0FF",
+  },
 ];
 
 export default function ToolsPage() {

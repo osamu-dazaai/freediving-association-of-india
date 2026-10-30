@@ -19,6 +19,9 @@ const FOOTER_LINKS = [
   ["/safety", "Dive Safety"],
   ["/faq", "FAQ"],
   ["/plan", "Season Planner"],
+
+  ["/privacy", "Privacy Policy"],
+  ["/code-of-conduct", "Code of Conduct"],
 ] as const;
 
 export default function Footer() {
@@ -33,12 +36,19 @@ export default function Footer() {
     >
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-10">
         <div className="flex flex-col items-center md:items-start gap-3 shrink-0">
-          <Image
-            src="/logo.png"
-            alt="Freediving Association of India"
-            width={80}
-            height={80}
-          />
+          {/* The mark is navy-on-white; on the near-black footer it needs a light
+              plate to stay legible. The asset itself stays transparent. */}
+          <div
+            className="rounded-full bg-white flex items-center justify-center shrink-0"
+            style={{ width: 80, height: 80, padding: 5 }}
+          >
+            <Image
+              src="/logo.png"
+              alt="Freediving Association of India"
+              width={70}
+              height={70}
+            />
+          </div>
           <p className="text-xs font-body" style={{ color: "rgba(163,171,189,0.55)" }}>
             © 2026 Freediving Association of India. Breathe deep.
           </p>

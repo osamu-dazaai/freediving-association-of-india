@@ -2,26 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import CourseBookingSection from "@/components/CourseBookingSection";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
 interface Instructor {
   id: string;
   name: string;
+  slug: string;
   agency: string;
   location: string;
   contact: string;
   bio: string;
-}
-
-function slugify(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  whatsapp: string | null;
 }
 
 async function fetchInstructor(slug: string): Promise<Instructor | null> {
   if (!isSupabaseConfigured) return null;
-  const { data } = await supabase.from("instructors").select("*");
-  if (!data) return null;
-  return (data as Instructor[]).find((i) => slugify(i.name) === slug) ?? null;
+  const { data } = await supabase.from("instructors").select("*").eq("slug", slug).maybeSingle();
+  return (data as Instructor | null) ?? null;
 }
 
 export async function generateMetadata({
@@ -214,6 +212,9 @@ export default async function InstructorProfilePage({
               )}
             </div>
           </div>
+
+          {/* Course booking */}
+          <CourseBookingSection instructorId={instructor.id} instructorName={instructor.name} />
 
           {/* Back to directory callout */}
           <div

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth, UserRole } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import CitySelect from "@/components/CitySelect";
 
 interface Card {
   href: string;
@@ -25,6 +26,7 @@ const ROLE_LABEL: Record<string, string> = {
   content_leader:     "Content Leader",
   foundational_member:"Foundational Member",
   leader:             "Leader",
+  instructor:         "Instructor",
   member:             "Member",
 };
 
@@ -34,6 +36,7 @@ const ROLE_TAGLINE: Record<string, string> = {
   content_leader:     "Create and publish content for the association.",
   foundational_member:"Core member access including governance and community tools.",
   leader:             "Manage community records and connect with members.",
+  instructor:         "Manage your courses, roster, and student registrations.",
   member:             "Your gateway to the FAI community.",
 };
 
@@ -58,6 +61,8 @@ function getSections(role: UserRole): Section[] {
         cards: [
           { href: "/admin/users", icon: "group", label: "Member Management", desc: "View all members, search, and assign roles.", accent: true },
           { href: "/admin/instructors", icon: "school", label: "Manage Instructors", desc: "Add or remove instructors from the directory.", accent: true },
+          { href: "/admin/records", icon: "trophy", label: "National Records", desc: "Edit the AIDA records shown on the Records page and the Abyss.", accent: true },
+          { href: "/dashboard/courses", icon: "calendar_today", label: "My Courses", desc: "Manage your bookable courses (if you're listed as an instructor).", accent: true },
           { href: "/admin/events", icon: "event", label: "Manage Events", desc: "Create, edit, and delete events on the public calendar.", accent: true },
           { href: "/admin/cms", icon: "edit_note", label: "Blog CMS", desc: "Manage and publish blog posts.", accent: true },
           { href: "/admin/ai-import", icon: "smart_toy", label: "AI Import", desc: "Paste an AI article and publish instantly.", accent: true },
@@ -131,6 +136,29 @@ function getSections(role: UserRole): Section[] {
         cards: [
           { href: "/learn", icon: "school", label: "Learning Path", desc: "Start your freediving journey." },
           { href: "/safety", icon: "health_and_safety", label: "Safety", desc: "Core safety rules and rescue steps." },
+        ],
+      },
+      {
+        title: "Account",
+        cards: [profileCard],
+      },
+    ];
+  }
+
+  if (role === "instructor") {
+    return [
+      {
+        title: "Teaching",
+        cards: [
+          { href: "/dashboard/courses", icon: "calendar_today", label: "My Courses", desc: "Create courses and manage student registrations.", accent: true },
+          { href: "/directory", icon: "badge", label: "Instructor Directory", desc: "See how your public page appears in the directory." },
+        ],
+      },
+      {
+        title: "Community",
+        cards: [
+          { href: "/community/feed", icon: "dynamic_feed", label: "Activity Feed", desc: "Live PBs from your buddy network." },
+          { href: "/community/leaderboard", icon: "leaderboard", label: "Leaderboard", desc: "View community records." },
         ],
       },
       {
@@ -279,62 +307,113 @@ function BuddyFeedWidget({ userId }: { userId: string }) {
 }
 
 function BuddyToggle({ userId }: { userId: string }) {
-  const [available, setAvailable] = useState<boolean | null>(null);
-  const [toggling, setToggling]   = useState(false);
+  const [available, setAvailable]       = useState<boolean | null>(null);
+  const [location, setLocation]         = useState<string>("");
+  const [pendingCity, setPendingCity]   = useState<string>("");
+  const [needsCity, setNeedsCity]       = useState(false);
+  const [toggling, setToggling]         = useState(false);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     supabase
       .from("profiles")
-      .select("looking_for_buddy")
+      .select("looking_for_buddy, location")
       .eq("id", userId)
       .single()
-      .then(({ data }) => setAvailable(data?.looking_for_buddy ?? false));
+      .then(({ data }) => {
+        setAvailable(data?.looking_for_buddy ?? false);
+        setLocation(data?.location ?? "");
+      });
   }, [userId]);
 
   const toggle = async () => {
     if (available === null || !isSupabaseConfigured) return;
-    setToggling(true);
     const next = !available;
+    if (next && !location) {
+      setNeedsCity(true);
+      return;
+    }
+    setToggling(true);
     await supabase.from("profiles").update({ looking_for_buddy: next }).eq("id", userId);
     setAvailable(next);
+    setToggling(false);
+  };
+
+  const confirmCity = async () => {
+    if (!pendingCity || !isSupabaseConfigured) return;
+    setToggling(true);
+    await supabase.from("profiles").update({ location: pendingCity, looking_for_buddy: true }).eq("id", userId);
+    setLocation(pendingCity);
+    setAvailable(true);
+    setNeedsCity(false);
+    setPendingCity("");
     setToggling(false);
   };
 
   if (available === null) return null;
 
   return (
-    <div
-      className="glass neon-border px-6 py-4 flex items-center justify-between mb-10"
-      style={{ borderColor: available ? "rgba(0,240,255,0.35)" : "rgba(64,72,87,0.3)" }}
-    >
-      <div>
-        <p className="font-label text-xs uppercase tracking-[0.2em] mb-0.5" style={{ color: "rgba(163,171,189,0.6)" }}>
-          Dive Buddy Status
-        </p>
-        <p className="font-body text-sm text-on-surface">
-          {available ? "You're listed as available for a dive buddy." : "You're not currently listed as available."}
-        </p>
-      </div>
-      <button
-        onClick={toggle}
-        disabled={toggling}
-        aria-label="Toggle buddy availability"
-        className="relative ml-6 shrink-0 w-12 h-6 rounded-full transition-all duration-300"
-        style={{
-          background: available ? "#00F0FF" : "rgba(64,72,87,0.5)",
-          boxShadow:  available ? "0 0 12px rgba(0,240,255,0.5)" : "none",
-          opacity:    toggling ? 0.6 : 1,
-        }}
+    <div className="mb-10">
+      <div
+        className="glass neon-border px-6 py-4 flex items-center justify-between"
+        style={{ borderColor: available ? "rgba(0,240,255,0.35)" : "rgba(64,72,87,0.3)" }}
       >
-        <span
-          className="absolute top-0.5 left-0.5 w-5 h-5 rounded-full transition-all duration-300"
+        <div>
+          <p className="font-label text-xs uppercase tracking-[0.2em] mb-0.5" style={{ color: "rgba(163,171,189,0.6)" }}>
+            Dive Buddy Status
+          </p>
+          <p className="font-body text-sm text-on-surface">
+            {available
+              ? `Listed as available${location ? ` · ${location}` : ""}`
+              : "You're not currently listed as available."}
+          </p>
+        </div>
+        <button
+          onClick={toggle}
+          disabled={toggling}
+          aria-label="Toggle buddy availability"
+          className="relative ml-6 shrink-0 w-12 h-6 rounded-full transition-all duration-300"
           style={{
-            background:  available ? "#003640" : "rgba(163,171,189,0.8)",
-            transform:   available ? "translateX(24px)" : "translateX(0)",
+            background: available ? "#00F0FF" : "rgba(64,72,87,0.5)",
+            boxShadow:  available ? "0 0 12px rgba(0,240,255,0.5)" : "none",
+            opacity:    toggling ? 0.6 : 1,
           }}
-        />
-      </button>
+        >
+          <span
+            className="absolute top-0.5 left-0.5 w-5 h-5 rounded-full transition-all duration-300"
+            style={{
+              background: available ? "#003640" : "rgba(163,171,189,0.8)",
+              transform:  available ? "translateX(24px)" : "translateX(0)",
+            }}
+          />
+        </button>
+      </div>
+
+      {needsCity && (
+        <div className="glass neon-border px-6 py-5 mt-2" style={{ borderColor: "rgba(0,240,255,0.25)" }}>
+          <p className="font-body text-sm text-on-surface mb-3">
+            Select your city to appear in the buddy finder:
+          </p>
+          <div className="flex gap-3 flex-wrap">
+            <div className="flex-1 min-w-[200px]">
+              <CitySelect value={pendingCity} onChange={setPendingCity} placeholder="Search city…" />
+            </div>
+            <button
+              onClick={confirmCity}
+              disabled={!pendingCity || toggling}
+              className="fai-btn text-sm px-5 py-2"
+            >
+              Confirm
+            </button>
+            <button
+              onClick={() => { setNeedsCity(false); setPendingCity(""); }}
+              className="fai-btn-ghost text-sm px-5 py-2"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

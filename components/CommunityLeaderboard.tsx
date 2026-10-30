@@ -20,9 +20,9 @@ const DISCIPLINES: Discipline[] = ["STA", "DYN", "DNF", "DYNB", "CWT", "CNF"];
 
 const DISCIPLINE_META: Record<Discipline, { label: string; unit: string; placeholder: string }> = {
   STA:  { label: "Static Apnea (STA)",           unit: "time",   placeholder: "e.g. 4:30" },
-  DYN:  { label: "Dynamic Bifins (DYN)",          unit: "metres", placeholder: "e.g. 80m" },
+  DYN:  { label: "Dynamic Monofin (DYN)",         unit: "metres", placeholder: "e.g. 100m" },
   DNF:  { label: "Dynamic No Fins (DNF)",         unit: "metres", placeholder: "e.g. 50m" },
-  DYNB: { label: "Dynamic Monofin (DYNB)",        unit: "metres", placeholder: "e.g. 100m" },
+  DYNB: { label: "Dynamic Bifins (DYNB)",         unit: "metres", placeholder: "e.g. 80m" },
   CWT:  { label: "Constant Weight (CWT)",         unit: "metres", placeholder: "e.g. 30m" },
   CNF:  { label: "Constant Weight No Fins (CNF)", unit: "metres", placeholder: "e.g. 20m" },
 };

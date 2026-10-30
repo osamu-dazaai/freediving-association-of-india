@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { getNationalRecords, formatHolders, type NationalRecordSet } from "@/lib/records";
+
+export const revalidate = 3600; // match /records: re-read the AIDA sync hourly
 
 export const metadata: Metadata = {
   title: "Freediving Disciplines Explained",
@@ -85,7 +88,7 @@ const disciplines: Discipline[] = [
       "Efficient hand-over-hand pulling on descent and ascent, with body horizontal to reduce drag. Mask pressure equalization and mouthfill are still required at depth. FIM allows the diver to stop and equalise at any point, making it more accessible than CWT for learning mouthfill technique at new depths.",
     indianRecords: {
       women: { value: "45m", athlete: "Archana Thiagarajan" },
-      men: { value: "50m", athlete: "Bux Khurana / Shubham Pandey" },
+      men: { value: "52m", athlete: "Bux Khurana" },
     },
     keySkills: ["Rope technique", "Equalization focus", "Body positioning", "Arm strength"],
   },
@@ -101,7 +104,7 @@ const disciplines: Discipline[] = [
       "The flutter kick used in CWTB is less hydrodynamically efficient than the dolphin kick of a monofin, but is more natural for most freedivers and easier to master. Head position, arm streamlining, and kick frequency are the main variables. Most entry-level freedivers develop their technique in CWTB before transitioning to monofin.",
     indianRecords: {
       women: { value: "43m", athlete: "Archana Thiagarajan" },
-      men: { value: "72m", athlete: "Bux Khurana" },
+      men: { value: "73m", athlete: "Bux Khurana" },
     },
     keySkills: ["Flutter kick technique", "Streamlining", "Mouthfill basics", "Descent angle"],
   },
@@ -116,8 +119,8 @@ const disciplines: Discipline[] = [
     technique:
       "Total body relaxation is the only technique. Diaphragmatic breathing before the attempt, a pre-dive recovery phase, then absolute stillness. The diver must resist the contractions that signal CO₂ buildup without hyperventilating. Mental training — visualization, meditation — is as important as physical conditioning. Top STA athletes train daily for years.",
     indianRecords: {
-      women: { value: "4:22", athlete: "Archana Thiagarajan" },
-      men: { value: "5:16", athlete: "Akshay Thatte" },
+      women: { value: "04:22", athlete: "Archana Thiagarajan" },
+      men: { value: "05:16", athlete: "Akshay Thatte" },
     },
     keySkills: ["Breathwork", "CO₂ tolerance", "Full-body relaxation", "Mental conditioning"],
   },
@@ -132,8 +135,8 @@ const disciplines: Discipline[] = [
     technique:
       "Monofin dolphin kick efficiency is paramount. The diver uses a hydrodynamic body position just below the surface. Turn technique at the pool wall is a significant differentiating skill. Pacing — not sprinting — determines whether the diver finishes or surfaces early. Most elite DYN athletes train on CO₂ tables before switching to distance sets.",
     indianRecords: {
-      women: { value: "125m", athlete: "Archana Thiagarajan" },
-      men: { value: "128m", athlete: "Akshay Thatte" },
+      women: { value: "127m", athlete: "Archana Thiagarajan" },
+      men: { value: "148m", athlete: "Vachan H U" },
     },
     keySkills: ["Monofin efficiency", "Pool turns", "Pacing strategy", "Streamlined position"],
   },
@@ -149,7 +152,7 @@ const disciplines: Discipline[] = [
       "A steady, relaxed flutter kick — not fast, but consistent. The diver maintains a shallow depth (0.5–1m below the surface) to avoid pressure losses. Good wall turns and a calm, unhurried pace outperform speed-focused attempts. DYNB is excellent for building CO₂ tolerance tables in a training context.",
     indianRecords: {
       women: { value: "137m", athlete: "Archana Thiagarajan" },
-      men: { value: "129m", athlete: "Adib Nagarajan" },
+      men: { value: "153m", athlete: "Vachan H U" },
     },
     keySkills: ["Flutter kick consistency", "Relaxed pace", "Shallow depth", "CO₂ tolerance"],
   },
@@ -165,7 +168,7 @@ const disciplines: Discipline[] = [
       "A wide, powerful breaststroke with a tight glide phase. Body position must be horizontal — any downward angle wastes distance. Glide duration after each stroke is a critical decision: too long and momentum dies, too short and oxygen burns too fast. Elite DNF freedivers typically complete 10–14 strokes per length at competition pace.",
     indianRecords: {
       women: { value: "94m", athlete: "Archana Thiagarajan" },
-      men: { value: "112m", athlete: "Harshvardhan J." },
+      men: { value: "112m", athlete: "Harshvardhan Jhaveri" },
     },
     keySkills: ["Breaststroke technique", "Glide phase timing", "Upper body power", "Body position"],
   },
@@ -198,9 +201,30 @@ const disciplinesSchema = {
   })),
 };
 
-export default function DisciplinesPage() {
+// The national-record figures below are a fallback only. The live numbers come
+// from `national_records`, which scripts/sync-aida.mjs fills from AIDA
+// International — AIDA is the authority on who holds what, so nothing on this
+// page should hardcode a mark that the sync already owns.
+function recordsLookup(set: NationalRecordSet) {
+  const index = new Map<string, { value: string; athlete: string }>();
+  for (const r of [...set.men, ...set.women]) {
+    index.set(`${r.discipline}-${r.gender}`, {
+      value: r.result,
+      athlete: formatHolders(r.holders),
+    });
+  }
+  // Falls back to the bundled figure when AIDA lists no mark for a
+  // discipline/gender, so a gap upstream shows the last known value rather
+  // than an empty cell.
+  return (d: Discipline, gender: "men" | "women") =>
+    index.get(`${d.code}-${gender === "men" ? "male" : "female"}`) ??
+    d.indianRecords[gender];
+}
+
+export default async function DisciplinesPage() {
   const depthDisciplines = disciplines.filter((d) => d.category === "Depth");
   const poolDisciplines = disciplines.filter((d) => d.category === "Pool");
+  const recordFor = recordsLookup(await getNationalRecords());
 
   return (
     <>
@@ -323,18 +347,18 @@ export default function DisciplinesPage() {
                 </td>
                 <td className="py-3 pr-6">
                   <span className="font-body text-sm text-on-surface font-medium">
-                    {d.indianRecords.women.value}
+                    {recordFor(d, "women").value}
                   </span>
                   <span className="font-body text-xs text-on-surface-variant ml-1">
-                    {d.indianRecords.women.athlete}
+                    {recordFor(d, "women").athlete}
                   </span>
                 </td>
                 <td className="py-3 pr-6">
                   <span className="font-body text-sm text-on-surface font-medium">
-                    {d.indianRecords.men.value}
+                    {recordFor(d, "men").value}
                   </span>
                   <span className="font-body text-xs text-on-surface-variant ml-1">
-                    {d.indianRecords.men.athlete}
+                    {recordFor(d, "men").athlete}
                   </span>
                 </td>
               </tr>

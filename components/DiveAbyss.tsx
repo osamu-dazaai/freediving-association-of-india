@@ -1,11 +1,56 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import type { DepthMilestone } from "@/lib/records";
 
-const MAX_DEPTH = 73;
-const PX_PER_M  = 30;
+const PX_PER_M = 30;
 
-const ROPE_TICKS = [0,5,10,15,20,25,30,35,40,45,50,55,60,65,70,73];
+/** Historical firsts that are not standing records, shown alongside them. */
+const HISTORIC_MILESTONES = [
+  {
+    depth: 40,
+    label: "Milestone · 40m",
+    title: "Archana Sankaranarayanan",
+    detail: "First Indian woman to reach 40m in CWT",
+    isRecord: false,
+  },
+];
+
+interface Marker {
+  depth: number;
+  label: string;
+  title: string;
+  detail: string;
+  isRecord: boolean;
+}
+
+/** Records + historic firsts on one shallow-to-deep timeline. */
+function buildMarkers(milestones: DepthMilestone[]): Marker[] {
+  const fromRecords: Marker[] = milestones.map((m) => {
+    const genders = new Set(m.records.map((r) => r.gender));
+    const scope =
+      genders.size > 1 ? "Indian National Record" : genders.has("male") ? "Indian Men's National Record" : "Indian Women's National Record";
+    return {
+      depth: m.depth,
+      label: `${scope} · ${m.depth}m`,
+      // One card per depth: three records share 45m, so they are listed together.
+      title: [...new Set(m.records.flatMap((r) => r.holders))].join(" / "),
+      detail: m.records
+        .map((r) => `${r.gender === "male" ? "Men's" : "Women's"} ${r.disciplineLabel} (${r.discipline})`)
+        .join(" · "),
+      isRecord: true,
+    };
+  });
+
+  return [...fromRecords, ...HISTORIC_MILESTONES].sort((a, b) => a.depth - b.depth);
+}
+
+function buildTicks(maxDepth: number): number[] {
+  const ticks: number[] = [];
+  for (let d = 0; d <= maxDepth; d += 5) ticks.push(d);
+  if (ticks[ticks.length - 1] !== maxDepth) ticks.push(maxDepth);
+  return ticks;
+}
 
 function getPressure(d: number) { return 1 + d / 10; }
 function getLungVol(d: number)  { return (1 / getPressure(d)) * 100; }
@@ -17,7 +62,11 @@ interface Particle {
   life: number; hue: number;
 }
 
-export default function DiveAbyss() {
+export default function DiveAbyss({ milestones }: { milestones: DepthMilestone[] }) {
+  const markers    = useMemo(() => buildMarkers(milestones), [milestones]);
+  const MAX_DEPTH  = useMemo(() => (markers.length ? Math.max(...markers.map((m) => m.depth)) : 73), [markers]);
+  const ROPE_TICKS = useMemo(() => buildTicks(MAX_DEPTH), [MAX_DEPTH]);
+
   const sectionRef     = useRef<HTMLDivElement>(null);
   const stickyRef      = useRef<HTMLDivElement>(null);
   const canvasRef      = useRef<HTMLCanvasElement>(null);
@@ -28,9 +77,7 @@ export default function DiveAbyss() {
   const pressBarRef    = useRef<HTMLDivElement>(null);
   const volBarRef      = useRef<HTMLDivElement>(null);
   const lungCircRef    = useRef<HTMLDivElement>(null);
-  const milestone40Ref = useRef<HTMLDivElement>(null);
-  const milestone45Ref = useRef<HTMLDivElement>(null);
-  const milestoneBuxRef = useRef<HTMLDivElement>(null);
+  const markerRefs     = useRef<(HTMLDivElement | null)[]>([]);
   const hudRef         = useRef<HTMLDivElement>(null);
   const gaugeLineRef   = useRef<HTMLDivElement>(null);
   const gaugeDotRef    = useRef<HTMLDivElement>(null);
@@ -61,14 +108,19 @@ export default function DiveAbyss() {
     pts.current = initParticles();
 
     let time = 0, lastT = performance.now();
-    let m40shown = false, m45shown = false, mBuxShown = false;
+    let activeMarker = -1;
 
-    function setMilestone(ref: React.RefObject<HTMLDivElement | null>, visible: boolean, fromRight = false) {
-      if (!ref.current) return;
-      ref.current.style.opacity = visible ? "1" : "0";
-      ref.current.style.transform = visible
-        ? "translateX(0)"
-        : fromRight ? "translateX(20px)" : "translateX(-20px)";
+    /** Only ever one card on screen: the deepest marker already passed. */
+    function showMarker(next: number) {
+      if (next === activeMarker) return;
+      markerRefs.current.forEach((el, i) => {
+        if (!el) return;
+        const visible = i === next;
+        const fromRight = i % 2 === 1;
+        el.style.opacity = visible ? "1" : "0";
+        el.style.transform = visible ? "translateX(0)" : fromRight ? "translateX(20px)" : "translateX(-20px)";
+      });
+      activeMarker = next;
     }
 
     function tick(now: number) {
@@ -93,17 +145,13 @@ export default function DiveAbyss() {
         ropeWrapRef.current.style.transform = `translateY(${H / 2 - depth * PX_PER_M}px)`;
       }
 
-      // Milestone: 40m — Archana Sankaranarayanan
-      const d40 = depth >= 39 && depth < 49;
-      if (d40 !== m40shown) { m40shown = d40; setMilestone(milestone40Ref, d40); }
-
-      // Milestone: 45m — Archana Thiagarajan
-      const d45 = depth >= 44 && depth < 55;
-      if (d45 !== m45shown) { m45shown = d45; setMilestone(milestone45Ref, d45); }
-
-      // Milestone: 73m — Bux Khurana (right side)
-      const dBux = depth >= 62;
-      if (dBux !== mBuxShown) { mBuxShown = dBux; setMilestone(milestoneBuxRef, dBux, true); }
+      // Deepest marker the diver has already passed; -1 while still above the first.
+      let passed = -1;
+      for (let i = 0; i < markers.length; i++) {
+        if (depth >= markers[i].depth - 0.5) passed = i;
+        else break;
+      }
+      showMarker(passed);
 
       const r = Math.round(6 * (1 - prog * 0.92));
       const g = Math.round(14 * (1 - prog * 0.88));
@@ -191,7 +239,7 @@ export default function DiveAbyss() {
       cancelAnimationFrame(rafId.current);
       window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [markers, MAX_DEPTH]);
 
   const milestoneBase: React.CSSProperties = {
     position: "absolute",
@@ -264,50 +312,40 @@ export default function DiveAbyss() {
           })}
         </div>
 
-        {/* Milestone: 40m — Archana Sankaranarayanan (left) */}
-        <div ref={milestone40Ref} style={{ ...milestoneBase, left: "1.5rem", top: "38%", transform: "translateX(-20px)" }}>
-          <div style={milestoneCard}>
-            <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.25em", color: "rgba(0,240,255,0.6)", textTransform: "uppercase", marginBottom: "0.4rem" }}>
-              Milestone · 40m
+        {/* ── Record + milestone cards — one visible at a time, alternating sides ── */}
+        {markers.map((m, i) => {
+          const fromRight = i % 2 === 1;
+          return (
+            <div
+              key={`${m.depth}-${m.title}`}
+              ref={(el) => { markerRefs.current[i] = el; }}
+              style={{
+                ...milestoneBase,
+                [fromRight ? "right" : "left"]: "1.5rem",
+                top: "40%",
+                transform: fromRight ? "translateX(20px)" : "translateX(-20px)",
+              }}
+            >
+              <div
+                style={{
+                  ...milestoneCard,
+                  border: `1px solid rgba(0,240,255,${m.isRecord ? 0.4 : 0.25})`,
+                  boxShadow: m.isRecord ? "0 0 30px rgba(0,240,255,0.12)" : "none",
+                }}
+              >
+                <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.25em", color: "rgba(0,240,255,0.6)", textTransform: "uppercase", marginBottom: "0.4rem" }}>
+                  {m.label}
+                </div>
+                <div style={{ fontFamily: "var(--font-headline)", fontSize: "1.5rem", fontWeight: 800, color: m.isRecord ? "#00F0FF" : "#8ff5ff", lineHeight: 1, marginBottom: "0.25rem" }}>
+                  {m.title}
+                </div>
+                <div style={{ fontFamily: "var(--font-body)", fontSize: "0.7rem", color: "rgba(163,171,189,0.8)", lineHeight: 1.4 }}>
+                  {m.detail}
+                </div>
+              </div>
             </div>
-            <div style={{ fontFamily: "var(--font-headline)", fontSize: "1.5rem", fontWeight: 800, color: "#8ff5ff", lineHeight: 1, marginBottom: "0.25rem" }}>
-              Archana Sankaranarayanan
-            </div>
-            <div style={{ fontFamily: "var(--font-body)", fontSize: "0.7rem", color: "rgba(163,171,189,0.8)", lineHeight: 1.4 }}>
-              First Indian woman to reach 40m in CWT
-            </div>
-          </div>
-        </div>
-
-        {/* Milestone: 45m — Archana Thiagarajan (left) */}
-        <div ref={milestone45Ref} style={{ ...milestoneBase, left: "1.5rem", top: "45%", transform: "translateX(-20px)" }}>
-          <div style={{ ...milestoneCard, border: "1px solid rgba(0,240,255,0.4)", boxShadow: "0 0 30px rgba(0,240,255,0.1)" }}>
-            <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.25em", color: "rgba(0,240,255,0.6)", textTransform: "uppercase", marginBottom: "0.4rem" }}>
-              Indian Women&apos;s National Record · 45m
-            </div>
-            <div style={{ fontFamily: "var(--font-headline)", fontSize: "1.5rem", fontWeight: 800, color: "#00F0FF", lineHeight: 1, marginBottom: "0.25rem" }}>
-              Archana Thiagarajan
-            </div>
-            <div style={{ fontFamily: "var(--font-body)", fontSize: "0.7rem", color: "rgba(163,171,189,0.8)", lineHeight: 1.4 }}>
-              AIDA Women&apos;s National Record — Constant Weight (CWT)
-            </div>
-          </div>
-        </div>
-
-        {/* Milestone: 73m — Bux Khurana (right) */}
-        <div ref={milestoneBuxRef} style={{ ...milestoneBase, right: "1.5rem", top: "40%", transform: "translateX(20px)" }}>
-          <div style={{ ...milestoneCard, border: "1px solid rgba(0,240,255,0.45)", boxShadow: "0 0 30px rgba(0,240,255,0.14)" }}>
-            <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.25em", color: "rgba(0,240,255,0.6)", textTransform: "uppercase", marginBottom: "0.4rem" }}>
-              Indian Men&apos;s National Record · 73m
-            </div>
-            <div style={{ fontFamily: "var(--font-headline)", fontSize: "1.5rem", fontWeight: 800, color: "#00F0FF", lineHeight: 1, marginBottom: "0.25rem" }}>
-              Bux Khurana
-            </div>
-            <div style={{ fontFamily: "var(--font-body)", fontSize: "0.7rem", color: "rgba(163,171,189,0.8)", lineHeight: 1.4 }}>
-              AIDA Men&apos;s National Record — Constant Weight (CWT)
-            </div>
-          </div>
-        </div>
+          );
+        })}
 
         {/* HUD */}
         <div ref={hudRef} style={{ position: "relative", zIndex: 10, height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "0 5rem" }}>
@@ -375,7 +413,7 @@ export default function DiveAbyss() {
           </div>
         </div>
 
-        {/* Right depth gauge: 0m (top) → 73m (bottom) */}
+        {/* Right depth gauge: 0m (top) → deepest record (bottom) */}
         <div style={{ position: "absolute", right: "1.5rem", top: "50%", transform: "translateY(-50%)", display: "flex", flexDirection: "column", alignItems: "center", height: "55vh", zIndex: 15 }}>
           <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.42rem", letterSpacing: "0.15em", color: "rgba(0,240,255,0.45)", textTransform: "uppercase", marginBottom: 6 }}>0m</div>
           <div style={{ position: "relative", width: 2, flex: 1, background: "rgba(0,240,255,0.08)" }}>
@@ -385,7 +423,7 @@ export default function DiveAbyss() {
               style={{ position: "absolute", left: "50%", transform: "translateX(-50%) translateY(-50%)", width: 9, height: 9, borderRadius: "50%", background: "#00F0FF", boxShadow: "0 0 10px #00F0FF, 0 0 20px rgba(0,240,255,0.4)", top: "0%" }}
             />
           </div>
-          <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.42rem", letterSpacing: "0.15em", color: "rgba(0,240,255,0.45)", textTransform: "uppercase", marginTop: 6 }}>73m</div>
+          <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.42rem", letterSpacing: "0.15em", color: "rgba(0,240,255,0.45)", textTransform: "uppercase", marginTop: 6 }}>{MAX_DEPTH}m</div>
         </div>
       </div>
     </section>

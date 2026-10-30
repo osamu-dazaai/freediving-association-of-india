@@ -21,13 +21,12 @@ interface Judge {
 }
 
 type Tab = "athletes" | "instructors" | "judges";
-const AGENCIES = ["All", "AIDA", "Molchanov", "SSI", "PADI", "Other"];
+const AGENCIES = ["All", "Molchanovs", "AIDA", "SSI", "PADI", "Other"];
 
-// Blog slugs for athletes who have profile articles
-const ATHLETE_BLOG: Record<string, string> = {
-  "Poorva Ghiya": "poorva-ghiya-freediver",
-  "Smruti Mirani": "smruti-mirani-freediver",
-};
+// Blog slugs for athletes who have profile articles. Only list posts that
+// exist in `posts` — the Poorva Ghiya / Smruti Mirani entries pointed at
+// articles that were never written and 404'd.
+const ATHLETE_BLOG: Record<string, string> = {};
 
 function Avatar({ name, imageUrl, size = 52 }: { name: string; imageUrl?: string; size?: number }) {
   const initials = name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
@@ -134,7 +133,7 @@ export default function DirectoryPage() {
                   <table className="w-full" style={{ borderCollapse: "separate", borderSpacing: "0 8px" }}>
                     <thead>
                       <tr>
-                        {["Athlete", "Disciplines", "Certifications", "Profile"].map(h => (
+                        {["Athlete", "Disciplines", "Membership", "Profile"].map(h => (
                           <th key={h} className="font-label text-[10px] uppercase tracking-[0.2em] pb-3 text-left" style={{ color: "rgba(0,240,255,0.5)", borderBottom: "1px solid rgba(0,240,255,0.1)", paddingRight: "1.5rem" }}>
                             {h}
                           </th>
