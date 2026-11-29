@@ -10,9 +10,9 @@
 <style>
 /* VOICE: poolside officials' board — terse, loud where it matters, calm elsewhere.
    IDEA: the competition clock + start list a safety lead keeps on a clipboard.
-   PICTURE: the live countdown to the next Official Top and two zone dive timers.
+   PICTURE: the live countdown to the next Official Top.
    COLOUR and TYPE: white / deep pool navy, pool blue lead, amber + red for alerts; Barlow Condensed digits.
-   LAYOUT: sticky clock, hero countdown, zone timers, check-in board, full start list, rules reference. */
+   LAYOUT: sticky clock, hero countdown, OT push, check-in board, full start list, rules reference. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#05111c);--card:light-dark(#eef5fa,#0c2133);--ink:light-dark(#071827,#e9f3fa);--mut:light-dark(#4b6275,#8fa9bd);--line:light-dark(#d3e2ec,#1b3a52);--pool:light-dark(#0069a8,#3fb0f0);--ok:light-dark(#0f8a3c,#34d474);--warn:light-dark(#b86e00,#ffb020);--bad:light-dark(#c81e1e,#ff5a5a);--chip:light-dark(#dfeaf2,#16324a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -28,6 +28,7 @@ header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-blo
 button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pool);outline-offset:2px}
 button.on{background:var(--pool);color:#fff;border-color:var(--pool)}
+button:disabled{opacity:.45;cursor:not-allowed}
 button.big{min-height:64px;font-size:20px;flex:1}
 button.go{background:var(--ok);border-color:var(--ok);color:#fff}
 button.stop{background:var(--bad);border-color:var(--bad);color:#fff}
@@ -48,24 +49,6 @@ h2 small{font:500 14px Barlow,sans-serif;color:var(--mut);margin-left:6px}
 .tag{font:700 13px Barlow,sans-serif;padding:3px 8px;border-radius:99px;white-space:nowrap}
 .tag.in{background:var(--ok);color:#fff}.tag.miss{background:var(--bad);color:#fff}.tag.wait{background:var(--chip);color:var(--mut)}
 @media(max-width:700px){#hero{grid-template-columns:1fr}}
-/* timers */
-.timers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:760px){.timers{grid-template-columns:1fr}}
-.tm{border:2px solid var(--line);border-radius:16px;padding:12px 14px}
-.tm.run{border-color:var(--pool)}.tm.flash{animation:fl .5s 3}
-@keyframes fl{50%{background:var(--warn)}}
-@media(prefers-reduced-motion:reduce){.tm.flash{animation:none;border-color:var(--warn)}}
-.tmh{display:flex;gap:10px;align-items:center}
-.tmh select{flex:1;font:600 16px Barlow,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
-.el{font-size:clamp(64px,14vw,96px);line-height:1;margin:8px 0 2px}
-.el small{font-size:.42em;color:var(--mut)}
-.tinfo{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;min-height:24px}
-.tinfo b{font-family:"Barlow Condensed",sans-serif;font-size:19px}
-.bar{height:10px;border-radius:9px;background:var(--chip);margin:10px 0;overflow:hidden;position:relative}
-.bar i{position:absolute;inset:0 auto 0 0;background:var(--pool);width:0}
-.bar.over i{background:var(--ok)}
-.chk{font:800 22px "Barlow Condensed",sans-serif;min-height:28px;color:var(--warn)}
-.tbtns{display:flex;gap:8px;margin-top:8px}
 /* board */
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:760px){.board{grid-template-columns:1fr}}
@@ -125,6 +108,7 @@ footer{color:var(--mut);font-size:13px;padding:24px 0 40px}
     </div>
     <div id="heroLanes"></div>
   </section>
+  <div class="tools" style="margin-top:10px"><span id="pushLbl" class="meta" style="flex-basis:100%"></span><button data-push="1">Push OTs +1 min</button><button data-push="5">+5 min</button><button data-push="-1">−1 min</button><button id="pushClr" hidden>Undo all pushes</button></div>
 
   <h2>Warm-up area <small id="boardSum"></small></h2>
   <div class="tools" style="margin-bottom:10px"><button id="zcBtn">Zone call: OT − 3 min</button></div>
@@ -132,9 +116,6 @@ footer{color:var(--mut);font-size:13px;padding:24px 0 40px}
     <div class="panel" id="pA"></div>
     <div class="panel" id="pB"></div>
   </div>
-
-  <h2>Dive timers <small>Start when the airway goes under · Surfaced when it comes up</small></h2>
-  <div class="timers" id="timers"></div>
 
   <h2>Start list</h2>
   <div class="tools"><button id="jumpBtn">Jump to now</button><button id="hideBtn" aria-pressed="false">Hide finished</button></div>
@@ -162,13 +143,13 @@ footer{color:var(--mut);font-size:13px;padding:24px 0 40px}
     <div class="ref">
       <div><h4>Start window</h4><p>Start from OT. Up to OT+10 s: no penalty. OT+10 to +30 s: LATE penalty. After OT+30 s: DQ late start.</p></div>
       <div><h4>Countdown calls</h4><p>2 min, 1'30, 1 min, 30 s, 20, 10, 5-4-3-2-1, Official Top, then +1…+10, +20, +25…+30, start cancelled.</p></div>
-      <div><h4>STA safety checks (org. safety diver)</h4><p>Every 30 s from 1 min before AP, then every 15 s from AP onward. The timers here beep on each one.</p></div>
+      <div><h4>STA safety checks (org. safety diver)</h4><p>Every 30 s from 1 min before AP, then every 15 s from AP onward.</p></div>
       <div><h4>Timing</h4><p>Stopwatch starts when nose and mouth go under (or snorkel released); stops when nose and/or mouth are out. Result rounded down to the second.</p></div>
       <div><h4>Surface protocol</h4><p>Within 15.0 s of airway out: remove facial equipment → visible OK sign → verbal “I'm OK”, in that order.</p></div>
       <div><h4>Blackout: Blow-Tap-Talk</h4><p>Remove mask/nose clip, blow on face, tap cheeks, talk by name: 2–3 cycles, 10–15 s max. No response → 2–3 rescue breaths, prepare evacuation. Underwater BO: 2 rescue breaths first.</p></div>
     </div>
   </details>
-  <footer>Times come from the official start lists (Day 01 warm-up/safety list; Day 02 judge list, warm-up = OT − 45 min). STA timers beep the safety checks; DYN/DYNB/DNF timers just time the dive. The clock uses this device's time plus any sync offset; check-ins, cards and timers stay on this device only.</footer>
+  <footer>Times come from the official start lists (Day 01 warm-up/safety list; Day 02 judge list, warm-up = OT − 45 min). The clock uses this device's time plus any sync offset; pushed OTs move that slot and every slot after it. Check-ins, cards and pushes stay on this device only.</footer>
 </main>
 
 <script>
@@ -259,10 +240,10 @@ const hm=s=>{const[h,m]=s.split(':');return((+h)*60+(+m))*60000};
 const p2=n=>String(n).padStart(2,'0');
 const fmtS=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+p2(s%60)};
 
-const SET_KEYS=['offset','sound','voice','vname','zc','hide','day'],DAY_KEYS=['ci','res','rp','tm','sel'];
+const SET_KEYS=['offset','sound','voice','vname','zc','hide','day'],DAY_KEYS=['ci','res','push'];
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const old=ld('sta-safety-day01');
-let st={offset:0,sound:true,voice:true,hide:false,day:'d2',ci:{},res:{},rp:{},tm:{A:null,B:null},sel:{A:'',B:''}};
+let st={offset:0,sound:true,voice:true,hide:false,day:'d2',ci:{},res:{},push:[]};
 const sset=ld('safety-settings')||old;if(sset)SET_KEYS.forEach(k=>{if(sset[k]!==undefined)st[k]=sset[k]});
 if(!sset||!sset.day)st.day='d2';
 {const t=new Date(),ds=t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate());if(ds==='2026-11-29')st.day='d2'}
@@ -273,11 +254,20 @@ const DAY=DAYS[st.day];
 $('dayLbl').textContent=DAY.label;
 ['d1','d2'].forEach(d=>{const b=$(d+'Btn');b.classList.toggle('on',st.day===d);b.setAttribute('aria-pressed',st.day===d);b.onclick=()=>{if(st.day===d)return;save();st.day=d;try{localStorage.setItem('safety-settings',JSON.stringify(Object.assign(ld('safety-settings')||{},{day:d})))}catch(e){}location.reload()}});
 
-const ath=DAY.raw.split('\n').map(l=>{const[s,n,g,disc,ap,pb,wu,ot,z]=l.split('|');const sta=disc==='STA';return{id:s+z,slot:+s,name:n,g,disc,sta,apS:sta?ap:ap+' m',ap:sta?mmss(ap):+ap,pbS:sta?pb:pb+' m',wu,ot,wuMs:hm(wu),otMs:hm(ot),z}});
+const ath=DAY.raw.split('\n').map(l=>{const[s,n,g,disc,ap,pb,wu,ot,z]=l.split('|');const sta=disc==='STA';return{id:s+z,slot:+s,name:n,g,disc,sta,apS:sta?ap:ap+' m',ap:sta?mmss(ap):+ap,pbS:sta?pb:pb+' m',wu,ot,wuMs:hm(wu),otMs:hm(ot),wuMs0:hm(wu),otMs0:hm(ot),z}});
 const byId=Object.fromEntries(ath.map(a=>[a.id,a]));
 const slots=[];ath.forEach(a=>{let s=slots[a.slot-1];if(!s)s=slots[a.slot-1]={n:a.slot,wu:a.wu,ot:a.ot,otMs:a.otMs,wuMs:a.wuMs,A:null,B:null};s[a.z]=a});for(let i=0;i<slots.length;i++)if(!slots[i])slots[i]=null;
 const now=()=>Date.now()+st.offset;
 const rel=()=>now()-day0();
+
+/* pushed OTs: a push from slot N moves N and every slot after it */
+const fmtHM=ms=>{const m=Math.round(ms/60000);return Math.floor(m/60)+':'+p2(m%60)};
+if(!Array.isArray(st.push))st.push=[];
+const pushFor=n=>st.push.reduce((t,p)=>t+(n>=p.from?p.min:0),0);
+const applyPush=()=>{ath.forEach(a=>{const sh=pushFor(a.slot)*60000;a.otMs=a.otMs0+sh;a.wuMs=a.wuMs0+sh;a.ot=fmtHM(a.otMs);a.wu=fmtHM(a.wuMs)});
+  slots.forEach(s=>{if(!s)return;const a=s.A||s.B;s.otMs=a.otMs;s.wuMs=a.wuMs;s.ot=a.ot;s.wu=a.wu;s.push=pushFor(s.n)})};
+applyPush();
+const pushTxt=m=>(m>0?'+':'−')+Math.abs(m)+' min';
 
 /* audio */
 let ac=null;
@@ -331,7 +321,7 @@ let fired={};
 const callTxt=c=>c>=60?(c===120?'2 minutes':c===90?'1′30':'1 minute'):c+' seconds';
 const ciTag=a=>{if(!a)return'';if(st.res[a.id]==='D')return'<span class="tag miss">DNS</span>';if(st.ci[a.id])return'<span class="tag in">Checked in</span>';return rel()>=a.wuMs?'<span class="tag miss">Not in</span>':'<span class="tag wait">WU '+a.wu+'</span>'};
 let lastHero='';
-const drawHeroLanes=s=>{const html=s?['A','B'].map(z=>{const a=s[z];return'<div class="lane"><div class="z '+z+'">'+z+'</div>'+(a?'<div><div class="nm">'+esc(a.name)+'</div><div class="meta">AP <b class="num" style="font-size:17px">'+a.apS+'</b> · PB '+a.pbS+' · '+a.disc+' · '+a.g+'</div></div>'+ciTag(a):'<div class="meta">Empty lane</div><span></span>')+'</div>'}).join('')+'<div class="meta" style="padding-top:6px">Slot '+s.n+' · warm-up '+s.wu+' · OT '+s.ot+'</div>':'<div class="nm">All performances done</div>';if(html!==lastHero){$('heroLanes').innerHTML=html;lastHero=html}};
+const drawHeroLanes=s=>{const html=s?['A','B'].map(z=>{const a=s[z];return'<div class="lane"><div class="z '+z+'">'+z+'</div>'+(a?'<div><div class="nm">'+esc(a.name)+'</div><div class="meta">AP <b class="num" style="font-size:17px">'+a.apS+'</b> · PB '+a.pbS+' · '+a.disc+' · '+a.g+'</div></div>'+ciTag(a):'<div class="meta">Empty lane</div><span></span>')+'</div>'}).join('')+'<div class="meta" style="padding-top:6px">Slot '+s.n+' · warm-up '+s.wu+' · OT '+s.ot+(s.push?' <b style="color:var(--warn)">(pushed '+pushTxt(s.push)+')</b>':'')+'</div>':'<div class="nm">All performances done</div>';if(html!==lastHero){$('heroLanes').innerHTML=html;lastHero=html}};
 const tickHero=()=>{const s=heroSlot(),cd=$('heroCd'),call=$('heroCall'),lbl=$('heroLbl');drawHeroLanes(s);if(!s){cd.textContent='—';call.textContent='';lbl.textContent='Day finished';return}
   const r=rel(),d=(s.otMs-r)/1000;cd.className='num';
   if(d>0){lbl.textContent='Slot '+s.n+' · Official Top at '+s.ot;const sec=Math.ceil(d);
@@ -361,40 +351,6 @@ const tickReh=()=>{if(!reh)return;const d=(reh.ot-Date.now())/1000,f=reh.f,lead=
   else{const up=-d;o.textContent='Rehearsal · OT +'+Math.floor(up);if(!f.top){f.top=1;if(!say('Official top'))beep(1320,.45)}
     for(const c of [1,2,3,4,5,10])if(up>=c-lead&&up<c+1.2&&!f['+'+c]){f['+'+c]=1;if(!say(VA[c]))beep(520,.2)}
     if(up>12){reh=null;$('rhStop').hidden=true;o.textContent='Rehearsal done'}}};
-
-/* dive timers */
-const checksFor=(ap,sta=true)=>{if(!sta)return[];const t=[];for(const c of[ap-60,ap-30])if(c>0)t.push(c);for(let c=Math.max(ap,1);c<ap+900;c+=15)t.push(c);return t};
-const tWrap=$('timers');
-tWrap.innerHTML=['A','B'].map(z=>'<div class="tm" id="tm'+z+'"><div class="tmh"><div class="z '+z+'">'+z+'</div><select id="sel'+z+'" aria-label="Zone '+z+' athlete"></select></div><div class="num el" id="el'+z+'">0:00<small>.0</small></div><div class="tinfo" id="ti'+z+'"></div><div class="bar" id="bar'+z+'"><i></i></div><div class="chk" id="ck'+z+'"></div><div class="tbtns"><button class="big go" id="go'+z+'">Start</button><button id="rs'+z+'">Reset</button></div></div>').join('');
-const tAth=z=>{const t=st.tm[z];if(t)return byId[t.id];if(st.sel[z])return byId[st.sel[z]];const s=heroSlot();return s?s[z]:null};
-['A','B'].forEach(z=>{const sel=$('sel'+z);sel.innerHTML='<option value="">Auto: next up</option>'+ath.filter(a=>a.z===z).map(a=>'<option value="'+a.id+'">'+a.slot+'. '+esc(a.name)+' ('+a.apS+')</option>').join('');sel.value=st.sel[z]||'';
-  sel.onchange=()=>{if(st.tm[z]&&!st.tm[z].end){sel.value=st.tm[z].id;return}st.sel[z]=sel.value;save()};
-  $('go'+z).onclick=()=>{unlock();const t=st.tm[z];
-    if(!t||t.end){const a=tAth(z);if(!a)return;st.tm[z]={id:a.id,start:Date.now(),end:0,ck:-1};st.sel[z]=a.id;sel.value=a.id;beep(660,.1)}
-    else{t.end=Date.now();const el=(t.end-t.start)/1000;st.rp[t.id]=Math.floor(el);beep(1100,.12,2)}
-    save();drawSched()};
-  let arm=0;$('rs'+z).onclick=e=>{const b=e.currentTarget;if(st.tm[z]&&!st.tm[z].end&&!arm){arm=1;b.textContent='Sure?';setTimeout(()=>{arm=0;b.textContent='Reset'},3000);return}arm=0;b.textContent='Reset';st.tm[z]=null;st.sel[z]='';sel.value='';save()};
-});
-const tickTimer=z=>{const t=st.tm[z],a=tAth(z),el=$('el'+z),ti=$('ti'+z),bar=$('bar'+z),ck=$('ck'+z),box=$('tm'+z),go=$('go'+z);
-  if(!t){el.innerHTML='0:00<small>.0</small>';box.classList.remove('run');go.textContent='Start';go.className='big go';
-    ti.innerHTML=a?'<span>'+esc(a.name)+'</span><span>AP <b>'+a.apS+'</b></span>':'<span>No athlete</span>';bar.firstChild.style.width='0';bar.classList.remove('over');ck.textContent='';return}
-  const end=t.end||Date.now(),e=(end-t.start)/1000,ap=a.ap;
-  el.innerHTML=fmtS(e)+'<small>.'+Math.floor((e*10)%10)+'</small>';
-  bar.style.display=a.sta?'':'none';bar.firstChild.style.width=Math.min(100,e/Math.max(ap,1)*100)+'%';bar.classList.toggle('over',e>=ap);
-  const slot=slots[a.slot-1],lateS=Math.round((t.start+st.offset-day0()-slot.otMs)/1000);
-  const startTxt=Math.abs(lateS)<600?'<span>Started OT'+(lateS>=0?'+':'')+lateS+' s'+(lateS>10?' <b style="color:var(--bad)">LATE</b>':'')+'</span>':'';
-  if(!t.end){box.classList.add('run');go.textContent='Surfaced';go.className='big stop';
-    const cs=checksFor(ap,a.sta),nx=cs.find(c=>c>e);
-    ti.innerHTML='<span>'+esc(a.name)+'</span><span>'+a.disc+' · AP <b>'+a.apS+'</b></span>'+(!a.sta?'':'<span>'+(e<ap?'AP in <b>'+fmtS(ap-e)+'</b>':'<b style="color:var(--ok)">+'+fmtS(e-ap)+' over AP</b>')+'</span>')+startTxt;
-    const idx=cs.filter(c=>c<=e).length-1;
-    if(idx>t.ck){if(t.ck>=0||e-cs[idx]<1.5){beep(1250,.09,3,.13);buzz([120,80,120]);box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash')}t.ck=idx;save()}
-    ck.textContent=e>=cs[0]-0.05&&idx>=0&&e-cs[idx]<4?'SAFETY CHECK':nx?'Next check in '+fmtS(Math.ceil(nx-e))+(nx<ap?'':' · every 15 s'):'';
-  }else{box.classList.remove('run');go.textContent='New start';go.className='big go';
-    const sp=15-(Date.now()-t.end)/1000;
-    ti.innerHTML=!a.sta?'<span>'+esc(a.name)+'</span><span>Dive time <b>'+fmtS(e)+'</b></span><span>'+a.disc+' · AP '+a.apS+'</span>'+startTxt:'<span>'+esc(a.name)+'</span><span>RP <b>'+fmtS(e)+'</b> / AP '+a.apS+'</span><span>'+(Math.floor(e)<ap?'<b style="color:var(--bad)">UNDER AP</b>':'<b style="color:var(--ok)">AP reached</b>')+'</span>'+startTxt;
-    ck.textContent=sp>0?'Surface protocol: '+sp.toFixed(1)+' s left':'Surface protocol window closed';
-    ck.style.color=sp>0?'var(--warn)':'var(--mut)';return}
-  ck.style.color='var(--warn)'};
 
 /* warm-up board */
 if(![2,3,5].includes(st.zc))st.zc=3;
@@ -428,8 +384,8 @@ const drawSched=()=>{const r=rel(),hs=heroSlot();let out='',prev=null;
   for(const s of slots){if(!s)continue;if(prev&&s.otMs-prev.otMs>10*60000){const gm=Math.round((s.otMs-prev.otMs)/60000-10);out+='<div class="brk">'+(gm>=20?'BREAK':'Pause')+' · '+gm+' min'+(s.A&&prev.A&&prev.A.sta&&!s.A.sta?' · now '+[...new Set([s.A,s.B].filter(Boolean).map(a=>a.disc))].join('/'):'')+'</div>'};prev=s;
     const past=r>s.otMs+15*60000,cur=hs&&hs.n===s.n,done=['A','B'].every(z=>!s[z]||st.res[s[z].id]);
     if(st.hide&&(past||done)&&!cur)continue;
-    out+='<div class="sl'+(cur?' cur':past?' past':'')+'" id="slot'+s.n+'"><div class="st"><div>#'+s.n+' · OT</div><span class="num">'+s.ot+'</span><div>WU '+s.wu+'</div></div><div>'+['A','B'].map(z=>{const a=s[z];if(!a)return'';const rv=st.res[a.id]||'';const rp=st.rp[a.id];
-      return'<div class="sa"><div class="z '+z+'">'+z+'</div><div><div style="font-weight:700;line-height:1.2">'+esc(a.name)+'</div><div class="meta">'+a.g+' · AP '+a.apS+' · PB '+a.pbS+(rp!=null?' · <b>'+(a.sta?'RP ':'time ')+fmtS(rp)+'</b>':'')+'</div></div><button class="ci '+(st.ci[a.id]?'yes':(r>=a.wuMs&&!rv?'no':''))+'" data-ci="'+a.id+'">'+(st.ci[a.id]?'In ✓':'Check in')+'</button><button class="rs '+rv+'" data-rs="'+a.id+'">'+RL[rv]+'</button></div>'}).join('')+'</div></div>'}
+    out+='<div class="sl'+(cur?' cur':past?' past':'')+'" id="slot'+s.n+'"><div class="st"><div>#'+s.n+' · OT</div><span class="num">'+s.ot+'</span><div>WU '+s.wu+'</div>'+(s.push?'<div style="color:var(--warn);font-weight:700">pushed '+pushTxt(s.push)+'</div>':'')+'</div><div>'+['A','B'].map(z=>{const a=s[z];if(!a)return'';const rv=st.res[a.id]||'';
+      return'<div class="sa"><div class="z '+z+'">'+z+'</div><div><div style="font-weight:700;line-height:1.2">'+esc(a.name)+'</div><div class="meta">'+a.g+' · AP '+a.apS+' · PB '+a.pbS+'</div></div><button class="ci '+(st.ci[a.id]?'yes':(r>=a.wuMs&&!rv?'no':''))+'" data-ci="'+a.id+'">'+(st.ci[a.id]?'In ✓':'Check in')+'</button><button class="rs '+rv+'" data-rs="'+a.id+'">'+RL[rv]+'</button></div>'}).join('')+'</div></div>'}
   $('sched').innerHTML=out;
 };
 document.addEventListener('click',e=>{const c=e.target.closest('[data-ci]'),rs=e.target.closest('[data-rs]');
@@ -439,14 +395,29 @@ $('jumpBtn').onclick=()=>{const s=heroSlot();const el=s&&$('slot'+s.n);if(el)el.
 const hideBtn=$('hideBtn');const drawHide=()=>{hideBtn.classList.toggle('on',st.hide);hideBtn.setAttribute('aria-pressed',st.hide)};
 hideBtn.onclick=()=>{st.hide=!st.hide;save();drawHide();drawSched()};drawHide();
 
+/* push controls */
+const pushFrom=()=>{const r=rel(),s=slots.find(s=>s&&s.otMs>r);return s||null};
+const drawPush=()=>{const s=pushFrom(),lbl=$('pushLbl');
+  document.querySelectorAll('[data-push]').forEach(b=>{const m=+b.dataset.push;b.disabled=!s||(m<0&&(pushFor(s.n)<1||s.otMs-60000-rel()<120000))});
+  $('pushClr').hidden=!st.push.length;
+  const done=st.push.length?'Pushed: '+st.push.map(p=>'slot '+p.from+' onward '+pushTxt(p.min)).join(', ')+'. ':'OTs on the start list. ';
+  lbl.textContent=done+(s?'A push moves slot '+s.n+' (OT '+s.ot+') and every slot after it.':'No OTs left to push.')};
+const afterPush=n=>{for(const k in fired)if(parseInt(k,10)>=n)delete fired[k];applyPush();save();boardKey='';lastHero='';schedKey='';drawSched();drawPush()};
+document.querySelectorAll('[data-push]').forEach(b=>b.onclick=()=>{const s=pushFrom();if(!s)return;const m=+b.dataset.push;
+  if(m<0&&pushFor(s.n)<1)return;
+  const last=st.push[st.push.length-1];if(last&&last.from===s.n){last.min+=m;if(!last.min)st.push.pop()}else st.push.push({from:s.n,min:m});
+  afterPush(s.n)});
+let clrArm=0;$('pushClr').onclick=e=>{const b=e.currentTarget;if(!clrArm){clrArm=1;b.textContent='Sure? Tap again';setTimeout(()=>{clrArm=0;b.textContent='Undo all pushes'},3000);return}
+  clrArm=0;b.textContent='Undo all pushes';const n=Math.min(...st.push.map(p=>p.from));st.push=[];afterPush(n)};
+
 /* loop: every frame for clocks, once a second for lists */
 let lastSec=-1;
 const frame=()=>{const n=now(),d=new Date(n);$('clock').textContent=p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds());
-  tickHero();tickTimer('A');tickTimer('B');tickWarm();tickReh();
-  const sec=Math.floor(n/1000);if(sec!==lastSec){lastSec=sec;drawBoard();const hs=heroSlot(),k=(hs?hs.n:0)+'-'+Math.floor(rel()/60000);if(k!==schedKey){schedKey=k;drawSched()}}};
+  tickHero();tickWarm();tickReh();
+  const sec=Math.floor(n/1000);if(sec!==lastSec){lastSec=sec;drawBoard();drawPush();const hs=heroSlot(),k=(hs?hs.n:0)+'-'+Math.floor(rel()/60000);if(k!==schedKey){schedKey=k;drawSched()}}};
 let schedKey='';
 const loop=()=>{frame();requestAnimationFrame(loop)};
-drawSched();loop();
+drawSched();drawPush();loop();
 setInterval(frame,250);
 }
 </script>
