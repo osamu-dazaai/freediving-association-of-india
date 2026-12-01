@@ -4,10 +4,12 @@ This is the site behind the Freediving Association of India. Patches are
 welcome from people and from coding agents alike — the workflow below is the
 same either way.
 
-> **Licensing is not settled yet.** Until a `LICENSE` file lands, this repository
-> is all-rights-reserved and contributions cannot be accepted. If you are
-> reading this and there is still no `LICENSE`, open an issue rather than a pull
-> request.
+**Licence.** Code is [MIT](LICENSE); articles and guides are
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). By opening a pull
+request you agree your contribution is released under those terms. If you write
+or substantially rewrite an article, add yourself as its `author` so the byline
+credits you. Photographs and the FAI logo are not open — don't add photos you
+didn't take, or don't have the photographer's permission to publish.
 
 ---
 
@@ -59,37 +61,27 @@ schema, the real policies and invented sample data.
 database holds members' real names, emails and WhatsApp numbers. Maintainers do
 not hand out production credentials, and you do not need them to contribute.
 
-#### What the local stack is missing
+The local database is not an approximation. `supabase/migrations/0001_baseline.sql`
+is generated from the production catalogue, so it carries the same tables,
+defaults, constraints, functions, triggers, row-level security policies and
+grants. If something is allowed or refused locally, it is allowed or refused in
+production too, and course booking, the waitlist and the buddy system all work.
 
-`supabase/migrations/0001_schema.sql` is generated from live introspection,
-which exposes tables, columns, types, primary keys and foreign keys — but not
-function bodies. These RPCs exist in production and are **not** reproduced
-locally:
+### Changing the database
 
-```
-cancel_by_token            instructor_cancel_registration   recompute_course_status
-course_counts              instructor_promote_waitlist      register_for_course
-course_counts_bulk         is_admin_or_president            rls_auto_enable
-join_course_waitlist
-```
+Add a new numbered file under `supabase/migrations/` (for example
+`0003_add_event_capacity.sql`) and explain *why* in a comment at its top.
+Never edit `0001_baseline.sql` by hand. Write migrations so they can run twice
+without failing (`create or replace`, `drop ... if exists`), because a
+maintainer applies them to production by hand after merging.
 
-`is_admin_or_president()` is reimplemented in `0002_rls.sql` because the
-policies need it. The rest are not, so the course registration and waitlist
-flows will not work against a local database. Everything else will. Closing
-this gap needs a `supabase db dump` from the hosted project, which only a
-maintainer can run.
-
-### Regenerating the schema
-
-Maintainers only — it needs the service-role key:
+Maintainers regenerate the baseline after applying a migration. This needs a
+direct database connection, so only a maintainer can run it:
 
 ```bash
-SUPABASE_SERVICE_ROLE_KEY=... NEXT_PUBLIC_SUPABASE_URL=... \
-  node scripts/dump-schema.mjs > supabase/migrations/0001_schema.sql
+SUPABASE_DB_URL=postgresql://... node scripts/dump-schema.mjs \
+  > supabase/migrations/0001_baseline.sql
 ```
-
-Do not hand-edit `0001_schema.sql`. Hand-maintained schema drifts from
-production silently, which is exactly what generating it avoids.
 
 ---
 
@@ -162,8 +154,9 @@ Ask in an issue if you want something to work on.
 ## Security
 
 Do not open a public issue for a security problem — especially anything that
-would expose member data. Report it privately to the maintainers and give them
-a chance to fix it first.
+would expose member data. Use GitHub's **Report a vulnerability** button on the
+Security tab, which reaches the maintainers privately, and give them a chance
+to fix it first.
 
 If you spot a row-level security policy that looks too permissive, that counts.
 Say so privately.

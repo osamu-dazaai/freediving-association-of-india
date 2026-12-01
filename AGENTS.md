@@ -40,22 +40,21 @@ npm run build && npx next start -p 8888
 
 | File | What it holds |
 |------|---------------|
-| `supabase/migrations/0001_schema.sql` | Every table and column. Generated from the live database by `scripts/dump-schema.mjs`; never hand-edited. |
-| `supabase/migrations/0002_rls.sql` | Row-level security policies, each verified against production. |
-| `supabase/migrations/0003_inferred_constraints.sql` | UNIQUE/CHECK/index definitions that introspection cannot see, so they are reasoned rather than read. |
+| `supabase/migrations/0001_baseline.sql` | Tables, defaults, constraints, functions, triggers, RLS policies and grants. Generated from the production catalogue by `scripts/dump-schema.mjs`; never hand-edited. |
+| `supabase/migrations/0002_*.sql` onwards | Changes made since the baseline, each explaining why at the top. |
 | `supabase/seed.sql` | Invented sample data for local work. |
 
-There are 19 tables. An earlier version of this file documented four of them
-from memory and had drifted from production (it listed a `profiles.name` column
-that does not exist and omitted the `instructor` role), which is why the
-generated file is now authoritative.
+There are 19 tables. Read the baseline rather than any hand-written summary.
 
 `profiles.role` is one of: `member`, `leader`, `admin`, `president`,
 `foundational_member`, `content_leader`, `instructor`.
 
-Five tables hold personal data and are closed to anonymous reads: `profiles`,
+Six tables hold personal data and are closed to anonymous reads: `profiles`,
 `buddy_requests`, `course_registrations`, `course_waitlist`,
-`event_registrations`, plus `notifications`. `course_registrations` and
+`event_registrations` and `notifications`. Other members' profiles are read
+only through `public_profiles()`, which returns no email or role; a buddy's
+email only through `my_buddy_requests()`, once the request is accepted; poll
+totals only through `poll_tally()`, never individual ballots. `course_registrations` and
 `course_waitlist` also carry a `cancel_token` that works as a bearer
 credential. Never widen a policy on these without being asked.
 
@@ -131,7 +130,7 @@ Common utility classes:
 4. **No secrets** — never hardcode API keys; use env vars via `process.env.NEXT_PUBLIC_*`
 5. **Type safety** — no `any`; define interfaces for all data shapes
 6. **Build must pass** — run `npm run build` mentally; fix type errors before finishing
-7. **Supabase DDL via migration** — use the Supabase MCP `apply_migration` tool for schema changes, not raw SQL in components
+7. **Schema changes are migration files** — add `supabase/migrations/NNNN_name.sql`; never edit the baseline, never put DDL in components. Contributors do not touch production; a maintainer applies merged migrations
 8. **`isSupabaseConfigured` guard** — wrap every Supabase call
 9. **Production rebuild required** — remind the user to rebuild after code changes since the site runs `next start`
 10. **Keep files under 500 lines** — split into components if needed

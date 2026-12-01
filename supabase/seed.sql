@@ -6,12 +6,32 @@
 --
 -- Loaded automatically by `supabase start` / `supabase db reset`.
 
-insert into public.profiles (id, full_name, display_name, role, location, bio, looking_for_buddy, is_public, email, certifications)
-values
-  ('11111111-1111-4111-8111-111111111111', 'Asha Menon',    'asha',   'admin',   'Kochi, Kerala',       'Runs the local pool sessions.', true,  true,  'asha@example.test',  'AIDA 4'),
-  ('22222222-2222-4222-8222-222222222222', 'Devan Rao',     'devan',  'member',  'Varkala, Kerala',     'Weekend depth diver.',          true,  true,  'devan@example.test', 'AIDA 3'),
-  ('33333333-3333-4333-8333-333333333333', 'Priya Sundar',  'priya',  'member',  'Mumbai, Maharashtra', 'Static apnea enthusiast.',      false, false, 'priya@example.test', 'AIDA 2'),
-  ('44444444-4444-4444-8444-444444444444', 'Kabir Shah',    'kabir',  'instructor', 'Goa',              'Teaches beginner courses.',     false, true,  'kabir@example.test', 'AIDA Instructor');
+-- Profiles belong to auth users (profiles.id references auth.users), and the
+-- signup trigger creates the profile row. So create the users first, then fill
+-- in the profile. These users have no password: sign up locally to log in.
+create temp table seed_people (
+  id uuid, full_name text, display_name text, role text, location text, bio text,
+  looking_for_buddy boolean, is_public boolean, email text, certifications text
+);
+insert into seed_people values
+    ('11111111-1111-4111-8111-111111111111', 'Asha Menon',    'asha',   'admin',   'Kochi, Kerala',       'Runs the local pool sessions.', true,  true,  'asha@example.test',  'AIDA 4'),
+    ('22222222-2222-4222-8222-222222222222', 'Devan Rao',     'devan',  'member',  'Varkala, Kerala',     'Weekend depth diver.',          true,  true,  'devan@example.test', 'AIDA 3'),
+    ('33333333-3333-4333-8333-333333333333', 'Priya Sundar',  'priya',  'member',  'Mumbai, Maharashtra', 'Static apnea enthusiast.',      false, false, 'priya@example.test', 'AIDA 2'),
+    ('44444444-4444-4444-8444-444444444444', 'Kabir Shah',    'kabir',  'instructor', 'Goa',              'Teaches beginner courses.',     false, true,  'kabir@example.test', 'AIDA Instructor');
+
+insert into auth.users (instance_id, id, aud, role, email, raw_user_meta_data, created_at, updated_at)
+select '00000000-0000-0000-0000-000000000000', id, 'authenticated', 'authenticated', email,
+       jsonb_build_object('full_name', full_name), now(), now()
+from seed_people;
+
+update public.profiles pr
+set full_name = p.full_name, display_name = p.display_name, role = p.role, location = p.location,
+    bio = p.bio, looking_for_buddy = p.looking_for_buddy, is_public = p.is_public,
+    email = p.email, certifications = p.certifications
+from seed_people p
+where pr.id = p.id;
+
+drop table seed_people;
 
 insert into public.instructors (id, name, agency, location, slug, bio)
 values
@@ -21,9 +41,9 @@ values
 
 insert into public.courses (id, instructor_id, type, title, description, location, start_date, end_date, max_students, status)
 values
-  ('c1111111-1111-4111-8111-111111111111', 'a1111111-1111-4111-8111-111111111111', 'AIDA 2', 'AIDA 2 Freediver',      'Four-day entry course.',       'Goa',               '2026-11-10', '2026-11-13', 6, 'open'),
-  ('c2222222-2222-4222-8222-222222222222', 'a2222222-2222-4222-8222-222222222222', 'AIDA 3', 'AIDA 3 Advanced',       'Depth progression course.',    'Pondicherry',       '2026-12-01', '2026-12-05', 4, 'open'),
-  ('c3333333-3333-4333-8333-333333333333', 'a3333333-3333-4333-8333-333333333333', 'AIDA 1', 'Discover Freediving',   'One-day introduction.',        'Netrani, Karnataka','2026-11-22', '2026-11-22', 8, 'full');
+  ('c1111111-1111-4111-8111-111111111111', 'a1111111-1111-4111-8111-111111111111', 'pool',   'AIDA 2 Freediver',      'Four-day entry course.',       'Goa',               '2026-11-10', '2026-11-13', 6, 'open'),
+  ('c2222222-2222-4222-8222-222222222222', 'a2222222-2222-4222-8222-222222222222', 'depth',  'AIDA 3 Advanced',       'Depth progression course.',    'Pondicherry',       '2026-12-01', '2026-12-05', 4, 'open'),
+  ('c3333333-3333-4333-8333-333333333333', 'a3333333-3333-4333-8333-333333333333', 'pool',   'Discover Freediving',   'One-day introduction.',        'Netrani, Karnataka','2026-11-22', '2026-11-22', 6, 'full');
 
 insert into public.events (id, title, date, location, status, description, link)
 values
@@ -61,7 +81,7 @@ values
 
 insert into public.community_records (id, user_id, display_name, discipline, result)
 values
-  ('61111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222', 'devan', 'CWT', '73 m');
+  ('61111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222', 'devan', 'DYN', '150 m');
 
 insert into public.buddy_requests (id, sender_id, recipient_id, status)
 values

@@ -1,155 +1,206 @@
 #!/usr/bin/env node
 /**
- * Regenerate supabase/migrations/0001_schema.sql from the live project.
+ * Regenerate supabase/migrations/0001_baseline.sql from the live database.
  *
- * PostgREST serves an OpenAPI document describing every exposed table, its
- * columns, types, nullability, primary keys and foreign keys. That is enough
- * to rebuild the table structure faithfully, so the local schema is generated
- * from production rather than hand-maintained (which would silently drift).
+ * Reads the Postgres catalogue directly, so the baseline is what production
+ * actually enforces, not a reconstruction: tables with their real defaults,
+ * every constraint and index, function bodies, triggers, row-level security
+ * policies, and the EXECUTE / table grants for the API roles.
  *
- * What OpenAPI does NOT expose, and therefore is not emitted here:
- *   - function bodies for the RPCs under /rpc/ (see CONTRIBUTING.md)
- *   - CHECK constraints, column defaults, triggers, indexes
- *   - RLS policies (hand-written in 0002_rls.sql, verified by probing)
+ * Maintainers only. It needs a direct connection string (Supabase dashboard →
+ * Connect → Session pooler), which carries the database password:
  *
- * Usage:
- *   SUPABASE_SERVICE_ROLE_KEY=... NEXT_PUBLIC_SUPABASE_URL=... \
- *     node scripts/dump-schema.mjs > supabase/migrations/0001_schema.sql
+ *   SUPABASE_DB_URL=postgresql://... node scripts/dump-schema.mjs \
+ *     > supabase/migrations/0001_baseline.sql
  *
- * The service_role key is required: PostgREST refuses schema introspection to
- * the anon role. The key is read from the environment and never written out.
+ * The URL is read from the environment and never written out. Do not hand-edit
+ * the output; change production through a migration, then regenerate.
  */
+import pg from "pg";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-if (!url || !key) {
-  console.error("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY");
+const url = process.env.SUPABASE_DB_URL;
+if (!url) {
+  console.error("Set SUPABASE_DB_URL (Supabase dashboard → Connect → Session pooler)");
   process.exit(1);
 }
 
-const TYPES = {
-  uuid: "uuid",
-  text: "text",
-  boolean: "boolean",
-  "timestamp with time zone": "timestamptz",
-  "timestamp without time zone": "timestamp",
-  date: "date",
-  numeric: "numeric",
-  integer: "integer",
-  bigint: "bigint",
-  "double precision": "double precision",
-  jsonb: "jsonb",
-  json: "json",
-  "text[]": "text[]",
-  "uuid[]": "uuid[]",
-};
-
-// PostgREST stuffs its own PK/FK annotations into `description`. Strip those
-// and the markers, keeping only a genuine human comment if one survives.
-function cleanComment(desc) {
-  return (desc ?? "")
-    .replace(/<[^>]+\/>/g, "")
-    // PostgREST writes "Note:\nThis is a ...", so flatten whitespace before
-    // matching the boilerplate phrases.
-    .replace(/\s+/g, " ")
-    .replace(/Note: This is a Primary Key\.?/g, "")
-    .replace(/Note: This is a Foreign Key to `[^`]+`\.?/g, "")
-    .trim();
-}
-
-// SQL string literal: single quotes, doubled to escape.
-function sqlStr(s) {
-  return "'" + String(s).replace(/'/g, "''") + "'";
-}
-
-function pgType(prop) {
-  const raw = prop.format || prop.type;
-  if (TYPES[raw]) return TYPES[raw];
-  if (prop.type === "array") return "text[]";
-  throw new Error(`unmapped type: ${raw}`);
-}
-
-const res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/`, {
-  headers: { apikey: key, Authorization: `Bearer ${key}`, Accept: "application/openapi+json" },
+const API_ROLES = ["anon", "authenticated", "service_role"];
+const client = new pg.Client({
+  connectionString: url,
+  ssl: { rejectUnauthorized: false },
+  statement_timeout: 60_000,
 });
-if (!res.ok) throw new Error(`introspection failed: ${res.status} ${await res.text()}`);
-const spec = await res.json();
+await client.connect();
+const q = async (sql, params) => (await client.query(sql, params)).rows;
 
-// Parse each table into columns, pk and fks.
-const tables = new Map();
-for (const [name, def] of Object.entries(spec.definitions ?? {})) {
-  const required = new Set(def.required ?? []);
-  const cols = [];
-  let pk = null;
-  const fks = [];
-  for (const [col, prop] of Object.entries(def.properties ?? {})) {
-    const desc = prop.description ?? "";
-    if (desc.includes("<pk/>")) pk = col;
-    const fk = desc.match(/<fk table='([^']+)' column='([^']+)'\/>/);
-    if (fk) fks.push({ col, table: fk[1], ref: fk[2] });
-    cols.push({
-      col,
-      type: pgType(prop),
-      notNull: required.has(col),
-      comment: cleanComment(desc),
-    });
-  }
-  tables.set(name, { cols, pk, fks });
-}
+const ident = (s) => (/^[a-z_][a-z0-9_]*$/.test(s) ? s : `"${s.replace(/"/g, '""')}"`);
+const lit = (s) => `'${String(s).replace(/'/g, "''")}'`;
 
-// Emit tables parents-first so foreign keys resolve.
-const emitted = new Set();
-const order = [];
-function visit(name, stack = new Set()) {
-  if (emitted.has(name) || stack.has(name)) return;
-  stack.add(name);
-  for (const fk of tables.get(name)?.fks ?? []) {
-    if (fk.table !== name && tables.has(fk.table)) visit(fk.table, stack);
-  }
-  emitted.add(name);
-  order.push(name);
-}
-for (const name of [...tables.keys()].sort()) visit(name);
+const tables = await q(`
+  select c.oid, c.relname, c.relrowsecurity, c.relforcerowsecurity
+  from pg_class c join pg_namespace n on n.oid = c.relnamespace
+  where n.nspname = 'public' and c.relkind = 'r'
+  order by c.relname`);
+
+const columns = await q(`
+  select a.attrelid, a.attname, format_type(a.atttypid, a.atttypmod) as type,
+         a.attnotnull, pg_get_expr(d.adbin, d.adrelid) as def,
+         col_description(a.attrelid, a.attnum) as comment
+  from pg_attribute a
+  left join pg_attrdef d on d.adrelid = a.attrelid and d.adnum = a.attnum
+  join pg_class c on c.oid = a.attrelid join pg_namespace n on n.oid = c.relnamespace
+  where n.nspname = 'public' and c.relkind = 'r' and a.attnum > 0 and not a.attisdropped
+  order by a.attrelid, a.attnum`);
+
+// Foreign keys go last so tables can be created in any order.
+const constraints = await q(`
+  select c.conrelid, c.conname, c.contype, pg_get_constraintdef(c.oid) as def
+  from pg_constraint c join pg_namespace n on n.oid = c.connamespace
+  where n.nspname = 'public' and c.contype in ('p','u','c','f','x')
+  order by (c.contype = 'f'), c.conrelid::regclass::text, c.conname`);
+
+const indexes = await q(`
+  select pg_get_indexdef(i.indexrelid) as def
+  from pg_index i
+  join pg_class t on t.oid = i.indrelid join pg_namespace n on n.oid = t.relnamespace
+  where n.nspname = 'public'
+    and not exists (select 1 from pg_constraint c where c.conindid = i.indexrelid)
+  order by 1`);
+
+const functions = await q(`
+  select p.oid, p.proname, pg_get_function_identity_arguments(p.oid) as args,
+         pg_get_functiondef(p.oid) as def, p.proacl::text[] as acl
+  from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+  where n.nspname = 'public' and p.prokind = 'f'
+    and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')
+  order by p.proname, args`);
+
+const triggers = await q(`
+  select t.tgname, n.nspname, c.relname, pg_get_triggerdef(t.oid) as def
+  from pg_trigger t join pg_class c on c.oid = t.tgrelid join pg_namespace n on n.oid = c.relnamespace
+  join pg_proc p on p.oid = t.tgfoid join pg_namespace pn on pn.oid = p.pronamespace
+  where not t.tgisinternal and pn.nspname = 'public'
+  order by n.nspname, c.relname, t.tgname`);
+
+const eventTriggers = await q(`
+  select e.evtname, e.evtevent, e.evttags, p.proname
+  from pg_event_trigger e join pg_proc p on p.oid = e.evtfoid
+  join pg_namespace n on n.oid = p.pronamespace
+  where n.nspname = 'public' order by e.evtname`);
+
+const policies = await q(`
+  select tablename, policyname, permissive, cmd, roles::text[] as roles, qual, with_check
+  from pg_policies where schemaname = 'public' order by tablename, policyname`);
+
+const tableGrants = await q(`
+  select table_name, grantee, string_agg(privilege_type, ', ' order by privilege_type) as privs
+  from information_schema.role_table_grants
+  where table_schema = 'public' and grantee = any($1)
+  group by table_name, grantee order by table_name, grantee`, [API_ROLES]);
+
+await client.end();
 
 const out = [];
-out.push("-- FAI database schema");
-out.push("--");
-out.push("-- GENERATED by scripts/dump-schema.mjs from live PostgREST introspection.");
-out.push("-- Do not hand-edit: re-run the script instead.");
-out.push("--");
-out.push("-- Row-level security policies live in 0002_rls.sql.");
-out.push("-- Sample data lives in ../seed.sql.");
-out.push("");
-out.push("create extension if not exists pgcrypto;");
-out.push("");
+const emit = (...lines) => out.push(...lines);
 
-for (const name of order) {
-  const t = tables.get(name);
-  out.push(`create table if not exists public.${name} (`);
-  const lines = t.cols.map((c) => {
-    let s = `  ${c.col} ${c.type}`;
-    if (c.col === t.pk) s += " primary key default gen_random_uuid()";
-    else if (c.notNull) s += " not null";
-    if (/^(created_at|updated_at|synced_at|superseded_at)$/.test(c.col)) s += " default now()";
+emit(
+  "-- =============================================================================",
+  "-- FAI database baseline — GENERATED by scripts/dump-schema.mjs from the live",
+  "-- database catalogue. Do not hand-edit: change production through a migration,",
+  "-- then regenerate.",
+  "--",
+  "-- Holds everything a fresh Supabase stack needs to behave like production:",
+  "-- tables, defaults, constraints, indexes, functions, triggers, row-level",
+  "-- security policies and API grants. Sample data lives in ../seed.sql.",
+  "-- =============================================================================",
+  "",
+);
+
+emit("-- Tables ----------------------------------------------------------------", "");
+for (const t of tables) {
+  const cols = columns.filter((c) => c.attrelid === t.oid);
+  const lines = cols.map((c) => {
+    let s = `  ${ident(c.attname)} ${c.type}`;
+    if (c.def != null) s += ` default ${c.def}`;
+    if (c.attnotnull) s += " not null";
     return s;
   });
-  for (const fk of t.fks) {
-    const onDelete = fk.table === "profiles" ? " on delete set null" : " on delete cascade";
-    lines.push(`  foreign key (${fk.col}) references public.${fk.table}(${fk.ref})${onDelete}`);
+  emit(`create table public.${ident(t.relname)} (`, lines.join(",\n"), ");");
+  for (const c of cols) {
+    if (c.comment) emit(`comment on column public.${ident(t.relname)}.${ident(c.attname)} is ${lit(c.comment)};`);
   }
-  out.push(lines.join(",\n"));
-  out.push(");");
-  for (const c of t.cols) {
-    if (c.comment) out.push(`comment on column public.${name}.${c.col} is ${sqlStr(c.comment)};`);
-  }
-  out.push("");
+  emit("");
 }
 
-const rpcs = Object.keys(spec.paths ?? {}).filter((p) => p.startsWith("/rpc/")).map((p) => p.slice(5));
-out.push("-- Database functions reachable over RPC, as exposed by the live project.");
-out.push("-- Their bodies are not recoverable through introspection and must be");
-out.push("-- pulled with `supabase db dump -f` against the hosted database:");
-for (const r of rpcs.sort()) out.push(`--   ${r}`);
-out.push("");
+const relName = new Map(tables.map((t) => [t.oid, t.relname]));
+emit("-- Constraints -----------------------------------------------------------", "");
+for (const c of constraints) {
+  emit(`alter table public.${ident(relName.get(c.conrelid))} add constraint ${ident(c.conname)} ${c.def};`);
+}
+emit("");
+
+if (indexes.length) {
+  emit("-- Indexes ---------------------------------------------------------------", "");
+  for (const i of indexes) emit(`${i.def};`);
+  emit("");
+}
+
+emit("-- Functions -------------------------------------------------------------", "");
+for (const f of functions) emit(`${f.def.trim()};`, "");
+
+emit("-- Triggers --------------------------------------------------------------", "");
+for (const t of triggers) emit(`${t.def};`);
+emit("");
+
+if (eventTriggers.length) {
+  // Event triggers need superuser, which a hosted project's migration role may
+  // lack; skip rather than fail the whole baseline.
+  emit("-- Event triggers (skipped where the role may not create them) ------------", "");
+  for (const e of eventTriggers) {
+    const tags = e.evttags?.length ? ` when tag in (${e.evttags.map(lit).join(", ")})` : "";
+    emit(
+      "do $$ begin",
+      `  create event trigger ${ident(e.evtname)} on ${e.evtevent}${tags} execute function public.${ident(e.proname)}();`,
+      "exception when insufficient_privilege then",
+      `  raise notice 'skipped event trigger ${e.evtname}: needs superuser';`,
+      "end $$;",
+    );
+  }
+  emit("");
+}
+
+emit("-- Row-level security ----------------------------------------------------", "");
+for (const t of tables) {
+  if (t.relrowsecurity) emit(`alter table public.${ident(t.relname)} enable row level security;`);
+  if (t.relforcerowsecurity) emit(`alter table public.${ident(t.relname)} force row level security;`);
+}
+emit("");
+for (const p of policies) {
+  let s = `create policy ${ident(p.policyname)} on public.${ident(p.tablename)}`;
+  if (p.permissive !== "PERMISSIVE") s += " as restrictive";
+  s += ` for ${p.cmd.toLowerCase()} to ${p.roles.join(", ")}`;
+  if (p.qual) s += `\n  using (${p.qual})`;
+  if (p.with_check) s += `\n  with check (${p.with_check})`;
+  emit(`${s};`);
+}
+emit("");
+
+emit("-- Grants ----------------------------------------------------------------", "");
+const roleList = API_ROLES.join(", ");
+for (const t of tables) emit(`revoke all on public.${ident(t.relname)} from ${roleList};`);
+for (const g of tableGrants) emit(`grant ${g.privs.toLowerCase()} on public.${ident(g.table_name)} to ${g.grantee};`);
+emit("");
+for (const f of functions) {
+  // A null ACL is Postgres' default (PUBLIC may execute): nothing to restate.
+  if (!f.acl) continue;
+  const sig = `public.${ident(f.proname)}(${f.args})`;
+  emit(`revoke execute on function ${sig} from public, ${roleList};`);
+  // An ACL entry with an empty grantee ("=X/owner") is PUBLIC.
+  const grantees = f.acl
+    .map((entry) => entry.split("=")[0] || "public")
+    .filter((role) => role === "public" || API_ROLES.includes(role));
+  if (grantees.length) emit(`grant execute on function ${sig} to ${grantees.join(", ")};`);
+}
+emit("");
 
 process.stdout.write(out.join("\n"));
