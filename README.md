@@ -174,6 +174,15 @@ A reverse proxy (nginx) sits in front on port 443. After any code change, rebuil
 
 ---
 
-## License
+## Licence
 
-Private — all rights reserved. Freediving Association of India.
+- **Code** — [MIT](LICENSE). Use it, fork it, run your own federation's site on it.
+- **Articles and guides** (the blog, `/learn` and the other written pages) —
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Share and adapt
+  them with credit to the author named in the article's byline, or to the
+  Freediving Association of India where none is named.
+- **Not covered by either:** the FAI name and logo, and photographs, which
+  belong to their photographers. Ask before reusing them.
+
+Contributions are accepted under the same terms: code you submit is MIT, and
+writing you submit is CC BY 4.0 with you credited as its author.

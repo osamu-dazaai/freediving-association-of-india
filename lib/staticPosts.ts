@@ -8,6 +8,8 @@ export interface StaticPost {
   publishedAt: string;
   tags: string[];
   category: PostCategory;
+  /** Who wrote it. Shown in the byline; omit to credit the association. */
+  author?: string;
 }
 
 export function readingTime(content: string): number {

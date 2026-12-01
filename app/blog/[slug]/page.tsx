@@ -24,7 +24,10 @@ interface ResolvedPost {
   metaDescription: string;
   content: string;
   publishedAt: string;
+  author: string | null;
 }
+
+const ORG_NAME = "Freediving Association of India";
 
 async function resolvePost(slug: string): Promise<ResolvedPost | null> {
   const staticPost = getStaticPost(slug);
@@ -35,6 +38,7 @@ async function resolvePost(slug: string): Promise<ResolvedPost | null> {
       metaDescription: staticPost.metaDescription,
       content: staticPost.content,
       publishedAt: staticPost.publishedAt,
+      author: staticPost.author ?? null,
     };
   }
 
@@ -46,12 +50,14 @@ async function resolvePost(slug: string): Promise<ResolvedPost | null> {
     .eq("is_published", true)
     .single<DbPost>();
   if (!data) return null;
+  const { data: byline } = await supabase.rpc("post_byline", { p_slug: slug });
   return {
     title: data.title,
     slug: data.slug,
     metaDescription: data.meta_description,
     content: data.content,
     publishedAt: data.created_at,
+    author: typeof byline === "string" ? byline : null,
   };
 }
 
@@ -125,6 +131,10 @@ export default async function BlogPostPage({
     headline: post.title,
     description: post.metaDescription,
     datePublished: post.publishedAt,
+    author: post.author
+      ? { "@type": "Person", name: post.author }
+      : { "@type": "Organization", name: ORG_NAME },
+    license: "https://creativecommons.org/licenses/by/4.0/",
     publisher: {
       "@type": "Organization",
       name: "Freediving Association of India",
@@ -187,6 +197,15 @@ export default async function BlogPostPage({
           <article className="font-body text-on-surface leading-relaxed prose prose-invert prose-headings:font-headline prose-headings:tracking-tight prose-a:text-cyan-400 prose-strong:text-on-surface prose-table:text-sm max-w-none">
             <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>{post.content}</ReactMarkdown>
           </article>
+
+          {/* Byline and licence */}
+          <p className="mt-12 font-body text-sm text-on-surface-variant">
+            Written by {post.author ?? ORG_NAME}. Text licensed under{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank" className="underline">
+              CC BY 4.0
+            </a>
+            {" "}— you may share and adapt it with credit.
+          </p>
 
           {/* Share buttons */}
           <div
