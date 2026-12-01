@@ -114,10 +114,10 @@ export default function FeedPage() {
     const senderNameMap: Record<string, string | null> = {};
     if (senderIds.length > 0) {
       const { data: profiles } = await supabase
-        .from("profiles")
+        .rpc("public_profiles")
         .select("id, full_name")
         .in("id", senderIds);
-      for (const p of profiles ?? []) senderNameMap[p.id] = p.full_name;
+      for (const p of (profiles ?? []) as { id: string; full_name: string | null }[]) senderNameMap[p.id] = p.full_name;
     }
 
     const celebMap: Record<string, CelebGroup[]> = {};

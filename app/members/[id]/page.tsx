@@ -46,10 +46,10 @@ export default function MemberProfilePage() {
     if (!memberId || !isSupabaseConfigured) return;
     const fetchProfile = async () => {
       const { data } = await supabase
-        .from("profiles")
+        .rpc("public_profiles")
         .select("id, full_name, bio, location, certifications, personal_bests, is_public")
         .eq("id", memberId)
-        .single<PublicProfile>();
+        .maybeSingle<PublicProfile>();
 
       if (!data || !data.is_public) { setLoading(false); return; }
       setProfile(data);

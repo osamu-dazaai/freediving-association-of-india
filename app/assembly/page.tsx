@@ -302,7 +302,8 @@ export default function AssemblyPage() {
     const [{ data: pollData }, { data: voteData }, { data: tallyData }] = await Promise.all([
       supabase.from("polls").select("*").order("created_at", { ascending: false }),
       supabase.from("poll_votes").select("poll_id, choice").eq("voter_id", user.id),
-      supabase.from("poll_votes").select("poll_id, choice"),
+      // Totals only: members can read their own ballot, never anyone else's.
+      supabase.rpc("poll_tally"),
     ]);
 
     setPolls((pollData ?? []) as Poll[]);
@@ -312,9 +313,9 @@ export default function AssemblyPage() {
     setMyVotes(vm);
 
     const tm: TallyMap = {};
-    for (const v of tallyData ?? []) {
+    for (const v of (tallyData ?? []) as { poll_id: string; choice: string; votes: number }[]) {
       if (!tm[v.poll_id]) tm[v.poll_id] = {};
-      tm[v.poll_id][v.choice] = (tm[v.poll_id][v.choice] ?? 0) + 1;
+      tm[v.poll_id][v.choice] = Number(v.votes);
     }
     setTally(tm);
     setFetching(false);

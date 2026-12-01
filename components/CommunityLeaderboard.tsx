@@ -58,8 +58,8 @@ export default function CommunityLeaderboard() {
     setEntries(all);
 
     // Community aggregate stats
-    const [{ count: memberCount }, { count: totalPbs }] = await Promise.all([
-      supabase.from("profiles").select("id", { count: "exact", head: true }),
+    const [{ data: memberCount }, { count: totalPbs }] = await Promise.all([
+      supabase.rpc("member_count"),
       supabase.from("pb_history").select("id", { count: "exact", head: true }),
     ]);
 

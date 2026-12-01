@@ -22,6 +22,18 @@ interface BuddyRequest {
   recipient?:   { full_name: string | null; email: string | null };
 }
 
+interface BuddyRequestRow {
+  id:              string;
+  sender_id:       string;
+  recipient_id:    string;
+  status:          BuddyRequest["status"];
+  sender_name:     string | null;
+  sender_location: string | null;
+  sender_email:    string | null;
+  recipient_name:  string | null;
+  recipient_email: string | null;
+}
+
 export default function BuddiesPage() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
@@ -42,28 +54,35 @@ export default function BuddiesPage() {
     if (!user || !isSupabaseConfigured) return;
 
     const [buddiesRes, requestsRes] = await Promise.all([
+      // Other members' profiles are read through public_profiles(), which
+      // returns safe columns only (no email or role).
       supabase
-        .from("profiles")
+        .rpc("public_profiles")
         .select("id, full_name, location, bio")
         .eq("looking_for_buddy", true)
         .neq("id", user.id),
-      supabase
-        .from("buddy_requests")
-        .select("id, sender_id, recipient_id, status, sender:profiles!buddy_requests_sender_id_fkey(full_name, email, location), recipient:profiles!buddy_requests_recipient_id_fkey(full_name, email)")
-        .or(`sender_id.eq.${user.id},recipient_id.eq.${user.id}`)
-        .order("created_at", { ascending: false }),
+      // Emails come back only once a request is accepted.
+      supabase.rpc("my_buddy_requests"),
     ]);
 
-    setBuddies(buddiesRes.data ?? []);
+    const available = (buddiesRes.data ?? []) as BuddyProfile[];
+    setBuddies(available);
 
-    const reqs = (requestsRes.data ?? []) as unknown as BuddyRequest[];
+    const reqs: BuddyRequest[] = ((requestsRes.data ?? []) as BuddyRequestRow[]).map((r) => ({
+      id: r.id,
+      sender_id: r.sender_id,
+      recipient_id: r.recipient_id,
+      status: r.status,
+      sender: { full_name: r.sender_name, email: r.sender_email, location: r.sender_location },
+      recipient: { full_name: r.recipient_name, email: r.recipient_email },
+    }));
     setRequests(reqs);
     setSentIds(new Set(reqs.filter((r) => r.sender_id === user.id).map((r) => r.recipient_id)));
 
     // PB counts for accepted buddies + all available divers
     const allIds = Array.from(new Set([
       ...reqs.filter((r) => r.status === "accepted").map((r) => (r.sender_id === user.id ? r.recipient_id : r.sender_id)),
-      ...(buddiesRes.data ?? []).map((b) => b.id),
+      ...available.map((b) => b.id),
     ]));
     if (allIds.length > 0) {
       const { data: pbRows } = await supabase
