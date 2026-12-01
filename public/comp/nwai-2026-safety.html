@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safety Tracker</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: poolside officials' board — terse, loud where it matters, calm elsewhere.
+   IDEA: the competition clock + start list a safety lead keeps on a clipboard.
+   PICTURE: the live countdown to the next Official Top.
+   COLOUR and TYPE: white / deep pool navy, pool blue lead, amber + red for alerts; Barlow Condensed digits.
+   LAYOUT: sticky clock, hero countdown, OT push, check-in board, full start list, rules reference. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#05111c);--card:light-dark(#eef5fa,#0c2133);--ink:light-dark(#071827,#e9f3fa);--mut:light-dark(#4b6275,#8fa9bd);--line:light-dark(#d3e2ec,#1b3a52);--pool:light-dark(#0069a8,#3fb0f0);--ok:light-dark(#0f8a3c,#34d474);--warn:light-dark(#b86e00,#ffb020);--bad:light-dark(#c81e1e,#ff5a5a);--chip:light-dark(#dfeaf2,#16324a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:8px}
+#clock{font-size:clamp(34px,7vw,46px);line-height:1}
+.ev{font-size:13px;color:var(--mut);line-height:1.25}
+.ev b{color:var(--ink);display:block;font-size:15px}
+.hbtns{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pool);outline-offset:2px}
+button.on{background:var(--pool);color:#fff;border-color:var(--pool)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.big{min-height:64px;font-size:20px;flex:1}
+button.go{background:var(--ok);border-color:var(--ok);color:#fff}
+button.stop{background:var(--bad);border-color:var(--bad);color:#fff}
+h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:28px 0 10px;letter-spacing:.2px}
+h2 small{font:500 14px Barlow,sans-serif;color:var(--mut);margin-left:6px}
+/* hero */
+#hero{margin-top:14px;background:var(--card);border-radius:18px;padding:16px clamp(14px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
+#heroLbl{font-weight:600;color:var(--mut)}
+#heroCd{font-size:clamp(76px,17vw,150px);line-height:.92;color:var(--pool)}
+#heroCd.w{color:var(--ok)}#heroCd.a{color:var(--warn)}#heroCd.r{color:var(--bad)}
+#heroCall{font:800 26px "Barlow Condensed",sans-serif;min-height:32px}
+.lane{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.lane:first-child{border-top:0}
+.z{font:800 22px "Barlow Condensed",sans-serif;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:var(--pool);color:#fff}
+.z.B{background:var(--ink);color:var(--bg)}
+.nm{font-weight:700;font-size:19px;line-height:1.15}
+.meta{font-size:14px;color:var(--mut)}
+.tag{font:700 13px Barlow,sans-serif;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.tag.in{background:var(--ok);color:#fff}.tag.miss{background:var(--bad);color:#fff}.tag.wait{background:var(--chip);color:var(--mut)}
+@media(max-width:700px){#hero{grid-template-columns:1fr}}
+/* board */
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.board{grid-template-columns:1fr}}
+.panel{background:var(--card);border-radius:14px;padding:6px 14px 10px}
+.panel h3{margin:8px 0 2px;font:700 17px Barlow,sans-serif}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row .z{width:30px;height:30px;font-size:17px}
+.empty{color:var(--mut);padding:10px 0;font-size:15px}
+.zh{display:flex;gap:10px;align-items:center;padding:8px 0 4px;font-size:19px}
+.zh .z{width:40px;height:40px}
+.ci{min-height:40px;padding:0 12px;font-size:14px}
+.ci.yes{background:var(--ok);border-color:var(--ok);color:#fff}
+.ci.no{border-color:var(--bad);color:var(--bad)}
+.live{font:700 18px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;margin-top:2px}
+.live.ok{color:var(--ok)}.live.w{color:var(--warn)}.live.r{color:var(--bad)}.live.m{color:var(--mut)}
+.row.zone{background:light-dark(#fff4dc,#2d2208);margin-inline:-14px;padding-inline:14px}
+/* schedule */
+.sl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:10px 8px;border-top:1px solid var(--line);border-radius:10px}
+.sl.past{opacity:.5}.sl.cur{background:var(--card);opacity:1;outline:2px solid var(--pool)}
+.st .num{font-size:24px;line-height:1}.st div{font-size:13px;color:var(--mut)}
+.sa{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 10px;align-items:center;padding:3px 0}
+.sa .z{width:28px;height:28px;font-size:16px}
+.rs{min-height:40px;min-width:58px;padding:0 8px;font-size:14px}
+.rs.W{background:#fff;color:#111;border-color:#999}.rs.Y{background:#ffd21f;color:#111;border-color:#e0b400}.rs.R{background:#e02424;color:#fff;border-color:#e02424}.rs.D{background:var(--ink);color:var(--bg)}
+.brk{text-align:center;font:700 16px Barlow,sans-serif;color:var(--mut);padding:10px;border-top:1px dashed var(--line);letter-spacing:.5px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:520px){.sa{grid-template-columns:auto minmax(0,1fr) auto}.sa .ci{grid-column:2}.sa .rs{grid-column:3}.sl{grid-template-columns:62px minmax(0,1fr);gap:8px}}
+/* settings + ref */
+details{background:var(--card);border-radius:14px;padding:4px 14px;margin-top:12px}
+summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.sync{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-bottom:12px}
+.sync input{font:600 18px "Barlow Condensed",sans-serif;min-height:44px;width:120px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 24px;padding-bottom:12px}
+.ref h4{margin:10px 0 2px;font-size:15px;color:var(--pool)}
+.ref p{margin:0;font-size:15px}
+footer{color:var(--mut);font-size:13px;padding:24px 0 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="num" id="clock">--:--:--</div>
+  <div class="ev"><b>Namaste World Apnea India</b><span id="dayLbl"></span> · <span id="offLbl">device clock</span></div>
+  <div class="hbtns">
+    <button id="d1Btn">Day 1</button><button id="d2Btn">Day 2</button>
+    <button id="vcBtn" class="on" aria-pressed="true">Voice countdown on</button>
+    <button id="sndBtn" class="on" aria-pressed="true">Sound on</button>
+    <button id="wakeBtn" aria-pressed="false">Keep screen on</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section id="hero" aria-live="polite">
+    <div>
+      <div id="heroLbl">Next Official Top</div>
+      <div class="num" id="heroCd">--:--</div>
+      <div id="heroCall"></div>
+    </div>
+    <div id="heroLanes"></div>
+  </section>
+  <div class="tools" style="margin-top:10px"><span id="pushLbl" class="meta" style="flex-basis:100%"></span><button data-push="1">Push OTs +1 min</button><button data-push="5">+5 min</button><button data-push="-1">−1 min</button><button id="pushClr" hidden>Undo all pushes</button></div>
+
+  <h2>Warm-up area <small id="boardSum"></small></h2>
+  <div class="tools" style="margin-bottom:10px"><button id="zcBtn">Zone call: OT − 3 min</button></div>
+  <div class="board">
+    <div class="panel" id="pA"></div>
+    <div class="panel" id="pB"></div>
+  </div>
+
+  <h2>Start list</h2>
+  <div class="tools"><button id="jumpBtn">Jump to now</button><button id="hideBtn" aria-pressed="false">Hide finished</button></div>
+  <div id="sched" style="margin-top:8px"></div>
+
+  <details id="setD">
+    <summary>Clock sync &amp; voice test</summary>
+    <div class="sync">
+      <span>Match the official clock:</span>
+      <button data-o="-1000">−1 s</button><button data-o="1000">+1 s</button>
+      <button data-o="-100">−0.1 s</button><button data-o="100">+0.1 s</button>
+      <button data-o="0">Reset</button>
+    </div>
+    <div class="sync"><span>Voice:</span><select id="vcSel" aria-label="Voice" style="font:600 16px Barlow,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px;max-width:100%"><option value="">Auto (female)</option></select><button id="vcTest">Test voice</button><button id="rh15">Rehearse last 15 s</button><button id="rh130">Rehearse full 2 min</button><button id="rhStop" hidden>Stop rehearsal</button></div>
+    <div class="num" id="rhOut" style="font-size:40px;line-height:1;padding-bottom:12px"></div>
+    <div class="sync">
+      <span>Or type the official time and tap Sync the instant it shows:</span>
+      <input id="syncIn" inputmode="numeric" placeholder="10:00:00" aria-label="Official time">
+      <button id="syncBtn">Sync</button>
+    </div>
+  </details>
+
+  <details>
+    <summary>AIDA quick reference (pool)</summary>
+    <div class="ref">
+      <div><h4>Start window</h4><p>Start from OT. Up to OT+10 s: no penalty. OT+10 to +30 s: LATE penalty. After OT+30 s: DQ late start.</p></div>
+      <div><h4>Countdown calls</h4><p>2 min, 1'30, 1 min, 30 s, 20, 10, 5-4-3-2-1, Official Top, then +1…+10, +20, +25…+30, start cancelled.</p></div>
+      <div><h4>STA safety checks (org. safety diver)</h4><p>Every 30 s from 1 min before AP, then every 15 s from AP onward.</p></div>
+      <div><h4>Timing</h4><p>Stopwatch starts when nose and mouth go under (or snorkel released); stops when nose and/or mouth are out. Result rounded down to the second.</p></div>
+      <div><h4>Surface protocol</h4><p>Within 15.0 s of airway out: remove facial equipment → visible OK sign → verbal “I'm OK”, in that order.</p></div>
+      <div><h4>Blackout: Blow-Tap-Talk</h4><p>Remove mask/nose clip, blow on face, tap cheeks, talk by name: 2–3 cycles, 10–15 s max. No response → 2–3 rescue breaths, prepare evacuation. Underwater BO: 2 rescue breaths first.</p></div>
+    </div>
+  </details>
+  <footer>Times come from the official start lists (Day 01 warm-up/safety list; Day 02 judge list, warm-up = OT − 45 min). The clock uses this device's time plus any sync offset; pushed OTs move that slot and every slot after it. Check-ins, cards and pushes stay on this device only.</footer>
+</main>
+
+<script>
+{
+const DAYS={d1:{label:'Day 01 · STA',raw:`1|Archana Thiagarajan|F|STA|0:01|4:00|9:15|10:00|A
+1|Vachan H U|M|STA|0:01|4:05|9:15|10:00|B
+2|Manuel Nevin|M|STA|0:01|5:35|9:25|10:10|A
+2|Subhash Rai|M|STA|0:01|5:00|9:25|10:10|B
+3|Borua Rainna|F|STA|0:06|1:30|9:35|10:20|A
+3|Nagar Megha|F|STA|0:07|1:30|9:35|10:20|B
+4|Prasanna Sarashetti|M|STA|0:09|4:31|9:45|10:30|A
+4|Bhat Sharanya|F|STA|0:10|3:30|9:45|10:30|B
+5|Fernandes Mario|M|STA|0:10|3:30|9:55|10:40|A
+5|Vargees Tamilvanan|M|STA|0:15|4:00|9:55|10:40|B
+6|Shanmukha Reddy Komma|M|STA|0:20|2:30|10:05|10:50|A
+6|Sharma Sunidhi|F|STA|0:20|1:20|10:05|10:50|B
+7|Akanksha Sharma|F|STA|0:30|3:30|10:15|11:00|A
+7|Snehaja Rana|F|STA|0:30|3:44|10:15|11:00|B
+8|Nigel Noronha|M|STA|0:40|4:30|10:25|11:10|A
+8|Jaichandran Rachael|F|STA|0:45|3:10|10:25|11:10|B
+9|Fernandes Clinton|M|STA|0:59|4:00|10:35|11:20|A
+9|Bux Khurana|M|STA|1:00|4:05|10:35|11:20|B
+10|Gupta Madhav|M|STA|1:00|3:28|10:45|11:30|A
+10|Gupta Romi|F|STA|1:00|3:23|10:45|11:30|B
+11|Shoaib Siddiquie|M|STA|1:00|2:40|11:25|12:10|A
+11|Vishvesh Singh Pal|M|STA|1:00|3:30|11:25|12:10|B
+12|Jilson George Pulickal|M|STA|1:05|1:30|11:35|12:20|A
+12|Dwija Prashant Bagwe|F|STA|1:20|3:44|11:35|12:20|B
+13|Saptarshi Das|M|STA|1:20|4:43|11:45|12:30|A
+13|Mary Shaji Alona|F|STA|1:20|2:38|11:45|12:30|B
+14|Ritu Krishna Raju|F|STA|1:30|2:00|11:55|12:40|A
+14|Mehta Abhishek|M|STA|1:30|5:20|11:55|12:40|B
+15|Sanghitha Shirali|F|STA|1:30|2:46|12:05|12:50|A
+15|Bakshi Bhawani|F|STA|1:45|2:30|12:05|12:50|B
+16|Kumar Ganesh|M|STA|2:00|5:00|12:15|13:00|A
+16|Akshay Sanjay Thatte|M|STA|2:15|4:15|12:15|13:00|B
+17|Madon Zal|M|STA|2:22|4:17|12:25|13:10|A
+17|Dinesh Sharavana|M|STA|2:30|5:24|12:25|13:10|B
+18|Sharma Sumanth|M|STA|2:30|3:15|12:35|13:20|A
+18|Rukmini Vijayakumar|F|STA|0:30|4:30|12:35|13:20|B
+19|Siva Sridhar|M|STA|3:00|2:30|12:45|13:30|A
+19|Mulagapaka Ajay Kumar|M|STA|3:30|4:32|12:45|13:30|B
+20|Kim Heej|M|STA|5:30|6:55|12:55|13:40|A`},
+d2:{label:'Day 02 · STA, DYN, DYNB, DNF',raw:`1|Manuel Nevin|M|STA|0:01|5:35|8:45|9:30|A
+2|Mehta Abhishek|M|STA|0:30|5:20|8:55|9:40|A
+3|Bakshi Bhawani|F|STA|1:45|3:01|9:05|9:50|A
+4|Kim Heej|M|DYNB|1|150|9:25|10:10|A
+5|Archana Thiagarajan|F|DNF|1|72|9:35|10:20|A
+6|Rukmini Vijayakumar|F|DYNB|2|100|9:45|10:30|A
+7|Jilson George Pulickal|M|DNF|5|15|9:55|10:40|A
+8|Nagar Megha|F|DYN|7|35|10:05|10:50|A
+9|Mary Shaji Alona|F|DYNB|10|50|10:15|11:00|A
+10|Shanmukha Reddy Komma|M|DYNB|10|60|10:25|11:10|A
+11|Shoaib Siddiquie|M|DNF|10|25|11:05|11:50|A
+12|Fernandes Clinton|M|DYNB|20|75|11:15|12:00|A
+13|Snehaja Rana|F|DYNB|25|75|11:25|12:10|A
+14|Vargees Tamilvanan|M|DYNB|25|80|11:35|12:20|A
+15|Gupta Romi|F|DYN|25|85|11:45|12:30|A
+16|Dwija Prashant Bagwe|F|DYNB|30|60|11:55|12:40|A
+17|Gupta Madhav|M|DNF|45|50|12:05|12:50|A
+18|Sharma Sumanth|M|DYNB|50|85|12:15|13:00|A
+19|Mulagapaka Ajay Kumar|M|DNF|50|75|12:25|13:10|A
+20|Dinesh Sharavana|M|DYN|75|125|12:35|13:20|A
+1|Saptarshi Das|M|STA|0:10|4:43|8:45|9:30|B
+2|Kumar Ganesh|M|STA|1:00|5:00|8:55|9:40|B
+4|Bux Khurana|M|DYN|1|120|9:25|10:10|B
+5|Vachan H U|M|DNF|1|50|9:35|10:20|B
+6|Akanksha Sharma|F|DNF|5|37|9:45|10:30|B
+7|Borua Rainna|F|DYN|6|50|9:55|10:40|B
+8|Prasanna Sarashetti|M|DYNB|9|75|10:05|10:50|B
+9|Sharma Sunidhi|F|DYNB|10|40|10:15|11:00|B
+10|Fernandes Mario|M|DYN|10|100|10:25|11:10|B
+11|Jaichandran Rachael|F|DYNB|18|56|11:05|11:50|B
+12|Sanghitha Shirali|F|DYNB|25|47|11:15|12:00|B
+13|Nigel Noronha|M|DYNB|25|75|11:25|12:10|B
+14|Bhat Sharanya|F|DYN|25|80|11:35|12:20|B
+15|Subhash Rai|M|DNF|25|100|11:45|12:30|B
+16|Madon Zal|M|DYNB|42|100|11:55|12:40|B
+17|Ritu Krishna Raju|F|DYNB|50|60|12:05|12:50|B
+18|Akshay Sanjay Thatte|M|DNF|50|100|12:15|13:00|B
+19|Vishvesh Singh Pal|M|DNF|50|85|12:25|13:10|B
+20|Siva Sridhar|M|DYN|75|60|12:35|13:20|B`}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss=s=>{const[m,x]=s.split(':');return(+m)*60+(+x)};
+const day0=()=>{const d=new Date(Date.now()+st.offset);d.setHours(0,0,0,0);return d.getTime()};
+const hm=s=>{const[h,m]=s.split(':');return((+h)*60+(+m))*60000};
+const p2=n=>String(n).padStart(2,'0');
+const fmtS=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+p2(s%60)};
+
+const SET_KEYS=['offset','sound','voice','vname','zc','hide','day'],DAY_KEYS=['ci','res','push'];
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const old=ld('sta-safety-day01');
+let st={offset:0,sound:true,voice:true,hide:false,day:'d2',ci:{},res:{},push:[]};
+const sset=ld('safety-settings')||old;if(sset)SET_KEYS.forEach(k=>{if(sset[k]!==undefined)st[k]=sset[k]});
+if(!sset||!sset.day)st.day='d2';
+{const t=new Date(),ds=t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate());if(ds==='2026-11-29')st.day='d2'}
+if(!DAYS[st.day])st.day='d2';
+const sday=ld('safety-'+st.day)||(st.day==='d1'?old:null);if(sday)DAY_KEYS.forEach(k=>{if(sday[k]!==undefined)st[k]=sday[k]});
+const save=()=>{try{const a={},b={};SET_KEYS.forEach(k=>a[k]=st[k]);DAY_KEYS.forEach(k=>b[k]=st[k]);localStorage.setItem('safety-settings',JSON.stringify(a));localStorage.setItem('safety-'+st.day,JSON.stringify(b))}catch(e){}};
+const DAY=DAYS[st.day];
+$('dayLbl').textContent=DAY.label;
+['d1','d2'].forEach(d=>{const b=$(d+'Btn');b.classList.toggle('on',st.day===d);b.setAttribute('aria-pressed',st.day===d);b.onclick=()=>{if(st.day===d)return;save();st.day=d;try{localStorage.setItem('safety-settings',JSON.stringify(Object.assign(ld('safety-settings')||{},{day:d})))}catch(e){}location.reload()}});
+
+const ath=DAY.raw.split('\n').map(l=>{const[s,n,g,disc,ap,pb,wu,ot,z]=l.split('|');const sta=disc==='STA';return{id:s+z,slot:+s,name:n,g,disc,sta,apS:sta?ap:ap+' m',ap:sta?mmss(ap):+ap,pbS:sta?pb:pb+' m',wu,ot,wuMs:hm(wu),otMs:hm(ot),wuMs0:hm(wu),otMs0:hm(ot),z}});
+const byId=Object.fromEntries(ath.map(a=>[a.id,a]));
+const slots=[];ath.forEach(a=>{let s=slots[a.slot-1];if(!s)s=slots[a.slot-1]={n:a.slot,wu:a.wu,ot:a.ot,otMs:a.otMs,wuMs:a.wuMs,A:null,B:null};s[a.z]=a});for(let i=0;i<slots.length;i++)if(!slots[i])slots[i]=null;
+const now=()=>Date.now()+st.offset;
+const rel=()=>now()-day0();
+
+/* pushed OTs: a push from slot N moves N and every slot after it */
+const fmtHM=ms=>{const m=Math.round(ms/60000);return Math.floor(m/60)+':'+p2(m%60)};
+if(!Array.isArray(st.push))st.push=[];
+const pushFor=n=>st.push.reduce((t,p)=>t+(n>=p.from?p.min:0),0);
+const applyPush=()=>{ath.forEach(a=>{const sh=pushFor(a.slot)*60000;a.otMs=a.otMs0+sh;a.wuMs=a.wuMs0+sh;a.ot=fmtHM(a.otMs);a.wu=fmtHM(a.wuMs)});
+  slots.forEach(s=>{if(!s)return;const a=s.A||s.B;s.otMs=a.otMs;s.wuMs=a.wuMs;s.ot=a.ot;s.wu=a.wu;s.push=pushFor(s.n)})};
+applyPush();
+const pushTxt=m=>(m>0?'+':'−')+Math.abs(m)+' min';
+
+/* audio */
+let ac=null;
+const unlock=()=>{if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{})};
+document.addEventListener('pointerdown',unlock,{passive:true});
+const beep=(f=880,d=.12,n=1,gap=.16)=>{if(!st.sound||!ac)return;try{for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*gap;o.frequency.value=f;o.type='square';g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}}catch(e){}};
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const synth=window.speechSynthesis||null;let voice=null,spUnlocked=false;
+const FEM=/female|samantha|karen|moira|tessa|veena|fiona|victoria|allison|ava\b|susan|serena|kate|martha|catherine|zira|heera|neerja|hazel|libby|sonia|aria|jenny|kalpana|lekha|isha|google us english|nicky|zoe|flo\b|sandy|shelley|emma|amy|joanna|salli|kimberly|ivy|kendra|raveena|aditi|nora|clara|natasha/i;
+const MAL=/\bmale\b|rishi|daniel|alex\b|fred|aaron|arthur|oliver|ravi|prabhat|george|ryan|guy\b|david|mark\b|james|thomas|gordon|rocko|eddy|reed|grandpa|brian|matthew|joey|justin|russell|tom\b/i;
+const isFem=v=>FEM.test(v.name)&&!MAL.test(v.name.replace(/female/ig,''));
+let enVoices=[];
+const pickVoice=()=>{try{const vs=synth.getVoices();enVoices=vs.filter(v=>/^en/i.test(v.lang));
+  const want=st.vname&&enVoices.find(v=>v.name===st.vname);
+  const by=re=>enVoices.find(v=>re.test(v.lang)&&isFem(v));
+  voice=want||by(/^en-IN/i)||by(/^en-GB/i)||by(/^en-US/i)||enVoices.find(isFem)||enVoices.find(v=>!MAL.test(v.name))||enVoices[0]||null;
+  const sel=document.getElementById('vcSel');if(sel){const fem=enVoices.filter(isFem),oth=enVoices.filter(v=>!isFem(v));
+    sel.innerHTML='<option value="">Auto (female)'+(voice&&!want?' · '+esc(voice.name):'')+'</option>'+fem.map(v=>'<option value="'+esc(v.name)+'">'+esc(v.name)+' (female)</option>').join('')+oth.map(v=>'<option value="'+esc(v.name)+'">'+esc(v.name)+'</option>').join('');sel.value=want?st.vname:''}
+}catch(e){}};
+
+const say=t=>{if(!synth||!st.voice||!st.sound)return false;try{synth.cancel();const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-GB';u.rate=1.1;u.pitch=voice&&isFem(voice)?1:1.25;u.volume=1;synth.speak(u);return true}catch(e){return false}};
+const spUnlock=()=>{if(spUnlocked||!synth)return;spUnlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u)}catch(e){}};
+document.addEventListener('pointerdown',spUnlock,{passive:true});
+const VB={120:'Two minutes',90:'One minute thirty',60:'One minute',30:'Thirty seconds',20:'Twenty',10:'Ten',5:'Five',4:'Four',3:'Three',2:'Two',1:'One'};
+const VA={1:'Plus one',2:'Plus two',3:'Plus three',4:'Plus four',5:'Plus five',10:'Plus ten'};
+const LEAD=0.2; /* start speaking 0.2 s early to cover speech start-up delay */
+
+/* header */
+const sndBtn=$('sndBtn');
+const drawSnd=()=>{sndBtn.textContent=st.sound?'Sound on':'Sound off';sndBtn.classList.toggle('on',st.sound);sndBtn.setAttribute('aria-pressed',st.sound)};
+sndBtn.onclick=()=>{st.sound=!st.sound;save();drawSnd();unlock();beep(1000,.08)};drawSnd();
+const vcBtn=$('vcBtn');const drawVc=()=>{vcBtn.textContent=st.voice?'Voice countdown on':'Voice countdown off';vcBtn.classList.toggle('on',st.voice);vcBtn.setAttribute('aria-pressed',st.voice)};
+vcBtn.onclick=()=>{st.voice=!st.voice;save();drawVc();spUnlock();if(st.voice)say('Voice on')};drawVc();
+if(synth){pickVoice();try{synth.onvoiceschanged=pickVoice}catch(e){}setTimeout(pickVoice,800)}
+$('vcSel').onchange=e=>{st.vname=e.target.value;save();pickVoice();spUnlock();say('Official top')};
+$('vcTest').onclick=()=>{spUnlock();if(!synth){$('vcTest').textContent='No voice on this device';return}if(!say('Two minutes. Five, four, three, two, one, Official top'))$('vcTest').textContent='Turn sound and voice on'};
+let wl=null;const wakeBtn=$('wakeBtn');
+const reqWake=async()=>{try{wl=await navigator.wakeLock.request('screen');wakeBtn.classList.add('on');wakeBtn.textContent='Screen stays on';wl.addEventListener('release',()=>{wakeBtn.classList.remove('on');wakeBtn.textContent='Keep screen on';wl=null})}catch(e){wakeBtn.textContent='Not allowed here — set auto-lock off'}};
+wakeBtn.onclick=()=>{if(wl){wl.release();wl=null}else reqWake()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wakeBtn.classList.contains('on')&&!wl)reqWake()});
+const drawOff=()=>{const o=st.offset/1000;$('offLbl').textContent=o?('synced '+(o>0?'+':'')+o.toFixed(1)+' s'):'device clock'};drawOff();
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const v=+b.dataset.o;st.offset=v?st.offset+v:0;save();drawOff()});
+$('syncBtn').onclick=()=>{const m=$('syncIn').value.trim().match(/^(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?$/);if(!m){$('syncIn').value='';$('syncIn').placeholder='HH:MM:SS';return}const tgt=new Date();tgt.setHours(+m[1],+m[2],+(m[3]||0),0);st.offset=tgt.getTime()-Date.now();save();drawOff()};
+
+/* hero target: first slot whose OT+30s is still ahead */
+const HOLD=6*60000; /* current athletes stay on top until 6 min after their OT */
+const heroSlot=()=>{const r=rel();return slots.find(s=>r<s.otMs+HOLD)||null};
+const CALLS=[120,90,60,30,20,10,5,4,3,2,1];
+const AFTER=[1,2,3,4,5,6,7,8,9,10,20,25,26,27,28,29,30];
+let fired={};
+const callTxt=c=>c>=60?(c===120?'2 minutes':c===90?'1′30':'1 minute'):c+' seconds';
+const ciTag=a=>{if(!a)return'';if(st.res[a.id]==='D')return'<span class="tag miss">DNS</span>';if(st.ci[a.id])return'<span class="tag in">Checked in</span>';return rel()>=a.wuMs?'<span class="tag miss">Not in</span>':'<span class="tag wait">WU '+a.wu+'</span>'};
+let lastHero='';
+const drawHeroLanes=s=>{const html=s?['A','B'].map(z=>{const a=s[z];return'<div class="lane"><div class="z '+z+'">'+z+'</div>'+(a?'<div><div class="nm">'+esc(a.name)+'</div><div class="meta">AP <b class="num" style="font-size:17px">'+a.apS+'</b> · PB '+a.pbS+' · '+a.disc+' · '+a.g+'</div></div>'+ciTag(a):'<div class="meta">Empty lane</div><span></span>')+'</div>'}).join('')+'<div class="meta" style="padding-top:6px">Slot '+s.n+' · warm-up '+s.wu+' · OT '+s.ot+(s.push?' <b style="color:var(--warn)">(pushed '+pushTxt(s.push)+')</b>':'')+'</div>':'<div class="nm">All performances done</div>';if(html!==lastHero){$('heroLanes').innerHTML=html;lastHero=html}};
+const tickHero=()=>{const s=heroSlot(),cd=$('heroCd'),call=$('heroCall'),lbl=$('heroLbl');drawHeroLanes(s);if(!s){cd.textContent='—';call.textContent='';lbl.textContent='Day finished';return}
+  const r=rel(),d=(s.otMs-r)/1000;cd.className='num';
+  if(d>0){lbl.textContent='Slot '+s.n+' · Official Top at '+s.ot;const sec=Math.ceil(d);
+    if(sec>=3600){cd.textContent=Math.floor(sec/3600)+':'+p2(Math.floor(sec%3600/60))+':'+p2(sec%60)}else cd.textContent=fmtS(sec);
+    let nx=CALLS.find(c=>c<sec);call.textContent=sec<=120?'Next call: '+(nx?callTxt(nx):'OFFICIAL TOP'):(sec<=300?'Athletes to the performance zone':'');
+    if(sec<=10)cd.classList.add('a');
+    for(const c of CALLS){const k=s.n+'-'+c,lead=st.voice?LEAD:0;if(d<=c+lead&&d>c-1.2&&!fired[k]){fired[k]=1;if(!say(VB[c]))beep(c<=5?990:740,c<=5?.1:.18,c>=60?2:1)}}
+    const kt=s.n+'-top';if(st.voice&&d<=LEAD&&!fired[kt]&&say('Official top')){fired[kt]=1;buzz(300)}
+  }else if(-d>=30){const up=-d,nx=slots[s.n];lbl.textContent='Slot '+s.n+' · in the water · OT was '+s.ot;cd.textContent='OT +'+fmtS(up);
+    call.textContent=nx?'Next: slot '+nx.n+' · OT '+nx.ot+' in '+fmtS(Math.ceil((nx.otMs-rel())/1000))+(nx.otMs-s.otMs>10*60000?' (after break)':''):'Last slot of the day';
+  }else{const up=-d,sec=Math.floor(up);lbl.textContent='Slot '+s.n+' · after Official Top';cd.textContent='OT +'+sec;cd.classList.add(up<10?'w':up<30?'a':'r');
+    call.textContent=up<10?'Start window — no penalty':'LATE start — penalty';
+    const k0=s.n+'-top';if(!fired[k0]){fired[k0]=1;if(up<1.5&&!say('Official top'))beep(1320,.45,1);buzz(300)}
+    for(const c of AFTER){const lead=st.voice&&VA[c]?LEAD:0,k=s.n+'+'+c;if(up>=c-lead&&up<c+1.2&&!fired[k]){fired[k]=1;if(VA[c]){if(!say(VA[c])&&c===10)beep(520,.3,2)}else if(c===30)beep(520,.3,2)}}}
+};
+
+/* rehearsal: same calls on a pretend OT, real clock untouched */
+let reh=null;
+const realSoon=()=>{const s=heroSlot();if(!s)return false;const d=(s.otMs-rel())/1000;return d<200&&d>-15};
+const startReh=sec=>{unlock();spUnlock();if(realSoon()){$('rhOut').textContent='Real countdown soon — not now';return}reh={ot:Date.now()+sec*1000,f:{}};$('rhStop').hidden=false};
+$('rh15').onclick=()=>startReh(15.5);$('rh130').onclick=()=>startReh(125.5);
+$('rhStop').onclick=()=>{reh=null;try{synth&&synth.cancel()}catch(e){}$('rhStop').hidden=true;$('rhOut').textContent=''};
+const tickReh=()=>{if(!reh)return;const d=(reh.ot-Date.now())/1000,f=reh.f,lead=st.voice?LEAD:0,o=$('rhOut');
+  if(realSoon()){$('rhStop').click();o.textContent='Stopped — real countdown starting';return}
+  if(d>0){o.textContent='Rehearsal · OT in '+fmtS(Math.ceil(d));for(const c of CALLS)if(d<=c+lead&&d>c-1.2&&!f[c]){f[c]=1;if(!say(VB[c]))beep(c<=5?990:740,.12)}
+    if(d<=lead&&!f.top){f.top=1;if(!say('Official top'))beep(1320,.45)}}
+  else{const up=-d;o.textContent='Rehearsal · OT +'+Math.floor(up);if(!f.top){f.top=1;if(!say('Official top'))beep(1320,.45)}
+    for(const c of [1,2,3,4,5,10])if(up>=c-lead&&up<c+1.2&&!f['+'+c]){f['+'+c]=1;if(!say(VA[c]))beep(520,.2)}
+    if(up>12){reh=null;$('rhStop').hidden=true;o.textContent='Rehearsal done'}}};
+
+/* warm-up board */
+if(![2,3,5].includes(st.zc))st.zc=3;
+const zcBtn=$('zcBtn');const drawZc=()=>{zcBtn.textContent='Zone call: OT − '+st.zc+' min'};drawZc();
+zcBtn.onclick=()=>{st.zc=st.zc===2?3:st.zc===3?5:2;save();drawZc();boardKey=''};
+const zoneAt=a=>a.otMs-st.zc*60000;
+const rowHtml=(a,kind)=>'<div class="row'+(kind==='cd'&&rel()>=zoneAt(a)?' zone':'')+'"><div class="z '+a.z+'">'+a.z+'</div><div><div style="font-weight:700">'+esc(a.name)+'</div><div class="meta">Slot '+a.slot+' · WU '+a.wu+' · OT '+a.ot+' · AP '+a.apS+'</div><div class="live" data-'+kind+'="'+a.id+'"></div></div><button class="ci '+(st.ci[a.id]?'yes':kind==='cd'?'no':'')+'" data-ci="'+a.id+'">'+(st.ci[a.id]?'In ✓':'Check in')+'</button></div>';
+let boardKey='';
+const drawBoard=()=>{const r=rel();
+  const due=ath.filter(a=>r>=a.wuMs&&r<a.otMs&&st.res[a.id]!=='D').sort((x,y)=>x.otMs-y.otMs||(x.z<y.z?-1:1));
+  const soon=ath.filter(a=>a.wuMs>r&&a.wuMs-r<=20*60000&&st.res[a.id]!=='D');
+  const key=st.zc+'|'+due.map(a=>a.id+(st.ci[a.id]?1:0)+(r>=zoneAt(a)?'z':'')).join()+'|'+soon.map(a=>a.id+(st.ci[a.id]?1:0)).join();
+  if(key===boardKey)return;boardKey=key;
+  const miss=due.filter(a=>!st.ci[a.id]).length;
+  ['A','B'].forEach(z=>{const d=due.filter(a=>a.z===z),s=soon.filter(a=>a.z===z),m=d.filter(a=>!st.ci[a.id]).length;
+    $('p'+z).innerHTML='<div class="zh"><div class="z '+z+'">'+z+'</div><div><b>Zone '+z+'</b><div class="meta">'+d.length+' in warm-up'+(m?' · <span style="color:var(--bad);font-weight:700">'+m+' not checked in</span>':'')+'</div></div></div>'
+      +'<h3>Should be in warm-up now</h3>'+(d.length?d.map(a=>rowHtml(a,'cd')).join(''):'<div class="empty">No one right now.</div>')
+      +'<h3 style="margin-top:14px">Coming in (next 20 min)</h3>'+(s.length?s.map(a=>rowHtml(a,'wu')).join(''):'<div class="empty">No one in the next 20 minutes.</div>')});
+  $('boardSum').innerHTML=due.length?due.length+' should be warming up'+(miss?' · <span style="color:var(--bad);font-weight:700">'+miss+' not checked in</span>':' · all checked in'):'';
+};
+const tickWarm=()=>{const r=rel();
+  document.querySelectorAll('[data-cd]').forEach(el=>{const a=byId[el.dataset.cd],zl=(zoneAt(a)-r)/1000,ot=(a.otMs-r)/1000;
+    if(zl>0){el.textContent='To zone in '+fmtS(Math.ceil(zl));el.className='live '+(zl<=120?'w':'ok')}
+    else{el.textContent='Go to zone now · OT in '+fmtS(Math.ceil(ot));el.className='live r'}});
+  document.querySelectorAll('[data-wu]').forEach(el=>{const a=byId[el.dataset.wu],w=(a.wuMs-r)/1000;el.textContent='Warm-up starts in '+fmtS(Math.ceil(w));el.className='live m'});
+};
+
+/* schedule */
+const RES=['','W','Y','R','D'],RL={'':'Card','W':'White','Y':'Yellow','R':'Red','D':'DNS'};
+const drawSched=()=>{const r=rel(),hs=heroSlot();let out='',prev=null;
+  for(const s of slots){if(!s)continue;if(prev&&s.otMs-prev.otMs>10*60000){const gm=Math.round((s.otMs-prev.otMs)/60000-10);out+='<div class="brk">'+(gm>=20?'BREAK':'Pause')+' · '+gm+' min'+(s.A&&prev.A&&prev.A.sta&&!s.A.sta?' · now '+[...new Set([s.A,s.B].filter(Boolean).map(a=>a.disc))].join('/'):'')+'</div>'};prev=s;
+    const past=r>s.otMs+15*60000,cur=hs&&hs.n===s.n,done=['A','B'].every(z=>!s[z]||st.res[s[z].id]);
+    if(st.hide&&(past||done)&&!cur)continue;
+    out+='<div class="sl'+(cur?' cur':past?' past':'')+'" id="slot'+s.n+'"><div class="st"><div>#'+s.n+' · OT</div><span class="num">'+s.ot+'</span><div>WU '+s.wu+'</div>'+(s.push?'<div style="color:var(--warn);font-weight:700">pushed '+pushTxt(s.push)+'</div>':'')+'</div><div>'+['A','B'].map(z=>{const a=s[z];if(!a)return'';const rv=st.res[a.id]||'';
+      return'<div class="sa"><div class="z '+z+'">'+z+'</div><div><div style="font-weight:700;line-height:1.2">'+esc(a.name)+'</div><div class="meta">'+a.g+' · AP '+a.apS+' · PB '+a.pbS+'</div></div><button class="ci '+(st.ci[a.id]?'yes':(r>=a.wuMs&&!rv?'no':''))+'" data-ci="'+a.id+'">'+(st.ci[a.id]?'In ✓':'Check in')+'</button><button class="rs '+rv+'" data-rs="'+a.id+'">'+RL[rv]+'</button></div>'}).join('')+'</div></div>'}
+  $('sched').innerHTML=out;
+};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-ci]'),rs=e.target.closest('[data-rs]');
+  if(c){const id=c.dataset.ci;st.ci[id]=!st.ci[id];save();boardKey='';drawBoard();drawSched();lastHero=''}
+  if(rs){const id=rs.dataset.rs;const i=RES.indexOf(st.res[id]||'');st.res[id]=RES[(i+1)%RES.length];if(!st.res[id])delete st.res[id];save();drawBoard();drawSched();lastHero=''}});
+$('jumpBtn').onclick=()=>{const s=heroSlot();const el=s&&$('slot'+s.n);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})};
+const hideBtn=$('hideBtn');const drawHide=()=>{hideBtn.classList.toggle('on',st.hide);hideBtn.setAttribute('aria-pressed',st.hide)};
+hideBtn.onclick=()=>{st.hide=!st.hide;save();drawHide();drawSched()};drawHide();
+
+/* push controls */
+const pushFrom=()=>{const r=rel(),s=slots.find(s=>s&&s.otMs>r);return s||null};
+const drawPush=()=>{const s=pushFrom(),lbl=$('pushLbl');
+  document.querySelectorAll('[data-push]').forEach(b=>{const m=+b.dataset.push;b.disabled=!s||(m<0&&(pushFor(s.n)<1||s.otMs-60000-rel()<120000))});
+  $('pushClr').hidden=!st.push.length;
+  const done=st.push.length?'Pushed: '+st.push.map(p=>'slot '+p.from+' onward '+pushTxt(p.min)).join(', ')+'. ':'OTs on the start list. ';
+  lbl.textContent=done+(s?'A push moves slot '+s.n+' (OT '+s.ot+') and every slot after it.':'No OTs left to push.')};
+const afterPush=n=>{for(const k in fired)if(parseInt(k,10)>=n)delete fired[k];applyPush();save();boardKey='';lastHero='';schedKey='';drawSched();drawPush()};
+document.querySelectorAll('[data-push]').forEach(b=>b.onclick=()=>{const s=pushFrom();if(!s)return;const m=+b.dataset.push;
+  if(m<0&&pushFor(s.n)<1)return;
+  const last=st.push[st.push.length-1];if(last&&last.from===s.n){last.min+=m;if(!last.min)st.push.pop()}else st.push.push({from:s.n,min:m});
+  afterPush(s.n)});
+let clrArm=0;$('pushClr').onclick=e=>{const b=e.currentTarget;if(!clrArm){clrArm=1;b.textContent='Sure? Tap again';setTimeout(()=>{clrArm=0;b.textContent='Undo all pushes'},3000);return}
+  clrArm=0;b.textContent='Undo all pushes';const n=Math.min(...st.push.map(p=>p.from));st.push=[];afterPush(n)};
+
+/* loop: every frame for clocks, once a second for lists */
+let lastSec=-1;
+const frame=()=>{const n=now(),d=new Date(n);$('clock').textContent=p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds());
+  tickHero();tickWarm();tickReh();
+  const sec=Math.floor(n/1000);if(sec!==lastSec){lastSec=sec;drawBoard();drawPush();const hs=heroSlot(),k=(hs?hs.n:0)+'-'+Math.floor(rel()/60000);if(k!==schedKey){schedKey=k;drawSched()}}};
+let schedKey='';
+const loop=()=>{frame();requestAnimationFrame(loop)};
+drawSched();drawPush();loop();
+setInterval(frame,250);
+}
+</script>
+</body>
+</html>
