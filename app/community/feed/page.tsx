@@ -71,7 +71,7 @@ export default function FeedPage() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [entries, setEntries] = useState<PbEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
   const [celebrating, setCelebrating] = useState<string | null>(null);
   const [celebratingAll, setCelebratingAll] = useState(false);
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
@@ -81,7 +81,7 @@ export default function FeedPage() {
   }, [user, authLoading, router]);
 
   const loadFeed = useCallback(async () => {
-    if (!user || !isSupabaseConfigured) { setLoading(false); return; }
+    if (!user || !isSupabaseConfigured) return;
 
     const { data: conns } = await supabase
       .from("buddy_requests")
@@ -138,6 +138,7 @@ export default function FeedPage() {
     setLoading(false);
   }, [user]);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
   useEffect(() => { loadFeed(); }, [loadFeed]);
 
   useEffect(() => {
