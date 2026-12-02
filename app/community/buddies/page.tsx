@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import CitySelect from "@/components/CitySelect";
 
 interface BuddyProfile {
   id:        string;
@@ -21,6 +22,18 @@ interface BuddyRequest {
   recipient?:   { full_name: string | null; email: string | null };
 }
 
+interface BuddyRequestRow {
+  id:              string;
+  sender_id:       string;
+  recipient_id:    string;
+  status:          BuddyRequest["status"];
+  sender_name:     string | null;
+  sender_location: string | null;
+  sender_email:    string | null;
+  recipient_name:  string | null;
+  recipient_email: string | null;
+}
+
 export default function BuddiesPage() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
@@ -28,7 +41,7 @@ export default function BuddiesPage() {
   const [buddies, setBuddies]         = useState<BuddyProfile[]>([]);
   const [requests, setRequests]       = useState<BuddyRequest[]>([]);
   const [sentIds, setSentIds]         = useState<Set<string>>(new Set());
-  const [loading, setLoading]         = useState(true);
+  const [loading, setLoading]         = useState(isSupabaseConfigured);
   const [actionId, setActionId]       = useState<string | null>(null);
   const [locationFilter, setLocationFilter] = useState("");
   const [pbCountMap, setPbCountMap]   = useState<Record<string, number>>({});
@@ -38,31 +51,38 @@ export default function BuddiesPage() {
   }, [user, authLoading, router]);
 
   const fetchData = useCallback(async () => {
-    if (!user || !isSupabaseConfigured) { setLoading(false); return; }
+    if (!user || !isSupabaseConfigured) return;
 
     const [buddiesRes, requestsRes] = await Promise.all([
+      // Other members' profiles are read through public_profiles(), which
+      // returns safe columns only (no email or role).
       supabase
-        .from("profiles")
+        .rpc("public_profiles")
         .select("id, full_name, location, bio")
         .eq("looking_for_buddy", true)
         .neq("id", user.id),
-      supabase
-        .from("buddy_requests")
-        .select("id, sender_id, recipient_id, status, sender:profiles!buddy_requests_sender_id_fkey(full_name, email, location), recipient:profiles!buddy_requests_recipient_id_fkey(full_name, email)")
-        .or(`sender_id.eq.${user.id},recipient_id.eq.${user.id}`)
-        .order("created_at", { ascending: false }),
+      // Emails come back only once a request is accepted.
+      supabase.rpc("my_buddy_requests"),
     ]);
 
-    setBuddies(buddiesRes.data ?? []);
+    const available = (buddiesRes.data ?? []) as BuddyProfile[];
+    setBuddies(available);
 
-    const reqs = (requestsRes.data ?? []) as unknown as BuddyRequest[];
+    const reqs: BuddyRequest[] = ((requestsRes.data ?? []) as BuddyRequestRow[]).map((r) => ({
+      id: r.id,
+      sender_id: r.sender_id,
+      recipient_id: r.recipient_id,
+      status: r.status,
+      sender: { full_name: r.sender_name, email: r.sender_email, location: r.sender_location },
+      recipient: { full_name: r.recipient_name, email: r.recipient_email },
+    }));
     setRequests(reqs);
     setSentIds(new Set(reqs.filter((r) => r.sender_id === user.id).map((r) => r.recipient_id)));
 
     // PB counts for accepted buddies + all available divers
     const allIds = Array.from(new Set([
       ...reqs.filter((r) => r.status === "accepted").map((r) => (r.sender_id === user.id ? r.recipient_id : r.sender_id)),
-      ...(buddiesRes.data ?? []).map((b) => b.id),
+      ...available.map((b) => b.id),
     ]));
     if (allIds.length > 0) {
       const { data: pbRows } = await supabase
@@ -77,10 +97,21 @@ export default function BuddiesPage() {
     setLoading(false);
   }, [user]);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
   useEffect(() => { fetchData(); }, [fetchData]);
 
   const sendRequest = async (recipientId: string) => {
     if (!user || !isSupabaseConfigured) return;
+    // Guard: skip if a request already exists in either direction
+    const { data: existing } = await supabase
+      .from("buddy_requests")
+      .select("id")
+      .or(`and(sender_id.eq.${user.id},recipient_id.eq.${recipientId}),and(sender_id.eq.${recipientId},recipient_id.eq.${user.id})`)
+      .limit(1);
+    if (existing && existing.length > 0) {
+      setSentIds((prev) => new Set([...prev, recipientId]));
+      return;
+    }
     setActionId(recipientId);
     await supabase.from("buddy_requests").insert({ sender_id: user.id, recipient_id: recipientId });
     setSentIds((prev) => new Set([...prev, recipientId]));
@@ -100,10 +131,20 @@ export default function BuddiesPage() {
   if (authLoading || !user) return null;
 
   const incoming = requests.filter((r) => r.recipient_id === user.id && r.status === "pending");
-  const accepted = requests.filter((r) => r.status === "accepted");
+  // Deduplicate accepted by partner ID — mutual requests produce two rows, only show one
+  const accepted = (() => {
+    const seen = new Set<string>();
+    return requests.filter((r) => {
+      if (r.status !== "accepted") return false;
+      const partnerId = r.sender_id === user.id ? r.recipient_id : r.sender_id;
+      if (seen.has(partnerId)) return false;
+      seen.add(partnerId);
+      return true;
+    });
+  })();
 
   const filtered = locationFilter
-    ? buddies.filter((b) => b.location?.toLowerCase().includes(locationFilter.toLowerCase()))
+    ? buddies.filter((b) => b.location === locationFilter)
     : buddies;
 
   return (
@@ -201,13 +242,13 @@ export default function BuddiesPage() {
           <h2 className="font-label text-xs uppercase tracking-[0.25em]" style={{ color: "rgba(163,171,189,0.6)" }}>
             Available Divers
           </h2>
-          <input
-            type="text"
-            placeholder="Filter by location…"
-            value={locationFilter}
-            onChange={(e) => setLocationFilter(e.target.value)}
-            className="fai-input text-sm py-2 px-4 w-52"
-          />
+          <div className="w-52">
+            <CitySelect
+              value={locationFilter}
+              onChange={setLocationFilter}
+              placeholder="Filter by city…"
+            />
+          </div>
         </div>
 
         {loading ? (

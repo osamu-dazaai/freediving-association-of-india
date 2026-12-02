@@ -37,6 +37,7 @@ interface Location {
   description: string;
   gettingThere: string;
   tag?: string;
+  noGuide?: boolean; // no /locations/<key> detail page exists yet
 }
 
 // months: 0=Jan … 11=Dec, true = dive season (good conditions)
@@ -75,6 +76,7 @@ const locations: Location[] = [
   {
     name: "Neil Island (Shaheed Dweep)",
     key: "neil",
+    noGuide: true,
     region: "Andaman & Nicobar Islands",
     depth: "15–30m",
     visibility: "15–25m",
@@ -212,7 +214,7 @@ export default function LocationsPage() {
           Best Freediving<br />Locations in India
         </h1>
         <p className="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl">
-          India's coastline spans 7,500km across the Arabian Sea, Bay of
+          India&apos;s coastline spans 7,500km across the Arabian Sea, Bay of
           Bengal, and Indian Ocean. Here are the finest destinations for
           breath-hold diving — from beginner reefs to advanced wall dives.
         </p>
@@ -450,14 +452,14 @@ export default function LocationsPage() {
                 </p>
               </div>
             </div>
-            <Link
+            {!loc.noGuide && <Link
               href={`/locations/${loc.key}`}
               className="font-label text-xs uppercase tracking-wider inline-flex items-center gap-1"
               style={{ color: "#00F0FF" }}
             >
               Full Guide — Dive Sites, Season & Tips
               <span className="material-symbols-outlined text-sm">arrow_forward</span>
-            </Link>
+            </Link>}
           </div>
         ))}
       </section>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
@@ -21,13 +21,12 @@ interface Judge {
 }
 
 type Tab = "athletes" | "instructors" | "judges";
-const AGENCIES = ["All", "AIDA", "Molchanov", "SSI", "PADI", "Other"];
+const AGENCIES = ["All", "Molchanovs", "AIDA", "SSI", "PADI", "Other"];
 
-// Blog slugs for athletes who have profile articles
-const ATHLETE_BLOG: Record<string, string> = {
-  "Poorva Ghiya": "poorva-ghiya-freediver",
-  "Smruti Mirani": "smruti-mirani-freediver",
-};
+// Blog slugs for athletes who have profile articles. Only list posts that
+// exist in `posts` — the Poorva Ghiya / Smruti Mirani entries pointed at
+// articles that were never written and 404'd.
+const ATHLETE_BLOG: Record<string, string> = {};
 
 function Avatar({ name, imageUrl, size = 52 }: { name: string; imageUrl?: string; size?: number }) {
   const initials = name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
@@ -49,36 +48,34 @@ function Avatar({ name, imageUrl, size = 52 }: { name: string; imageUrl?: string
 export default function DirectoryPage() {
   const [tab, setTab] = useState<Tab>("athletes");
   const [instructors, setInstructors] = useState<Instructor[]>([]);
-  const [filteredInstructors, setFilteredInstructors] = useState<Instructor[]>([]);
   const [agency, setAgency] = useState("All");
   const [locationFilter, setLocationFilter] = useState("");
   const [athletes, setAthletes] = useState<Athlete[]>([]);
   const [judges, setJudges] = useState<Judge[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
 
   useEffect(() => {
-    if (!isSupabaseConfigured) { setLoading(false); return; }
+    if (!isSupabaseConfigured) return;
     Promise.all([
       supabase.from("instructors").select("*").order("name"),
       supabase.from("athletes").select("*").order("name"),
       supabase.from("judges").select("*").order("name"),
     ]).then(([{ data: iData }, { data: aData }, { data: jData }]) => {
       setInstructors(iData ?? []);
-      setFilteredInstructors(iData ?? []);
       setAthletes(aData ?? []);
       setJudges(jData ?? []);
       setLoading(false);
     });
   }, []);
 
-  useEffect(() => {
+  const filteredInstructors = useMemo(() => {
     let result = instructors;
     if (agency !== "All") result = result.filter(i => i.agency === agency);
     if (locationFilter.trim()) {
       const q = locationFilter.toLowerCase();
       result = result.filter(i => i.location.toLowerCase().includes(q));
     }
-    setFilteredInstructors(result);
+    return result;
   }, [agency, locationFilter, instructors]);
 
   const tabs: { key: Tab; label: string; count: number }[] = [
@@ -134,7 +131,7 @@ export default function DirectoryPage() {
                   <table className="w-full" style={{ borderCollapse: "separate", borderSpacing: "0 8px" }}>
                     <thead>
                       <tr>
-                        {["Athlete", "Disciplines", "Certifications", "Profile"].map(h => (
+                        {["Athlete", "Disciplines", "Membership", "Profile"].map(h => (
                           <th key={h} className="font-label text-[10px] uppercase tracking-[0.2em] pb-3 text-left" style={{ color: "rgba(0,240,255,0.5)", borderBottom: "1px solid rgba(0,240,255,0.1)", paddingRight: "1.5rem" }}>
                             {h}
                           </th>

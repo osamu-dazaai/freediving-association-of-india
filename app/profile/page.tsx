@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import CitySelect from "@/components/CitySelect";
 
 const ROLE_LABEL: Record<string, string> = {
   president:           "President",
@@ -16,9 +17,9 @@ const ROLE_LABEL: Record<string, string> = {
 
 const DISCIPLINES = [
   { key: "STA",  label: "Static Apnea (STA)",           unit: "time",   placeholder: "e.g. 3:45" },
-  { key: "DYN",  label: "Dynamic Bifins (DYN)",          unit: "metres", placeholder: "e.g. 75m" },
+  { key: "DYN",  label: "Dynamic Monofin (DYN)",         unit: "metres", placeholder: "e.g. 100m" },
   { key: "DNF",  label: "Dynamic No Fins (DNF)",         unit: "metres", placeholder: "e.g. 45m" },
-  { key: "DYNB", label: "Dynamic Monofin (DYNB)",        unit: "metres", placeholder: "e.g. 100m" },
+  { key: "DYNB", label: "Dynamic Bifins (DYNB)",         unit: "metres", placeholder: "e.g. 75m" },
   { key: "CWT",  label: "Constant Weight (CWT)",         unit: "metres", placeholder: "e.g. 25m" },
   { key: "CNF",  label: "CWT No Fins (CNF)",             unit: "metres", placeholder: "e.g. 15m" },
   { key: "FIM",  label: "Free Immersion (FIM)",          unit: "metres", placeholder: "e.g. 30m" },
@@ -28,6 +29,28 @@ const DISC_COLOR: Record<string, string> = {
   STA: "#a78bfa", DYN: "#60a5fa", DNF: "#4ade80",
   DYNB: "#818cf8", CWT: "#00F0FF", CNF: "#2dd4bf", FIM: "#fb923c",
 };
+
+const CERT_AGENCIES = ["Molchanovs", "AIDA", "SSI", "PADI", "Other"] as const;
+const CERT_LEVELS: Record<string, string[]> = {
+  Molchanovs: ["Wave 1", "Wave 2", "Wave 3", "Wave 4", "Instructor"],
+  AIDA:       ["1★", "2★", "3★", "4★", "Instructor Trainee", "Instructor"],
+  SSI:        ["Level 1", "Level 2", "Level 3", "Instructor"],
+  PADI:       ["Freediver", "Advanced Freediver", "Master Freediver", "Instructor"],
+  Other:      ["Beginner", "Intermediate", "Advanced", "Instructor"],
+};
+
+function parseCert(cert: string): { agency: string; level: string } {
+  for (const a of CERT_AGENCIES) {
+    if (cert.startsWith(a)) return { agency: a, level: cert.slice(a.length).trim() };
+  }
+  return { agency: "", level: cert };
+}
+
+function staToMmSs(val: string): { min: string; sec: string } {
+  const m = val.match(/^(\d+):(\d{1,2})$/);
+  if (m) return { min: m[1], sec: m[2].padStart(2, "0") };
+  return { min: "", sec: "" };
+}
 
 interface PbHistoryEntry {
   id: string;
@@ -51,6 +74,8 @@ export default function ProfilePage() {
   const router = useRouter();
 
   const [form, setForm]     = useState<ProfileData>({ full_name: "", bio: "", location: "", certifications: "", instagram: "" });
+  const [certAgency, setCertAgency] = useState("");
+  const [certLevel, setCertLevel]   = useState("");
   const [pbs, setPbs]       = useState<PBs>({});
   const [origPbs, setOrigPbs] = useState<PBs>({});
   const [isPublic, setIsPublic] = useState(false);
@@ -73,12 +98,16 @@ export default function ProfilePage() {
       .single()
       .then(({ data }) => {
         if (data) {
+          const cert = data.certifications ?? "";
+          const { agency, level } = parseCert(cert);
+          setCertAgency(agency);
+          setCertLevel(level);
           setForm({
-            full_name:      data.full_name      ?? "",
-            bio:            data.bio            ?? "",
-            location:       data.location       ?? "",
-            certifications: data.certifications ?? "",
-            instagram:      data.instagram      ?? "",
+            full_name:      data.full_name ?? "",
+            bio:            data.bio       ?? "",
+            location:       data.location  ?? "",
+            certifications: cert,
+            instagram:      data.instagram ?? "",
           });
           const loadedPbs = (data.personal_bests as PBs) ?? {};
           setPbs(loadedPbs);
@@ -205,25 +234,57 @@ export default function ProfilePage() {
           <div className="glass neon-border p-7 flex flex-col gap-5">
             <h2 className="font-headline text-lg font-bold text-on-surface">Basic Info</h2>
 
-            {([
-              { key: "full_name",      label: "Full Name",        placeholder: "Your full name" },
-              { key: "location",       label: "Location",         placeholder: "City, State" },
-              { key: "certifications", label: "Certifications",   placeholder: "e.g. AIDA 2★, Molchanovs Wave 2" },
-              { key: "instagram",      label: "Instagram Handle", placeholder: "@yourhandle" },
-            ] as { key: keyof ProfileData; label: string; placeholder: string }[]).map(({ key, label, placeholder }) => (
-              <div key={key}>
-                <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
-                  {label}
-                </label>
-                <input
-                  type="text"
-                  value={form[key]}
-                  onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
-                  placeholder={placeholder}
+            <div>
+              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>Full Name</label>
+              <input type="text" value={form.full_name} onChange={(e) => setForm((f) => ({ ...f, full_name: e.target.value }))} placeholder="Your full name" className="fai-input w-full" />
+            </div>
+
+            <div>
+              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>Location</label>
+              <CitySelect
+                value={form.location}
+                onChange={(city) => setForm((f) => ({ ...f, location: city }))}
+                placeholder="Search city…"
+              />
+            </div>
+
+            <div>
+              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>School</label>
+              <select
+                value={certAgency}
+                onChange={(e) => {
+                  setCertAgency(e.target.value);
+                  setCertLevel("");
+                  setForm((f) => ({ ...f, certifications: e.target.value }));
+                }}
+                className="fai-input w-full"
+              >
+                <option value="">Select agency…</option>
+                {CERT_AGENCIES.map((a) => <option key={a} value={a}>{a}</option>)}
+              </select>
+            </div>
+
+            {certAgency && (
+              <div>
+                <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>Level</label>
+                <select
+                  value={certLevel}
+                  onChange={(e) => {
+                    setCertLevel(e.target.value);
+                    setForm((f) => ({ ...f, certifications: `${certAgency} ${e.target.value}`.trim() }));
+                  }}
                   className="fai-input w-full"
-                />
+                >
+                  <option value="">Select level…</option>
+                  {(CERT_LEVELS[certAgency] ?? []).map((l) => <option key={l} value={l}>{l}</option>)}
+                </select>
               </div>
-            ))}
+            )}
+
+            <div>
+              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>Instagram Handle</label>
+              <input type="text" value={form.instagram} onChange={(e) => setForm((f) => ({ ...f, instagram: e.target.value }))} placeholder="@yourhandle" className="fai-input w-full" />
+            </div>
 
             <div>
               <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
@@ -276,20 +337,63 @@ export default function ProfilePage() {
               </p>
             </div>
 
-            {DISCIPLINES.map(({ key, label, placeholder }) => (
-              <div key={key}>
-                <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
-                  {label}
-                </label>
-                <input
-                  type="text"
-                  value={pbs[key] ?? ""}
-                  onChange={(e) => setPbs((p) => ({ ...p, [key]: e.target.value }))}
-                  placeholder={placeholder}
-                  className="fai-input w-full"
-                />
-              </div>
-            ))}
+            {DISCIPLINES.map(({ key, label, unit, placeholder }) => {
+              if (key === "STA") {
+                const { min, sec } = staToMmSs(pbs["STA"] ?? "");
+                return (
+                  <div key={key}>
+                    <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
+                      {label}
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="number" min={0} max={30}
+                        value={min}
+                        onChange={(e) => {
+                          const m = e.target.value.replace(/\D/g, "");
+                          const s = sec || "00";
+                          setPbs((p) => ({ ...p, STA: m ? `${m}:${s.padStart(2, "0")}` : "" }));
+                        }}
+                        placeholder="min"
+                        className="fai-input w-20 text-center"
+                      />
+                      <span className="font-headline font-bold text-on-surface">:</span>
+                      <input
+                        type="number" min={0} max={59}
+                        value={sec}
+                        onChange={(e) => {
+                          const s = Math.min(59, parseInt(e.target.value.replace(/\D/g, "") || "0", 10));
+                          const m = min || "0";
+                          setPbs((p) => ({ ...p, STA: `${m}:${String(s).padStart(2, "0")}` }));
+                        }}
+                        placeholder="sec"
+                        className="fai-input w-20 text-center"
+                      />
+                      <span className="font-body text-xs text-on-surface-variant">mm : ss</span>
+                      {pbs["STA"] && (
+                        <span className="font-headline text-sm font-bold ml-2" style={{ color: DISC_COLOR["STA"] }}>
+                          {pbs["STA"]}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              }
+              return (
+                <div key={key}>
+                  <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
+                    {label}
+                  </label>
+                  <input
+                    type="text"
+                    value={pbs[key] ?? ""}
+                    onChange={(e) => setPbs((p) => ({ ...p, [key]: e.target.value }))}
+                    placeholder={placeholder}
+                    className="fai-input w-full"
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
 

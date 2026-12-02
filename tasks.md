@@ -113,7 +113,7 @@ Tables: `public.posts`, `public.instructors`, `public.profiles`, `public.communi
 ### Task 8.1: Asset Smoke-Test Framework ✅
 `scripts/test-assets.mjs` — page 200 checks, static asset hash verification, CSS token checks, content checks.
 - `npm test` → localhost:8888
-- `npm run test:prod` → 37.27.201.10
+- `npm run test:prod` → `$FAI_PROD_URL` (defaults to https://freedivingindia.org)
 
 ### Task 8.2: Deployment ✅
 Nginx → port 8888. `next start` production server.

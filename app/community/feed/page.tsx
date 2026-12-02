@@ -71,7 +71,7 @@ export default function FeedPage() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const [entries, setEntries] = useState<PbEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
   const [celebrating, setCelebrating] = useState<string | null>(null);
   const [celebratingAll, setCelebratingAll] = useState(false);
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
@@ -81,7 +81,7 @@ export default function FeedPage() {
   }, [user, authLoading, router]);
 
   const loadFeed = useCallback(async () => {
-    if (!user || !isSupabaseConfigured) { setLoading(false); return; }
+    if (!user || !isSupabaseConfigured) return;
 
     const { data: conns } = await supabase
       .from("buddy_requests")
@@ -114,10 +114,10 @@ export default function FeedPage() {
     const senderNameMap: Record<string, string | null> = {};
     if (senderIds.length > 0) {
       const { data: profiles } = await supabase
-        .from("profiles")
+        .rpc("public_profiles")
         .select("id, full_name")
         .in("id", senderIds);
-      for (const p of profiles ?? []) senderNameMap[p.id] = p.full_name;
+      for (const p of (profiles ?? []) as { id: string; full_name: string | null }[]) senderNameMap[p.id] = p.full_name;
     }
 
     const celebMap: Record<string, CelebGroup[]> = {};
@@ -138,6 +138,7 @@ export default function FeedPage() {
     setLoading(false);
   }, [user]);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
   useEffect(() => { loadFeed(); }, [loadFeed]);
 
   useEffect(() => {

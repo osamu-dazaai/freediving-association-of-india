@@ -36,60 +36,31 @@ npm run build && npx next start -p 8888
 
 ## Database Schema (Supabase / PostgreSQL)
 
-### `profiles`
-```sql
-id         uuid PRIMARY KEY REFERENCES auth.users
-email      text
-name       text
-role       text CHECK (role = ANY (ARRAY[
-             'member','leader','admin','president',
-             'foundational_member','content_leader'
-           ]))
-created_at timestamptz DEFAULT now()
-```
+**Do not trust a schema written out by hand — read the migrations.**
 
-### `posts`
-```sql
-id               uuid PRIMARY KEY DEFAULT gen_random_uuid()
-title            text NOT NULL
-slug             text UNIQUE NOT NULL
-meta_description text
-content          text          -- Markdown
-is_published     boolean DEFAULT false
-author_id        uuid REFERENCES profiles
-created_at       timestamptz DEFAULT now()
-updated_at       timestamptz DEFAULT now()
-```
+| File | What it holds |
+|------|---------------|
+| `supabase/migrations/0001_baseline.sql` | Tables, defaults, constraints, functions, triggers, RLS policies and grants. Generated from the production catalogue by `scripts/dump-schema.mjs`; never hand-edited. |
+| `supabase/migrations/0002_*.sql` onwards | Changes made since the baseline, each explaining why at the top. |
+| `supabase/seed.sql` | Invented sample data for local work. |
 
-### `polls`
-```sql
-id          uuid PRIMARY KEY DEFAULT gen_random_uuid()
-title       text NOT NULL
-description text
-type        text CHECK (type IN ('poll','election'))
-options     text[]
-ends_at     timestamptz
-created_by  uuid REFERENCES profiles
-created_at  timestamptz DEFAULT now()
-```
+There are 19 tables. Read the baseline rather than any hand-written summary.
 
-### `poll_votes`
-```sql
-id         uuid PRIMARY KEY DEFAULT gen_random_uuid()
-poll_id    uuid REFERENCES polls ON DELETE CASCADE
-voter_id   uuid REFERENCES profiles
-choice     text
-created_at timestamptz DEFAULT now()
-UNIQUE (poll_id, voter_id)
-```
+`profiles.role` is one of: `member`, `leader`, `admin`, `president`,
+`foundational_member`, `content_leader`, `instructor`.
 
-### RLS summary
-- `profiles`: authenticated users read all; write own row only
-- `posts`: anyone reads published; `admin/president/content_leader` read all; `admin/president/content_leader` write
-- `polls`: authenticated read all; `admin/president` write
-- `poll_votes`: authenticated read all; `admin/president/foundational_member` insert own vote
+Six tables hold personal data and are closed to anonymous reads: `profiles`,
+`buddy_requests`, `course_registrations`, `course_waitlist`,
+`event_registrations` and `notifications`. Other members' profiles are read
+only through `public_profiles()`, which returns no email or role; a buddy's
+email only through `my_buddy_requests()`, once the request is accepted; poll
+totals only through `poll_tally()`, never individual ballots. `course_registrations` and
+`course_waitlist` also carry a `cancel_token` that works as a bearer
+credential. Never widen a policy on these without being asked.
 
----
+Writes to the course sign-up tables go through `SECURITY DEFINER` functions
+(`register_for_course`, `join_course_waitlist`, `cancel_by_token`), not direct
+inserts.
 
 ## Auth & Roles
 
@@ -159,7 +130,7 @@ Common utility classes:
 4. **No secrets** — never hardcode API keys; use env vars via `process.env.NEXT_PUBLIC_*`
 5. **Type safety** — no `any`; define interfaces for all data shapes
 6. **Build must pass** — run `npm run build` mentally; fix type errors before finishing
-7. **Supabase DDL via migration** — use the Supabase MCP `apply_migration` tool for schema changes, not raw SQL in components
+7. **Schema changes are migration files** — add `supabase/migrations/NNNN_name.sql`; never edit the baseline, never put DDL in components. Contributors do not touch production; a maintainer applies merged migrations
 8. **`isSupabaseConfigured` guard** — wrap every Supabase call
 9. **Production rebuild required** — remind the user to rebuild after code changes since the site runs `next start`
 10. **Keep files under 500 lines** — split into components if needed

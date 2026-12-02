@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { mensRecords, womensRecords } from "@/lib/data";
+import {
+  getNationalRecords,
+  headlineDepth,
+  formatHolders,
+  formatSyncedAt,
+} from "@/lib/records";
 import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
@@ -11,13 +16,13 @@ export const metadata: Metadata = {
 };
 
 const DISCIPLINE_LABELS: Record<string, { full: string; unit: string; desc: string }> = {
-  CWT:  { full: "Constant Weight Bifins", unit: "metres depth", desc: "Vertical dive using bifins" },
-  CWTB: { full: "Constant Weight Monofin", unit: "metres depth", desc: "Vertical dive using monofin" },
+  CWT:  { full: "Constant Weight Monofin", unit: "metres depth", desc: "Vertical dive using monofin" },
+  CWTB: { full: "Constant Weight Bifins", unit: "metres depth", desc: "Vertical dive using bifins" },
   CNF:  { full: "Constant Weight No Fins", unit: "metres depth", desc: "Vertical dive, no fins" },
   FIM:  { full: "Free Immersion", unit: "metres depth", desc: "Pulling on the rope to descend & ascend" },
   STA:  { full: "Static Apnea", unit: "time", desc: "Face-down surface breath hold" },
-  DYN:  { full: "Dynamic Bifins", unit: "metres distance", desc: "Horizontal pool swim with bifins" },
-  DYNB: { full: "Dynamic Monofin", unit: "metres distance", desc: "Horizontal pool swim with monofin" },
+  DYN:  { full: "Dynamic Monofin", unit: "metres distance", desc: "Horizontal pool swim with monofin" },
+  DYNB: { full: "Dynamic Bifins", unit: "metres distance", desc: "Horizontal pool swim with bifins" },
   DNF:  { full: "Dynamic No Fins", unit: "metres distance", desc: "Horizontal pool swim, no fins" },
 };
 
@@ -38,7 +43,12 @@ const MILESTONES: HistoricalMilestone[] = [
   { year: "2023", name: "Harshvardhan J.", discipline: "DNF", result: "112m", note: "Longest DNF in Indian competitive history" },
 ];
 
-export default function RecordsPage() {
+export const revalidate = 3600; // re-read Supabase hourly
+
+export default async function RecordsPage() {
+  const recordSet = await getNationalRecords();
+  const { men: mensRecords, women: womensRecords, syncedAt } = recordSet;
+
   const orgSchema = {
     "@context": "https://schema.org",
     "@type": "SportsOrganization",
@@ -66,12 +76,12 @@ export default function RecordsPage() {
       ...mensRecords.map((r, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        name: `Men's ${r.discipline} National Record — ${r.record} by ${r.holder}`,
+        name: `Men's ${r.discipline} National Record — ${r.result} by ${formatHolders(r.holders)}`,
       })),
       ...womensRecords.map((r, i) => ({
         "@type": "ListItem",
         position: mensRecords.length + i + 1,
-        name: `Women's ${r.discipline} National Record — ${r.record} by ${r.holder}`,
+        name: `Women's ${r.discipline} National Record — ${r.result} by ${formatHolders(r.holders)}`,
       })),
     ],
   };
@@ -119,7 +129,7 @@ export default function RecordsPage() {
                 className="font-headline font-black leading-none depth-counter-anim"
                 style={{ fontSize: "2.2rem", color: "#00F0FF" }}
               >
-                −73m
+                {headlineDepth(recordSet)}
               </span>
               <span
                 className="font-label text-[9px] uppercase tracking-widest mt-1"
@@ -170,8 +180,9 @@ export default function RecordsPage() {
                     ))}
                   </div>
 
-                  {records.map(({ discipline, record, holder }) => {
+                  {records.map(({ discipline, result: record, holders }) => {
                     const meta = DISCIPLINE_LABELS[discipline];
+                    const holder = formatHolders(holders);
                     return (
                       <div
                         key={discipline}
@@ -355,7 +366,7 @@ export default function RecordsPage() {
             className="text-center font-body text-xs mt-10"
             style={{ color: "rgba(163,171,189,0.35)" }}
           >
-            Records sourced from AIDA International and verified by FAI. Last updated April 2026.
+            Records sourced from AIDA International and verified by FAI. {formatSyncedAt(syncedAt)}
           </p>
         </div>
       </main>

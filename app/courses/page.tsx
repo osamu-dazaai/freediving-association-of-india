@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Freediving Courses in India — AIDA & Molchanovs Certification Guide",
+  title: "Freediving Courses in India — Molchanovs & AIDA Certification Guide",
   description:
-    "Compare AIDA 1★ to 4★ and Molchanovs Wave 1–2 freediving courses in India. Prerequisites, skills, certification requirements, where to train, and 2026 cost ranges.",
+    "Compare Molchanovs Wave 1–4 and AIDA freediving courses in India. Prerequisites, skills, certification requirements, where to train, and 2026 cost ranges.",
   keywords: [
-    "freediving course India",
-    "AIDA 2 course India",
-    "AIDA freediving certification",
-    "Molchanovs India",
+    "Molchanovs freediving course India",
+    "Molchanovs Wave 2 India",
     "freediving certification India",
+    "freediving course India",
     "learn freediving India",
+    "AIDA freediving India",
   ],
   alternates: { canonical: "https://freedivingindia.org/courses" },
   openGraph: {
-    title: "Freediving Courses in India — AIDA & Molchanovs Certification Guide",
+    title: "Freediving Courses in India — Molchanovs & AIDA Certification Guide",
     description:
-      "Compare AIDA 1★ to 4★ and Molchanovs Wave 1–2 courses: prerequisites, skills, certification requirements, and where to train in India.",
+      "Compare Molchanovs Wave 1–4 and AIDA courses: prerequisites, skills, certification requirements, and where to train in India.",
     url: "https://freedivingindia.org/courses",
     type: "article",
   },
@@ -38,6 +39,50 @@ interface CourseLevel {
 }
 
 const courses: CourseLevel[] = [
+  {
+    code: "Wave 1",
+    name: "Molchanovs Wave 1",
+    agency: "Molchanovs",
+    targetDepth: "Pool + ~20m open water",
+    duration: "2–3 days",
+    prerequisites: ["Swim 200m", "18+ (16+ with consent)", "Medical self-declaration"],
+    skills: [
+      "Breathwork and CO₂/O₂ table theory",
+      "Frenzel equalisation",
+      "Constant weight and free immersion",
+      "Buddy system and safety",
+    ],
+    certRequirements: [
+      "STA: 2 min 30 sec",
+      "DYN: 30m",
+      "CWT or FIM: 16m",
+    ],
+    costRange: "₹15,000 – ₹35,000",
+    bestFor: "First open-water certification — FAI's recommended starting point",
+    color: "#34C759",
+  },
+  {
+    code: "Wave 2",
+    name: "Molchanovs Wave 2",
+    agency: "Molchanovs",
+    targetDepth: "~30m open water",
+    duration: "3–5 days",
+    prerequisites: ["Wave 1 certification"],
+    skills: [
+      "Advanced Frenzel and mouthfill introduction",
+      "Streamlining and hydrodynamics",
+      "Free fall technique at depth",
+      "Performance training programming",
+    ],
+    certRequirements: [
+      "STA: 3 min 30 sec",
+      "DYN: 50m",
+      "CWT or FIM: 24m",
+    ],
+    costRange: "₹25,000 – ₹55,000",
+    bestFor: "Depth-focused training with a holistic breathwork approach",
+    color: "#34C759",
+  },
   {
     code: "AIDA 1★",
     name: "Freediver Introductory",
@@ -129,50 +174,6 @@ const courses: CourseLevel[] = [
     bestFor: "Pre-competition athletes and aspiring instructors",
     color: "#FF9500",
   },
-  {
-    code: "Wave 1",
-    name: "Molchanovs Wave 1",
-    agency: "Molchanovs",
-    targetDepth: "~20m open water",
-    duration: "3–4 days",
-    prerequisites: ["Swim 200m", "18+", "Medical self-declaration"],
-    skills: [
-      "Breathwork and CO₂/O₂ table theory",
-      "Frenzel equalisation",
-      "Constant weight and free immersion",
-      "Buddy system and safety",
-    ],
-    certRequirements: [
-      "STA: 2 min 30 sec",
-      "DYN: 30m",
-      "CWT or FIM: 16m",
-    ],
-    costRange: "₹18,000 – ₹40,000",
-    bestFor: "Students who prefer the Molchanovs curriculum and lineage",
-    color: "#34C759",
-  },
-  {
-    code: "Wave 2",
-    name: "Molchanovs Wave 2",
-    agency: "Molchanovs",
-    targetDepth: "~30m open water",
-    duration: "4–6 days",
-    prerequisites: ["Wave 1 certification"],
-    skills: [
-      "Advanced Frenzel and mouthfill",
-      "Streamlining and hydrodynamics",
-      "Free fall technique at depth",
-      "Performance training programming",
-    ],
-    certRequirements: [
-      "STA: 3 min 30 sec",
-      "DYN: 50m",
-      "CWT or FIM: 24m",
-    ],
-    costRange: "₹30,000 – ₹60,000",
-    bestFor: "Depth-focused training with a holistic breathwork approach",
-    color: "#34C759",
-  },
 ];
 
 const faqs = [
@@ -182,24 +183,24 @@ const faqs = [
       "No. Freediving and scuba diving are independent skill sets. A scuba background is neither required nor especially helpful for freediving — the breath-hold and equalization techniques are completely different.",
   },
   {
-    question: "Which certification is most widely recognised in India?",
+    question: "Which certification does FAI recommend?",
     answer:
-      "AIDA International is the primary governing body for freediving worldwide and in India. AIDA certifications are accepted by freediving operators across the Andamans, Bhogwe (Konkan coast), and internationally. Molchanovs is a respected alternative with growing presence.",
+      "FAI recommends Molchanovs for the depth and quality of its curriculum. The Molchanovs system — founded by world record holder Natalia Molchanovs — is widely regarded as the most technically rigorous freediving education available and is fully internationally recognised. AIDA is also a respected option and required for AIDA competition entry.",
   },
   {
-    question: "Can I do an AIDA 2 course without doing AIDA 1 first?",
+    question: "Can I do Molchanovs Wave 1 without prior experience?",
     answer:
-      "Yes — AIDA 2 has no prerequisite for AIDA 1. AIDA 1 is an introductory pool-only certification; AIDA 2 is the first full open-water cert and the level most people start from.",
+      "Yes — Molchanovs Wave 1 has no prerequisite beyond swimming ability and the medical self-declaration. It is designed as the entry point to the Molchanovs curriculum and covers both pool and open water.",
   },
   {
-    question: "How long does it take to get to AIDA 3?",
+    question: "How long does it take to get to Molchanovs Wave 2?",
     answer:
-      "Most freedivers wait 6–12 months between AIDA 2 and 3 to build the depth and technique that the 3★ course demands. The AIDA minimum is 6 months since your previous certification.",
+      "Wave 2 requires Wave 1 certification. Most freedivers progress within 3–6 months of completing Wave 1 once they have built consistent pool and open-water practice.",
   },
   {
-    question: "Where in India can I take an AIDA course?",
+    question: "Where in India can I take a Molchanovs course?",
     answer:
-      "Havelock Island (Andaman) is the best location for open-water training due to visibility and depth access. Bhogwe (Divers of Vingoria, Konkan coast) and Pondicherry also have certified instructors; conditions are more variable. Check the FAI Directory for verified instructors.",
+      "Havelock Island (Andaman) is the best location for Molchanovs open-water training due to visibility and depth access. Check the FAI Directory for verified Molchanovs instructors near you.",
   },
 ];
 
@@ -208,7 +209,7 @@ export default function CoursesPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Freediving Certification Courses in India",
-    description: "AIDA and Molchanovs freediving courses available in India",
+    description: "Molchanovs and AIDA freediving courses available in India",
     itemListElement: courses.map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -247,19 +248,45 @@ export default function CoursesPage() {
           Freediving Courses in India
         </h1>
         <p className="font-body text-lg text-on-surface-variant leading-relaxed">
-          Compare AIDA and Molchanovs certification levels — prerequisites, what
+          Compare Molchanovs and AIDA certification levels — prerequisites, what
           you&apos;ll learn, certification requirements, and where to train in India.
+          FAI recommends Molchanovs for the quality and depth of its curriculum.
         </p>
       </div>
 
       {/* Agency overview */}
       <section className="mb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="glass neon-border p-8" style={{ borderColor: "rgba(52,199,89,0.4)" }}>
+            <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">Molchanovs <span className="font-label text-xs tracking-widest" style={{ color: "#34C759" }}>— FAI Recommended</span></h2>
+            <p className="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
+              Molchanovs was founded by world record freediver Natalia Molchanovs and continues under
+              her son Alexey Molchanovs. The curriculum is widely regarded as the most technically rigorous
+              in freediving — it emphasises breathwork, yoga, and holistic ocean practice alongside
+              depth training. Wave 1–4 levels available.
+            </p>
+            <div className="flex gap-2 flex-wrap">
+              {["Wave 1", "Wave 2", "Wave 3", "Wave 4"].map((l) => (
+                <span
+                  key={l}
+                  className="font-label text-xs px-3 py-1"
+                  style={{
+                    background: "rgba(52,199,89,0.1)",
+                    border: "1px solid rgba(52,199,89,0.3)",
+                    borderRadius: 4,
+                    color: "#34C759",
+                  }}
+                >
+                  {l}
+                </span>
+              ))}
+            </div>
+          </div>
           <div className="glass neon-border p-8">
             <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">AIDA International</h2>
             <p className="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
               AIDA (Association Internationale pour le Développement de l&apos;Apnée) is the world&apos;s
-              premier freediving organisation. FAI is the AIDA National Association for India. AIDA
+              oldest freediving organisation and runs the World Freediving Championships. AIDA
               certifications are recognised globally and required for AIDA competition entry.
             </p>
             <div className="flex gap-2 flex-wrap">
@@ -275,30 +302,6 @@ export default function CoursesPage() {
                   }}
                 >
                   AIDA {l}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="glass neon-border p-8">
-            <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">Molchanovs</h2>
-            <p className="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
-              Molchanovs was founded by world record freediver Natalia Molchanova and continues under
-              her son Alexey. The curriculum emphasises breathwork, yoga, and holistic ocean practice
-              alongside technical depth training. Wave 1–4 levels.
-            </p>
-            <div className="flex gap-2 flex-wrap">
-              {["Wave 1", "Wave 2", "Wave 3", "Wave 4"].map((l) => (
-                <span
-                  key={l}
-                  className="font-label text-xs px-3 py-1"
-                  style={{
-                    background: "rgba(52,199,89,0.1)",
-                    border: "1px solid rgba(52,199,89,0.3)",
-                    borderRadius: 4,
-                    color: "#34C759",
-                  }}
-                >
-                  {l}
                 </span>
               ))}
             </div>
@@ -419,7 +422,7 @@ export default function CoursesPage() {
               location: "Andaman Islands",
               detail: "Havelock Island — best open-water conditions in India",
               season: "Nov – Apr",
-              courses: ["AIDA 2★", "AIDA 3★", "PADI Freediver", "SSI Freediving"],
+              courses: ["Molchanovs Wave 1", "Molchanovs Wave 2", "AIDA 2★", "AIDA 3★", "PADI Freediver"],
               operators: ["DIVEIndia", "ScubaLov", "Ocean School Andaman"],
               highlight: "Premier",
             },
@@ -435,7 +438,7 @@ export default function CoursesPage() {
               location: "Pondicherry",
               detail: "Calm inshore conditions, shallower sites (max ~20m)",
               season: "Nov – Mar",
-              courses: ["AIDA 2★", "PADI Freediver"],
+              courses: ["Molchanovs Wave 1", "AIDA 2★", "PADI Freediver"],
               operators: ["Temple Adventures", "Dive Pondicherry"],
               highlight: "Beginner-Friendly",
             },
@@ -526,10 +529,10 @@ export default function CoursesPage() {
           India&apos;s premier freediving destination.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <a href="/directory" className="fai-btn">Find an Instructor</a>
-          <a href="/locations/andaman" className="fai-btn-ghost">Plan an Andaman Trip</a>
-          <a href="/learn/certification" className="fai-btn-ghost">Certification Path Guide →</a>
-          <a href="/gear" className="fai-btn-ghost">Gear Guide →</a>
+          <Link href="/directory" className="fai-btn">Find an Instructor</Link>
+          <Link href="/locations/andaman" className="fai-btn-ghost">Plan an Andaman Trip</Link>
+          <Link href="/learn/certification" className="fai-btn-ghost">Certification Path Guide →</Link>
+          <Link href="/gear" className="fai-btn-ghost">Gear Guide →</Link>
           <a href="/plan" className="fai-btn-ghost">Season Planner →</a>
         </div>
       </section>

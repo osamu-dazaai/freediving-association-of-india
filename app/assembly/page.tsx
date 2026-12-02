@@ -76,8 +76,8 @@ function CreatePollModal({ onClose, onCreated }: { onClose: () => void; onCreate
     onClose();
   };
 
-  // Min datetime: now + 5 min
-  const minDateTime = new Date(Date.now() + 5 * 60000).toISOString().slice(0, 16);
+  // Min datetime: now + 5 min, fixed when the form opens
+  const [minDateTime] = useState(() => new Date(Date.now() + 5 * 60000).toISOString().slice(0, 16));
 
   return (
     <div
@@ -284,7 +284,7 @@ export default function AssemblyPage() {
   const [polls, setPolls]           = useState<Poll[]>([]);
   const [myVotes, setMyVotes]       = useState<VoteMap>({});
   const [tally, setTally]           = useState<TallyMap>({});
-  const [fetching, setFetching]     = useState(true);
+  const [fetching, setFetching]     = useState(isSupabaseConfigured);
   const [showModal, setShowModal]   = useState(false);
 
   const canAccess = role === "admin" || role === "president" || role === "foundational_member";
@@ -297,12 +297,13 @@ export default function AssemblyPage() {
   }, [user, loading, role, router, canAccess]);
 
   const load = useCallback(async () => {
-    if (!user || !isSupabaseConfigured) { setFetching(false); return; }
+    if (!user || !isSupabaseConfigured) return;
 
     const [{ data: pollData }, { data: voteData }, { data: tallyData }] = await Promise.all([
       supabase.from("polls").select("*").order("created_at", { ascending: false }),
       supabase.from("poll_votes").select("poll_id, choice").eq("voter_id", user.id),
-      supabase.from("poll_votes").select("poll_id, choice"),
+      // Totals only: members can read their own ballot, never anyone else's.
+      supabase.rpc("poll_tally"),
     ]);
 
     setPolls((pollData ?? []) as Poll[]);
@@ -312,14 +313,15 @@ export default function AssemblyPage() {
     setMyVotes(vm);
 
     const tm: TallyMap = {};
-    for (const v of tallyData ?? []) {
+    for (const v of (tallyData ?? []) as { poll_id: string; choice: string; votes: number }[]) {
       if (!tm[v.poll_id]) tm[v.poll_id] = {};
-      tm[v.poll_id][v.choice] = (tm[v.poll_id][v.choice] ?? 0) + 1;
+      tm[v.poll_id][v.choice] = Number(v.votes);
     }
     setTally(tm);
     setFetching(false);
   }, [user]);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
   useEffect(() => { load(); }, [load]);
 
   const handleVote = async (pollId: string, choice: string) => {

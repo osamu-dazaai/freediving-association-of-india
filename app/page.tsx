@@ -41,6 +41,8 @@ const websiteSchema = {
   },
 };
 
+export const revalidate = 3600; // records come from Supabase — re-read hourly
+
 export default function HomePage() {
   return (
     <>

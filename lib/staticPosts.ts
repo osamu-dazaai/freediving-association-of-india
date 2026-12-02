@@ -8,6 +8,8 @@ export interface StaticPost {
   publishedAt: string;
   tags: string[];
   category: PostCategory;
+  /** Who wrote it. Shown in the byline; omit to credit the association. */
+  author?: string;
 }
 
 export function readingTime(content: string): number {
@@ -48,7 +50,7 @@ Three things make the Andamans exceptional for freedivers: visibility, depth acc
 
 **Radhanagar Beach (Beach 7), Havelock** — Shallow reef snorkelling and beginner-friendly ocean conditions. Excellent for your first open-water freediving sessions.
 
-**Lighthouse Reef, Havelock** — 18–30m depth range, rich soft coral and reef fish. Best dived with an instructor or experienced buddy. Ideal for AIDA 2 and above.
+**Lighthouse Reef, Havelock** — 18–30m depth range, rich soft coral and reef fish. Best dived with an instructor or experienced buddy. Ideal for Molchanovs Wave 2 and above.
 
 **Neil Island — Coral Garden and Natural Bridge** — Shallower than Havelock's main sites (8–15m) but exceptional coral diversity. Perfect for underwater photography sessions.
 
@@ -74,7 +76,7 @@ Several schools on Havelock offer certified freediving instruction:
 - **Ocean School Andaman** — PADI Freediver (Havelock)
 - **ScubaLov** — SSI freediving courses (Havelock, run by Shubham Pandey, national record holder)
 
-AIDA 2 courses run approximately 3 days; AIDA 3 requires pre-booking and a committed week. Most schools will arrange equipment rental — bring your own mask and wetsuit if possible for fit and hygiene.
+Molchanovs Wave 2 courses run approximately 3 days; Wave 3 requires pre-booking and a committed week. Most schools will arrange equipment rental — bring your own mask and wetsuit if possible for fit and hygiene.
 
 ## Practical Tips
 
@@ -131,7 +133,7 @@ Practice this 20–30 times daily away from water until it becomes automatic. Mo
 
 Beyond 30–40m, even Frenzel becomes limited as the airway compresses and there is less gas to work with. The **mouthfill** technique (also called the BTV or Roaché method) involves filling the oral cavity with air before descending and using only that trapped pocket for all equalisations through the dive.
 
-Mouthfill is an advanced skill covered in AIDA 3 and Master Freediver courses. Do not attempt it without instruction.
+Mouthfill is an advanced skill covered in Molchanovs Wave 3 courses. Do not attempt it without instruction.
 
 ## Common Problems
 
@@ -144,30 +146,30 @@ Mouthfill is an advanced skill covered in AIDA 3 and Master Freediver courses. D
 Equalisation is a technique, not a talent. Train it dry, practise it consistently, and the depth will follow.`,
   },
   {
-    title: "AIDA 2 Course India — What to Expect",
+    title: "Molchanovs Wave 2 Course India — What to Expect",
     slug: "aida-2-course-india",
     category: "Certification" as PostCategory,
     metaDescription:
-      "Considering an AIDA 2 freediving course in India? This guide covers prerequisites, what you will learn, certification requirements, where to take the course, and typical costs in 2026.",
+      "Considering a Molchanovs Wave 2 freediving course in India? This guide covers prerequisites, what you will learn, certification requirements, where to take the course, and typical costs in 2026.",
     publishedAt: "2026-02-01",
-    tags: ["courses", "aida", "certification"],
-    content: `AIDA 2 is the first internationally recognised freediving certification — the level where you learn proper technique, safety protocols, and equalisation, and certify to depths of around 20 metres. In India, courses are run at a handful of locations year-round, primarily in the Andaman Islands, Goa, and Pondicherry.
+    tags: ["courses", "molchanovs", "certification"],
+    content: `Molchanovs Wave 2 is the first internationally recognised open-water freediving certification — the level where you learn proper technique, safety protocols, and equalisation, and certify to depths of around 20 metres. Developed by world record holder Alexey Molchanovs and his mother Natalia Molchanovs, the Molchanovs curriculum is widely regarded as the most technically rigorous freediving education available. In India, courses are run at a handful of locations year-round, primarily in the Andaman Islands, Goa, and Pondicherry.
 
 ## Prerequisites
 
-AIDA 2 has no formal prior freediving certification requirement. You need to be:
+Molchanovs Wave 2 has no formal prior freediving certification requirement. You need to be:
 
 - 18+ years old (16–18 with parental consent)
 - Able to swim 200 metres comfortably (non-stop, any style)
 - In good general health — a medical self-declaration is required; certain conditions (asthma, ear surgery, heart conditions) require a doctor's sign-off
 
-No scuba licence or previous breath-hold experience is needed.
+No scuba licence or previous breath-hold experience is needed. Completing Wave 1 (pool only) first is recommended but not mandatory.
 
 ## Course Structure
 
-A standard AIDA 2 course runs **2–3 days** and includes three components:
+A standard Molchanovs Wave 2 course runs **2–3 days** and includes three components:
 
-**Theory (4–6 hours):** Freediving physiology, the mammalian dive reflex, lung physiology, equalisation techniques, freediving safety rules, and equipment. This is usually delivered as a classroom session on day one or as pre-course study material you complete before arriving.
+**Theory (4–6 hours):** Freediving physiology, the mammalian dive reflex, lung physiology, equalisation techniques, freediving safety rules, and equipment. The Molchanovs online learning platform (Molchanovs.com) delivers pre-course study material you complete before arriving — this keeps in-water time focused on technique.
 
 **Pool/Confined Water Sessions (4–6 hours):** Static apnea (STA), dynamic apnea with fins (DYN), and basic rescue techniques. You will practice buddy procedures, turns, and surface protocols. Equalisation drills begin in the pool.
 
@@ -175,17 +177,17 @@ A standard AIDA 2 course runs **2–3 days** and includes three components:
 
 ## Certification Requirements
 
-To pass AIDA 2 you must complete:
+To pass Molchanovs Wave 2 you must complete:
 
-- **STA:** 2 minutes 45 seconds static breath-hold
-- **DYN or DYNB:** 40 metres dynamic with fins, or 25 metres without fins
-- **CWT or FIM:** 16 metres constant weight or free immersion
+- **STA:** 2 minutes 30 seconds static breath-hold
+- **DYN:** 50 metres dynamic with fins
+- **CWT:** 20 metres constant weight
 
-These are pass thresholds — most students exceed them comfortably by course end. The STA requirement is the most anxiety-inducing for new students; the 2:45 is achievable with proper relaxation technique for almost everyone.
+These are pass thresholds — most students exceed them comfortably by course end. The STA requirement is the most anxiety-inducing for new students; the 2:30 is achievable with proper relaxation technique for almost everyone.
 
 ## Where to Take the Course in India
 
-**Andaman Islands (Havelock):** Best conditions November–April. DIVEIndia (PADI Freediver equivalent), ScubaLov (SSI), and Ocean School Andaman all run courses. Book 2–4 weeks ahead in peak season.
+**Andaman Islands (Havelock):** Best conditions November–April. Several operators on Havelock offer Molchanovs-certified instruction. Book 2–4 weeks ahead in peak season.
 
 **Goa:** Year-round courses available; off-season water visibility is reduced. Suitable for pool-heavy certification prep before an Andaman open-water trip.
 
@@ -195,17 +197,17 @@ These are pass thresholds — most students exceed them comfortably by course en
 
 Course fees in India range from **₹15,000 to ₹35,000** depending on location, operator, and what is included. Andaman-based courses typically cost more due to logistics but include better open-water conditions. Equipment rental is usually included or available at modest additional cost.
 
-International certification processing (AIDA card) costs approximately ₹2,000–₹3,000 extra.
+International certification processing (Molchanovs digital card) costs approximately ₹2,000–₹3,000 extra.
 
 ## What Comes Next
 
-AIDA 2 certifies you to dive to approximately 20m with a trained buddy. From here, the progression is:
+Molchanovs Wave 2 certifies you to dive to approximately 20m with a trained buddy. From here, the progression is:
 
-- **AIDA 3 (Freediver)** — 30m, advanced technique, mouthfill equalization
-- **AIDA Master Freediver** — 40m, competition preparation, no-fins technique
-- **AIDA Instructor Trainee** — teaching pathway
+- **Molchanovs Wave 3** — 30m, advanced technique, mouthfill equalisation
+- **Molchanovs Wave 4** — 40m, competition preparation, no-fins technique
+- **Molchanovs Instructor** — teaching pathway
 
-Most recreational freedivers are happy at AIDA 2 or 3. The AIDA certification is internationally recognised and accepted at freediving operators worldwide.`,
+Most recreational freedivers are happy at Wave 2 or Wave 3. The Molchanovs certification is internationally recognised and accepted at freediving operators worldwide.`,
   },
   {
     title: "Freediving vs Scuba Diving — Key Differences for Indian Divers",
@@ -241,7 +243,7 @@ Freediving's ongoing costs are minimal after certification. Two certified freedi
 
 **Course cost comparison in India:**
 - PADI Open Water (scuba): ₹18,000–₹30,000
-- AIDA 2 (freediving): ₹15,000–₹35,000
+- Molchanovs Wave 2 (freediving): ₹15,000–₹35,000
 
 Initial course costs are roughly equivalent.
 
@@ -289,35 +291,35 @@ Many serious underwater enthusiasts do both — scuba for extended exploration, 
 
 ## Top 5 Choices Available in India
 
-### 1. Cressi Gara Modular — Best All-Round Beginner Fin
+### 1. Molchanovs Priduct Fins — Best Overall Choice
+
+**Price range: ₹18,000–₹28,000**
+
+Molchanovs fins are designed in direct collaboration with world record holders Alexey Molchanovs and Natalia Molchanovs — the same family behind the Molchanovs certification system. The blades deliver a progressive flex curve that rewards clean technique without punishing imperfect kicks, making them excellent from Wave 2 through advanced competition. The foot pockets are anatomically shaped and available in a wide size range. If you are serious about freediving long-term, Molchanovs fins are the gear the world's top freedivers actually train in.
+
+### 2. Cressi Gara Modular — Best Budget Fiberglass
 
 **Price range: ₹7,000–₹10,000**
 
-The Gara Modular uses a replaceable fiberglass blade (soft or medium available) with Cressi's comfortable rubber foot pocket. The modular design means you can upgrade just the blade later without buying new pockets. Widely available in Indian dive shops and online. Durable, reliable, and a proven entry-level competition fin worldwide.
+The Gara Modular uses a replaceable fiberglass blade (soft or medium available) with Cressi's comfortable rubber foot pocket. The modular design means you can upgrade just the blade later without buying new pockets. Widely available in Indian dive shops and online. A solid entry-level option if Molchanovs fins are outside your current budget.
 
-### 2. Mares Razor Pro — Solid Mid-Range Option
+### 3. Mares Razor Pro — Mid-Range Alternative
 
 **Price range: ₹9,000–₹14,000**
 
-The Razor Pro has a thermoplastic rubber blade with good flex characteristics for beginners. Mares has better Indian market distribution than some European brands, making service and replacement easier. Slightly stiffer than the Gara Modular — suits swimmers with good kick technique.
+The Razor Pro has a thermoplastic rubber blade with good flex characteristics for beginners. Mares has reasonable Indian market distribution, making service and replacement easier. Slightly stiffer than the Gara Modular — suits swimmers with good kick technique.
 
-### 3. Omer Stingray — Budget-Friendly Entry Level
+### 4. Omer Stingray — Entry-Level Budget Option
 
 **Price range: ₹4,500–₹7,000**
 
-Omer's entry-level fin punches above its price. Plastic blade, straightforward foot pocket. Not as refined as Cressi or Mares but perfectly functional for a first AIDA 2 course or recreational diving. A good choice if you want to try freediving before committing to higher-end gear.
-
-### 4. SEAC Motus — Good Value Fiberglass
-
-**Price range: ₹8,000–₹12,000**
-
-SEAC is an Italian brand with growing Indian availability. The Motus has a fiberglass blade in medium stiffness — more performance-oriented than the Omer but accessible to beginners with basic kick training. The foot pocket runs slightly narrow; try before buying if possible.
+Omer's entry-level fin is the most affordable option on this list. Plastic blade, straightforward foot pocket. Perfectly functional for a first Molchanovs Wave 2 course or recreational diving before committing to a higher-end pair.
 
 ### 5. Beuchat Mundial One — Performance Step-Up
 
 **Price range: ₹14,000–₹20,000**
 
-For beginners who have completed a course and want to invest in something they will not outgrow quickly, the Mundial One offers genuine competition-grade performance. Medium stiffness fiberglass blade, refined foot pocket, and good depth stability. More fin than most people need at AIDA 2 level, but it will serve you through AIDA 3 and Master Freediver without needing an upgrade.
+For those who want a fiberglass performance fin short of Molchanovs, the Mundial One offers competition-grade performance. Medium stiffness fiberglass blade, refined foot pocket, and good depth stability. It will serve you through Wave 3 without needing an upgrade, though serious athletes tend to move to Molchanovs as they progress.
 
 ## Where to Buy in India
 

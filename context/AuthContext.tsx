@@ -10,7 +10,7 @@ import {
 import type { User, Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
-export type UserRole = "member" | "leader" | "admin" | "president" | "foundational_member" | "content_leader" | null;
+export type UserRole = "member" | "leader" | "admin" | "president" | "foundational_member" | "content_leader" | "instructor" | null;
 
 interface AuthContextValue {
   user: User | null;
@@ -32,7 +32,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser]       = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [role, setRole]       = useState<UserRole>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
 
   async function fetchRole(uid: string) {
     if (!isSupabaseConfigured) return;
@@ -45,10 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
-    if (!isSupabaseConfigured) {
-      setLoading(false);
-      return;
-    }
+    if (!isSupabaseConfigured) return;
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);

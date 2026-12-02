@@ -22,8 +22,8 @@ const DISC_COLOR: Record<string, string> = {
 };
 
 const DISC_LABEL: Record<string, string> = {
-  STA: "Static Apnea", DYN: "Dynamic Bifins", DNF: "Dynamic No Fins",
-  DYNB: "Dynamic Monofin", CWT: "Constant Weight", CNF: "CWT No Fins", FIM: "Free Immersion",
+  STA: "Static Apnea", DYN: "Dynamic Monofin", DNF: "Dynamic No Fins",
+  DYNB: "Dynamic Bifins", CWT: "Constant Weight", CNF: "CWT No Fins", FIM: "Free Immersion",
 };
 
 export default function MemberProfilePage() {
@@ -33,7 +33,7 @@ export default function MemberProfilePage() {
   const memberId = params?.id ?? "";
 
   const [profile, setProfile] = useState<PublicProfile | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!!memberId && isSupabaseConfigured);
   const [pbCount, setPbCount] = useState(0);
   const [connectStatus, setConnectStatus] = useState<"none" | "sent" | "connected">("none");
   const [sending, setSending] = useState(false);
@@ -43,13 +43,13 @@ export default function MemberProfilePage() {
   }, [user, authLoading, router]);
 
   useEffect(() => {
-    if (!memberId || !isSupabaseConfigured) { setLoading(false); return; }
+    if (!memberId || !isSupabaseConfigured) return;
     const fetchProfile = async () => {
       const { data } = await supabase
-        .from("profiles")
+        .rpc("public_profiles")
         .select("id, full_name, bio, location, certifications, personal_bests, is_public")
         .eq("id", memberId)
-        .single<PublicProfile>();
+        .maybeSingle<PublicProfile>();
 
       if (!data || !data.is_public) { setLoading(false); return; }
       setProfile(data);

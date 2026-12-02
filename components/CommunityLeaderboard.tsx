@@ -20,9 +20,9 @@ const DISCIPLINES: Discipline[] = ["STA", "DYN", "DNF", "DYNB", "CWT", "CNF"];
 
 const DISCIPLINE_META: Record<Discipline, { label: string; unit: string; placeholder: string }> = {
   STA:  { label: "Static Apnea (STA)",           unit: "time",   placeholder: "e.g. 4:30" },
-  DYN:  { label: "Dynamic Bifins (DYN)",          unit: "metres", placeholder: "e.g. 80m" },
+  DYN:  { label: "Dynamic Monofin (DYN)",         unit: "metres", placeholder: "e.g. 100m" },
   DNF:  { label: "Dynamic No Fins (DNF)",         unit: "metres", placeholder: "e.g. 50m" },
-  DYNB: { label: "Dynamic Monofin (DYNB)",        unit: "metres", placeholder: "e.g. 100m" },
+  DYNB: { label: "Dynamic Bifins (DYNB)",         unit: "metres", placeholder: "e.g. 80m" },
   CWT:  { label: "Constant Weight (CWT)",         unit: "metres", placeholder: "e.g. 30m" },
   CNF:  { label: "Constant Weight No Fins (CNF)", unit: "metres", placeholder: "e.g. 20m" },
 };
@@ -33,7 +33,7 @@ export default function CommunityLeaderboard() {
 
   const [active, setActive]     = useState<Discipline>("STA");
   const [entries, setEntries]   = useState<Record<Discipline, LeaderboardEntry[]>>({ STA: [], DYN: [], DNF: [], DYNB: [], CWT: [], CNF: [] });
-  const [loading, setLoading]   = useState(true);
+  const [loading, setLoading]   = useState(isSupabaseConfigured);
   const [stats, setStats]       = useState<{ memberCount: number; totalPbs: number; topDiscipline: string } | null>(null);
 
   // form state
@@ -44,7 +44,7 @@ export default function CommunityLeaderboard() {
   const [submitMsg, setSubmitMsg]     = useState<string | null>(null);
 
   const fetchEntries = async () => {
-    if (!isSupabaseConfigured) { setLoading(false); return; }
+    if (!isSupabaseConfigured) return;
     const all: Record<Discipline, LeaderboardEntry[]> = { STA: [], DYN: [], DNF: [], DYNB: [], CWT: [], CNF: [] };
     for (const d of DISCIPLINES) {
       const { data } = await supabase
@@ -58,8 +58,8 @@ export default function CommunityLeaderboard() {
     setEntries(all);
 
     // Community aggregate stats
-    const [{ count: memberCount }, { count: totalPbs }] = await Promise.all([
-      supabase.from("profiles").select("id", { count: "exact", head: true }),
+    const [{ data: memberCount }, { count: totalPbs }] = await Promise.all([
+      supabase.rpc("member_count"),
       supabase.from("pb_history").select("id", { count: "exact", head: true }),
     ]);
 
@@ -78,7 +78,10 @@ export default function CommunityLeaderboard() {
     setLoading(false);
   };
 
-  useEffect(() => { fetchEntries(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
+    fetchEntries();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const resetForm = () => { setEditId(null); setFormName(""); setFormResult(""); setSubmitMsg(null); };
 

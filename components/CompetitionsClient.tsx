@@ -14,6 +14,9 @@ interface Competition {
   disciplines: string[];
   status: "Registration open" | "Registration closed" | "Completed" | "Announced";
   notes?: string;
+  /** External entry/details page, e.g. the AIDA event listing. */
+  link?: string;
+  linkLabel?: string;
 }
 
 interface NationalResult {
@@ -78,6 +81,18 @@ const UPCOMING: Competition[] = [
     status: "Announced",
     notes:
       "National records eligible. Selection event for AIDA World Depth Championships. AIDA Safety divers provided.",
+  },
+  {
+    name: "Namaste World Apnea India — Inaugural Edition",
+    dates: "28–29 Nov 2026",
+    location: "The School of Raya, Bengaluru",
+    type: "Pool",
+    disciplines: ["STA", "DYN", "DYNB", "DNF"],
+    status: "Registration open",
+    notes:
+      "AIDA-sanctioned. 25m pool, 1.45–2m depth. Organised by Archana Sankaranarayanan; main judge Pim Vermeulen. Registration closes 29 Nov 2026.",
+    link: "https://www.aidainternational.org/Events/EventDetails-5224",
+    linkLabel: "Details & entry on AIDA",
   },
   {
     name: "FAI Year-End Pool Invitational",
@@ -358,6 +373,19 @@ export default function CompetitionsClient() {
                   >
                     {comp.notes}
                   </p>
+                )}
+
+                {comp.link && (
+                  <a
+                    href={comp.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-label text-[11px] uppercase tracking-widest mt-4"
+                    style={{ color: "#00F0FF" }}
+                  >
+                    {comp.linkLabel ?? "More details"}
+                    <span className="material-symbols-outlined text-sm">open_in_new</span>
+                  </a>
                 )}
               </div>
             ))}

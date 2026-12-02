@@ -10,6 +10,7 @@ const ALL_ROLES: UserRole[] = [
   "leader",
   "foundational_member",
   "content_leader",
+  "instructor",
   "admin",
   "president",
 ];
@@ -19,6 +20,7 @@ const ROLE_LABEL: Record<string, string> = {
   admin:               "Admin",
   content_leader:      "Content Leader",
   foundational_member: "Foundational Member",
+  instructor:          "Instructor",
   leader:              "Leader",
   member:              "Member",
 };
@@ -44,7 +46,7 @@ export default function UsersPage() {
 
   useEffect(() => {
     if (!loading && !user) { router.push("/login"); return; }
-    if (!loading && !canAccess) router.push("/dashboard");
+    if (!loading && role && !canAccess) router.push("/dashboard");
   }, [user, loading, canAccess, router]);
 
   useEffect(() => {
@@ -63,12 +65,15 @@ export default function UsersPage() {
   const updateRole = async (memberId: string, newRole: UserRole) => {
     setSaving(memberId);
     setError(null);
-    const { error: err } = await supabase
+    const { data, error: err } = await supabase
       .from("profiles")
       .update({ role: newRole })
-      .eq("id", memberId);
+      .eq("id", memberId)
+      .select("id");
     if (err) {
       setError(err.message);
+    } else if (!data?.length) {
+      setError("Role was not changed — you may not have permission.");
     } else {
       setMembers((prev) =>
         prev.map((m) => (m.id === memberId ? { ...m, role: newRole } : m))
