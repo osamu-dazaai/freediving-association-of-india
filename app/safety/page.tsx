@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import EventPhoto from "@/components/EventPhoto";
+import { photo } from "@/lib/nwaiPhotos";
 
 export const metadata: Metadata = {
   title: "Freediving Safety",
@@ -155,6 +157,21 @@ export default function SafetyPage() {
         </div>
       </section>
 
+      {/* What it looks like: from the 2026 national competition */}
+      <section className="px-6 max-w-6xl mx-auto mb-20 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <EventPhoto
+          photo={photo("viky4475")}
+          sizes="(min-width: 768px) 560px, 100vw"
+          focus="50% 8%"
+          caption="The surface protocol: breathe, mask off, OK sign, “I am OK”"
+        />
+        <EventPhoto
+          photo={photo("viky5720")}
+          sizes="(min-width: 768px) 560px, 100vw"
+          caption="A safety diver watching the lane, Namaste World Apnea India 2026"
+        />
+      </section>
+
       {/* Rules grid */}
       <section className="px-6 max-w-6xl mx-auto mb-24">
         <h2 className="font-headline text-3xl font-bold text-on-surface mb-10">
@@ -253,6 +270,13 @@ export default function SafetyPage() {
           your body&apos;s warning signal while your oxygen continues to fall
           silently. The result is blackout with no warning.
         </p>
+        <EventPhoto
+          photo={photo("viky3761")}
+          aspect="16 / 9"
+          sizes="(min-width: 768px) 900px, 100vw"
+          caption="A calm breathe-up before a static attempt"
+          className="my-8"
+        />
         <p className="font-body text-on-surface-variant leading-relaxed">
           Correct preparation involves slow, relaxed breathing — 2–3 deep
           diaphragmatic breaths over 60–90 seconds, never rapid panting. FAI

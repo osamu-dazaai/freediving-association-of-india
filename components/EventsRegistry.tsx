@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, FormEvent } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 
 interface Event {
@@ -11,6 +13,10 @@ interface Event {
   status: string;
   description: string;
   link: string | null;
+  /** Site-hosted photo for the card, e.g. /photos/... */
+  cover_image: string | null;
+  /** Site path of the event's photo page. */
+  gallery_url: string | null;
 }
 
 export default function EventsRegistry() {
@@ -67,6 +73,7 @@ export default function EventsRegistry() {
     closed: "#a3abbd",
     "registration open": "#00d084",
     announced: "#65afff",
+    completed: "#a3abbd",
   };
 
   return (
@@ -137,7 +144,19 @@ export default function EventsRegistry() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           {events.map((event) => (
-            <div key={event.id} className="glass neon-border p-6">
+            <div key={event.id} className="glass neon-border p-6 overflow-hidden">
+              {event.cover_image && (
+                <div className="relative -mx-6 -mt-6 mb-5" style={{ aspectRatio: "16 / 9" }}>
+                  <Image
+                    src={event.cover_image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 560px, 100vw"
+                    className="object-cover"
+                    style={{ objectPosition: "50% 8%" }}
+                  />
+                </div>
+              )}
               <div className="flex items-start justify-between mb-4">
                 <div>
                   <h2 className="font-headline text-xl font-bold text-on-surface mb-1">{event.title}</h2>
@@ -172,7 +191,12 @@ export default function EventsRegistry() {
                   </div>
                 )}
               </div>
-              <div className="flex gap-3">
+              <div className="flex gap-3 flex-wrap">
+                {event.gallery_url && (
+                  <Link href={event.gallery_url} className="fai-btn text-sm">
+                    See the photos
+                  </Link>
+                )}
                 {event.link && (
                   <a
                     href={event.link}
@@ -183,12 +207,14 @@ export default function EventsRegistry() {
                     Learn More
                   </a>
                 )}
-                <button
-                  onClick={() => { setSelectedEvent(event); setSubmitMsg(null); }}
-                  className="fai-btn text-sm"
-                >
-                  Register Interest
-                </button>
+                {event.status?.toLowerCase() !== "completed" && (
+                  <button
+                    onClick={() => { setSelectedEvent(event); setSubmitMsg(null); }}
+                    className="fai-btn text-sm"
+                  >
+                    Register Interest
+                  </button>
+                )}
               </div>
             </div>
           ))}
