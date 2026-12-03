@@ -2,12 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
-
-interface Invite {
-  token: string;
-  expires_at: string;
-  uses: number;
-}
+import InviteLinkCard from "@/components/InviteLinkCard";
 
 interface Person {
   id: string;
@@ -16,38 +11,20 @@ interface Person {
   safety_status: "pending" | "approved" | null;
 }
 
-const LINK_DAYS = 14;
-
-function inviteUrl(token: string): string {
-  return `${window.location.origin}/join/safety?invite=${token}`;
-}
-
-/** Admin panel: the shared safety invite link, and approving who used it. */
+/** Admin panel: the safety invite link, and approving who used it. */
 export default function SafetyAdmin() {
-  const [invite, setInvite]   = useState<Invite | null>(null);
   const [people, setPeople]   = useState<Person[]>([]);
   const [busy, setBusy]       = useState<string | null>(null);
   const [error, setError]     = useState<string | null>(null);
-  const [copied, setCopied]   = useState(false);
 
   const load = useCallback(async () => {
     if (!isSupabaseConfigured) return;
-    const [{ data: inv }, { data: ppl, error: err }] = await Promise.all([
-      supabase
-        .from("safety_invites")
-        .select("token, expires_at, uses")
-        .is("revoked_at", null)
-        .gt("expires_at", new Date().toISOString())
-        .order("created_at", { ascending: false })
-        .limit(1),
-      supabase
-        .from("profiles")
-        .select("id, full_name, email, safety_status")
-        .not("safety_status", "is", null)
-        .order("full_name"),
-    ]);
+    const { data: ppl, error: err } = await supabase
+      .from("profiles")
+      .select("id, full_name, email, safety_status")
+      .not("safety_status", "is", null)
+      .order("full_name");
     if (err) setError(err.message);
-    setInvite(((inv ?? []) as Invite[])[0] ?? null);
     setPeople((ppl ?? []) as Person[]);
   }, []);
 
@@ -63,28 +40,10 @@ export default function SafetyAdmin() {
     else await load();
   };
 
-  const newLink = () => {
-    if (invite && !window.confirm("Make a new link? The current one stops working.")) return;
-    run("link", () => supabase.rpc("create_safety_invite", { p_days: LINK_DAYS }));
-  };
-  const revoke = () => {
-    if (!window.confirm("Turn the link off? Nobody else can use it to join.")) return;
-    run("link", () => supabase.rpc("revoke_safety_invites"));
-  };
   const setStatus = (p: Person, status: "approved" | null) => {
     const name = p.full_name || p.email || "this person";
     if (status === null && !window.confirm(`Remove ${name} from the safeties?`)) return;
     run(p.id, () => supabase.rpc("set_safety_status", { p_user: p.id, p_status: status }));
-  };
-  const copy = async () => {
-    if (!invite) return;
-    try {
-      await navigator.clipboard.writeText(inviteUrl(invite.token));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setError("Could not copy. Select the link and copy it by hand.");
-    }
   };
 
   const pending  = people.filter((p) => p.safety_status === "pending");
@@ -100,26 +59,7 @@ export default function SafetyAdmin() {
         voters in an election.
       </p>
 
-      <div className="mb-6">
-        <p className="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Invite link</p>
-        {invite ? (
-          <>
-            <input readOnly value={inviteUrl(invite.token)} className="fai-input text-xs w-full mb-2" onFocus={(e) => e.target.select()} />
-            <p className="font-body text-xs text-on-surface-variant mb-3">
-              Works until {new Date(invite.expires_at).toLocaleDateString()} · used {invite.uses} time{invite.uses !== 1 ? "s" : ""}
-            </p>
-            <div className="flex gap-2 flex-wrap">
-              <button onClick={copy} className="btn-primary text-xs py-2 px-4">{copied ? "Copied" : "Copy link"}</button>
-              <button onClick={newLink} disabled={busy === "link"} className="btn-outline text-xs py-2 px-4">New link</button>
-              <button onClick={revoke} disabled={busy === "link"} className="text-xs py-2 px-4 font-label uppercase tracking-wider" style={{ color: "#ff716c", border: "1px solid rgba(255,113,108,0.3)" }}>Turn off</button>
-            </div>
-          </>
-        ) : (
-          <button onClick={newLink} disabled={busy === "link"} className="btn-primary text-xs py-2 px-4">
-            {busy === "link" ? "Creating…" : `Create a link (works ${LINK_DAYS} days)`}
-          </button>
-        )}
-      </div>
+      <InviteLinkCard kind="safety" />
 
       {error && <p className="font-body text-sm mb-4" style={{ color: "#ff716c" }}>{error}</p>}
 

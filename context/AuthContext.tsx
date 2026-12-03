@@ -9,7 +9,7 @@ import {
 } from "react";
 import type { User, Session } from "@supabase/supabase-js";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
-import { redeemRememberedSafetyInvite } from "@/lib/safetyInvite";
+import { redeemRememberedInvite } from "@/lib/invites";
 
 export type UserRole = "member" | "leader" | "admin" | "president" | "foundational_member" | "content_leader" | "instructor" | null;
 
@@ -52,7 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(session);
       setUser(session?.user ?? null);
       if (session?.user) {
-        redeemRememberedSafetyInvite();
+        redeemRememberedInvite();
         fetchRole(session.user.id).finally(() => setLoading(false));
       } else {
         setLoading(false);
@@ -64,7 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setSession(session);
         setUser(session?.user ?? null);
         if (session?.user) {
-          redeemRememberedSafetyInvite();
+          redeemRememberedInvite();
           fetchRole(session.user.id);
         } else {
           setRole(null);
