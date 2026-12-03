@@ -11,17 +11,19 @@ interface Notification {
     actor_name?: string;
     discipline?: string;
     value?: string;
+    title?: string;
   };
   read: boolean;
   created_at: string;
 }
 
 function notifText(n: Notification): string {
-  const { actor_name, discipline, value } = n.payload;
+  const { actor_name, discipline, value, title } = n.payload;
   if (n.type === "new_pb") return `${actor_name ?? "Someone"} hit a new ${discipline} PB — ${value}`;
   if (n.type === "celebration") return `${actor_name ?? "Someone"} celebrated your ${discipline} PB 🎂`;
   if (n.type === "buddy_request") return `${actor_name ?? "Someone"} sent you a buddy request`;
   if (n.type === "buddy_accepted") return `${actor_name ?? "Someone"} accepted your buddy request`;
+  if (n.type === "election_open") return `You can vote in "${title ?? "an election"}"`;
   return "New notification";
 }
 
@@ -106,7 +108,8 @@ export default function NotificationBell({ userId }: { userId: string }) {
           ) : (
             <div className="max-h-80 overflow-y-auto">
               {notifs.map((n) => {
-                const clickable = n.type === "new_pb";
+                const target = n.type === "new_pb" ? "/community/feed" : n.type === "election_open" ? "/assembly" : null;
+                const clickable = target !== null;
                 return (
                   <div
                     key={n.id}
@@ -117,9 +120,9 @@ export default function NotificationBell({ userId }: { userId: string }) {
                       cursor: clickable ? "pointer" : "default",
                     }}
                     onClick={() => {
-                      if (!clickable) return;
+                      if (!target) return;
                       setOpen(false);
-                      router.push("/community/feed");
+                      router.push(target);
                     }}
                   >
                     {!n.read && (

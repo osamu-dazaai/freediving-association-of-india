@@ -4,6 +4,8 @@ import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import CreatePollModal from "@/components/CreatePollModal";
+import ElectionCard from "@/components/ElectionCard";
 
 interface Poll {
   id: string;
@@ -11,6 +13,7 @@ interface Poll {
   description: string;
   type: "poll" | "election";
   options: string[];
+  seats: string[];
   ends_at: string;
   created_at: string;
   created_by: string;
@@ -37,128 +40,6 @@ function timeLeft(poll: Poll) {
   if (d > 0) return `${d}d ${h}h left`;
   if (h > 0) return `${h}h ${m}m left`;
   return `${m}m left`;
-}
-
-// ── Create Poll Modal ────────────────────────────────────────────────────────
-function CreatePollModal({ onClose, onCreated }: { onClose: () => void; onCreated: () => void }) {
-  const { user } = useAuth();
-  const [title, setTitle]       = useState("");
-  const [description, setDesc]  = useState("");
-  const [type, setType]         = useState<"poll" | "election">("poll");
-  const [options, setOptions]   = useState(["", ""]);
-  const [endsAt, setEndsAt]     = useState("");
-  const [saving, setSaving]     = useState(false);
-  const [err, setErr]           = useState<string | null>(null);
-
-  const addOption = () => setOptions((o) => [...o, ""]);
-  const removeOption = (i: number) => setOptions((o) => o.filter((_, idx) => idx !== i));
-  const setOption = (i: number, v: string) => setOptions((o) => o.map((x, idx) => idx === i ? v : x));
-
-  const handleCreate = async () => {
-    if (!user || !isSupabaseConfigured) return;
-    const filled = options.filter(o => o.trim());
-    if (!title.trim() || filled.length < 2 || !endsAt) {
-      setErr("Title, at least 2 options, and end date are required.");
-      return;
-    }
-    setSaving(true);
-    const { error } = await supabase.from("polls").insert({
-      title: title.trim(),
-      description: description.trim(),
-      type,
-      options: filled,
-      ends_at: new Date(endsAt).toISOString(),
-      created_by: user.id,
-    });
-    setSaving(false);
-    if (error) { setErr(error.message); return; }
-    onCreated();
-    onClose();
-  };
-
-  // Min datetime: now + 5 min, fixed when the form opens
-  const [minDateTime] = useState(() => new Date(Date.now() + 5 * 60000).toISOString().slice(0, 16));
-
-  return (
-    <div
-      className="fixed inset-0 flex items-center justify-center z-50 px-4"
-      style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(4px)" }}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-    >
-      <div className="glass neon-border w-full max-w-lg p-8 flex flex-col gap-5 overflow-y-auto max-h-[90vh]">
-        <div className="flex items-center justify-between">
-          <h2 className="font-headline text-xl font-bold text-on-surface">New Poll / Election</h2>
-          <button onClick={onClose} className="material-symbols-outlined text-on-surface-variant hover:text-on-surface">close</button>
-        </div>
-
-        {/* Type toggle */}
-        <div className="flex gap-2">
-          {(["poll", "election"] as const).map((t) => (
-            <button
-              key={t}
-              onClick={() => setType(t)}
-              className="px-4 py-2 font-label text-xs uppercase tracking-wider transition-all"
-              style={{
-                background: type === t ? "#00F0FF" : "rgba(57,71,95,0.38)",
-                color: type === t ? "#003640" : "#a3abbd",
-                border: "1px solid rgba(0,240,255,0.2)",
-              }}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-
-        <div>
-          <label className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Title</label>
-          <input type="text" value={title} onChange={e => setTitle(e.target.value)} className="fai-input text-sm" placeholder="What are we deciding?" />
-        </div>
-
-        <div>
-          <label className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Description (optional)</label>
-          <textarea value={description} onChange={e => setDesc(e.target.value)} className="fai-input text-sm" style={{ minHeight: 72, resize: "vertical" }} placeholder="Context or instructions…" />
-        </div>
-
-        <div>
-          <label className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Options</label>
-          <div className="flex flex-col gap-2">
-            {options.map((o, i) => (
-              <div key={i} className="flex gap-2 items-center">
-                <input
-                  type="text" value={o}
-                  onChange={e => setOption(i, e.target.value)}
-                  className="fai-input text-sm flex-1"
-                  placeholder={`Option ${i + 1}`}
-                />
-                {options.length > 2 && (
-                  <button onClick={() => removeOption(i)} className="material-symbols-outlined text-sm" style={{ color: "#ff716c" }}>remove_circle</button>
-                )}
-              </div>
-            ))}
-            <button
-              onClick={addOption}
-              className="font-label text-xs uppercase tracking-wider text-left mt-1"
-              style={{ color: "#00F0FF" }}
-            >
-              + Add option
-            </button>
-          </div>
-        </div>
-
-        <div>
-          <label className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Closes at</label>
-          <input type="datetime-local" value={endsAt} min={minDateTime} onChange={e => setEndsAt(e.target.value)} className="fai-input text-sm" />
-        </div>
-
-        {err && <p className="font-body text-xs" style={{ color: "#ff716c" }}>{err}</p>}
-
-        <div className="flex gap-3 justify-end">
-          <button onClick={onClose} className="font-label text-xs uppercase tracking-wider px-4 py-2" style={{ color: "#a3abbd", border: "1px solid rgba(163,171,189,0.2)" }}>Cancel</button>
-          <button onClick={handleCreate} disabled={saving} className="btn-primary text-xs py-2 px-5">{saving ? "Creating…" : "Create"}</button>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 // ── Results bar ──────────────────────────────────────────────────────────────
@@ -286,25 +167,36 @@ export default function AssemblyPage() {
   const [tally, setTally]           = useState<TallyMap>({});
   const [fetching, setFetching]     = useState(isSupabaseConfigured);
   const [showModal, setShowModal]   = useState(false);
+  // Elections you are on the voter list for, and those you have voted in.
+  // Only your own rows are readable (RLS); what you voted for is never stored.
+  const [eligibleIds, setEligibleIds] = useState<Set<string>>(new Set());
+  const [votedIds, setVotedIds]       = useState<Set<string>>(new Set());
 
-  const canAccess = role === "admin" || role === "president" || role === "foundational_member";
+  const roleAccess = role === "admin" || role === "president" || role === "foundational_member";
+  // Listed voters reach the page for their election whatever their role.
+  const canAccess = roleAccess || eligibleIds.size > 0;
   const canCreate = role === "admin" || role === "president";
-  const canVote   = role === "admin" || role === "president" || role === "foundational_member";
+  const canVote   = roleAccess;
 
   useEffect(() => {
     if (!loading && !user) { router.push("/login"); return; }
-    if (!loading && role && !canAccess) { router.push("/dashboard"); return; }
-  }, [user, loading, role, router, canAccess]);
+    if (!loading && role && !fetching && !canAccess) { router.push("/dashboard"); return; }
+  }, [user, loading, role, router, canAccess, fetching]);
 
   const load = useCallback(async () => {
     if (!user || !isSupabaseConfigured) return;
 
-    const [{ data: pollData }, { data: voteData }, { data: tallyData }] = await Promise.all([
+    const [{ data: pollData }, { data: voteData }, { data: tallyData }, { data: electorate }, { data: receipts }] = await Promise.all([
       supabase.from("polls").select("*").order("created_at", { ascending: false }),
       supabase.from("poll_votes").select("poll_id, choice").eq("voter_id", user.id),
       // Totals only: members can read their own ballot, never anyone else's.
       supabase.rpc("poll_tally"),
+      supabase.from("poll_electorate").select("poll_id").eq("user_id", user.id),
+      supabase.from("poll_receipts").select("poll_id").eq("voter_id", user.id),
     ]);
+
+    setEligibleIds(new Set((electorate ?? []).map((e: { poll_id: string }) => e.poll_id)));
+    setVotedIds(new Set((receipts ?? []).map((r: { poll_id: string }) => r.poll_id)));
 
     setPolls((pollData ?? []) as Poll[]);
 
@@ -336,10 +228,21 @@ export default function AssemblyPage() {
     }
   };
 
-  if (loading || !user || !canAccess) return null;
+  // Whether a plain member may enter depends on the voter list, so wait for it.
+  if (loading || !user || (!fetching && !canAccess)) return null;
 
   const open   = polls.filter((p) => !isClosed(p));
   const closed = polls.filter((p) =>  isClosed(p));
+
+  const renderElection = (poll: Poll) => (
+    <ElectionCard
+      key={poll.id}
+      election={poll}
+      eligible={eligibleIds.has(poll.id)}
+      voted={votedIds.has(poll.id)}
+      onVoted={() => setVotedIds((s) => new Set(s).add(poll.id))}
+    />
+  );
 
   return (
     <main className="min-h-screen pt-28 pb-20 px-6 max-w-4xl mx-auto" style={{ position: "relative", zIndex: 10 }}>
@@ -379,6 +282,7 @@ export default function AssemblyPage() {
               <h2 className="font-headline text-xl font-bold text-on-surface mb-6">Open</h2>
               <div className="flex flex-col gap-6">
                 {open.map((poll) => {
+                  if (poll.type === "election") return renderElection(poll);
                   const myVote    = myVotes[poll.id];
                   // foundational_member sees results only after voting
                   const showRes   = canVote ? !!myVote : false;
@@ -402,7 +306,7 @@ export default function AssemblyPage() {
             <section>
               <h2 className="font-headline text-xl font-bold text-on-surface mb-6">Closed</h2>
               <div className="flex flex-col gap-6">
-                {closed.map((poll) => (
+                {closed.map((poll) => poll.type === "election" ? renderElection(poll) : (
                   <PollCard
                     key={poll.id}
                     poll={poll}
