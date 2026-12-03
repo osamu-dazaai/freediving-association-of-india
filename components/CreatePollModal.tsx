@@ -8,6 +8,7 @@ interface Member {
   id: string;
   full_name: string | null;
   email: string | null;
+  safety_status: "pending" | "approved" | null;
 }
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
@@ -50,7 +51,7 @@ export default function CreatePollModal({ onClose, onCreated }: { onClose: () =>
     // reaches this form.
     supabase
       .from("profiles")
-      .select("id, full_name, email")
+      .select("id, full_name, email, safety_status")
       .order("full_name")
       .then(({ data }) => setMembers((data ?? []) as Member[]));
   }, [type]);
@@ -207,6 +208,19 @@ export default function CreatePollModal({ onClose, onCreated }: { onClose: () =>
             <label className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">
               Who can vote ({voterIds.size} selected)
             </label>
+            <div className="flex gap-3 mb-2 flex-wrap">
+              <button
+                onClick={() => setVoterIds(new Set(members.filter((m) => m.safety_status === "approved").map((m) => m.id)))}
+                className="font-label text-xs uppercase tracking-wider" style={{ color: "#00F0FF" }}
+              >
+                Select all approved safeties ({members.filter((m) => m.safety_status === "approved").length})
+              </button>
+              {voterIds.size > 0 && (
+                <button onClick={() => setVoterIds(new Set())} className="font-label text-xs uppercase tracking-wider" style={{ color: "#a3abbd" }}>
+                  Clear
+                </button>
+              )}
+            </div>
             <input type="text" value={search} onChange={e => setSearch(e.target.value)} className="fai-input text-sm mb-2" placeholder="Search members by name or email" />
             <div className="flex flex-col gap-1 overflow-y-auto" style={{ maxHeight: 200, border: "1px solid rgba(0,240,255,0.12)", padding: 8 }}>
               {visibleMembers.map((m) => (

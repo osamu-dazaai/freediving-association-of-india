@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth, UserRole } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import SafetyAdmin from "@/components/SafetyAdmin";
 
 const ALL_ROLES: UserRole[] = [
   "member",
@@ -103,6 +104,8 @@ export default function UsersPage() {
           View all members and assign roles.
         </p>
       </div>
+
+      <SafetyAdmin />
 
       <input
         type="text"
