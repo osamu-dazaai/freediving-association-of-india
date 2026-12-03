@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import InstructorApplications from "@/components/InstructorApplications";
 
 const CERTIFICATIONS = ["Molchanovs", "AIDA", "SSI", "PADI"] as const;
 type Certification = typeof CERTIFICATIONS[number];
@@ -43,6 +44,8 @@ export default function InstructorsAdminPage() {
   const [deleting, setDeleting]       = useState<string | null>(null);
   const [error, setError]             = useState<string | null>(null);
   const [success, setSuccess]         = useState(false);
+  // Bumped when an application is approved, so a new listing appears below.
+  const [listVersion, setListVersion] = useState(0);
 
   const canAccess = role === "admin" || role === "president";
 
@@ -62,7 +65,7 @@ export default function InstructorsAdminPage() {
         else setInstructors(data ?? []);
         setFetching(false);
       });
-  }, [canAccess]);
+  }, [canAccess, listVersion]);
 
   const handleAdd = async () => {
     if (!form.name.trim() || !form.location.trim()) {
@@ -119,6 +122,8 @@ export default function InstructorsAdminPage() {
         <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface">Manage Instructors</h1>
         <p className="font-body text-on-surface-variant mt-1">Add or remove instructors from the public directory.</p>
       </div>
+
+      <InstructorApplications onApproved={() => setListVersion((v) => v + 1)} />
 
       {/* Add form */}
       <section className="glass neon-border p-6 mb-10">
