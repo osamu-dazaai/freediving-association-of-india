@@ -96,7 +96,7 @@ export default function SignupPage() {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={googleLoading}
-            className="w-full flex items-center justify-center gap-3 py-3 px-4 mb-5 rounded font-label text-sm uppercase tracking-widest transition-opacity hover:opacity-80 disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-3 py-3 px-4 mb-5 font-label text-sm uppercase tracking-widest transition-opacity hover:opacity-80 disabled:opacity-50"
             style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)", color: "#e0e8fb" }}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">

@@ -78,61 +78,89 @@ body {
   overflow-x: hidden;
 }
 
-/* ── Glass card ── */
+/* ── Shape and calm accents (2026-12-03: "more subtle, rounded, less
+   futuristic"). Controls and cards share these so they read as one family. ── */
+:root {
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --accent-solid: #5ccad6;       /* flat fill for primary buttons: the cyan, calmed */
+  --accent-solid-hover: #74d6e0;
+  --on-accent: #04232a;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(143, 245, 255, 0.28);
+}
+
+/* Buttons styled inline on individual pages get the same corner by default;
+   in the base layer, so any page that sets its own rounded-* still wins. */
+@layer base {
+  button, select { border-radius: var(--radius-control); }
+}
+
+/* ── Card ── */
 .glass {
   background: rgba(57, 71, 95, 0.38);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 240, 255, 0.10);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
 }
 
-.neon-border { border: 1px solid rgba(0, 240, 255, 0.18); }
-.neon-border:hover {
-  border-color: rgba(0, 240, 255, 0.45);
-  box-shadow: 0 0 28px rgba(0, 240, 255, 0.1);
+.neon-border {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  transition: border-color 0.2s;
 }
+.neon-border:hover { border-color: var(--hairline-strong); }
 
-/* ── Glow text ── */
-.glow    { text-shadow: 0 0 40px rgba(0,240,255,0.4), 0 0 80px rgba(0,240,255,0.15); }
-.glow-sm { text-shadow: 0 0 20px rgba(0,240,255,0.3); }
+/* ── Emphasis text: kept as hooks, no glow ── */
+.glow, .glow-sm { text-shadow: none; }
 
-/* ── Buttons ── */
-.btn-primary {
-  background: linear-gradient(180deg, #00F0FF 0%, #0061a5 100%);
-  color: #003640;
-  font-family: var(--font-headline);
-  font-weight: 900;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 1rem 2.5rem;
-  border: none;
+/* ── Buttons: flat, rounded, sentence case ──
+   btn-primary / fai-btn are the filled action; btn-outline / fai-btn-ghost
+   the quiet one. Pages pass their own size utilities alongside. */
+.btn-primary, .fai-btn {
+  background: var(--accent-solid);
+  color: var(--on-accent);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
   cursor: pointer;
-  box-shadow: 0 0 28px rgba(0,240,255,0.3);
-  transition: box-shadow 0.3s, transform 0.2s;
+  transition: background-color 0.2s;
   text-decoration: none;
   display: inline-block;
+  text-align: center;
 }
-.btn-primary:hover { box-shadow: 0 0 55px rgba(0,240,255,0.5); transform: translateY(-2px); }
+.btn-primary:hover, .fai-btn:hover { background: var(--accent-solid-hover); }
 
-.btn-outline {
+.btn-outline, .fai-btn-ghost {
   background: transparent;
-  color: #00F0FF;
-  font-family: var(--font-headline);
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 1rem 2.5rem;
-  border: 2px solid rgba(0,240,255,0.5);
-  transition: background 0.3s, border-color 0.3s;
+  color: #cfeff3;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-control);
+  transition: background-color 0.2s, border-color 0.2s;
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
+  text-align: center;
 }
-.btn-outline:hover { background: rgba(0,240,255,0.08); border-color: #00F0FF; }
+.btn-outline:hover, .fai-btn-ghost:hover { background: rgba(143, 245, 255, 0.06); border-color: rgba(143, 245, 255, 0.45); }
 
-/* ── Card hover ── */
-.card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-.card-hover:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,240,255,0.1); }
+.btn-primary:focus-visible, .btn-outline:focus-visible, .fai-btn:focus-visible, .fai-btn-ghost:focus-visible {
+  outline: 2px solid var(--accent-solid-hover);
+  outline-offset: 2px;
+}
+
+/* ── Card hover: a border change, no lift ── */
+.card-hover { transition: border-color 0.2s; }
 
 /* ── Records table rows ── */
 .rec-row { border-bottom: 1px solid rgba(0,240,255,0.06); transition: background 0.2s; }
@@ -140,13 +168,10 @@ body {
 
 /* ── Event cards ── */
 .event-card {
-  border-top: 2px solid rgba(0,240,255,0.5);
-  transition: transform 0.3s, box-shadow 0.3s;
+  border-top: 2px solid rgba(143, 245, 255, 0.35);
+  transition: border-color 0.2s;
 }
-.event-card:hover {
-  transform: translateY(-4px) scale(1.01);
-  box-shadow: 0 -2px 24px rgba(0,240,255,0.15), 0 20px 40px rgba(0,0,0,0.3);
-}
+.event-card:hover { border-top-color: rgba(143, 245, 255, 0.6); }
 
 /* ── Waterline divider ── */
 .waterline { position: relative; height: 80px; overflow: hidden; z-index: 10; }
@@ -197,7 +222,8 @@ body {
 /* ── Form inputs ── */
 .fai-input {
   background: rgba(10, 20, 34, 0.8);
-  border: 1px solid rgba(0, 240, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-control);
   color: #e0e8fb;
   padding: 0.75rem 1rem;
   width: 100%;
@@ -206,57 +232,21 @@ body {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .fai-input:focus {
-  border-color: rgba(0, 240, 255, 0.6);
-  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.1);
+  border-color: var(--hairline-strong);
+  box-shadow: 0 0 0 3px rgba(143, 245, 255, 0.08);
 }
 .fai-input::placeholder { color: rgba(163, 171, 189, 0.5); }
 
 /* ── Touch optimisations + pointer cursor ── */
-a, button, [role="button"], select, label, summary, [tabindex="0"] {
+a, button, [role="button"], [role="tab"], [role="link"], select, label, summary, [tabindex="0"],
+input[type="checkbox"], input[type="radio"], input[type="submit"], input[type="button"], input[type="file"] {
   touch-action: manipulation;
   cursor: pointer;
 }
+button:disabled, [aria-disabled="true"], input:disabled, select:disabled { cursor: not-allowed; }
 
 /* ── CLS: reserve hero height on mobile ── */
 #hero { min-height: 100svh; }
-
-/* ── fai-btn (primary action button) ── */
-.fai-btn {
-  background: linear-gradient(180deg, #00F0FF 0%, #0061a5 100%);
-  color: #003640;
-  font-family: var(--font-headline);
-  font-weight: 900;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0.875rem 2rem;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 0 28px rgba(0,240,255,0.3);
-  transition: box-shadow 0.3s, transform 0.2s;
-  text-decoration: none;
-  display: inline-block;
-  text-align: center;
-}
-.fai-btn:hover { box-shadow: 0 0 55px rgba(0,240,255,0.5); transform: translateY(-2px); }
-
-/* ── fai-btn ghost variant ── */
-.fai-btn-ghost {
-  background: transparent;
-  color: rgba(163,171,189,0.85);
-  font-family: var(--font-headline);
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0.875rem 2rem;
-  border: 1px solid rgba(0,240,255,0.2);
-  transition: border-color 0.3s, color 0.3s;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  text-align: center;
-}
-.fai-btn-ghost:hover { border-color: rgba(0,240,255,0.5); color: #00F0FF; }
 
 /* ── Depth counter badge (records page) ── */
 @keyframes depth-pulse {
