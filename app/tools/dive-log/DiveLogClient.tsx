@@ -90,6 +90,7 @@ export default function DiveLogClient() {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- saved data lives in localStorage, which the server render cannot read; loading it after mount avoids a hydration mismatch
       if (raw) setDives(JSON.parse(raw));
     } catch {
       /* ignore */

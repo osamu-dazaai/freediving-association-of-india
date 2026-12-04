@@ -147,6 +147,7 @@ export default function BreathingTables() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- saved data lives in localStorage, which the server render cannot read; loading it after mount avoids a hydration mismatch
     setHistory(loadHistory());
   }, []);
 

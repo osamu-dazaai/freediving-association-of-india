@@ -28,7 +28,7 @@ export default function CMSDashboard() {
   const { user, loading, role } = useAuth();
   const router = useRouter();
   const [posts, setPosts]         = useState<Post[]>([]);
-  const [fetching, setFetching]   = useState(true);
+  const [fetching, setFetching]   = useState(isSupabaseConfigured);
   const [actionId, setActionId]   = useState<string | null>(null);
   const [error, setError]         = useState<string | null>(null);
 
@@ -41,7 +41,8 @@ export default function CMSDashboard() {
   }, [user, loading, role, router, canAccess]);
 
   useEffect(() => {
-    if (!user || !canAccess || !isSupabaseConfigured) { setFetching(false); return; }
+    // Not allowed yet: the effect above redirects; keep the spinner until then.
+    if (!user || !canAccess || !isSupabaseConfigured) return;
     supabase
       .from("posts")
       .select("id, title, slug, status, meta_description, created_at, updated_at")

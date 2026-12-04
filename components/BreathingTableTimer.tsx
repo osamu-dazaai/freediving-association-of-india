@@ -1,5 +1,8 @@
 "use client";
 
+/* eslint-disable react-hooks/purity -- every Date.now()/Math.random() here runs in a click handler or a
+   requestAnimationFrame callback (tick → advancePhase), never during render; the rule cannot see that. */
+
 import { withAlpha } from "@/lib/color";
 import { useState, useEffect, useRef } from "react";
 import { saveSession, type HoldResult } from "@/utils/breathingTableHistory";

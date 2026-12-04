@@ -32,7 +32,7 @@ export default function CMSEditor() {
   const [content, setContent]   = useState("");
   const [status, setStatus]     = useState<PostStatus>("draft");
 
-  const [fetching, setFetching]   = useState(!isNew);
+  const [fetching, setFetching]   = useState(!isNew && isSupabaseConfigured);
   const [saving, setSaving]       = useState(false);
   const [saveMsg, setSaveMsg]     = useState<string | null>(null);
   const [dirty, setDirty]         = useState(false);
@@ -51,7 +51,7 @@ export default function CMSEditor() {
 
   // ── Load existing post ────────────────────────────────────────────────────
   useEffect(() => {
-    if (isNew || !isSupabaseConfigured) { setFetching(false); return; }
+    if (isNew || !isSupabaseConfigured) return;
     supabase
       .from("posts")
       .select("*")
@@ -85,6 +85,7 @@ export default function CMSEditor() {
     setSlugConflict((data?.length ?? 0) > 0);
   }, [isNew, params.id]);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
   useEffect(() => { checkSlug(slug); }, [slug, checkSlug]);
 
   // ── Save with explicit status ─────────────────────────────────────────────

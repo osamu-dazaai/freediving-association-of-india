@@ -126,6 +126,7 @@ export default function SafetyChecklistClient() {
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- saved data lives in localStorage, which the server render cannot read; loading it after mount avoids a hydration mismatch
       if (stored) setChecked(JSON.parse(stored) as Record<string, boolean>);
     } catch {
       // ignore

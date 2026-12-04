@@ -358,7 +358,7 @@ export default function UnderwaterPhotographyPage() {
             style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}
           >
             <h3 className="font-headline text-xl font-bold text-on-surface mb-3">
-              The Photographer's Paradox
+              The Photographer&apos;s Paradox
             </h3>
             <p className="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
               Photography demands mental focus — which competes with relaxed breath-hold. The excitement of a rare

@@ -423,7 +423,7 @@ export default function CertificationPage() {
             </h2>
           </div>
           <p className="font-body mb-8 max-w-2xl" style={{ color: "#a3abbd" }}>
-            AIDA (Association Internationale pour le Développement de l'Apnée) is the world's
+            AIDA (Association Internationale pour le Développement de l&apos;Apnée) is the world&apos;s
             oldest and most recognised freediving agency, sanction all major competitions.
             Most schools in India run AIDA programmes.
           </p>

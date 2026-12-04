@@ -154,7 +154,7 @@ export default function MentalTrainingPage() {
         </h2>
         <p className="font-body text-on-surface-variant leading-relaxed mb-8">
           A consistent pre-dive routine trains the nervous system to enter a calm state
-          on cue — the same way a musician's fingers know a piece before the brain
+          on cue — the same way a musician&apos;s fingers know a piece before the brain
           consciously starts. Run this sequence before every training session and it
           becomes automatic before every competition.
         </p>
@@ -264,13 +264,13 @@ export default function MentalTrainingPage() {
           <h3 className="font-headline text-lg font-bold text-on-surface mb-2">Visualization script template</h3>
           <p className="font-body text-sm text-on-surface-variant leading-relaxed">
             <em>
-              "I float face-down at the surface. My body is heavy and warm. I take my
+              &quot;I float face-down at the surface. My body is heavy and warm. I take my
               final breath and relax my face. I duck-dive — the water closes over me. I
               feel my body become weightless. My arms are at my side, my kick is slow and
               rhythmic. The pressure builds around my ears — I equalize — no resistance.
               The blue fades to deep indigo. I reach the plate, touch it, and begin
               rising. The light grows. I surface — my airway opens — I breathe easily.
-              I'm calm. I'm complete."
+              I&apos;m calm. I&apos;m complete.&quot;
             </em>
           </p>
         </div>
@@ -305,7 +305,7 @@ export default function MentalTrainingPage() {
               The relaxation cycle (trained)
             </h3>
             <ol className="font-body text-sm text-on-surface-variant space-y-2 list-decimal list-inside">
-              <li>Contraction occurs — diver labels it "CO₂, not danger"</li>
+              <li>Contraction occurs — diver labels it &quot;CO₂, not danger&quot;</li>
               <li>Brain does not escalate arousal</li>
               <li>Diver consciously relaxes face and shoulders</li>
               <li>O₂ consumption stays low</li>
@@ -314,8 +314,8 @@ export default function MentalTrainingPage() {
           </div>
         </div>
         <p className="font-body text-on-surface-variant leading-relaxed">
-          The labelling technique — silently naming what you feel ("contraction", "urge",
-          "CO₂") — creates psychological distance from the sensation. Instead of
+          The labelling technique — silently naming what you feel (&quot;contraction&quot;, &quot;urge&quot;,
+          &quot;CO₂&quot;) — creates psychological distance from the sensation. Instead of
           <em> being</em> the panic, you are <em>observing</em> it. This metacognitive
           shift is trainable through meditation and is one reason why experienced meditators
           often progress quickly in freediving.

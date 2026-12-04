@@ -154,7 +154,7 @@ export default function EventsAdminPage() {
   const router = useRouter();
 
   const [events, setEvents]     = useState<Event[]>([]);
-  const [fetching, setFetching] = useState(true);
+  const [fetching, setFetching] = useState(isSupabaseConfigured);
   const [modal, setModal]       = useState<(Event & { _isNew?: boolean }) | null>(null);
   const [error, setError]       = useState<string | null>(null);
 
@@ -166,7 +166,8 @@ export default function EventsAdminPage() {
   }, [user, loading, role, router, canAccess]);
 
   useEffect(() => {
-    if (!user || !canAccess || !isSupabaseConfigured) { setFetching(false); return; }
+    // Not allowed yet: the effect above redirects; keep the spinner until then.
+    if (!user || !canAccess || !isSupabaseConfigured) return;
     supabase
       .from("events")
       .select("*")

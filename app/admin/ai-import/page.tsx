@@ -56,6 +56,8 @@ export default function AIImportPage() {
 
   // Parse whenever raw changes
   useEffect(() => {
+    // The parsed fields are edited by hand afterwards, so they are state, not a memo of `raw`.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- re-seeded only when the pasted text changes
     if (!raw.trim()) { setParsed(false); return; }
     const { title: t, meta: m, content: c } = parseAIOutput(raw);
     if (t || c) {
@@ -74,6 +76,7 @@ export default function AIImportPage() {
     setSlugConflict((data?.length ?? 0) > 0);
   }, []);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
   useEffect(() => { checkSlug(slug); }, [slug, checkSlug]);
 
   const handleTitleChange = (val: string) => {

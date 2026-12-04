@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Recommended Freediving Schools Worldwide",
@@ -377,12 +378,12 @@ export default function SchoolsPage() {
             Andamans, Chennai, and across India in our instructor directory.
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
-            <a href="/directory" className="fai-btn">
+            <Link href="/directory" className="fai-btn">
               Indian Instructor Directory
-            </a>
-            <a href="/locations" className="fai-btn-ghost">
+            </Link>
+            <Link href="/locations" className="fai-btn-ghost">
               Dive Locations in India →
-            </a>
+            </Link>
           </div>
         </div>
       </section>
