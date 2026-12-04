@@ -5,6 +5,7 @@ import TeamGrid from "@/components/TeamGrid";
 import RecordsTable from "@/components/RecordsTable";
 import JoinCTA from "@/components/JoinCTA";
 import Footer from "@/components/Footer";
+import EventPhotoBand from "@/components/EventPhotoBand";
 import { JsonLd } from "@/components/JsonLd";
 
 const OceanCanvas = dynamic(() => import("@/components/OceanCanvas"));
@@ -51,6 +52,7 @@ export default function HomePage() {
       <OceanCanvas />
       <main style={{ position: "relative", zIndex: 10 }}>
         <Hero />
+        <EventPhotoBand />
         <About />
         <TeamGrid />
         <RecordsTable />
