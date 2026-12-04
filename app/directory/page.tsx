@@ -20,7 +20,13 @@ interface Judge {
   id: string; name: string; level: string; location: string; bio: string;
 }
 
-type Tab = "athletes" | "instructors" | "judges";
+interface Safety {
+  id: string; full_name: string; location: string | null;
+}
+
+const TABS = ["athletes", "instructors", "judges", "safeties"] as const;
+type Tab = (typeof TABS)[number];
+const isTab = (v: string | null): v is Tab => (TABS as readonly string[]).includes(v ?? "");
 const AGENCIES = ["All", "Molchanovs", "AIDA", "SSI", "PADI", "Other"];
 
 // Blog slugs for athletes who have profile articles. Only list posts that
@@ -52,18 +58,32 @@ export default function DirectoryPage() {
   const [locationFilter, setLocationFilter] = useState("");
   const [athletes, setAthletes] = useState<Athlete[]>([]);
   const [judges, setJudges] = useState<Judge[]>([]);
+  const [safeties, setSafeties] = useState<Safety[]>([]);
   const [loading, setLoading] = useState(isSupabaseConfigured);
+
+  // /directory?tab=safeties opens straight on a tab, so each one can be shared.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("tab");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL once, after hydration
+    if (isTab(wanted)) setTab(wanted);
+  }, []);
+  const selectTab = (key: Tab) => {
+    setTab(key);
+    window.history.replaceState(null, "", key === "athletes" ? "/directory" : `/directory?tab=${key}`);
+  };
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     Promise.all([
       supabase.from("instructors").select("*").order("name"),
       supabase.from("athletes").select("*").order("name"),
-      supabase.from("judges").select("*").order("name"),
-    ]).then(([{ data: iData }, { data: aData }, { data: jData }]) => {
+      supabase.from("judges").select("*").eq("active", true).order("name"),
+      supabase.rpc("safety_directory"),
+    ]).then(([{ data: iData }, { data: aData }, { data: jData }, { data: sData }]) => {
       setInstructors(iData ?? []);
       setAthletes(aData ?? []);
       setJudges(jData ?? []);
+      setSafeties((sData ?? []) as Safety[]);
       setLoading(false);
     });
   }, []);
@@ -82,6 +102,7 @@ export default function DirectoryPage() {
     { key: "athletes",    label: "Athletes",    count: athletes.length },
     { key: "instructors", label: "Instructors", count: instructors.length },
     { key: "judges",      label: "Judges",      count: judges.length },
+    { key: "safeties",    label: "Safeties",    count: safeties.length },
   ];
 
   return (
@@ -96,7 +117,7 @@ export default function DirectoryPage() {
       {/* Tabs */}
       <div className="flex gap-1 mb-10" style={{ borderBottom: "1px solid rgba(0,240,255,0.1)" }}>
         {tabs.map(({ key, label, count }) => (
-          <button key={key} onClick={() => setTab(key)}
+          <button key={key} onClick={() => selectTab(key)}
             className="px-5 py-3 font-label text-xs uppercase tracking-wider transition-all relative"
             style={{ color: tab === key ? "#00F0FF" : "rgba(163,171,189,0.6)", background: "transparent", border: "none" }}
           >
@@ -308,6 +329,52 @@ export default function DirectoryPage() {
                               <div className="flex items-center gap-1.5 font-body text-xs text-on-surface-variant">
                                 <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>location_on</span>
                                 {j.location}
+                              </div>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </>
+          )}
+
+          {/* ── Safeties tab ── */}
+          {tab === "safeties" && (
+            <>
+              <p className="font-body text-sm text-on-surface-variant mb-6 max-w-2xl">
+                Safety freedivers confirmed by FAI. Approved safeties appear here; to join, ask the FAI admin for the safety invite link.
+              </p>
+              {safeties.length === 0 ? (
+                <div className="glass neon-border p-12 text-center"><p className="font-body text-on-surface-variant">No safeties listed yet.</p></div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full" style={{ borderCollapse: "separate", borderSpacing: "0 8px" }}>
+                    <thead>
+                      <tr>
+                        {["Safety", "Location"].map(h => (
+                          <th key={h} className="font-label text-[10px] uppercase tracking-[0.2em] pb-3 text-left" style={{ color: "rgba(0,240,255,0.5)", borderBottom: "1px solid rgba(0,240,255,0.1)", paddingRight: "1.5rem" }}>
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {safeties.map(s => (
+                        <tr key={s.id} className="glass" style={{ background: "rgba(14,22,38,0.5)" }}>
+                          <td style={{ padding: "1rem 1.5rem 1rem 1rem", verticalAlign: "middle" }}>
+                            <div className="flex items-center gap-3">
+                              <Avatar name={s.full_name} size={40} />
+                              <div className="font-headline font-bold text-on-surface" style={{ fontSize: "0.95rem" }}>{s.full_name}</div>
+                            </div>
+                          </td>
+                          <td style={{ padding: "1rem 1rem 1rem 0", verticalAlign: "middle" }}>
+                            {s.location && (
+                              <div className="flex items-center gap-1.5 font-body text-xs text-on-surface-variant">
+                                <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>location_on</span>
+                                {s.location}
                               </div>
                             )}
                           </td>

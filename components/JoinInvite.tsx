@@ -6,8 +6,8 @@ import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 import {
-  AGENCIES, rememberInvite, redeemInvite,
-  type InstructorDetails, type InviteKind, type InviteStatus,
+  AGENCIES, JUDGE_LEVELS, needsDetails, rememberInvite, redeemInvite,
+  type InstructorDetails, type InviteDetails, type InviteKind, type InviteStatus, type JudgeDetails,
 } from "@/lib/invites";
 
 type LinkState = "checking" | "valid" | "expired" | "invalid";
@@ -16,8 +16,8 @@ const COPY: Record<InviteKind, { label: string; heading: string; intro: string; 
   safety: {
     label: "FAI Safety",
     heading: "Join the FAI safeties",
-    intro: "You have been invited to join the FAI safeties. Create an account, or sign in if you already have one, in this browser. An FAI admin then confirms you, after which you appear as a safety and can vote in safety elections.",
-    pending: "Thanks. Your request is with the FAI admin. Once they confirm you, you will appear as a safety and can vote in safety elections.",
+    intro: "You have been invited to join the FAI safeties. Create an account, or sign in if you already have one, in this browser. An FAI admin then confirms you. Confirmed safeties are listed in the safety directory with their name and location, and can vote in safety elections.",
+    pending: "Thanks. Your request is with the FAI admin. Once they confirm you, you will be listed in the safety directory and can vote in safety elections.",
     approved: "You are a confirmed FAI safety.",
   },
   instructor: {
@@ -26,6 +26,13 @@ const COPY: Record<InviteKind, { label: string; heading: string; intro: string; 
     intro: "You have been invited to join FAI as an instructor. Tell us a little about your teaching, then create an account or sign in, in this browser. An FAI admin confirms you and sets up your listing in the instructor directory, where you can then publish your courses.",
     pending: "Thanks. Your application is with the FAI admin. Once they confirm you, your directory listing goes live and you can publish courses from your dashboard.",
     approved: "You are a confirmed FAI instructor. Publish courses from your dashboard.",
+  },
+  judge: {
+    label: "FAI Judge",
+    heading: "Join the FAI judges",
+    intro: "You have been invited to join the FAI judges. Tell us your judging level and where you are based, then create an account or sign in, in this browser. An FAI admin confirms you and lists you in the judges directory.",
+    pending: "Thanks. Your application is with the FAI admin. Once they confirm you, you will be listed in the judges directory.",
+    approved: "You are a confirmed FAI judge, listed in the judges directory.",
   },
 };
 
@@ -41,6 +48,7 @@ export default function JoinInvite({ kind }: { kind: InviteKind }) {
   const [error, setError]         = useState<string | null>(null);
   const [submitting, setSubmit]   = useState(false);
   const [details, setDetails]     = useState<InstructorDetails>({ agency: "Molchanovs", location: "", whatsapp: "" });
+  const [judge, setJudge]         = useState<JudgeDetails>({ level: JUDGE_LEVELS[0], location: "" });
   const [detailsDone, setDone]    = useState(false);
 
   useEffect(() => {
@@ -48,14 +56,14 @@ export default function JoinInvite({ kind }: { kind: InviteKind }) {
     supabase.rpc("invite_status", { p_token: token, p_kind: kind }).then(({ data }) => {
       const state = (data as LinkState | null) ?? "invalid";
       setLinkState(state);
-      // Safety needs no details, so remember it straight away.
-      if (state === "valid" && kind === "safety") rememberInvite({ token, kind });
+      // Kinds without details are remembered straight away.
+      if (state === "valid" && !needsDetails(kind)) rememberInvite({ token, kind });
     });
   }, [token, kind]);
 
-  // Safeties are redeemed as soon as someone is signed in.
+  // Kinds without details are redeemed as soon as someone is signed in.
   useEffect(() => {
-    if (kind !== "safety" || loading || !user || linkState !== "valid") return;
+    if (needsDetails(kind) || loading || !user || linkState !== "valid") return;
     redeemInvite(token, kind).then((r) => {
       if (r.error) setError(r.error);
       else if (r.status) setStatus(r.status);
@@ -63,9 +71,16 @@ export default function JoinInvite({ kind }: { kind: InviteKind }) {
   }, [kind, loading, user, linkState, token]);
 
   const submitDetails = async () => {
-    const clean = { ...details, location: details.location.trim(), whatsapp: details.whatsapp.trim() };
-    if (!clean.location) { setError("Add where you teach."); return; }
-    if (!WHATSAPP_RE.test(clean.whatsapp)) { setError("Add a WhatsApp number, e.g. +91 98765 43210."); return; }
+    let clean: InviteDetails;
+    if (kind === "judge") {
+      clean = { ...judge, location: judge.location.trim() };
+      if (!clean.location) { setError("Add where you are based."); return; }
+    } else {
+      const inst = { ...details, location: details.location.trim(), whatsapp: details.whatsapp.trim() };
+      if (!inst.location) { setError("Add where you teach."); return; }
+      if (!WHATSAPP_RE.test(inst.whatsapp)) { setError("Add a WhatsApp number, e.g. +91 98765 43210."); return; }
+      clean = inst;
+    }
     setError(null);
     if (!user) {
       // Redeemed after sign-up / sign-in by AuthContext.
@@ -150,15 +165,35 @@ export default function JoinInvite({ kind }: { kind: InviteKind }) {
         </div>
       )}
 
-      {kind === "instructor" && detailsDone && !user && (
+      {kind === "judge" && !detailsDone && (
+        <div className="flex flex-col gap-4 mb-6">
+          <div>
+            <label className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Judging level</label>
+            <select value={judge.level} onChange={(e) => setJudge({ ...judge, level: e.target.value as JudgeDetails["level"] })} className="fai-input text-sm">
+              {JUDGE_LEVELS.map((l) => <option key={l} value={l}>{l}</option>)}
+            </select>
+          </div>
+          <div>
+            <label className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">Where you are based</label>
+            <input type="text" value={judge.location} maxLength={100} onChange={(e) => setJudge({ ...judge, location: e.target.value })} className="fai-input text-sm" placeholder="e.g. Bengaluru" />
+            <p className="font-body text-xs text-on-surface-variant mt-1">Shown in the judges directory with your name and level.</p>
+          </div>
+          {error && <p className="font-body text-sm" style={{ color: "#ff716c" }}>{error}</p>}
+          <button onClick={submitDetails} disabled={submitting} className="btn-primary text-sm py-3 px-6 self-start">
+            {submitting ? "Sending…" : user ? "Send application" : "Continue"}
+          </button>
+        </div>
+      )}
+
+      {needsDetails(kind) && detailsDone && !user && (
         <>
           <p className="font-body text-sm text-on-surface mb-4">Saved. Now create your account or sign in, and your application is sent automatically.</p>
           {signInButtons}
         </>
       )}
 
-      {kind === "safety" && !user && signInButtons}
-      {kind === "safety" && user && (error
+      {!needsDetails(kind) && !user && signInButtons}
+      {!needsDetails(kind) && user && (error
         ? <p className="font-body text-sm" style={{ color: "#ff716c" }}>{error}</p>
         : <div className="glass animate-pulse h-16" />)}
     </div>
