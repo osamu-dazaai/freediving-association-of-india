@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth, UserRole } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 import SafetyAdmin from "@/components/SafetyAdmin";
 import ApplicationsAdmin from "@/components/ApplicationsAdmin";
+import MemberAvatar from "@/components/MemberAvatar";
 
 const ALL_ROLES: UserRole[] = [
   "member",
@@ -32,6 +34,7 @@ interface Member {
   email:     string | null;
   full_name: string | null;
   role:      UserRole;
+  avatar_url: string | null;
 }
 
 export default function UsersPage() {
@@ -55,7 +58,7 @@ export default function UsersPage() {
     if (!canAccess || !isSupabaseConfigured) return;
     supabase
       .from("profiles")
-      .select("id, email, full_name, role")
+      .select("id, email, full_name, role, avatar_url")
       .order("created_at", { ascending: false })
       .then(({ data, error: err }) => {
         if (err) setError(err.message);
@@ -102,7 +105,7 @@ export default function UsersPage() {
           Member Management
         </h1>
         <p className="font-body text-on-surface-variant mt-1">
-          View all members and assign roles.
+          View all members, assign roles, and edit profiles.
         </p>
       </div>
 
@@ -135,6 +138,7 @@ export default function UsersPage() {
               key={m.id}
               className="glass neon-border p-5 flex flex-col sm:flex-row sm:items-center gap-4"
             >
+              <MemberAvatar name={m.full_name} url={m.avatar_url} size={40} fallback={m.email?.[0]?.toUpperCase() ?? "?"} />
               <div className="flex-1 min-w-0">
                 <p className="font-headline font-bold text-on-surface truncate">
                   {m.full_name || "—"}
@@ -143,6 +147,12 @@ export default function UsersPage() {
               </div>
 
               <div className="flex items-center gap-3">
+                <Link
+                  href={m.id === user.id ? "/profile" : `/admin/users/${m.id}`}
+                  className="btn-outline text-xs py-2 px-3 whitespace-nowrap"
+                >
+                  Edit profile
+                </Link>
                 <select
                   value={m.role ?? "member"}
                   disabled={saving === m.id || m.id === user.id}
