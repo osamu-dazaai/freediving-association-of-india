@@ -374,7 +374,7 @@ export default function SchoolsPage() {
             Looking for Schools in India?
           </h2>
           <p className="font-body text-on-surface-variant mb-8 max-w-xl mx-auto leading-relaxed">
-            Find certified AIDA and Molchanovs instructors based in the
+            Find certified freediving instructors based in the
             Andamans, Chennai, and across India in our instructor directory.
           </p>
           <div className="flex gap-4 justify-center flex-wrap">

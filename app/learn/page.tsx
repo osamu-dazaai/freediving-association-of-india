@@ -270,7 +270,7 @@ export default function LearnPage() {
             Ready to Dive Deeper?
           </h2>
           <p className="font-body text-on-surface-variant mb-8 max-w-xl mx-auto leading-relaxed">
-            Find a certified Molchanovs or AIDA instructor in India, explore the
+            Find a certified freediving instructor in India, explore the
             best freediving locations, or join the FAI community to connect with
             other freedivers.
           </p>

@@ -4,9 +4,9 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Freediving Courses in India — Molchanovs & AIDA Certification Guide",
+  title: "Freediving Courses in India — Certification Guide",
   description:
-    "Compare Molchanovs Wave 1–4 and AIDA freediving courses in India. Prerequisites, skills, certification requirements, where to train, and 2026 cost ranges.",
+    "Compare freediving courses in India across AIDA, Molchanovs, SSI and PADI. Prerequisites, skills, certification requirements, where to train, and 2026 cost ranges.",
   keywords: [
     "Molchanovs freediving course India",
     "Molchanovs Wave 2 India",
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://freedivingindia.org/courses" },
   openGraph: {
-    title: "Freediving Courses in India — Molchanovs & AIDA Certification Guide",
+    title: "Freediving Courses in India — Certification Guide",
     description:
-      "Compare Molchanovs Wave 1–4 and AIDA courses: prerequisites, skills, certification requirements, and where to train in India.",
+      "Compare freediving courses across AIDA, Molchanovs, SSI and PADI: prerequisites, skills, certification requirements, and where to train in India.",
     url: "https://freedivingindia.org/courses",
     type: "article",
   },
@@ -177,6 +177,35 @@ const courses: CourseLevel[] = [
   },
 ];
 
+interface AgencyOverview {
+  name: string;
+  about: string;
+  levels: string[];
+}
+
+const AGENCY_OVERVIEW: AgencyOverview[] = [
+  {
+    name: "AIDA International",
+    about: "AIDA (Association Internationale pour le Développement de l'Apnée) is the world's oldest freediving organisation and runs the World Freediving Championships. AIDA certifications are recognised globally and required for AIDA competition entry.",
+    levels: ["AIDA 1★", "AIDA 2★", "AIDA 3★", "AIDA 4★"],
+  },
+  {
+    name: "Molchanovs",
+    about: "Molchanovs was founded by world record freediver Alexey Molchanov and carries on the teaching of his mother, Natalia Molchanova. Its curriculum is built around technique, relaxation and progressive depth training.",
+    levels: ["Wave 1", "Wave 2", "Wave 3", "Wave 4"],
+  },
+  {
+    name: "PADI",
+    about: "PADI, the largest scuba training organisation, also teaches freediving through its dive centres. Its freediving courses are recognised internationally and are easy to find wherever PADI shops operate.",
+    levels: ["Basic Freediver", "Freediver", "Advanced Freediver", "Master Freediver"],
+  },
+  {
+    name: "SSI",
+    about: "SSI (Scuba Schools International) runs freediving courses through its dive centre network, with a strong digital learning platform. SSI certifications are recognised internationally.",
+    levels: ["Level 1", "Level 2", "Level 3"],
+  },
+];
+
 const faqs = [
   {
     question: "Do I need scuba experience to take a freediving course?",
@@ -210,7 +239,7 @@ export default function CoursesPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Freediving Certification Courses in India",
-    description: "Molchanovs and AIDA freediving courses available in India",
+    description: "Freediving courses available in India from AIDA, Molchanovs, SSI and PADI instructors",
     itemListElement: courses.map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -249,62 +278,36 @@ export default function CoursesPage() {
           Freediving Courses in India
         </h1>
         <p className="font-body text-lg text-on-surface-variant leading-relaxed">
-          Compare Molchanovs and AIDA certification levels — prerequisites, what
+          Compare freediving certification levels — prerequisites, what
           you&apos;ll learn, certification requirements, and where to train in India.
         </p>
       </div>
 
-      {/* Agency overview */}
+      {/* Agency overview — every agency taught in India, alphabetical, styled alike */}
       <section className="mb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="glass neon-border p-8">
-            <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">Molchanovs</h2>
-            <p className="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
-              Molchanovs was founded by world record freediver Alexey Molchanov and carries on the
-              teaching of his mother, Natalia Molchanova. Its curriculum is built around technique,
-              relaxation and progressive depth training. Wave 1–4 levels available.
-            </p>
-            <div className="flex gap-2 flex-wrap">
-              {["Wave 1", "Wave 2", "Wave 3", "Wave 4"].map((l) => (
-                <span
-                  key={l}
-                  className="font-label text-xs px-3 py-1"
-                  style={{
-                    background: "rgba(52,199,89,0.1)",
-                    border: "1px solid rgba(52,199,89,0.3)",
-                    borderRadius: 4,
-                    color: "#34C759",
-                  }}
-                >
-                  {l}
-                </span>
-              ))}
+          {AGENCY_OVERVIEW.map((a) => (
+            <div key={a.name} className="glass neon-border p-8">
+              <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">{a.name}</h2>
+              <p className="font-body text-sm text-on-surface-variant leading-relaxed mb-4">{a.about}</p>
+              <div className="flex gap-2 flex-wrap">
+                {a.levels.map((l) => (
+                  <span
+                    key={l}
+                    className="font-label text-xs px-3 py-1"
+                    style={{
+                      background: "rgba(var(--fai-accent-rgb),0.1)",
+                      border: "1px solid rgba(var(--fai-accent-rgb),0.3)",
+                      borderRadius: 4,
+                      color: "var(--fai-accent)",
+                    }}
+                  >
+                    {l}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-          <div className="glass neon-border p-8">
-            <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">AIDA International</h2>
-            <p className="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
-              AIDA (Association Internationale pour le Développement de l&apos;Apnée) is the world&apos;s
-              oldest freediving organisation and runs the World Freediving Championships. AIDA
-              certifications are recognised globally and required for AIDA competition entry.
-            </p>
-            <div className="flex gap-2 flex-wrap">
-              {["1★", "2★", "3★", "4★"].map((l) => (
-                <span
-                  key={l}
-                  className="font-label text-xs px-3 py-1"
-                  style={{
-                    background: "rgba(var(--fai-accent-rgb),0.1)",
-                    border: "1px solid rgba(var(--fai-accent-rgb),0.3)",
-                    borderRadius: 4,
-                    color: "var(--fai-accent)",
-                  }}
-                >
-                  AIDA {l}
-                </span>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 

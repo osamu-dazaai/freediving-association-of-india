@@ -44,7 +44,7 @@ const locations: Record<string, LocationDetail> = {
       "freediving Andaman Islands India",
     ],
     intro:
-      "Havelock Island — officially renamed Swaraj Dweep — is the single best place to learn or progress freediving in India. The water temperature holds between 27–30°C year-round, visibility regularly exceeds 20 metres, and a thriving community of AIDA-certified instructors means you can book a course on arrival. The island combines the world-class underwater environment of the Andaman Sea with the logistical convenience of frequent ferry connections from Port Blair. For beginner freedivers, the shallow reef at Elephant Beach provides a safe, magical first open-water experience. For more advanced students, the wall dives around Neill's Cove and the deeper channels off Havelock's south tip offer genuine depth training to 30m and beyond.",
+      "Havelock Island — officially renamed Swaraj Dweep — is the single best place to learn or progress freediving in India. The water temperature holds between 27–30°C year-round, visibility regularly exceeds 20 metres, and a thriving community of certified instructors means you can book a course on arrival. The island combines the world-class underwater environment of the Andaman Sea with the logistical convenience of frequent ferry connections from Port Blair. For beginner freedivers, the shallow reef at Elephant Beach provides a safe, magical first open-water experience. For more advanced students, the wall dives around Neill's Cove and the deeper channels off Havelock's south tip offer genuine depth training to 30m and beyond.",
     diveSites: [
       {
         name: "Elephant Beach",
@@ -281,7 +281,7 @@ const locations: Record<string, LocationDetail> = {
       "freediving instructor Goa",
     ],
     intro:
-      "Goa is the most accessible entry point to ocean freediving for divers from Mumbai, Pune, Hyderabad, and Bangalore. The coastline offers calm bay conditions from October to March, with a growing number of AIDA-certified instructors running pool and open-water courses. While visibility does not match the Andamans or Lakshadweep, Goa's convenience — direct flights from every major city, excellent accommodation, and a relaxed atmosphere — makes it the default choice for working professionals doing their first AIDA course. Grand Island, a 45-minute boat ride from Vasco, is the main open-water training site and offers coral gardens at 5–20m depth.",
+      "Goa is the most accessible entry point to ocean freediving for divers from Mumbai, Pune, Hyderabad, and Bangalore. The coastline offers calm bay conditions from October to March, with a growing number of certified instructors running pool and open-water courses. While visibility does not match the Andamans or Lakshadweep, Goa's convenience — direct flights from every major city, excellent accommodation, and a relaxed atmosphere — makes it the default choice for working professionals doing their first AIDA course. Grand Island, a 45-minute boat ride from Vasco, is the main open-water training site and offers coral gardens at 5–20m depth.",
     diveSites: [
       {
         name: "Grand Island",
