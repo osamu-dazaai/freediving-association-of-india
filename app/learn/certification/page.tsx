@@ -253,7 +253,7 @@ const faqs = [
   },
   {
     q: "Where can I get certified in India?",
-    a: "The Andaman Islands (Havelock/Neil Island) have the highest concentration of certified schools. Bhogwe on the Konkan coast also has year-round instruction. Pondicherry, Lakshadweep, and Netrani also have trained instructors. See our full instructor directory at /directory.",
+    a: "Certified instructors teach in the Andaman Islands, Pondicherry, Lakshadweep and Netrani, and in Bhogwe on the Konkan coast, where the Divers of Vingoria offer instruction. See our full instructor directory at /directory.",
   },
   {
     q: "Do certifications expire?",
@@ -560,7 +560,7 @@ export default function CertificationPage() {
                 slug: "andaman",
                 season: "Oct – May",
                 levels: "All levels: AIDA 1★–3★, Molchanovs Wave 1–2",
-                notes: "India's best freediving destination — 20–25m+ visibility, 28°C water year-round. Highest concentration of certified schools in India.",
+                notes: "20–25m+ visibility and 28°C water year-round, with many certified instructors on Havelock and Neil.",
                 color: "var(--fai-accent)",
                 icon: "waves",
               },
@@ -569,7 +569,7 @@ export default function CertificationPage() {
                 slug: null,
                 season: "Oct – Mar",
                 levels: "AIDA 2★–3★, Molchanovs Wave 1–2",
-                notes: "Divers of Vingoria runs highly regarded courses from Bhogwe. Less crowded than the Andamans with excellent training conditions on the rocky Konkan coast.",
+                notes: "The Divers of Vingoria run freediving courses and guided dives from Bhogwe, on the rocky Konkan coast.",
                 color: "#7B61FF",
                 icon: "location_on",
               },

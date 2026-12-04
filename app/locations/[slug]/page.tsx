@@ -30,7 +30,7 @@ const locations: Record<string, LocationDetail> = {
     slug: "andaman",
     name: "Havelock Island (Swaraj Dweep)",
     region: "Andaman & Nicobar Islands",
-    tagline: "India's freediving capital — world-class visibility, warm water year-round.",
+    tagline: "Clear water and warm temperatures year-round in the Andaman Sea.",
     depth: "5–40m+",
     visibility: "20–30m",
     temperature: "27–30°C",
@@ -44,7 +44,7 @@ const locations: Record<string, LocationDetail> = {
       "freediving Andaman Islands India",
     ],
     intro:
-      "Havelock Island — officially renamed Swaraj Dweep — is the single best place to learn or progress freediving in India. The water temperature holds between 27–30°C year-round, visibility regularly exceeds 20 metres, and a thriving community of certified instructors means you can book a course on arrival. The island combines the world-class underwater environment of the Andaman Sea with the logistical convenience of frequent ferry connections from Port Blair. For beginner freedivers, the shallow reef at Elephant Beach provides a safe, magical first open-water experience. For more advanced students, the wall dives around Neill's Cove and the deeper channels off Havelock's south tip offer genuine depth training to 30m and beyond.",
+      "Havelock Island — officially renamed Swaraj Dweep — is a well-established place to learn or progress freediving. The water temperature holds between 27–30°C year-round, visibility regularly exceeds 20 metres, and a thriving community of certified instructors means you can book a course on arrival. The island combines the reefs of the Andaman Sea with the logistical convenience of frequent ferry connections from Port Blair. For beginner freedivers, the shallow reef at Elephant Beach provides a safe, magical first open-water experience. For more advanced students, the wall dives around Neill's Cove and the deeper channels off Havelock's south tip offer genuine depth training to 30m and beyond.",
     diveSites: [
       {
         name: "Elephant Beach",
@@ -113,7 +113,7 @@ const locations: Record<string, LocationDetail> = {
     slug: "netrani",
     name: "Netrani Island",
     region: "Karnataka",
-    tagline: "India's whale shark capital — dramatic walls and pristine open-ocean biodiversity.",
+    tagline: "Dramatic walls, open-ocean wildlife and seasonal whale sharks.",
     depth: "10–45m",
     visibility: "15–25m",
     temperature: "26–29°C",
@@ -127,7 +127,7 @@ const locations: Record<string, LocationDetail> = {
       "freediving Pigeon Island Karnataka",
     ],
     intro:
-      "Netrani Island — also known as Pigeon Island — is a small uninhabited rock off the Karnataka coast near Murdeshwar, and one of India's most exciting freediving destinations. The island is surrounded by dramatic underwater topography: steep walls descend from 10 metres to beyond 45m, and the open-ocean position attracts large pelagic species that rarely appear at inshore reefs. Whale sharks are a near-regular sighting from October through March, making Netrani one of the few places in India where freedivers can reliably encounter the world's largest fish on a single breath of air.",
+      "Netrani Island — also known as Pigeon Island — is a small uninhabited rock off the Karnataka coast near Murdeshwar. The island is surrounded by dramatic underwater topography: steep walls descend from 10 metres to beyond 45m, and the open-ocean position attracts large pelagic species that rarely appear at inshore reefs. Whale sharks are a near-regular sighting from October through March, making Netrani one of the few places in India where freedivers can reliably encounter the world's largest fish on a single breath of air.",
     diveSites: [
       {
         name: "North Wall",
@@ -201,7 +201,7 @@ const locations: Record<string, LocationDetail> = {
       "freediving Bangaram Island",
       "freediving Agatti",
       "Lakshadweep freediving India",
-      "best visibility freediving India",
+      "clear water freediving India",
     ],
     intro:
       "Lakshadweep is an archipelago of 36 coral atolls in the Arabian Sea, 200–400km west of the Kerala coast. Its visibility rivals the Maldives — 25–40 metres is common, and on flat calm days in January–February you can see the bottom from the surface at 20 metres. Access is tightly controlled by the Indian government to protect the ecosystem, and only a handful of registered operators can take visitors to the premium islands. The result is some of the most pristine coral reefs in Asia, with zero commercial fishing pressure and healthy populations of spinner dolphins, reef sharks, and eagle rays.",
@@ -281,7 +281,7 @@ const locations: Record<string, LocationDetail> = {
       "freediving instructor Goa",
     ],
     intro:
-      "Goa is the most accessible entry point to ocean freediving for divers from Mumbai, Pune, Hyderabad, and Bangalore. The coastline offers calm bay conditions from October to March, with a growing number of certified instructors running pool and open-water courses. While visibility does not match the Andamans or Lakshadweep, Goa's convenience — direct flights from every major city, excellent accommodation, and a relaxed atmosphere — makes it the default choice for working professionals doing their first AIDA course. Grand Island, a 45-minute boat ride from Vasco, is the main open-water training site and offers coral gardens at 5–20m depth.",
+      "Goa is an accessible entry point to ocean freediving for divers from Mumbai, Pune, Hyderabad, and Bangalore. The coastline offers calm bay conditions from October to March, with a growing number of certified instructors running pool and open-water courses. While visibility does not match the Andamans or Lakshadweep, Goa's convenience — direct flights from every major city, excellent accommodation, and a relaxed atmosphere — makes it the default choice for working professionals doing their first AIDA course. Grand Island, a 45-minute boat ride from Vasco, is the main open-water training site and offers coral gardens at 5–20m depth.",
     diveSites: [
       {
         name: "Grand Island",
@@ -343,7 +343,7 @@ const locations: Record<string, LocationDetail> = {
     slug: "bhogwe",
     name: "Bhogwe (Divers of Vingoria)",
     region: "Sindhudurg, Maharashtra",
-    tagline: "India's most authentic grassroots freediving community — on the wild Konkan coast.",
+    tagline: "Home of the Divers of Vingoria — community freediving on the wild Konkan coast.",
     depth: "10–25m",
     visibility: "8–18m",
     temperature: "26–29°C",
@@ -357,7 +357,7 @@ const locations: Record<string, LocationDetail> = {
       "freediving Konkan coast",
     ],
     intro:
-      "Bhogwe is a small fishing village on the Sindhudurg coastline of Maharashtra, where the rocky Konkan shoreline meets clear Arabian Sea water. It is home to the Divers of Vingoria — one of India's most dedicated grassroots freediving communities, organising regular group dives, training sessions, and ocean cleanups. Unlike commercial freediving destinations, Bhogwe offers an immersive community experience: local freedivers know every reef, cave, and seasonal sighting. The dive season runs October to April, with guitar sharks, rays, and rich macro life found along the rocky reefs. Its proximity to Goa (2 hours) makes it an easy extension of any Goa trip, and several Divers of Vingoria members can guide you to the best spots along this largely unexplored stretch of coastline.",
+      "Bhogwe is a small fishing village on the Sindhudurg coastline of Maharashtra, where the rocky Konkan shoreline meets clear Arabian Sea water. It is home to the Divers of Vingoria, a local freediving community that organises regular group dives, training sessions, and ocean cleanups. Bhogwe offers an immersive community experience: local freedivers know every reef, cave, and seasonal sighting. The dive season runs October to April, with guitar sharks, rays, and rich macro life found along the rocky reefs. Its proximity to Goa (2 hours) makes it an easy extension of any Goa trip, and several Divers of Vingoria members can guide you to the best spots along this largely unexplored stretch of coastline.",
     diveSites: [
       {
         name: "Bhogwe Rock Reef",
@@ -405,7 +405,7 @@ const locations: Record<string, LocationDetail> = {
     whereToStay:
       "Bhogwe has simple guesthouses and homestays operated by local families. Accommodation is basic but authentic — expect home-cooked Malvani seafood and warm hospitality. Tarkarli (10km south) has more resort options for those who prefer greater comfort. Book ahead during peak season (Nov–Jan).",
     courses:
-      "The Divers of Vingoria community welcomes visiting freedivers of all levels and can connect you with local guides for reef dives. Structured AIDA courses are best completed in the Andamans or Pondicherry before visiting Bhogwe — the site is ideal for those with at least AIDA 2 certification looking for authentic community diving rather than a formal course.",
+      "The Divers of Vingoria welcome visiting freedivers of all levels, offer freediving instruction, and can connect you with local guides for reef dives.",
     tips: [
       "Connect with the Divers of Vingoria community before arriving — they are the key to accessing the best local sites",
       "Bring all your own equipment; rental options do not exist here",
@@ -432,7 +432,7 @@ const locations: Record<string, LocationDetail> = {
       "freediving Auroville",
     ],
     intro:
-      "Pondicherry has emerged as one of the most active freediving communities in South India, centred around a group of certified instructors who run year-round pool training and open-water courses off the Auroville coastline. The town's proximity to Chennai (3 hours by road) makes it the default training base for freedivers from Tamil Nadu, Andhra Pradesh, and Karnataka. Open-water conditions are best January to April, when the Bay of Bengal settles after the northeast monsoon and visibility reaches 12–15 metres on a good day.",
+      "Pondicherry has an active freediving community, centred around a group of certified instructors who run year-round pool training and open-water courses off the Auroville coastline. The town's proximity to Chennai (3 hours by road) makes it a convenient training base for freedivers from Tamil Nadu, Andhra Pradesh, and Karnataka. Open-water conditions are best January to April, when the Bay of Bengal settles after the northeast monsoon and visibility reaches 12–15 metres on a good day.",
     diveSites: [
       {
         name: "Auroville Reef",

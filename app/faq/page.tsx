@@ -107,9 +107,9 @@ const FAQ_CATEGORIES: FaqCategory[] = [
           "AIDA 1★ takes one day. AIDA 2★ takes 2–3 days (including pool and open water sessions). AIDA 3★ typically takes 3–5 days and requires prior AIDA 2★ certification plus a minimum of 6 months of diving experience. Most people complete their first two levels in a single 3-day course package.",
       },
       {
-        question: "Where are the best freediving schools in India?",
+        question: "Where can I learn freediving in India?",
         answer:
-          "The Andaman Islands (Havelock/Neil Islands) have the highest concentration of quality schools — Divers of Andaman, Blue Infinity, and others. Bhogwe on the Konkan coast (Divers of Vingoria) offers excellent training in less-crowded conditions. Pondicherry, Lakshadweep, and Netrani are also popular. See our full directory at /directory for verified instructors.",
+          "Certified instructors teach in several parts of India: the Andaman Islands, Pondicherry, Goa, Netrani, Lakshadweep, and Bhogwe on the Konkan coast, where the Divers of Vingoria run freediving training and guided dives. Many cities also have pool sessions. See our directory at /directory for verified instructors near you.",
       },
       {
         question: "Is my freediving certification valid internationally?",
@@ -208,14 +208,14 @@ const FAQ_CATEGORIES: FaqCategory[] = [
     icon: "location_on",
     questions: [
       {
-        question: "What is the best place to freedive in India?",
+        question: "Where can I freedive in India?",
         answer:
-          "The Andaman Islands — specifically Havelock (Swaraj Dweep) and Neil Island — are consistently ranked India's top freediving destination. Visibility regularly exceeds 20–25m, water temperature stays at 28–30°C, and the marine life is spectacular. Top dive sites include Lighthouse, Aquarium, and Barracuda City.",
+          "India has freediving on both coasts and its islands, and each place is different. The Andaman Islands have warm water and 20m+ visibility in season; Lakshadweep's lagoons are very clear but access is restricted; Netrani off Karnataka has steep walls and seasonal whale sharks; Bhogwe on the Konkan coast is home to the Divers of Vingoria; and Pondicherry and Goa are easy to reach from nearby cities. The right choice depends on your level, the season and where you live.",
       },
       {
         question: "Is it possible to freedive in Goa?",
         answer:
-          "Goa's visibility is generally poor due to seasonal monsoon silt and boat traffic. The best diving near Goa is at Bhogwe (Sindhudurg District) — a 4-hour drive south — where visibility is clear and the underwater topography includes exciting rock formations. Several schools operate from the Konkan coast.",
+          "Goa's visibility is generally poor due to seasonal monsoon silt and boat traffic. For clearer water, many divers head to Bhogwe (Sindhudurg District), a few hours' drive south, where the Divers of Vingoria run freediving training and guided dives among the Konkan coast's rock formations.",
       },
       {
         question: "Can I freedive in Lakshadweep?",

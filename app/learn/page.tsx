@@ -44,7 +44,7 @@ const steps = [
   {
     number: "04",
     title: "Pick the Right Location",
-    body: "The Andaman Islands — particularly Havelock (Swaraj Dweep) — are the top destination for learning to freedive in India. Visibility regularly exceeds 20 metres, water temperature stays between 27–30°C, and the marine life is extraordinary. Bhogwe on the Konkan coast, Lakshadweep, and Karnataka's Netrani Island are also popular. For pool training, most major Indian cities have freediving workshops run by certified instructors.",
+    body: "You can learn to freedive in several parts of India: the Andaman Islands, Pondicherry, Goa, Lakshadweep, Karnataka's Netrani Island, and Bhogwe on the Konkan coast, home to the Divers of Vingoria. Conditions, seasons and travel differ, so pick what suits your level and location. For pool training, most major Indian cities have freediving workshops run by certified instructors.",
   },
   {
     number: "05",
@@ -118,8 +118,8 @@ const faqs = [
     a: "Static apnea (STA) is the discipline of floating face-down in water and holding your breath for as long as possible — no swimming, no movement. It is the single best way to train CO₂ tolerance and understand your body's response to oxygen depletion. Most Molchanovs Wave 1 students hold 1:30–2:30 minutes on their first attempt. Consistent weekly practice of dry and wet statics can quickly extend this to 3–4 minutes.",
   },
   {
-    q: "Where are the best freediving schools in India?",
-    a: "The Andaman Islands (particularly Havelock/Swaraj Dweep) host the largest concentration of certified freediving schools in India, with year-round warm, clear water ideal for open water training. Bhogwe (Divers of Vingoria) on the Konkan coast has certified instructors active from October to March. Pondicherry, Lakshadweep, and Netrani Island are also popular. Check the FAI instructor directory for certified instructors near you.",
+    q: "Where can I learn freediving in India?",
+    a: "Certified instructors teach in the Andaman Islands, Pondicherry, Goa, Lakshadweep and Netrani Island, and in Bhogwe on the Konkan coast, where the Divers of Vingoria are active from October to March. Check the FAI instructor directory for certified instructors near you.",
   },
 ];
 
