@@ -6,7 +6,7 @@ import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 import ApplicationsAdmin from "@/components/ApplicationsAdmin";
 
-const CERTIFICATIONS = ["Molchanovs", "AIDA", "SSI", "PADI"] as const;
+const CERTIFICATIONS = ["Molchanovs", "AIDA", "SSI", "PADI", "Apnea Total"] as const;
 type Certification = typeof CERTIFICATIONS[number];
 
 interface Instructor {

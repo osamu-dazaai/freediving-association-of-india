@@ -11,7 +11,7 @@ export const INVITE_KINDS = ["safety", "instructor", "judge"] as const;
 export type InviteKind = (typeof INVITE_KINDS)[number];
 export type InviteStatus = "pending" | "approved";
 
-export const AGENCIES = ["Molchanovs", "AIDA", "SSI", "PADI"] as const;
+export const AGENCIES = ["Molchanovs", "AIDA", "SSI", "PADI", "Apnea Total"] as const;
 export interface InstructorDetails {
   agency: (typeof AGENCIES)[number];
   location: string;
