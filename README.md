@@ -13,7 +13,7 @@ Official website for the Freediving Association of India (FAI), built with Next.
 | Database & Auth | Supabase (PostgreSQL + Row-Level Security) |
 | 3D / Canvas | Three.js (homepage particle ocean) |
 | Markdown | react-markdown + remark-gfm |
-| Deployment | Self-hosted, `next start` on port 8888 |
+| Deployment | `next build` + `next start` (any Node host) |
 
 ---
 
@@ -113,9 +113,9 @@ Row-Level Security is enabled on all tables. See `AGENTS.md` for the full schema
 # Development (hot reload)
 npm run dev
 
-# Production build + serve
+# Production build + serve (http://localhost:3000)
 npm run build
-npx next start -p 8888
+npm start
 ```
 
 ---
@@ -163,14 +163,10 @@ All roles can view the leaderboard, find-a-buddy, and poll results after a poll 
 
 ## Deployment
 
-The site runs on a self-hosted Linux server:
-
-```bash
-npm run build
-npx next start -p 8888
-```
-
-A reverse proxy (nginx) sits in front on port 443. After any code change, rebuild and restart `next start`.
+It's a standard Next.js app: `npm run build`, then `npm start` (`next start`) behind
+any HTTPS reverse proxy. After a code change, rebuild and restart. The visibility
+tool reads `VIZ_HOME` and `VIZ_API` from the environment and is simply empty
+without them.
 
 ---
 

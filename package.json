@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node scripts/test-assets.mjs http://localhost:8888",
+    "test": "node scripts/test-assets.mjs http://localhost:3000",
     "test:prod": "node scripts/test-assets.mjs ${FAI_PROD_URL:-https://freedivingindia.org}",
     "sync:records": "node scripts/sync-aida.mjs",
     "sync:records:dry": "node scripts/sync-aida.mjs --dry-run"

@@ -79,11 +79,11 @@ jobs:
       - name: Smoke test the built site
         run: |
           set -euo pipefail
-          npx next start --port 8888 &
+          npx next start --port 3000 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           for _ in $(seq 1 60); do
-            if curl -sf -o /dev/null http://127.0.0.1:8888/; then break; fi
+            if curl -sf -o /dev/null http://127.0.0.1:3000/; then break; fi
             sleep 1
           done
           npm test

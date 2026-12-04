@@ -27,7 +27,7 @@ There are two ways to run the site, and the first needs no credentials at all.
 
 ```bash
 npm run build
-npm start          # http://localhost:8888
+npm start          # http://localhost:3000
 ```
 
 This is the normal way to work on anything that isn't database-backed:

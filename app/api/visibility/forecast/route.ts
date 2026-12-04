@@ -4,7 +4,7 @@
  *   POST /api/visibility/forecast  {"lat":11.9,"lon":79.8}
  *   GET  /api/visibility/forecast?key=<key>
  *
- * This is a guarded proxy in front of the pipeline's loopback API on :8734.
+ * This is a guarded proxy in front of the pipeline's local API (VIZ_API).
  * A miss there costs a ~10-60 s model run and a Copernicus request, so the
  * guarding matters more than the proxying:
  *
@@ -16,8 +16,7 @@
  *  4. taps outside Indian waters are refused, so the disk cache can't be
  *     filled with cells nobody asked for
  *
- * The FAI vhost has no `limit_req` of its own (nginx is not ours to edit here),
- * which is why step 2 exists in the app at all.
+ * Step 2 lives in the app so the limit holds however the site is hosted.
  */
 
 import { NextResponse } from "next/server";
@@ -62,6 +61,12 @@ function rateOk(ip: string): boolean {
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
 async function callPipeline(path: string, init: RequestInit, ip: string): Promise<Response> {
+  if (!VIZ_API) {
+    return NextResponse.json(
+      { error: "Forecasts for a tapped spot aren't available right now." },
+      { status: 503, headers: NO_STORE },
+    );
+  }
   return fetch(`${VIZ_API}${path}`, {
     ...init,
     headers: {
