@@ -7,6 +7,7 @@ import { INVITE_KINDS, type InviteKind } from "@/lib/invites";
 const TITLES: Record<InviteKind, string> = {
   safety: "Join as an FAI Safety",
   instructor: "Join as an FAI Instructor",
+  judge: "Join as an FAI Judge",
 };
 
 export const dynamicParams = false;

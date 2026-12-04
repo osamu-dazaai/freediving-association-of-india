@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useAuth, UserRole } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 import SafetyAdmin from "@/components/SafetyAdmin";
+import ApplicationsAdmin from "@/components/ApplicationsAdmin";
 
 const ALL_ROLES: UserRole[] = [
   "member",
@@ -106,6 +107,7 @@ export default function UsersPage() {
       </div>
 
       <SafetyAdmin />
+      <ApplicationsAdmin kind="judge" />
 
       <input
         type="text"

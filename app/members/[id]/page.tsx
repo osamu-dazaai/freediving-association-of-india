@@ -15,6 +15,7 @@ interface PublicProfile {
   personal_bests: Record<string, string> | null;
   is_public: boolean;
   is_safety: boolean;
+  is_judge: boolean;
 }
 
 const DISC_COLOR: Record<string, string> = {
@@ -48,7 +49,7 @@ export default function MemberProfilePage() {
     const fetchProfile = async () => {
       const { data } = await supabase
         .rpc("public_profiles")
-        .select("id, full_name, bio, location, certifications, personal_bests, is_public, is_safety")
+        .select("id, full_name, bio, location, certifications, personal_bests, is_public, is_safety, is_judge")
         .eq("id", memberId)
         .maybeSingle<PublicProfile>();
 
@@ -135,6 +136,14 @@ export default function MemberProfilePage() {
                 style={{ background: "rgba(0,240,255,0.08)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)", borderRadius: 4 }}
               >
                 FAI Safety
+              </span>
+            )}
+            {profile.is_judge && (
+              <span
+                className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5"
+                style={{ background: "rgba(0,240,255,0.08)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)", borderRadius: 4 }}
+              >
+                FAI Judge
               </span>
             )}
             {profile.location && (
