@@ -32,7 +32,7 @@ export default function EventPhotoBand() {
           className="col-span-2 md:row-span-2"
         />
         <EventPhoto photo={photo("viky3425")} aspect="4 / 3" sizes="(min-width: 768px) 300px, 50vw" />
-        <EventPhoto photo={photo("viky4475")} aspect="4 / 3" sizes="(min-width: 768px) 300px, 50vw" focus="50% 8%" />
+        <EventPhoto photo={photo("viky4475")} aspect="4 / 3" sizes="(min-width: 768px) 300px, 50vw" />
         <EventPhoto photo={photo("viky5695")} aspect="4 / 3" sizes="(min-width: 768px) 300px, 50vw" />
         <EventPhoto photo={photo("viky8103")} aspect="4 / 3" sizes="(min-width: 768px) 300px, 50vw" />
       </div>

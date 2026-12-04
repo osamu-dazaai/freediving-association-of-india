@@ -20,6 +20,11 @@ export interface EventPhoto {
   /** What the picture shows, for screen readers. */
   alt: string;
   group: PhotoGroup;
+  /**
+   * object-position for cropped frames: where the subject is, so a wide or
+   * tall box keeps it in view. Omit for centred subjects.
+   */
+  focus?: string;
 }
 
 export const PHOTO_GROUPS: { id: PhotoGroup; title: string }[] = [
@@ -30,16 +35,23 @@ export const PHOTO_GROUPS: { id: PhotoGroup; title: string }[] = [
   { id: "venue", title: "The venue" },
 ];
 
-const p = (file: string, width: number, height: number, title: string, alt: string, group: PhotoGroup): EventPhoto =>
-  ({ src: `/photos/nwai-2026/${file}.jpg`, width, height, title, alt, group });
+const p = (
+  file: string,
+  width: number,
+  height: number,
+  title: string,
+  alt: string,
+  group: PhotoGroup,
+  focus?: string,
+): EventPhoto => ({ src: `/photos/nwai-2026/${file}.jpg`, width, height, title, alt, group, focus });
 
 export const NWAI_PHOTOS: EventPhoto[] = [
   p("viky5651", 2400, 1600, "The crew", "The event's safety divers, judges and organisers posing together at the pool's edge", "people"),
-  p("viky5671", 1600, 2400, "The closing jump", "Organisers leaping into the pool at the close of the competition", "people"),
+  p("viky5671", 1600, 2400, "The closing jump", "Organisers leaping into the pool at the close of the competition", "people", "50% 0%"),
   p("viky5695", 1600, 2400, "Celebrating in the water", "A volunteer laughing in the pool, surrounded by safety divers cheering", "people"),
   p("akp_0284", 2400, 1600, "Opening briefing", "Athletes and volunteers seated on the stands for the opening briefing", "people"),
   p("viky4670", 2400, 1600, "The volunteer team", "Volunteers in event t-shirts gathered for a team photo by the pool", "people"),
-  p("viky4475", 1600, 2400, "Surface protocol", "An athlete surfacing and giving the OK sign as part of the surface protocol", "safety"),
+  p("viky4475", 1600, 2400, "Surface protocol", "An athlete surfacing and giving the OK sign as part of the surface protocol", "safety", "50% 8%"),
   p("viky3998", 1600, 2400, "Surface protocol, judged", "An athlete at the pool wall making the OK sign while a judge watches", "safety"),
   p("viky3339", 1600, 2400, "A safety diver", "A safety diver on the pool deck, SAFETY printed on the back of his shirt", "safety"),
   p("viky5720", 1600, 2400, "Safety in the water", "A safety diver in the water watching a lane, SAFETY on his back", "safety"),
@@ -47,7 +59,7 @@ export const NWAI_PHOTOS: EventPhoto[] = [
   p("viky3990", 1600, 2400, "Timing", "A judge holding a stopwatch during a static attempt", "safety"),
   p("viky3425", 2400, 1600, "Static apnea", "An athlete floating face down in a wetsuit during a static apnea attempt", "disciplines"),
   p("viky4429", 1600, 2400, "Static, from above", "An athlete in a striped wetsuit floating face down, seen from above", "disciplines"),
-  p("viky3761", 1600, 2400, "Breathe-up", "An athlete with eyes closed, breathing calmly at the wall before a hold", "disciplines"),
+  p("viky3761", 1600, 2400, "Breathe-up", "An athlete with eyes closed, breathing calmly at the wall before a hold", "disciplines", "50% 16%"),
   p("viky3849", 1600, 2400, "Before the top", "An athlete in a hood resting her chin on her arms at the pool's edge", "disciplines"),
   p("viky3408", 1600, 2400, "Ready", "An athlete in a hood with a nose clip, poised at the surface", "disciplines"),
   p("viky3677", 1600, 2400, "Focus", "An athlete in a patterned hood looking down, focusing before a static", "disciplines"),
