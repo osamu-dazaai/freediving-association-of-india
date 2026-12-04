@@ -1,3 +1,4 @@
+import { withAlpha } from "@/lib/color";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -48,7 +49,7 @@ const TIMING: TimingSlot[] = [
   {
     time: "1h before",
     label: "Light Top-Up",
-    color: "#00F0FF",
+    color: "var(--fai-accent)",
     foods: [
       "1 ripe banana (easily digested, potassium-rich)",
       "A small handful of dates (2–3)",
@@ -218,12 +219,12 @@ export default function NutritionPage() {
       <main className="min-h-screen pt-28 pb-24" style={{ background: "#060e1b" }}>
         {/* Hero */}
         <section className="max-w-4xl mx-auto px-6 mb-16 text-center reveal">
-          <p className="font-label text-xs uppercase tracking-[0.3em] mb-3" style={{ color: "#00F0FF" }}>
+          <p className="font-label text-xs uppercase tracking-[0.15em] mb-3" style={{ color: "var(--fai-accent)" }}>
             Nutrition & Recovery
           </p>
-          <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
+          <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6 leading-none">
             Freediving Nutrition
-            <span style={{ color: "#00F0FF" }}> for Indian Freedivers</span>
+            <span style={{ color: "var(--fai-accent)" }}> for Indian Freedivers</span>
           </h1>
           <p className="font-body text-xl max-w-2xl mx-auto leading-relaxed text-on-surface-variant">
             What you eat before diving directly affects your breath-hold, equalization, and safety.
@@ -241,7 +242,7 @@ export default function NutritionPage() {
                 key={href}
                 href={href}
                 className="glass px-4 py-2 font-label text-xs uppercase tracking-wider transition-colors hover:text-primary"
-                style={{ color: "#a3abbd", borderRadius: 8, border: "1px solid rgba(0,240,255,0.10)" }}
+                style={{ color: "#a3abbd", borderRadius: 8, border: "1px solid rgba(var(--fai-accent-rgb),0.10)" }}
               >
                 {label}
               </a>
@@ -261,10 +262,10 @@ export default function NutritionPage() {
               <div
                 key={slot.time}
                 className="glass p-6"
-                style={{ borderRadius: 12, border: `1px solid ${slot.color}25` }}
+                style={{ borderRadius: 12, border: `1px solid ${withAlpha(slot.color, "25")}` }}
               >
                 <div
-                  className="font-headline text-3xl font-black mb-1"
+                  className="font-headline text-3xl font-bold mb-1"
                   style={{ color: slot.color }}
                 >
                   {slot.time}
@@ -327,9 +328,9 @@ export default function NutritionPage() {
               <div
                 key={item.food}
                 className="glass p-5"
-                style={{ borderRadius: 12, border: "1px solid rgba(0,240,255,0.08)" }}
+                style={{ borderRadius: 12, border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
               >
-                <h3 className="font-headline font-bold text-white mb-2" style={{ color: "#00F0FF" }}>
+                <h3 className="font-headline font-bold text-white mb-2" style={{ color: "var(--fai-accent)" }}>
                   {item.food}
                 </h3>
                 <p className="font-body text-sm leading-relaxed" style={{ color: "#a3abbd" }}>
@@ -352,10 +353,10 @@ export default function NutritionPage() {
               <div
                 key={section.category}
                 className="glass p-6"
-                style={{ borderRadius: 12, border: "1px solid rgba(0,240,255,0.08)" }}
+                style={{ borderRadius: 12, border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="material-symbols-outlined text-2xl" style={{ color: "#00F0FF" }}>
+                  <span className="material-symbols-outlined text-2xl" style={{ color: "var(--fai-accent)" }}>
                     {section.icon}
                   </span>
                   <h3 className="font-headline text-lg font-bold text-white">{section.category}</h3>
@@ -363,7 +364,7 @@ export default function NutritionPage() {
                 <ul className="space-y-2">
                   {section.items.map((item) => (
                     <li key={item} className="flex gap-2 font-body text-sm" style={{ color: "#a3abbd" }}>
-                      <span style={{ color: "#00F0FF", flexShrink: 0 }}>✓</span>
+                      <span style={{ color: "var(--fai-accent)", flexShrink: 0 }}>✓</span>
                       {item}
                     </li>
                   ))}
@@ -383,7 +384,7 @@ export default function NutritionPage() {
               <div
                 key={q}
                 className="glass p-6"
-                style={{ borderRadius: 12, border: "1px solid rgba(0,240,255,0.08)" }}
+                style={{ borderRadius: 12, border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
               >
                 <h3 className="font-headline font-bold text-white mb-2">{q}</h3>
                 <p className="font-body text-sm leading-relaxed" style={{ color: "#a3abbd" }}>

@@ -1,3 +1,4 @@
+import { withAlpha } from "@/lib/color";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -181,12 +182,12 @@ export default function PhysiologyPage() {
         {/* Hero */}
         <section className="px-6 max-w-4xl mx-auto mb-20">
           <span
-            className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-            style={{ color: "#00F0FF" }}
+            className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+            style={{ color: "var(--fai-accent)" }}
           >
             Freediving Science
           </span>
-          <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
+          <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6 leading-none">
             What Happens to<br />Your Body Underwater
           </h1>
           <p className="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl">
@@ -235,7 +236,7 @@ export default function PhysiologyPage() {
               <div key={title} className="glass neon-border p-6">
                 <span
                   className="material-symbols-outlined text-3xl mb-3 block"
-                  style={{ color: "#00F0FF" }}
+                  style={{ color: "var(--fai-accent)" }}
                 >
                   {icon}
                 </span>
@@ -246,7 +247,7 @@ export default function PhysiologyPage() {
           </div>
           <div
             className="p-5 rounded-lg"
-            style={{ background: "rgba(0,240,255,0.06)", border: "1px solid rgba(0,240,255,0.15)" }}
+            style={{ background: "rgba(var(--fai-accent-rgb),0.06)", border: "1px solid rgba(var(--fai-accent-rgb),0.15)" }}
           >
             <p className="font-body text-sm text-on-surface-variant leading-relaxed">
               <strong className="text-on-surface">Training tip:</strong> Splashing cold water on
@@ -282,7 +283,7 @@ export default function PhysiologyPage() {
                     "Thorax becomes rigid, protecting against external pressure",
                   ].map((item) => (
                     <li key={item} className="flex gap-3 items-start font-body text-sm text-on-surface-variant">
-                      <span style={{ color: "#00F0FF" }} className="mt-0.5 flex-shrink-0">▸</span>
+                      <span style={{ color: "var(--fai-accent)" }} className="mt-0.5 flex-shrink-0">▸</span>
                       {item}
                     </li>
                   ))}
@@ -328,7 +329,7 @@ export default function PhysiologyPage() {
               { depth: "70m", pressure: "8 ATM", lungVol: "~0.75L", note: "Blood shift fills gap" },
             ].map(({ depth, pressure, lungVol, note }) => (
               <div key={depth} className="glass neon-border p-5 text-center">
-                <div className="font-headline text-xl font-black mb-1" style={{ color: "#00F0FF" }}>
+                <div className="font-headline text-xl font-bold mb-1" style={{ color: "var(--fai-accent)" }}>
                   {depth}
                 </div>
                 <div className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">
@@ -421,7 +422,7 @@ export default function PhysiologyPage() {
                 ],
               },
             ].map(({ title, color, items }) => (
-              <div key={title} className="glass p-6" style={{ border: `1px solid ${color}30` }}>
+              <div key={title} className="glass p-6" style={{ border: `1px solid ${withAlpha(color, "30")}` }}>
                 <h3 className="font-headline text-base font-bold mb-4" style={{ color }}>
                   {title}
                 </h3>
@@ -452,8 +453,8 @@ export default function PhysiologyPage() {
               <div key={depth} className="glass neon-border p-6">
                 <div className="flex flex-wrap items-center gap-4 mb-4">
                   <div
-                    className="font-headline text-2xl font-black"
-                    style={{ color: "#00F0FF" }}
+                    className="font-headline text-2xl font-bold"
+                    style={{ color: "var(--fai-accent)" }}
                   >
                     {depth}
                   </div>
@@ -463,8 +464,8 @@ export default function PhysiologyPage() {
                   <div
                     className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5 ml-auto"
                     style={{
-                      background: `${riskColor}15`,
-                      border: `1px solid ${riskColor}40`,
+                      background: `${withAlpha(riskColor, "15")}`,
+                      border: `1px solid ${withAlpha(riskColor, "40")}`,
                       borderRadius: 3,
                       color: riskColor,
                     }}
@@ -475,7 +476,7 @@ export default function PhysiologyPage() {
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
                   {events.map((e) => (
                     <li key={e} className="flex gap-3 items-start font-body text-sm text-on-surface-variant">
-                      <span style={{ color: "#00F0FF" }} className="mt-0.5 flex-shrink-0 text-xs">▸</span>
+                      <span style={{ color: "var(--fai-accent)" }} className="mt-0.5 flex-shrink-0 text-xs">▸</span>
                       {e}
                     </li>
                   ))}
@@ -533,10 +534,10 @@ export default function PhysiologyPage() {
                   <span
                     className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5 flex-shrink-0"
                     style={{
-                      background: "rgba(0,240,255,0.08)",
-                      border: "1px solid rgba(0,240,255,0.2)",
+                      background: "rgba(var(--fai-accent-rgb),0.08)",
+                      border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
                       borderRadius: 3,
-                      color: "#00F0FF",
+                      color: "var(--fai-accent)",
                     }}
                   >
                     {timeline}

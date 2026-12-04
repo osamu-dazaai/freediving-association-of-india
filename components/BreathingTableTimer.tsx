@@ -1,5 +1,6 @@
 "use client";
 
+import { withAlpha } from "@/lib/color";
 import { useState, useEffect, useRef } from "react";
 import { saveSession, type HoldResult } from "@/utils/breathingTableHistory";
 
@@ -28,7 +29,7 @@ function coachNote(holdsCompleted: number, totalSets: number, isO2: boolean) {
   if (pct >= 0.75) return {
     headline: "Strong Session",
     body: `${holdsCompleted}/${totalSets} holds. Nearly clean. Push for the full table next time.`,
-    color: "#00F0FF",
+    color: "var(--fai-accent)",
   };
   if (pct >= 0.5) return {
     headline: "Good Stimulus",
@@ -224,7 +225,7 @@ export default function BreathingTableTimer({
     ? (restElapsed % HOOK_CYCLE_S < 1.5 ? "SHARP IN" : restElapsed % HOOK_CYCLE_S < 2.5 ? "HOLD" : "EXHALE")
     : null;
 
-  const phaseColor = phase === "hold" ? "#ff716c" : phase === "rest" ? "#00F0FF" : phase === "breathup" ? "#a3abbd" : "#4ade80";
+  const phaseColor = phase === "hold" ? "#ff716c" : phase === "rest" ? "var(--fai-accent)" : phase === "breathup" ? "#a3abbd" : "#4ade80";
   const phaseLabel = phase === "hold" ? "HOLD"
     : phase === "rest" ? (inHookPhase ? "HOOK BREATHE" : "RECOVER")
     : phase === "breathup" ? "BREATHE UP"
@@ -242,11 +243,11 @@ export default function BreathingTableTimer({
 
     return (
       <div className="glass neon-border p-8 text-center max-w-xl mx-auto">
-        <span className="material-symbols-outlined text-5xl mb-4 block" style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}>
+        <span className="material-symbols-outlined text-5xl mb-4 block" style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}>
           check_circle
         </span>
-        <div className="font-headline text-2xl font-black text-on-surface mb-1">Session Complete</div>
-        <div className="font-label text-xs uppercase tracking-widest mb-6" style={{ color: "#00F0FF" }}>{protocolName}</div>
+        <div className="font-headline text-2xl font-bold text-on-surface mb-1">Session Complete</div>
+        <div className="font-label text-xs uppercase tracking-widest mb-6" style={{ color: "var(--fai-accent)" }}>{protocolName}</div>
 
         <div className="grid grid-cols-3 gap-3 mb-5">
           {[
@@ -254,8 +255,8 @@ export default function BreathingTableTimer({
             { label: "Holds Done", value: `${holdsCompleted}/${totalSets}` },
             { label: "Hold Time", value: fmt(totalHoldTime) },
           ].map(({ label, value }) => (
-            <div key={label} className="glass p-3" style={{ border: "1px solid rgba(0,240,255,0.1)" }}>
-              <div className="font-headline text-xl font-black text-on-surface">{value}</div>
+            <div key={label} className="glass p-3" style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}>
+              <div className="font-headline text-xl font-bold text-on-surface">{value}</div>
               <div className="font-label text-[9px] uppercase tracking-widest mt-1" style={{ color: "rgba(163,171,189,0.5)" }}>{label}</div>
             </div>
           ))}
@@ -267,9 +268,9 @@ export default function BreathingTableTimer({
           <div className="grid gap-1.5">
             {holdResultsRef.current.map((h, i) => (
               <div key={i} className="flex items-center gap-3 px-3 py-2"
-                style={{ background: "rgba(255,255,255,0.02)", border: `1px solid ${h.completed ? "rgba(0,240,255,0.12)" : "rgba(255,113,108,0.15)"}`, borderRadius: 6 }}>
-                <span className="font-label text-[9px] font-bold w-5 text-center" style={{ color: h.completed ? "#00F0FF" : "#ff716c" }}>{i + 1}</span>
-                <span className="material-symbols-outlined text-xs" style={{ color: h.completed ? "#00F0FF" : "#ff716c" }}>
+                style={{ background: "rgba(255,255,255,0.02)", border: `1px solid ${h.completed ? "rgba(var(--fai-accent-rgb),0.12)" : "rgba(255,113,108,0.15)"}`, borderRadius: 6 }}>
+                <span className="font-label text-[9px] font-bold w-5 text-center" style={{ color: h.completed ? "var(--fai-accent)" : "#ff716c" }}>{i + 1}</span>
+                <span className="material-symbols-outlined text-xs" style={{ color: h.completed ? "var(--fai-accent)" : "#ff716c" }}>
                   {h.completed ? "check" : "close"}
                 </span>
                 <span className="font-headline text-xs font-bold text-on-surface">{fmt(h.hold_s)}</span>
@@ -287,11 +288,11 @@ export default function BreathingTableTimer({
             <div className="font-label text-[9px] uppercase tracking-widest mb-2" style={{ color: "#f97316" }}>Contractions</div>
             <div className="flex gap-6">
               <div>
-                <div className="font-headline text-lg font-black" style={{ color: "#f97316" }}>{totalCx}</div>
+                <div className="font-headline text-lg font-bold" style={{ color: "#f97316" }}>{totalCx}</div>
                 <div className="font-body text-[10px]" style={{ color: "rgba(163,171,189,0.5)" }}>total</div>
               </div>
               <div>
-                <div className="font-headline text-lg font-black" style={{ color: "#f97316" }}>{withCx.length}/{totalSets}</div>
+                <div className="font-headline text-lg font-bold" style={{ color: "#f97316" }}>{withCx.length}/{totalSets}</div>
                 <div className="font-body text-[10px]" style={{ color: "rgba(163,171,189,0.5)" }}>holds w/ cx</div>
               </div>
             </div>
@@ -338,13 +339,13 @@ export default function BreathingTableTimer({
           const current = i === setIdx;
           return (
             <div key={i} className="flex overflow-hidden"
-              style={{ borderRadius: 4, border: current ? `1px solid ${phaseColor}60` : "1px solid rgba(0,240,255,0.1)" }}>
+              style={{ borderRadius: 4, border: current ? `1px solid ${withAlpha(phaseColor, "60")}` : "1px solid rgba(var(--fai-accent-rgb),0.1)" }}>
               <div className="w-5 h-5 flex items-center justify-center"
-                style={{ background: done ? "#00F0FF30" : current && phase === "hold" ? "#ff716c" : current ? "#ff716c30" : "rgba(255,255,255,0.04)", fontSize: 7, fontWeight: 700, color: done || (current && phase === "hold") ? "#fff" : "rgba(163,171,189,0.3)" }}>
+                style={{ background: done ? "rgba(var(--fai-accent-rgb),0.19)" : current && phase === "hold" ? "#ff716c" : current ? "#ff716c30" : "rgba(255,255,255,0.04)", fontSize: 7, fontWeight: 700, color: done || (current && phase === "hold") ? "#fff" : "rgba(163,171,189,0.3)" }}>
                 H
               </div>
               <div className="w-5 h-5 flex items-center justify-center"
-                style={{ background: done ? "#00F0FF20" : current && phase === "rest" ? "#00F0FF" : current ? "#00F0FF20" : "rgba(255,255,255,0.04)", fontSize: 7, fontWeight: 700, color: done || (current && phase === "rest") ? "#fff" : "rgba(163,171,189,0.3)" }}>
+                style={{ background: done ? "rgba(var(--fai-accent-rgb),0.125)" : current && phase === "rest" ? "var(--fai-accent)" : current ? "rgba(var(--fai-accent-rgb),0.125)" : "rgba(255,255,255,0.04)", fontSize: 7, fontWeight: 700, color: done || (current && phase === "rest") ? "#fff" : "rgba(163,171,189,0.3)" }}>
                 R
               </div>
             </div>
@@ -353,7 +354,7 @@ export default function BreathingTableTimer({
       </div>
 
       <div className="flex items-center justify-center gap-2 mb-4">
-        <span className="font-label text-sm uppercase tracking-[0.3em] font-bold" style={{ color: phaseColor }}>
+        <span className="font-label text-sm uppercase tracking-[0.15em] font-bold" style={{ color: phaseColor }}>
           {phaseLabel}
         </span>
       </div>
@@ -363,7 +364,7 @@ export default function BreathingTableTimer({
           <div className="h-full transition-all" style={{ width: `${progress * 100}%`, background: phaseColor, borderRadius: 2 }} />
         </div>
         <div className="text-center">
-          <span className="font-headline font-black tabular-nums" style={{ fontSize: "5rem", color: phaseColor, lineHeight: 1 }}>
+          <span className="font-headline font-bold tabular-nums" style={{ fontSize: "5rem", color: phaseColor, lineHeight: 1 }}>
             {fmt(secondsLeft)}
           </span>
           <div className="font-body text-xs mt-2" style={{ color: "rgba(163,171,189,0.5)" }}>
@@ -378,16 +379,16 @@ export default function BreathingTableTimer({
 
       {inHookPhase && (
         <div className="flex items-center justify-center gap-3 mb-4 py-3"
-          style={{ background: "rgba(0,240,255,0.05)", border: "1px solid rgba(0,240,255,0.15)", borderRadius: 8 }}>
+          style={{ background: "rgba(var(--fai-accent-rgb),0.05)", border: "1px solid rgba(var(--fai-accent-rgb),0.15)", borderRadius: 8 }}>
           <div className="flex gap-2">
             {[1, 2, 3].map((n) => (
               <div key={n} className="w-6 h-6 rounded-full flex items-center justify-center font-headline text-xs font-bold"
-                style={{ background: n <= hookNum ? "rgba(0,240,255,0.2)" : "rgba(255,255,255,0.04)", color: n <= hookNum ? "#00F0FF" : "rgba(163,171,189,0.3)", border: `1px solid ${n === hookNum ? "#00F0FF" : "transparent"}` }}>
+                style={{ background: n <= hookNum ? "rgba(var(--fai-accent-rgb),0.2)" : "rgba(255,255,255,0.04)", color: n <= hookNum ? "var(--fai-accent)" : "rgba(163,171,189,0.3)", border: `1px solid ${n === hookNum ? "var(--fai-accent)" : "transparent"}` }}>
                 {n}
               </div>
             ))}
           </div>
-          <span className="font-label text-xs uppercase tracking-wider font-bold" style={{ color: "#00F0FF" }}>{hookSub}</span>
+          <span className="font-label text-xs uppercase tracking-wider font-bold" style={{ color: "var(--fai-accent)" }}>{hookSub}</span>
           <span className="font-body text-[10px]" style={{ color: "rgba(163,171,189,0.4)" }}>hook breathe</span>
         </div>
       )}
@@ -396,7 +397,7 @@ export default function BreathingTableTimer({
         <button onClick={markContraction}
           className="w-full mb-4 py-3 flex items-center justify-center gap-3 transition-all active:scale-95"
           style={{ background: "rgba(249,115,22,0.08)", border: "1px solid rgba(249,115,22,0.3)", borderRadius: 8 }}>
-          <span className="font-headline text-xl font-black" style={{ color: "#f97316", minWidth: "1.5rem" }}>{contractions > 0 ? contractions : ""}</span>
+          <span className="font-headline text-xl font-bold" style={{ color: "#f97316", minWidth: "1.5rem" }}>{contractions > 0 ? contractions : ""}</span>
           <span className="font-label text-xs uppercase tracking-wider font-bold" style={{ color: "#f97316" }}>Tap on contraction</span>
         </button>
       )}
@@ -405,7 +406,7 @@ export default function BreathingTableTimer({
         {!isLastSet && nextSet ? (
           <span className="font-body text-xs" style={{ color: "rgba(163,171,189,0.5)" }}>
             Next: <span style={{ color: "#ff716c" }}>{fmt(nextSet.hold_s)}</span> hold ·{" "}
-            <span style={{ color: "#00F0FF" }}>{fmt(nextSet.rest_s)}</span> rest
+            <span style={{ color: "var(--fai-accent)" }}>{fmt(nextSet.rest_s)}</span> rest
           </span>
         ) : isLastSet ? (
           <span className="font-body text-xs" style={{ color: "rgba(163,171,189,0.4)" }}>Last set — finish strong</span>
@@ -415,7 +416,7 @@ export default function BreathingTableTimer({
       <div className="flex flex-col gap-3 items-center">
         <button onClick={toggleRun}
           className="w-full py-4 font-label text-sm uppercase tracking-widest font-bold flex items-center justify-center gap-2"
-          style={{ border: `1px solid ${phaseColor}`, background: running ? "transparent" : `${phaseColor}18`, color: phaseColor, borderRadius: 10 }}>
+          style={{ border: `1px solid ${phaseColor}`, background: running ? "transparent" : `${withAlpha(phaseColor, "18")}`, color: phaseColor, borderRadius: 10 }}>
           <span className="material-symbols-outlined text-lg">{running ? "pause" : "play_arrow"}</span>
           {running ? "Pause" : "Start"}
         </button>
@@ -423,7 +424,7 @@ export default function BreathingTableTimer({
           <div className="flex gap-3 w-full">
             <button onClick={skipPhase}
               className="flex-1 py-2.5 font-label text-xs uppercase tracking-wider flex items-center justify-center gap-1"
-              style={{ border: `1px solid ${phaseColor}40`, color: phaseColor, background: `${phaseColor}0d`, borderRadius: 8 }}>
+              style={{ border: `1px solid ${withAlpha(phaseColor, "40")}`, color: phaseColor, background: `${withAlpha(phaseColor, "0d")}`, borderRadius: 8 }}>
               <span className="material-symbols-outlined text-sm">skip_next</span>Skip
             </button>
             <button onClick={saveAndExit}
@@ -438,7 +439,7 @@ export default function BreathingTableTimer({
       <div className="flex gap-2 mt-5 overflow-x-auto pb-1">
         {sets.map((s, i) => (
           <div key={i} className="flex-shrink-0 flex flex-col items-center px-3 py-2"
-            style={{ border: `1px solid ${i === setIdx ? `${phaseColor}80` : "rgba(0,240,255,0.1)"}`, borderRadius: 8, background: i === setIdx ? `${phaseColor}10` : "rgba(255,255,255,0.02)", opacity: i < setIdx ? 0.3 : 1, minWidth: 52 }}>
+            style={{ border: `1px solid ${i === setIdx ? `${withAlpha(phaseColor, "80")}` : "rgba(var(--fai-accent-rgb),0.1)"}`, borderRadius: 8, background: i === setIdx ? `${withAlpha(phaseColor, "10")}` : "rgba(255,255,255,0.02)", opacity: i < setIdx ? 0.3 : 1, minWidth: 52 }}>
             <span className="font-label text-[9px] font-bold mb-1" style={{ color: i === setIdx ? phaseColor : "rgba(163,171,189,0.4)" }}>{i + 1}</span>
             <span className="font-headline text-xs font-bold text-on-surface">{fmt(s.hold_s)}</span>
             <span className="font-body text-[9px]" style={{ color: "rgba(163,171,189,0.4)" }}>{fmt(s.rest_s)}</span>

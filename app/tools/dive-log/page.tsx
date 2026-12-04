@@ -39,12 +39,12 @@ export default function DiveLogPage() {
           </Link>
         </div>
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           Free Tool · Browser-only
         </span>
-        <h1 className="font-headline text-5xl md:text-6xl font-black tracking-tighter text-on-surface mb-4 leading-none">
+        <h1 className="font-headline text-5xl md:text-6xl font-bold tracking-tight text-on-surface mb-4 leading-none">
           Dive Log
         </h1>
         <p className="font-body text-lg text-on-surface-variant max-w-2xl leading-relaxed">
@@ -57,9 +57,9 @@ export default function DiveLogPage() {
       {/* Privacy notice */}
       <div
         className="p-4 rounded-lg mb-10 flex gap-3 items-start"
-        style={{ background: "rgba(0,240,255,0.05)", border: "1px solid rgba(0,240,255,0.15)" }}
+        style={{ background: "rgba(var(--fai-accent-rgb),0.05)", border: "1px solid rgba(var(--fai-accent-rgb),0.15)" }}
       >
-        <span className="material-symbols-outlined text-lg flex-shrink-0 mt-0.5" style={{ color: "#00F0FF" }}>
+        <span className="material-symbols-outlined text-lg flex-shrink-0 mt-0.5" style={{ color: "var(--fai-accent)" }}>
           lock
         </span>
         <p className="font-body text-sm text-on-surface-variant leading-relaxed">
@@ -76,8 +76,8 @@ export default function DiveLogPage() {
       <div
         className="mt-16 p-8 text-center"
         style={{
-          background: "rgba(0,240,255,0.04)",
-          border: "1px solid rgba(0,240,255,0.1)",
+          background: "rgba(var(--fai-accent-rgb),0.04)",
+          border: "1px solid rgba(var(--fai-accent-rgb),0.1)",
           borderRadius: 12,
         }}
       >
@@ -85,13 +85,13 @@ export default function DiveLogPage() {
           Improve your next session with structured training tools.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <Link href="/tools/breathing-tables" className="font-label text-xs uppercase tracking-wider" style={{ color: "#00F0FF" }}>
+          <Link href="/tools/breathing-tables" className="font-label text-xs uppercase tracking-wider" style={{ color: "var(--fai-accent)" }}>
             Breathing Tables →
           </Link>
-          <Link href="/tools/depth-calculator" className="font-label text-xs uppercase tracking-wider" style={{ color: "#00F0FF" }}>
+          <Link href="/tools/depth-calculator" className="font-label text-xs uppercase tracking-wider" style={{ color: "var(--fai-accent)" }}>
             Depth Calculator →
           </Link>
-          <Link href="/training" className="font-label text-xs uppercase tracking-wider" style={{ color: "#00F0FF" }}>
+          <Link href="/training" className="font-label text-xs uppercase tracking-wider" style={{ color: "var(--fai-accent)" }}>
             Training Plans →
           </Link>
           <Link href="/learn/physiology" className="font-label text-xs uppercase tracking-wider" style={{ color: "rgba(163,171,189,0.6)" }}>

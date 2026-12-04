@@ -59,7 +59,7 @@ export default function SignupPage() {
         style={{ position: "relative", zIndex: 10 }}
       >
         <div className="glass neon-border p-10 max-w-md w-full text-center">
-          <span className="material-symbols-outlined text-5xl mb-4 block" style={{ color: "#00F0FF" }}>
+          <span className="material-symbols-outlined text-5xl mb-4 block" style={{ color: "var(--fai-accent)" }}>
             check_circle
           </span>
           <h2 className="font-headline text-2xl font-bold text-on-surface mb-2">
@@ -67,7 +67,7 @@ export default function SignupPage() {
           </h2>
           <p className="font-body text-on-surface-variant">
             We&apos;ve sent a confirmation link to{" "}
-            <strong style={{ color: "#00F0FF" }}>{email}</strong>. Click it to
+            <strong style={{ color: "var(--fai-accent)" }}>{email}</strong>. Click it to
             activate your account.
           </p>
         </div>
@@ -82,7 +82,7 @@ export default function SignupPage() {
     >
       <div className="w-full max-w-md">
         <div className="text-center mb-10">
-          <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface mb-2">
+          <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface mb-2">
             Join FAI
           </h1>
           <p className="font-body text-on-surface-variant">
@@ -171,7 +171,7 @@ export default function SignupPage() {
 
           <p className="text-center mt-6 text-sm font-body text-on-surface-variant">
             Already a member?{" "}
-            <Link href="/login" className="font-bold" style={{ color: "#00F0FF" }}>
+            <Link href="/login" className="font-bold" style={{ color: "var(--fai-accent)" }}>
               Sign in
             </Link>
           </p>

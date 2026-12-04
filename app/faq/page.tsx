@@ -303,13 +303,13 @@ export default function FaqPage() {
         <section className="relative pt-36 pb-16 px-4 text-center">
           <div className="max-w-3xl mx-auto">
             <p
-              className="font-label text-xs tracking-[0.3em] uppercase mb-4"
-              style={{ color: "#00F0FF" }}
+              className="font-label text-xs tracking-[0.15em] uppercase mb-4"
+              style={{ color: "var(--fai-accent)" }}
             >
               Knowledge Base
             </p>
             <h1
-              className="font-headline font-black tracking-tighter leading-none mb-6"
+              className="font-headline font-bold tracking-tight leading-none mb-6"
               style={{ fontSize: "clamp(2.5rem,7vw,5rem)", color: "#e8edf5" }}
             >
               Freediving FAQ
@@ -334,12 +334,12 @@ export default function FaqPage() {
                 href={`#${cat.id}`}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-full font-label text-xs uppercase tracking-widest transition-all"
                 style={{
-                  background: "rgba(0,240,255,0.07)",
-                  border: "1px solid rgba(0,240,255,0.2)",
+                  background: "rgba(var(--fai-accent-rgb),0.07)",
+                  border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
                   color: "#a3abbd",
                 }}
               >
-                <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>
+                <span className="material-symbols-outlined text-sm" style={{ color: "var(--fai-accent)" }}>
                   {cat.icon}
                 </span>
                 {cat.label}
@@ -355,7 +355,7 @@ export default function FaqPage() {
               <div className="flex items-center gap-3 mb-6">
                 <span
                   className="material-symbols-outlined text-2xl"
-                  style={{ color: "#00F0FF" }}
+                  style={{ color: "var(--fai-accent)" }}
                 >
                   {cat.icon}
                 </span>
@@ -375,10 +375,10 @@ export default function FaqPage() {
         <section className="px-4 pb-24 max-w-4xl mx-auto">
           <div
             className="glass neon-border rounded-2xl p-10 text-center"
-            style={{ border: "1px solid rgba(0,240,255,0.25)" }}
+            style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.25)" }}
           >
             <h2
-              className="font-headline font-black text-2xl mb-3"
+              className="font-headline font-bold text-2xl mb-3"
               style={{ color: "#e8edf5" }}
             >
               Ready to dive deeper?

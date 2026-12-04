@@ -1,3 +1,4 @@
+import { withAlpha } from "@/lib/color";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -45,7 +46,7 @@ const AIDA_LEVELS: CertLevel[] = [
     duration: "1 day",
     depthLimit: "Pool only",
     costRange: "₹5,000 – ₹8,000",
-    color: "#00F0FF",
+    color: "var(--fai-accent)",
     prerequisites: ["Comfortable in water", "Can swim 25m continuously", "Age 12+ (adults: 18+)"],
     skills: [
       "Freediving theory: physiology, equalisation, dive reflex",
@@ -62,7 +63,7 @@ const AIDA_LEVELS: CertLevel[] = [
     duration: "2–3 days",
     depthLimit: "Up to 20m",
     costRange: "₹12,000 – ₹22,000",
-    color: "#00F0FF",
+    color: "var(--fai-accent)",
     prerequisites: [
       "AIDA 1★ (or equivalent)",
       "Can swim 200m without stopping",
@@ -135,7 +136,7 @@ const MOLCHANOVS_LEVELS: CertLevel[] = [
     duration: "1–2 days",
     depthLimit: "Pool + 20m OW",
     costRange: "₹10,000 – ₹20,000",
-    color: "#00F0FF",
+    color: "var(--fai-accent)",
     prerequisites: ["Comfortable swimmer", "No prior freediving required", "Age 16+"],
     skills: [
       "Foundational breathwork and CO₂ tolerance",
@@ -145,7 +146,7 @@ const MOLCHANOVS_LEVELS: CertLevel[] = [
       "Constant Weight (CWT) to 20m in open water",
       "Rescue and buddy protocols",
     ],
-    bestFor: "Beginners who prefer Molchanovs' structured technique approach over AIDA",
+    bestFor: "Beginners starting with a Molchanovs instructor",
   },
   {
     code: "Wave 2",
@@ -252,7 +253,7 @@ const faqs = [
   },
   {
     q: "Where can I get certified in India?",
-    a: "The Andaman Islands (Havelock/Neil Island) have the highest concentration of certified schools. Bhogwe on the Konkan coast (Divers of Vingoria) is highly recommended. Pondicherry, Lakshadweep, and Netrani also have trained instructors. See our full instructor directory at /directory.",
+    a: "The Andaman Islands (Havelock/Neil Island) have the highest concentration of certified schools. Bhogwe on the Konkan coast also has year-round instruction. Pondicherry, Lakshadweep, and Netrani also have trained instructors. See our full instructor directory at /directory.",
   },
   {
     q: "Do certifications expire?",
@@ -294,13 +295,13 @@ function CertCard({ cert, agency }: { cert: CertLevel; agency: string }) {
       className="rounded-2xl p-6 flex flex-col"
       style={{
         background: "rgba(255,255,255,0.03)",
-        border: `1px solid ${cert.color}30`,
+        border: `1px solid ${withAlpha(cert.color, "30")}`,
       }}
     >
       <div className="flex items-start justify-between gap-3 mb-4">
         <div>
           <span
-            className="font-headline font-black text-2xl block leading-none"
+            className="font-headline font-bold text-2xl block leading-none"
             style={{ color: cert.color }}
           >
             {cert.code}
@@ -319,7 +320,7 @@ function CertCard({ cert, agency }: { cert: CertLevel; agency: string }) {
 
       <div
         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full mb-4 self-start"
-        style={{ background: `${cert.color}15`, border: `1px solid ${cert.color}30` }}
+        style={{ background: `${withAlpha(cert.color, "15")}`, border: `1px solid ${withAlpha(cert.color, "30")}` }}
       >
         <span className="material-symbols-outlined text-sm" style={{ color: cert.color }}>
           straighten
@@ -384,17 +385,17 @@ export default function CertificationPage() {
         {/* Hero */}
         <section className="pt-36 pb-16 px-4 text-center max-w-3xl mx-auto">
           <p
-            className="font-label text-xs tracking-[0.3em] uppercase mb-4"
-            style={{ color: "#00F0FF" }}
+            className="font-label text-xs tracking-[0.15em] uppercase mb-4"
+            style={{ color: "var(--fai-accent)" }}
           >
             Certification Guide
           </p>
           <h1
-            className="font-headline font-black tracking-tighter leading-none mb-6"
+            className="font-headline font-bold tracking-tight leading-none mb-6"
             style={{ fontSize: "clamp(2.5rem,7vw,5rem)", color: "#e8edf5" }}
           >
             Freediving<br />Certifications
-            <br /><span style={{ color: "#00F0FF" }}>in India</span>
+            <br /><span style={{ color: "var(--fai-accent)" }}>in India</span>
           </h1>
           <p className="text-xl font-body leading-relaxed" style={{ color: "#a3abbd" }}>
             Every AIDA and Molchanovs level explained — prerequisites, skills, depth limits,
@@ -415,9 +416,9 @@ export default function CertificationPage() {
           <div className="flex items-center gap-3 mb-8">
             <div
               className="w-1 h-8 rounded-full"
-              style={{ background: "#00F0FF" }}
+              style={{ background: "var(--fai-accent)" }}
             />
-            <h2 className="font-headline font-black text-3xl" style={{ color: "#e8edf5" }}>
+            <h2 className="font-headline font-bold text-3xl" style={{ color: "#e8edf5" }}>
               AIDA International Path
             </h2>
           </div>
@@ -433,7 +434,7 @@ export default function CertificationPage() {
               <div key={l.code} className="flex items-center gap-2 flex-1">
                 <div
                   className="flex-1 text-center px-3 py-1.5 rounded-full font-headline font-bold text-xs"
-                  style={{ background: `${l.color}15`, border: `1px solid ${l.color}30`, color: l.color }}
+                  style={{ background: `${withAlpha(l.color, "15")}`, border: `1px solid ${withAlpha(l.color, "30")}`, color: l.color }}
                 >
                   {l.code}
                 </div>
@@ -460,7 +461,7 @@ export default function CertificationPage() {
               className="w-1 h-8 rounded-full"
               style={{ background: "#7B61FF" }}
             />
-            <h2 className="font-headline font-black text-3xl" style={{ color: "#e8edf5" }}>
+            <h2 className="font-headline font-bold text-3xl" style={{ color: "#e8edf5" }}>
               Molchanovs Path
             </h2>
           </div>
@@ -475,7 +476,7 @@ export default function CertificationPage() {
               <div key={l.code} className="flex items-center gap-2 flex-1">
                 <div
                   className="flex-1 text-center px-3 py-1.5 rounded-full font-headline font-bold text-xs"
-                  style={{ background: `${l.color}15`, border: `1px solid ${l.color}30`, color: l.color }}
+                  style={{ background: `${withAlpha(l.color, "15")}`, border: `1px solid ${withAlpha(l.color, "30")}`, color: l.color }}
                 >
                   {l.code}
                 </div>
@@ -497,7 +498,7 @@ export default function CertificationPage() {
 
         {/* Agency Comparison */}
         <section className="px-4 pb-20 max-w-5xl mx-auto">
-          <h2 className="font-headline font-black text-2xl mb-2" style={{ color: "#e8edf5" }}>
+          <h2 className="font-headline font-bold text-2xl mb-2" style={{ color: "#e8edf5" }}>
             Agency Comparison
           </h2>
           <p className="font-body mb-8" style={{ color: "#a3abbd" }}>
@@ -505,16 +506,16 @@ export default function CertificationPage() {
           </p>
           <div
             className="rounded-2xl overflow-hidden"
-            style={{ border: "1px solid rgba(0,240,255,0.15)" }}
+            style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.15)" }}
           >
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr style={{ background: "rgba(0,240,255,0.08)" }}>
+                  <tr style={{ background: "rgba(var(--fai-accent-rgb),0.08)" }}>
                     <th className="text-left px-5 py-3 font-label text-xs uppercase tracking-widest" style={{ color: "#a3abbd" }}>
                       Aspect
                     </th>
-                    <th className="text-left px-5 py-3 font-label text-xs uppercase tracking-widest" style={{ color: "#00F0FF" }}>
+                    <th className="text-left px-5 py-3 font-label text-xs uppercase tracking-widest" style={{ color: "var(--fai-accent)" }}>
                       AIDA
                     </th>
                     <th className="text-left px-5 py-3 font-label text-xs uppercase tracking-widest" style={{ color: "#7B61FF" }}>
@@ -549,7 +550,7 @@ export default function CertificationPage() {
 
         {/* India Notes */}
         <section className="px-4 pb-20 max-w-5xl mx-auto">
-          <h2 className="font-headline font-black text-2xl mb-6" style={{ color: "#e8edf5" }}>
+          <h2 className="font-headline font-bold text-2xl mb-6" style={{ color: "#e8edf5" }}>
             Where to Certify in India
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -560,7 +561,7 @@ export default function CertificationPage() {
                 season: "Oct – May",
                 levels: "All levels: AIDA 1★–3★, Molchanovs Wave 1–2",
                 notes: "India's best freediving destination — 20–25m+ visibility, 28°C water year-round. Highest concentration of certified schools in India.",
-                color: "#00F0FF",
+                color: "var(--fai-accent)",
                 icon: "waves",
               },
               {
@@ -587,7 +588,7 @@ export default function CertificationPage() {
                 className="rounded-2xl p-6"
                 style={{
                   background: "rgba(255,255,255,0.03)",
-                  border: `1px solid ${loc.color}25`,
+                  border: `1px solid ${withAlpha(loc.color, "25")}`,
                 }}
               >
                 <div className="flex items-center gap-2 mb-3">
@@ -623,7 +624,7 @@ export default function CertificationPage() {
 
         {/* FAQ */}
         <section className="px-4 pb-20 max-w-3xl mx-auto">
-          <h2 className="font-headline font-black text-2xl mb-8" style={{ color: "#e8edf5" }}>
+          <h2 className="font-headline font-bold text-2xl mb-8" style={{ color: "#e8edf5" }}>
             Certification FAQ
           </h2>
           <div className="space-y-3">
@@ -641,7 +642,7 @@ export default function CertificationPage() {
                   style={{ color: "#e8edf5", listStyle: "none" }}
                 >
                   <span>{q}</span>
-                  <span className="material-symbols-outlined text-lg shrink-0" style={{ color: "#00F0FF" }}>
+                  <span className="material-symbols-outlined text-lg shrink-0" style={{ color: "var(--fai-accent)" }}>
                     expand_more
                   </span>
                 </summary>
@@ -659,9 +660,9 @@ export default function CertificationPage() {
         <section className="px-4 pb-24 max-w-4xl mx-auto">
           <div
             className="glass neon-border rounded-2xl p-10 text-center"
-            style={{ border: "1px solid rgba(0,240,255,0.25)" }}
+            style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.25)" }}
           >
-            <h2 className="font-headline font-black text-2xl mb-3" style={{ color: "#e8edf5" }}>
+            <h2 className="font-headline font-bold text-2xl mb-3" style={{ color: "#e8edf5" }}>
               Ready to get certified?
             </h2>
             <p className="font-body mb-8" style={{ color: "#a3abbd" }}>

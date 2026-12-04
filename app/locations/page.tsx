@@ -175,8 +175,8 @@ const locations: Location[] = [
 ];
 
 const levelColor: Record<Location["level"], string> = {
-  Beginner: "#00F0FF",
-  Intermediate: "#65afff",
+  Beginner: "var(--fai-accent)",
+  Intermediate: "var(--color-secondary)",
   Advanced: "#dee8ff",
 };
 
@@ -205,12 +205,12 @@ export default function LocationsPage() {
       {/* Hero */}
       <section className="px-6 max-w-4xl mx-auto mb-20">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           Dive Destinations
         </span>
-        <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
+        <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6 leading-none">
           Best Freediving<br />Locations in India
         </h1>
         <p className="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl">
@@ -229,7 +229,7 @@ export default function LocationsPage() {
           className="overflow-x-auto"
           style={{
             background: "rgba(0,0,8,0.5)",
-            border: "1px solid rgba(0,240,255,0.1)",
+            border: "1px solid rgba(var(--fai-accent-rgb),0.1)",
             borderRadius: 10,
             padding: "1.5rem",
           }}
@@ -323,7 +323,7 @@ export default function LocationsPage() {
             { label: "Water Temp", value: "26–30°C" },
           ].map(({ label, value }) => (
             <div key={label} className="glass neon-border p-6 text-center">
-              <div className="font-headline text-3xl font-black mb-1" style={{ color: "#00F0FF" }}>
+              <div className="font-headline text-3xl font-bold mb-1" style={{ color: "var(--fai-accent)" }}>
                 {value}
               </div>
               <div className="font-label text-xs uppercase tracking-wider text-on-surface-variant">
@@ -352,10 +352,10 @@ export default function LocationsPage() {
                     <span
                       className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5"
                       style={{
-                        background: "rgba(0,240,255,0.1)",
-                        border: "1px solid rgba(0,240,255,0.3)",
+                        background: "rgba(var(--fai-accent-rgb),0.1)",
+                        border: "1px solid rgba(var(--fai-accent-rgb),0.3)",
                         borderRadius: 4,
-                        color: "#00F0FF",
+                        color: "var(--fai-accent)",
                       }}
                     >
                       {loc.tag}
@@ -390,13 +390,13 @@ export default function LocationsPage() {
                   key={label}
                   className="p-3"
                   style={{
-                    background: "rgba(0,240,255,0.04)",
-                    border: "1px solid rgba(0,240,255,0.08)",
+                    background: "rgba(var(--fai-accent-rgb),0.04)",
+                    border: "1px solid rgba(var(--fai-accent-rgb),0.08)",
                     borderRadius: 6,
                   }}
                 >
                   <div className="flex items-center gap-1.5 mb-1">
-                    <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>
+                    <span className="material-symbols-outlined text-sm" style={{ color: "var(--fai-accent)" }}>
                       {icon}
                     </span>
                     <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">
@@ -421,7 +421,7 @@ export default function LocationsPage() {
                   <li key={h} className="flex items-start gap-2">
                     <span
                       className="material-symbols-outlined text-sm mt-0.5 flex-shrink-0"
-                      style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}
+                      style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}
                     >
                       check_circle
                     </span>
@@ -435,12 +435,12 @@ export default function LocationsPage() {
             <div
               className="p-4 flex items-start gap-3 mb-5"
               style={{
-                background: "rgba(0,240,255,0.03)",
-                border: "1px solid rgba(0,240,255,0.1)",
+                background: "rgba(var(--fai-accent-rgb),0.03)",
+                border: "1px solid rgba(var(--fai-accent-rgb),0.1)",
                 borderRadius: 6,
               }}
             >
-              <span className="material-symbols-outlined text-base mt-0.5 flex-shrink-0" style={{ color: "#65afff" }}>
+              <span className="material-symbols-outlined text-base mt-0.5 flex-shrink-0" style={{ color: "var(--color-secondary)" }}>
                 directions_boat
               </span>
               <div>
@@ -455,7 +455,7 @@ export default function LocationsPage() {
             {!loc.noGuide && <Link
               href={`/locations/${loc.key}`}
               className="font-label text-xs uppercase tracking-wider inline-flex items-center gap-1"
-              style={{ color: "#00F0FF" }}
+              style={{ color: "var(--fai-accent)" }}
             >
               Full Guide — Dive Sites, Season & Tips
               <span className="material-symbols-outlined text-sm">arrow_forward</span>

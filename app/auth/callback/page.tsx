@@ -42,9 +42,9 @@ export default function AuthCallbackPage() {
       <div className="text-center">
         <div
           className="w-8 h-8 rounded-full animate-pulse mx-auto mb-4"
-          style={{ background: "#00F0FF" }}
+          style={{ background: "var(--fai-accent)" }}
         />
-        <p className="font-label text-xs uppercase tracking-[0.3em]" style={{ color: "#00F0FF" }}>
+        <p className="font-label text-xs uppercase tracking-[0.15em]" style={{ color: "var(--fai-accent)" }}>
           Signing you in…
         </p>
       </div>

@@ -192,7 +192,7 @@ export default function SelectedSpot({
   return (
     <div
       className="mt-4 p-4 rounded-xl flex flex-wrap items-start gap-x-8 gap-y-4"
-      style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.12)" }}
+      style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}
     >
       <div>
         <h4
@@ -253,9 +253,9 @@ export default function SelectedSpot({
           onClick={() => void copy()}
           className="font-label text-xs uppercase tracking-[0.15em] px-4 py-2 rounded-full transition-colors"
           style={{
-            background: copied ? "rgba(0,240,255,0.14)" : "rgba(255,255,255,0.03)",
-            border: `1px solid ${copied ? "rgba(0,240,255,0.45)" : "rgba(64,72,87,0.4)"}`,
-            color: copied ? "#8ff5ff" : "rgba(224,232,251,0.85)",
+            background: copied ? "rgba(var(--fai-accent-rgb),0.14)" : "rgba(255,255,255,0.03)",
+            border: `1px solid ${copied ? "rgba(var(--fai-accent-rgb),0.45)" : "rgba(64,72,87,0.4)"}`,
+            color: copied ? "var(--color-primary)" : "rgba(224,232,251,0.85)",
           }}
         >
           {copied ? "Copied" : "Copy coordinates"}

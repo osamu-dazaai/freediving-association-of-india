@@ -82,7 +82,7 @@ export default function JoinInvite({ kind }: { kind: InviteKind }) {
 
   const heading = (
     <>
-      <span className="block font-label text-xs uppercase tracking-[0.3em] mb-2" style={{ color: "#00F0FF" }}>
+      <span className="block font-label text-xs uppercase tracking-[0.15em] mb-2" style={{ color: "var(--fai-accent)" }}>
         {copy.label}
       </span>
       <h1 className="font-headline text-3xl font-bold text-on-surface mb-4">{copy.heading}</h1>

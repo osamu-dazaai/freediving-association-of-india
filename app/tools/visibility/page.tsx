@@ -69,12 +69,12 @@ export default async function VisibilityPage() {
           </Link>
         </div>
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           Free Tool &middot; Satellite data
         </span>
-        <h1 className="font-headline text-5xl md:text-6xl font-black tracking-tighter text-on-surface mb-4 leading-none">
+        <h1 className="font-headline text-5xl md:text-6xl font-bold tracking-tight text-on-surface mb-4 leading-none">
           Visibility Outlook
         </h1>
         <p className="font-body text-lg text-on-surface-variant max-w-2xl leading-relaxed">
@@ -110,7 +110,7 @@ export default async function VisibilityPage() {
               href="https://incois.gov.in"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: "#00F0FF" }}
+              style={{ color: "var(--fai-accent)" }}
             >
               INCOIS
             </a>{" "}
@@ -138,8 +138,8 @@ export default async function VisibilityPage() {
       <div
         className="mt-12 p-8 text-center"
         style={{
-          background: "rgba(0,240,255,0.04)",
-          border: "1px solid rgba(0,240,255,0.1)",
+          background: "rgba(var(--fai-accent-rgb),0.04)",
+          border: "1px solid rgba(var(--fai-accent-rgb),0.1)",
           borderRadius: 12,
         }}
       >
@@ -150,21 +150,21 @@ export default async function VisibilityPage() {
           <Link
             href="/tools/safety-checklist"
             className="font-label text-xs uppercase tracking-wider"
-            style={{ color: "#00F0FF" }}
+            style={{ color: "var(--fai-accent)" }}
           >
             Pre-Dive Safety Checklist
           </Link>
           <Link
             href="/tools/dive-log"
             className="font-label text-xs uppercase tracking-wider"
-            style={{ color: "#00F0FF" }}
+            style={{ color: "var(--fai-accent)" }}
           >
             Dive Log
           </Link>
           <Link
             href="/locations"
             className="font-label text-xs uppercase tracking-wider"
-            style={{ color: "#00F0FF" }}
+            style={{ color: "var(--fai-accent)" }}
           >
             Dive Locations
           </Link>

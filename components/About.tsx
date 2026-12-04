@@ -14,9 +14,9 @@ export default function About() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         {/* Left: Vision */}
         <div className="space-y-10 reveal-left">
-          <h2 className="font-headline text-4xl md:text-6xl font-bold leading-tight tracking-tighter text-on-surface">
+          <h2 className="font-headline text-4xl md:text-6xl font-bold leading-tight tracking-tight text-on-surface">
             India&apos;s first national body dedicated to the{" "}
-            <span style={{ color: "#00F0FF" }} className="italic">
+            <span style={{ color: "var(--fai-accent)" }} className="italic">
               art and science
             </span>{" "}
             of freediving
@@ -45,7 +45,7 @@ export default function About() {
                 <span
                   className="material-symbols-outlined flex-shrink-0"
                   style={{
-                    color: "#00F0FF",
+                    color: "var(--fai-accent)",
                     fontVariationSettings: "'FILL' 1",
                   }}
                 >
@@ -63,17 +63,17 @@ export default function About() {
         <div className="glass neon-border p-10 relative overflow-hidden reveal-right">
           <div
             className="absolute -right-8 -top-8 w-40 h-40 rounded-full blur-3xl pointer-events-none"
-            style={{ background: "rgba(0,240,255,0.08)" }}
+            style={{ background: "rgba(var(--fai-accent-rgb),0.08)" }}
           />
           <div className="relative z-10 space-y-8">
             <div>
               <p
-                className="font-label text-xs uppercase tracking-[0.2em] mb-1"
-                style={{ color: "#00F0FF" }}
+                className="font-label text-xs uppercase tracking-[0.12em] mb-1"
+                style={{ color: "var(--fai-accent)" }}
               >
                 Inaugural Mission
               </p>
-              <h3 className="font-headline text-6xl font-extrabold tracking-tighter text-on-surface">
+              <h3 className="font-headline text-6xl font-extrabold tracking-tight text-on-surface">
                 Est. 2026
               </h3>
             </div>
@@ -85,7 +85,7 @@ export default function About() {
               <div>
                 <p
                   className="text-3xl font-headline font-bold"
-                  style={{ color: "#00F0FF" }}
+                  style={{ color: "var(--fai-accent)" }}
                 >
                   100%
                 </p>
@@ -96,7 +96,7 @@ export default function About() {
               <div>
                 <p
                   className="text-3xl font-headline font-bold"
-                  style={{ color: "#00F0FF" }}
+                  style={{ color: "var(--fai-accent)" }}
                 >
                   50+
                 </p>
@@ -111,7 +111,7 @@ export default function About() {
                 <span className="text-xs font-label text-on-surface-variant uppercase tracking-wider">
                   Ecosystem Pressure
                 </span>
-                <span className="text-xs font-label" style={{ color: "#00F0FF" }}>
+                <span className="text-xs font-label" style={{ color: "var(--fai-accent)" }}>
                   3.2 BAR
                 </span>
               </div>
@@ -119,8 +119,8 @@ export default function About() {
                 <div
                   className="h-full w-2/3"
                   style={{
-                    background: "#00F0FF",
-                    boxShadow: "0 0 8px #00F0FF",
+                    background: "var(--fai-accent)",
+                    boxShadow: "none",
                   }}
                 />
               </div>

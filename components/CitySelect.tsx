@@ -44,7 +44,7 @@ export default function CitySelect({ value, onChange, placeholder = "Search city
         <ul
           style={{
             position: "absolute", top: "100%", left: 0, right: 0, zIndex: 50,
-            background: "#0b1628", border: "1px solid rgba(0,240,255,0.2)",
+            background: "#0b1628", border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
             borderTop: "none", maxHeight: 220, overflowY: "auto",
             borderRadius: "0 0 6px 6px", margin: 0, padding: 0, listStyle: "none",
           }}
@@ -57,11 +57,11 @@ export default function CitySelect({ value, onChange, placeholder = "Search city
                 style={{
                   display: "block", width: "100%", textAlign: "left",
                   padding: "8px 12px", fontFamily: "var(--font-body)",
-                  fontSize: "0.75rem", color: city === value ? "#00F0FF" : "#a3abbd",
-                  background: city === value ? "rgba(0,240,255,0.08)" : "transparent",
+                  fontSize: "0.75rem", color: city === value ? "var(--fai-accent)" : "#a3abbd",
+                  background: city === value ? "rgba(var(--fai-accent-rgb),0.08)" : "transparent",
                   border: "none", cursor: "pointer",
                 }}
-                onMouseEnter={(e) => { if (city !== value) (e.currentTarget as HTMLButtonElement).style.background = "rgba(0,240,255,0.05)"; }}
+                onMouseEnter={(e) => { if (city !== value) (e.currentTarget as HTMLButtonElement).style.background = "rgba(var(--fai-accent-rgb),0.05)"; }}
                 onMouseLeave={(e) => { if (city !== value) (e.currentTarget as HTMLButtonElement).style.background = "transparent"; }}
               >
                 {city}

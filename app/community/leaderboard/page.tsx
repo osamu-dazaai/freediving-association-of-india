@@ -13,18 +13,18 @@ export default function LeaderboardPage() {
     >
       <div className="max-w-5xl mx-auto mb-12">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-2"
+          style={{ color: "var(--fai-accent)" }}
         >
           Community · Gamification
         </span>
-        <h1 className="font-headline text-5xl font-black tracking-tighter text-on-surface">
+        <h1 className="font-headline text-5xl font-bold tracking-tight text-on-surface">
           Recreational Leaderboard
         </h1>
         <p className="font-body text-on-surface-variant mt-2 max-w-xl">
           Top 10 verified personal bests per discipline from the FAI community.
           Record your own PBs in your{" "}
-          <a href="/profile" style={{ color: "#00F0FF" }}>member profile</a>
+          <a href="/profile" style={{ color: "var(--fai-accent)" }}>member profile</a>
           {" "}— leaders review and feature standout performances here.
         </p>
       </div>

@@ -1,3 +1,4 @@
+import { withAlpha } from "@/lib/color";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -253,10 +254,10 @@ export default function UnderwaterPhotographyPage() {
 
       {/* Header */}
       <div className="mb-16">
-        <span className="block font-label text-xs uppercase tracking-[0.3em] mb-3" style={{ color: "#00F0FF" }}>
+        <span className="block font-label text-xs uppercase tracking-[0.15em] mb-3" style={{ color: "var(--fai-accent)" }}>
           Learn · Photography
         </span>
-        <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6">
+        <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6">
           Underwater Photography
         </h1>
         <p className="font-body text-lg text-on-surface-variant max-w-2xl leading-relaxed">
@@ -279,17 +280,17 @@ export default function UnderwaterPhotographyPage() {
             <div
               key={cam.name}
               className="p-7 rounded-2xl"
-              style={{ background: "rgba(0,240,255,0.03)", border: "1px solid rgba(0,240,255,0.1)" }}
+              style={{ background: "rgba(var(--fai-accent-rgb),0.03)", border: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}
             >
               <div className="flex flex-wrap items-center gap-3 mb-3">
                 <span
                   className="font-label text-[10px] uppercase tracking-wider px-2 py-1 rounded"
-                  style={{ background: `${cam.levelColor}15`, color: cam.levelColor, border: `1px solid ${cam.levelColor}30` }}
+                  style={{ background: `${withAlpha(cam.levelColor, "15")}`, color: cam.levelColor, border: `1px solid ${withAlpha(cam.levelColor, "30")}` }}
                 >
                   {cam.level}
                 </span>
                 <h3 className="font-headline text-2xl font-bold text-on-surface">{cam.name}</h3>
-                <span className="ml-auto font-body text-sm font-medium" style={{ color: "#00F0FF" }}>{cam.cost}</span>
+                <span className="ml-auto font-body text-sm font-medium" style={{ color: "var(--fai-accent)" }}>{cam.cost}</span>
               </div>
               <p className="font-body text-sm text-on-surface-variant leading-relaxed mb-5">{cam.desc}</p>
               <div className="grid md:grid-cols-2 gap-4">
@@ -324,10 +325,10 @@ export default function UnderwaterPhotographyPage() {
         <h2 className="font-headline text-4xl font-bold text-on-surface mb-6">
           2. Camera Settings for Tropical Waters
         </h2>
-        <div className="overflow-x-auto rounded-xl" style={{ border: "1px solid rgba(0,240,255,0.12)" }}>
+        <div className="overflow-x-auto rounded-xl" style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}>
           <table className="w-full text-sm font-body">
             <thead>
-              <tr style={{ background: "rgba(0,240,255,0.06)" }}>
+              <tr style={{ background: "rgba(var(--fai-accent-rgb),0.06)" }}>
                 <th className="text-left px-5 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant">Setting</th>
                 <th className="text-left px-5 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant">Starting Value</th>
                 <th className="text-left px-5 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant">Why</th>
@@ -337,7 +338,7 @@ export default function UnderwaterPhotographyPage() {
               {settings.map((s, i) => (
                 <tr key={s.setting} style={{ borderTop: i > 0 ? "1px solid rgba(255,255,255,0.05)" : undefined }}>
                   <td className="px-5 py-4 text-on-surface font-medium whitespace-nowrap">{s.setting}</td>
-                  <td className="px-5 py-4 whitespace-nowrap" style={{ color: "#00F0FF" }}>{s.value}</td>
+                  <td className="px-5 py-4 whitespace-nowrap" style={{ color: "var(--fai-accent)" }}>{s.value}</td>
                   <td className="px-5 py-4 text-on-surface-variant leading-relaxed">{s.why}</td>
                 </tr>
               ))}
@@ -354,7 +355,7 @@ export default function UnderwaterPhotographyPage() {
         <div className="grid md:grid-cols-2 gap-6">
           <div
             className="p-6 rounded-xl"
-            style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.12)" }}
+            style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}
           >
             <h3 className="font-headline text-xl font-bold text-on-surface mb-3">
               The Photographer's Paradox
@@ -371,7 +372,7 @@ export default function UnderwaterPhotographyPage() {
           </div>
           <div
             className="p-6 rounded-xl"
-            style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.12)" }}
+            style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}
           >
             <h3 className="font-headline text-xl font-bold text-on-surface mb-3">
               Shooting Technique Tips
@@ -385,7 +386,7 @@ export default function UnderwaterPhotographyPage() {
                 "Leave the bottom 30 seconds of your breath-hold for a controlled, relaxed ascent.",
               ].map((tip) => (
                 <li key={tip} className="flex items-start gap-3 font-body text-sm text-on-surface-variant">
-                  <span className="material-symbols-outlined text-base flex-shrink-0 mt-0.5" style={{ color: "#00F0FF" }}>
+                  <span className="material-symbols-outlined text-base flex-shrink-0 mt-0.5" style={{ color: "var(--fai-accent)" }}>
                     check_circle
                   </span>
                   {tip}
@@ -408,7 +409,7 @@ export default function UnderwaterPhotographyPage() {
               className="p-6 rounded-xl"
               style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.07)" }}
             >
-              <span className="material-symbols-outlined text-2xl mb-3 block" style={{ color: "#00F0FF" }}>
+              <span className="material-symbols-outlined text-2xl mb-3 block" style={{ color: "var(--fai-accent)" }}>
                 {tip.icon}
               </span>
               <h3 className="font-headline text-lg font-bold text-on-surface mb-2">{tip.title}</h3>
@@ -459,11 +460,11 @@ export default function UnderwaterPhotographyPage() {
             <div
               key={item.step}
               className="p-6 rounded-xl flex gap-5 items-start"
-              style={{ background: "rgba(0,240,255,0.03)", border: "1px solid rgba(0,240,255,0.08)" }}
+              style={{ background: "rgba(var(--fai-accent-rgb),0.03)", border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
             >
               <div
                 className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-full font-headline font-bold text-sm"
-                style={{ background: "rgba(0,240,255,0.12)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.3)" }}
+                style={{ background: "rgba(var(--fai-accent-rgb),0.12)", color: "var(--fai-accent)", border: "1px solid rgba(var(--fai-accent-rgb),0.3)" }}
               >
                 {item.step}
               </div>
@@ -486,13 +487,13 @@ export default function UnderwaterPhotographyPage() {
             <div
               key={loc.name}
               className="p-6 rounded-xl"
-              style={{ background: "rgba(0,240,255,0.03)", border: "1px solid rgba(0,240,255,0.08)" }}
+              style={{ background: "rgba(var(--fai-accent-rgb),0.03)", border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
             >
               <div className="flex flex-wrap items-start gap-4 mb-3">
                 <h3 className="font-headline text-xl font-bold text-on-surface flex-1">{loc.name}</h3>
                 <div className="flex gap-1">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <span key={i} style={{ color: i < loc.rating ? "#00F0FF" : "rgba(163,171,189,0.3)", fontSize: 16 }}>★</span>
+                    <span key={i} style={{ color: i < loc.rating ? "var(--fai-accent)" : "rgba(163,171,189,0.3)", fontSize: 16 }}>★</span>
                   ))}
                 </div>
               </div>
@@ -522,7 +523,7 @@ export default function UnderwaterPhotographyPage() {
             <div
               key={q.name}
               className="p-6 rounded-xl"
-              style={{ background: "rgba(0,240,255,0.03)", border: "1px solid rgba(0,240,255,0.08)" }}
+              style={{ background: "rgba(var(--fai-accent-rgb),0.03)", border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
             >
               <h3 className="font-headline text-base font-bold text-on-surface mb-2">{q.name}</h3>
               <p className="font-body text-sm text-on-surface-variant leading-relaxed">
@@ -536,7 +537,7 @@ export default function UnderwaterPhotographyPage() {
       {/* CTA */}
       <section
         className="p-8 rounded-xl text-center"
-        style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.12)" }}
+        style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}
       >
         <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">
           Improve Your Breath-Hold First

@@ -46,7 +46,7 @@ function waLink(number: string): string {
 }
 
 function statusColor(s: CourseStatus): string {
-  return s === "open" ? "#00F0FF"
+  return s === "open" ? "var(--fai-accent)"
     : s === "full" ? "#ffb84d"
     : s === "cancelled" ? "#ff716c"
     : "#a3abbd";
@@ -191,9 +191,9 @@ export default function CourseDetailPage({ params }: { params: Promise<{ id: str
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 flex-wrap mb-2">
-          <h1 className="font-headline text-3xl font-black tracking-tighter text-on-surface">{course.title}</h1>
+          <h1 className="font-headline text-3xl font-bold tracking-tight text-on-surface">{course.title}</h1>
           <span className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5"
-            style={{ background: "rgba(0,240,255,0.1)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)" }}>
+            style={{ background: "rgba(var(--fai-accent-rgb),0.1)", color: "var(--fai-accent)", border: "1px solid rgba(var(--fai-accent-rgb),0.2)" }}>
             {course.type}
           </span>
           <span className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5"
@@ -229,23 +229,23 @@ export default function CourseDetailPage({ params }: { params: Promise<{ id: str
         <form onSubmit={handleSaveEdit} className="glass neon-border p-6 mb-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Title</label>
+              <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Title</label>
               <input type="text" value={form.title ?? ""} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} className="fai-input w-full" />
             </div>
             <div>
-              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Location</label>
+              <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Location</label>
               <input type="text" value={form.location ?? ""} onChange={(e) => setForm((f) => ({ ...f, location: e.target.value }))} className="fai-input w-full" />
             </div>
             <div>
-              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Start</label>
+              <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Start</label>
               <input type="date" value={form.start_date ?? ""} onChange={(e) => setForm((f) => ({ ...f, start_date: e.target.value }))} className="fai-input w-full" />
             </div>
             <div>
-              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>End</label>
+              <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>End</label>
               <input type="date" value={form.end_date ?? ""} onChange={(e) => setForm((f) => ({ ...f, end_date: e.target.value }))} className="fai-input w-full" />
             </div>
             <div>
-              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Type</label>
+              <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Type</label>
               <select value={form.type ?? "depth"} onChange={(e) => setForm((f) => ({ ...f, type: e.target.value as CourseType }))} className="fai-input w-full"
                 disabled={regs.length > 0 || waitlist.length > 0}>
                 <option value="depth">Depth (4)</option>
@@ -259,7 +259,7 @@ export default function CourseDetailPage({ params }: { params: Promise<{ id: str
             </div>
           </div>
           <div className="mt-5">
-            <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Description</label>
+            <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Description</label>
             <textarea rows={3} value={form.description ?? ""} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} className="fai-input w-full resize-none" />
           </div>
           <div className="flex gap-3 mt-6">
@@ -272,7 +272,7 @@ export default function CourseDetailPage({ params }: { params: Promise<{ id: str
 
       {/* Roster */}
       <section className="mb-10">
-        <h2 className="font-label text-xs uppercase tracking-[0.25em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
+        <h2 className="font-label text-xs uppercase tracking-[0.15em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
           Roster ({confirmed}/{course.max_students})
         </h2>
         {fetching ? (
@@ -287,7 +287,7 @@ export default function CourseDetailPage({ params }: { params: Promise<{ id: str
                 <div className="flex-1 min-w-0">
                   <p className="font-headline font-bold text-on-surface">{r.student_name}</p>
                   <p className="font-body text-sm text-on-surface-variant">
-                    <a href={waLink(r.whatsapp_number)} target="_blank" rel="noopener noreferrer" style={{ color: "#00F0FF" }}>
+                    <a href={waLink(r.whatsapp_number)} target="_blank" rel="noopener noreferrer" style={{ color: "var(--fai-accent)" }}>
                       {r.whatsapp_number}
                     </a>
                     {" · "}
@@ -309,7 +309,7 @@ export default function CourseDetailPage({ params }: { params: Promise<{ id: str
 
       {/* Waitlist */}
       <section>
-        <h2 className="font-label text-xs uppercase tracking-[0.25em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
+        <h2 className="font-label text-xs uppercase tracking-[0.15em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
           Waitlist ({waitlist.length}/3)
         </h2>
         {waitlist.length === 0 ? (
@@ -319,13 +319,13 @@ export default function CourseDetailPage({ params }: { params: Promise<{ id: str
             {waitlist.map((w) => (
               <div key={w.id} className="glass p-4 flex flex-col sm:flex-row sm:items-center gap-3"
                 style={{ border: "1px solid rgba(64,72,87,0.4)" }}>
-                <span className="font-headline text-xl font-black" style={{ color: "#ffb84d", minWidth: "2rem" }}>
+                <span className="font-headline text-xl font-bold" style={{ color: "#ffb84d", minWidth: "2rem" }}>
                   #{w.position}
                 </span>
                 <div className="flex-1 min-w-0">
                   <p className="font-headline font-bold text-on-surface">{w.student_name}</p>
                   <p className="font-body text-sm text-on-surface-variant">
-                    <a href={waLink(w.whatsapp_number)} target="_blank" rel="noopener noreferrer" style={{ color: "#00F0FF" }}>
+                    <a href={waLink(w.whatsapp_number)} target="_blank" rel="noopener noreferrer" style={{ color: "var(--fai-accent)" }}>
                       {w.whatsapp_number}
                     </a>
                     {" · "}

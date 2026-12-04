@@ -1,3 +1,4 @@
+import { withAlpha } from "@/lib/color";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -104,7 +105,7 @@ const PROGRAMMES: Programme[] = [
     title: "CO₂ Tolerance Training",
     subtitle: "Extend comfortable breath-hold time",
     icon: "air",
-    color: "#00F0FF",
+    color: "var(--fai-accent)",
     intro:
       "CO₂ tables train your body to tolerate rising carbon dioxide — the primary trigger for the urge to breathe. Higher CO₂ tolerance means you can remain relaxed longer before feeling the contraction reflex. Do these dry (on land) or in a pool with a buddy present. Never do breath-hold training alone in water.",
     phases: [
@@ -300,12 +301,12 @@ export default function TrainingPage() {
       <main className="min-h-screen pt-28 pb-24" style={{ background: "#060e1b" }}>
         {/* Hero */}
         <section className="max-w-4xl mx-auto px-6 mb-20 text-center reveal">
-          <p className="font-label text-xs uppercase tracking-[0.3em] mb-3" style={{ color: "#00F0FF" }}>
+          <p className="font-label text-xs uppercase tracking-[0.15em] mb-3" style={{ color: "var(--fai-accent)" }}>
             Training
           </p>
-          <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
+          <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6 leading-none">
             Freediving Training Plans
-            <span style={{ color: "#00F0FF" }}> & Drills</span>
+            <span style={{ color: "var(--fai-accent)" }}> & Drills</span>
           </h1>
           <p className="font-body text-xl max-w-2xl mx-auto leading-relaxed text-on-surface-variant">
             Structured programmes for beginner and intermediate freedivers. Follow these plans to
@@ -324,7 +325,7 @@ export default function TrainingPage() {
                 key={href}
                 href={href}
                 className="glass px-4 py-2 font-label text-xs uppercase tracking-wider transition-colors hover:text-primary"
-                style={{ color: "#a3abbd", borderRadius: 8, border: "1px solid rgba(0,240,255,0.10)" }}
+                style={{ color: "#a3abbd", borderRadius: 8, border: "1px solid rgba(var(--fai-accent-rgb),0.10)" }}
               >
                 {label}
               </a>
@@ -376,15 +377,15 @@ export default function TrainingPage() {
                 <div
                   key={phase.week}
                   className="glass p-6"
-                  style={{ borderRadius: 12, border: `1px solid ${prog.color}20` }}
+                  style={{ borderRadius: 12, border: `1px solid ${withAlpha(prog.color, "20")}` }}
                 >
                   <div className="flex items-start justify-between flex-wrap gap-3 mb-4">
                     <div>
                       <span
                         className="font-label text-xs uppercase tracking-widest px-2 py-0.5 inline-block mb-2"
                         style={{
-                          background: `${prog.color}15`,
-                          border: `1px solid ${prog.color}30`,
+                          background: `${withAlpha(prog.color, "15")}`,
+                          border: `1px solid ${withAlpha(prog.color, "30")}`,
                           borderRadius: 4,
                           color: prog.color,
                         }}
@@ -405,7 +406,7 @@ export default function TrainingPage() {
                   <div
                     className="flex gap-2 items-center p-3"
                     style={{
-                      background: `${prog.color}08`,
+                      background: `${withAlpha(prog.color, "08")}`,
                       borderLeft: `3px solid ${prog.color}`,
                       borderRadius: "0 6px 6px 0",
                     }}
@@ -436,15 +437,15 @@ export default function TrainingPage() {
               <div
                 key={drill.name}
                 className="glass p-6"
-                style={{ borderRadius: 12, border: "1px solid rgba(0,240,255,0.08)" }}
+                style={{ borderRadius: 12, border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="material-symbols-outlined text-2xl" style={{ color: "#00F0FF" }}>
+                  <span className="material-symbols-outlined text-2xl" style={{ color: "var(--fai-accent)" }}>
                     {drill.icon}
                   </span>
                   <div>
                     <h3 className="font-headline font-bold text-white">{drill.name}</h3>
-                    <span className="font-label text-xs" style={{ color: "#00F0FF" }}>
+                    <span className="font-label text-xs" style={{ color: "var(--fai-accent)" }}>
                       {drill.duration}
                     </span>
                   </div>

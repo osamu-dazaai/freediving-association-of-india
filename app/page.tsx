@@ -20,7 +20,7 @@ const organizationSchema = {
   logo: "https://freedivingindia.org/icon.png",
   description:
     "India's national governing body for freediving and breath-hold diving. AIDA affiliated. Certified instructors, national records, courses across India.",
-  foundingDate: "2016",
+  foundingDate: "2026",
   sport: "Freediving",
   areaServed: "India",
   address: { "@type": "PostalAddress", addressCountry: "IN" },

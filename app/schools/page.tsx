@@ -138,12 +138,12 @@ export default function SchoolsPage() {
       {/* Hero */}
       <section className="px-6 max-w-4xl mx-auto mb-20">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           World Schools
         </span>
-        <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
+        <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6 leading-none">
           Recommended<br />Freediving Schools
         </h1>
         <p className="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl">
@@ -154,14 +154,14 @@ export default function SchoolsPage() {
         <div
           className="mt-6 p-4 flex items-start gap-3"
           style={{
-            background: "rgba(0,240,255,0.04)",
-            border: "1px solid rgba(0,240,255,0.12)",
+            background: "rgba(var(--fai-accent-rgb),0.04)",
+            border: "1px solid rgba(var(--fai-accent-rgb),0.12)",
             borderRadius: 8,
           }}
         >
           <span
             className="material-symbols-outlined text-lg mt-0.5 flex-shrink-0"
-            style={{ color: "#00F0FF" }}
+            style={{ color: "var(--fai-accent)" }}
           >
             info
           </span>
@@ -210,7 +210,7 @@ export default function SchoolsPage() {
                   fontSize: "0.42rem",
                   letterSpacing: "0.2em",
                   textTransform: "uppercase",
-                  color: "rgba(0,240,255,0.7)",
+                  color: "rgba(var(--fai-accent-rgb),0.7)",
                   background: "rgba(6,14,27,0.7)",
                   padding: "3px 8px",
                   borderRadius: 4,
@@ -245,7 +245,7 @@ export default function SchoolsPage() {
                     )}
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-sm" style={{ color: "#65afff" }}>
+                    <span className="material-symbols-outlined text-sm" style={{ color: "var(--color-secondary)" }}>
                       location_on
                     </span>
                     <span className="font-body text-sm text-on-surface-variant">
@@ -266,7 +266,7 @@ export default function SchoolsPage() {
 
               <p
                 className="font-headline text-base font-medium mb-4"
-                style={{ color: "#00F0FF", opacity: 0.8 }}
+                style={{ color: "var(--fai-accent)", opacity: 0.8 }}
               >
                 {s.tagline}
               </p>
@@ -275,7 +275,7 @@ export default function SchoolsPage() {
               <div className="flex items-start gap-3 mb-6">
                 <span
                   className="material-symbols-outlined text-lg flex-shrink-0 mt-0.5"
-                  style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}
+                  style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}
                 >
                   person
                 </span>
@@ -298,10 +298,10 @@ export default function SchoolsPage() {
                     key={c}
                     className="font-label text-[10px] uppercase tracking-widest px-3 py-1"
                     style={{
-                      background: "rgba(0,240,255,0.07)",
-                      border: "1px solid rgba(0,240,255,0.2)",
+                      background: "rgba(var(--fai-accent-rgb),0.07)",
+                      border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
                       borderRadius: 4,
-                      color: "#00F0FF",
+                      color: "var(--fai-accent)",
                     }}
                   >
                     {c}
@@ -324,7 +324,7 @@ export default function SchoolsPage() {
                     <li key={sp} className="flex items-start gap-2">
                       <span
                         className="material-symbols-outlined text-sm mt-0.5 flex-shrink-0"
-                        style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}
+                        style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}
                       >
                         check_circle
                       </span>
@@ -335,19 +335,19 @@ export default function SchoolsPage() {
               </div>
 
               {/* Contact row */}
-              <div className="flex flex-wrap gap-4 pt-4" style={{ borderTop: "1px solid rgba(0,240,255,0.08)" }}>
+              <div className="flex flex-wrap gap-4 pt-4" style={{ borderTop: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}>
                 <a
                   href={`https://${s.website}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 font-body text-sm text-on-surface-variant hover:text-on-surface transition-colors"
                 >
-                  <span className="material-symbols-outlined text-base" style={{ color: "#00F0FF" }}>language</span>
+                  <span className="material-symbols-outlined text-base" style={{ color: "var(--fai-accent)" }}>language</span>
                   {s.website}
                 </a>
                 {s.instagram && (
                   <span className="flex items-center gap-2 font-body text-sm text-on-surface-variant">
-                    <span className="material-symbols-outlined text-base" style={{ color: "#00F0FF" }}>photo_camera</span>
+                    <span className="material-symbols-outlined text-base" style={{ color: "var(--fai-accent)" }}>photo_camera</span>
                     {s.instagram}
                   </span>
                 )}
@@ -357,7 +357,7 @@ export default function SchoolsPage() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 font-body text-sm text-on-surface-variant hover:text-on-surface transition-colors"
                 >
-                  <span className="material-symbols-outlined text-base" style={{ color: "#65afff" }}>map</span>
+                  <span className="material-symbols-outlined text-base" style={{ color: "var(--color-secondary)" }}>map</span>
                   View on Google Maps
                 </a>
               </div>

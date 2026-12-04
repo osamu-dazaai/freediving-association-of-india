@@ -1,5 +1,6 @@
 "use client";
 
+import { withAlpha } from "@/lib/color";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -9,7 +10,7 @@ import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 const EMOJIS = ["🎂", "🔥", "🤿", "💪"];
 
 const PALETTE: [string, string][] = [
-  ["rgba(0,61,64,0.8)",   "#00F0FF"],
+  ["rgba(0,61,64,0.8)",   "var(--fai-accent)"],
   ["rgba(45,10,92,0.8)",  "#a78bfa"],
   ["rgba(6,40,20,0.8)",   "#4ade80"],
   ["rgba(60,15,30,0.8)",  "#f87171"],
@@ -19,7 +20,7 @@ const PALETTE: [string, string][] = [
 
 const DISC_COLOR: Record<string, string> = {
   STA: "#a78bfa", DYN: "#60a5fa", DNF: "#4ade80",
-  DYNB: "#818cf8", CWT: "#00F0FF", CNF: "#2dd4bf", FIM: "#fb923c",
+  DYNB: "#818cf8", CWT: "var(--fai-accent)", CNF: "#2dd4bf", FIM: "#fb923c",
 };
 
 interface CelebGroup {
@@ -47,7 +48,7 @@ function nameColor(name: string | null): [string, string] {
   return PALETTE[h];
 }
 
-function discColor(d: string): string { return DISC_COLOR[d] ?? "#00F0FF"; }
+function discColor(d: string): string { return DISC_COLOR[d] ?? "var(--fai-accent)"; }
 
 function timeAgo(iso: string): string {
   const diff = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -206,10 +207,10 @@ export default function FeedPage() {
       {/* Header */}
       <div className="mb-8 flex items-end justify-between gap-4 flex-wrap">
         <div>
-          <span className="block font-label text-xs uppercase tracking-[0.3em] mb-2" style={{ color: "#00F0FF" }}>
+          <span className="block font-label text-xs uppercase tracking-[0.15em] mb-2" style={{ color: "var(--fai-accent)" }}>
             Community
           </span>
-          <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface">Activity Feed</h1>
+          <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface">Activity Feed</h1>
           <p className="font-body text-sm mt-1" style={{ color: "rgba(163,171,189,0.5)" }}>
             Live PBs from your dive buddies
           </p>
@@ -220,16 +221,16 @@ export default function FeedPage() {
             disabled={celebratingAll}
             className="flex items-center gap-2 px-4 py-2 font-label text-xs uppercase tracking-wider shrink-0"
             style={{
-              background: "rgba(0,240,255,0.06)",
-              border: "1px solid rgba(0,240,255,0.25)",
-              color: "#00F0FF",
+              background: "rgba(var(--fai-accent-rgb),0.06)",
+              border: "1px solid rgba(var(--fai-accent-rgb),0.25)",
+              color: "var(--fai-accent)",
               borderRadius: 8,
               cursor: "pointer",
               opacity: celebratingAll ? 0.6 : 1,
             }}
           >
             🎂 Celebrate All{" "}
-            <span style={{ background: "#00F0FF", color: "#003640", borderRadius: 99, padding: "1px 7px", fontWeight: 900 }}>
+            <span style={{ background: "var(--fai-accent)", color: "#003640", borderRadius: 99, padding: "1px 7px", fontWeight: 900 }}>
               {todayUncelebrated}
             </span>
           </button>
@@ -238,7 +239,7 @@ export default function FeedPage() {
 
       {loading ? (
         <div className="flex justify-center pt-20">
-          <div className="w-6 h-6 rounded-full animate-pulse" style={{ background: "#00F0FF" }} />
+          <div className="w-6 h-6 rounded-full animate-pulse" style={{ background: "var(--fai-accent)" }} />
         </div>
       ) : entries.length === 0 ? (
         <div className="glass neon-border p-12 text-center" style={{ borderRadius: 16 }}>
@@ -272,14 +273,14 @@ export default function FeedPage() {
                 }}
               >
                 {/* Discipline colour strip */}
-                <div style={{ height: 3, background: `linear-gradient(90deg, ${dc}cc 0%, ${dc}00 100%)` }} />
+                <div style={{ height: 3, background: `linear-gradient(90deg, ${withAlpha(dc, "cc")} 0%, ${withAlpha(dc, "00")} 100%)` }} />
 
                 <div className="p-5">
                   {/* Header row */}
                   <div className="flex items-center gap-3 mb-4">
                     <div
-                      className="w-11 h-11 rounded-full flex items-center justify-center font-headline text-sm font-black flex-shrink-0"
-                      style={{ background: avatarBg, border: `2px solid ${avatarText}55`, color: avatarText }}
+                      className="w-11 h-11 rounded-full flex items-center justify-center font-headline text-sm font-bold flex-shrink-0"
+                      style={{ background: avatarBg, border: `2px solid ${withAlpha(avatarText, "55")}`, color: avatarText }}
                     >
                       {initials(entry.display_name)}
                     </div>
@@ -299,16 +300,16 @@ export default function FeedPage() {
                   {/* PB card */}
                   <div
                     className="rounded-xl px-5 py-4 mb-4 flex items-center justify-between"
-                    style={{ background: `${dc}0d`, border: `1px solid ${dc}28` }}
+                    style={{ background: `${withAlpha(dc, "0d")}`, border: `1px solid ${withAlpha(dc, "28")}` }}
                   >
                     <div>
                       <span
                         className="font-label text-[10px] uppercase tracking-[0.18em] block mb-1"
-                        style={{ color: `${dc}bb` }}
+                        style={{ color: `${withAlpha(dc, "bb")}` }}
                       >
                         {entry.discipline}
                       </span>
-                      <span className="font-headline text-4xl font-black" style={{ color: dc }}>
+                      <span className="font-headline text-4xl font-bold" style={{ color: dc }}>
                         {entry.value}
                       </span>
                     </div>
@@ -330,8 +331,8 @@ export default function FeedPage() {
                           title={active ? "Remove reaction" : "React"}
                           className="flex items-center gap-1.5 px-3 py-1.5 transition-all"
                           style={{
-                            background: active ? "rgba(0,240,255,0.1)" : "rgba(255,255,255,0.04)",
-                            border: `1px solid ${active ? "rgba(0,240,255,0.4)" : "rgba(255,255,255,0.08)"}`,
+                            background: active ? "rgba(var(--fai-accent-rgb),0.1)" : "rgba(255,255,255,0.04)",
+                            border: `1px solid ${active ? "rgba(var(--fai-accent-rgb),0.4)" : "rgba(255,255,255,0.08)"}`,
                             borderRadius: 99,
                             cursor: busy ? "not-allowed" : "pointer",
                             opacity: busy ? 0.6 : 1,
@@ -342,7 +343,7 @@ export default function FeedPage() {
                           {count > 0 && (
                             <span
                               className="font-label text-[11px] font-bold"
-                              style={{ color: active ? "#00F0FF" : "rgba(163,171,189,0.5)" }}
+                              style={{ color: active ? "var(--fai-accent)" : "rgba(163,171,189,0.5)" }}
                             >
                               {count}
                             </span>
@@ -365,7 +366,7 @@ export default function FeedPage() {
                             return (
                               <div
                                 key={i}
-                                className="w-5 h-5 rounded-full flex items-center justify-center font-headline font-black"
+                                className="w-5 h-5 rounded-full flex items-center justify-center font-headline font-bold"
                                 style={{
                                   fontSize: 7,
                                   background: bg,
@@ -383,7 +384,7 @@ export default function FeedPage() {
                       <span className="font-body text-[11px]" style={{ color: "rgba(163,171,189,0.4)" }}>
                         {totalCelebs === 1 ? "1 celebration" : `${totalCelebs} celebrations`}
                         {iCelebrated && (
-                          <span style={{ color: "#00F0FF" }}> · You celebrated this</span>
+                          <span style={{ color: "var(--fai-accent)" }}> · You celebrated this</span>
                         )}
                       </span>
                     </div>

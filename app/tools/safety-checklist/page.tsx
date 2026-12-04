@@ -27,13 +27,13 @@ export default function SafetyChecklistPage() {
     <main className="min-h-screen" style={{ background: "#060e1b" }}>
       <section className="pt-36 pb-10 px-4 text-center max-w-3xl mx-auto">
         <p
-          className="font-label text-xs tracking-[0.3em] uppercase mb-4"
+          className="font-label text-xs tracking-[0.15em] uppercase mb-4"
           style={{ color: "#ff716c" }}
         >
           Safety Tool
         </p>
         <h1
-          className="font-headline font-black tracking-tighter leading-none mb-6"
+          className="font-headline font-bold tracking-tight leading-none mb-6"
           style={{ fontSize: "clamp(2.2rem,6vw,4.5rem)", color: "#e8edf5" }}
         >
           Pre-Dive Safety Checklist

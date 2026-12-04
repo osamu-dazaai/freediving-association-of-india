@@ -30,9 +30,9 @@ export default function BlogShareButtons({ title, slug }: Props) {
         onClick={copyLink}
         className="flex items-center gap-2 font-label text-xs uppercase tracking-wider px-4 py-2 transition-all"
         style={{
-          background: copied ? "rgba(0,240,255,0.12)" : "rgba(0,240,255,0.06)",
-          color: copied ? "#00F0FF" : "#a3abbd",
-          border: `1px solid ${copied ? "rgba(0,240,255,0.4)" : "rgba(0,240,255,0.15)"}`,
+          background: copied ? "rgba(var(--fai-accent-rgb),0.12)" : "rgba(var(--fai-accent-rgb),0.06)",
+          color: copied ? "var(--fai-accent)" : "#a3abbd",
+          border: `1px solid ${copied ? "rgba(var(--fai-accent-rgb),0.4)" : "rgba(var(--fai-accent-rgb),0.15)"}`,
           borderRadius: 4,
         }}
       >

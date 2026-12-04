@@ -1,5 +1,6 @@
 "use client";
 
+import { withAlpha } from "@/lib/color";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -25,8 +26,8 @@ const EMPTY_FORM: FormState = {
 const STATUS_OPTIONS = ["upcoming", "announced", "registration open", "open", "closed"];
 
 const STATUS_COLOR: Record<string, string> = {
-  upcoming: "#00F0FF",
-  announced: "#65afff",
+  upcoming: "var(--fai-accent)",
+  announced: "var(--color-secondary)",
   "registration open": "#00d084",
   open: "#00d084",
   closed: "#a3abbd",
@@ -207,13 +208,13 @@ export default function EventsAdminPage() {
 
       <div className="flex items-end justify-between mb-10">
         <div>
-          <span className="block font-label text-xs uppercase tracking-[0.3em] mb-2" style={{ color: "#00F0FF" }}>
+          <span className="block font-label text-xs uppercase tracking-[0.15em] mb-2" style={{ color: "var(--fai-accent)" }}>
             Admin · Calendar
           </span>
-          <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface">Events</h1>
+          <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface">Events</h1>
           <p className="font-body text-sm mt-1 text-on-surface-variant">
             {events.length} event{events.length !== 1 ? "s" : ""} · visible at{" "}
-            <a href="/events" target="_blank" style={{ color: "#00F0FF" }}>/events</a>
+            <a href="/events" target="_blank" style={{ color: "var(--fai-accent)" }}>/events</a>
           </p>
         </div>
         <button
@@ -236,7 +237,7 @@ export default function EventsAdminPage() {
         <div className="glass neon-border overflow-hidden">
           <div
             className="grid px-6 py-3"
-            style={{ gridTemplateColumns: "1fr 10rem 8rem 8rem", borderBottom: "1px solid rgba(0,240,255,0.1)" }}
+            style={{ gridTemplateColumns: "1fr 10rem 8rem 8rem", borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}
           >
             {["Event", "Location", "Status", "Actions"].map((h) => (
               <span key={h} className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">{h}</span>
@@ -249,7 +250,7 @@ export default function EventsAdminPage() {
               <div
                 key={event.id}
                 className="grid px-6 py-4 items-center gap-2"
-                style={{ gridTemplateColumns: "1fr 10rem 8rem 8rem", borderBottom: "1px solid rgba(0,240,255,0.05)" }}
+                style={{ gridTemplateColumns: "1fr 10rem 8rem 8rem", borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.05)" }}
               >
                 <div>
                   <p className="font-body text-sm text-on-surface font-medium truncate max-w-sm">{event.title}</p>
@@ -260,7 +261,7 @@ export default function EventsAdminPage() {
 
                 <span
                   className="font-label text-[10px] uppercase tracking-wider px-2 py-1 w-fit"
-                  style={{ background: `${color}15`, color, border: `1px solid ${color}40` }}
+                  style={{ background: `${withAlpha(color, "15")}`, color, border: `1px solid ${withAlpha(color, "40")}` }}
                 >
                   {event.status}
                 </span>
@@ -269,7 +270,7 @@ export default function EventsAdminPage() {
                   <button
                     onClick={() => setModal(event)}
                     className="font-label text-[10px] uppercase tracking-wider px-2 py-1 transition-all"
-                    style={{ color: "#00F0FF", border: "1px solid rgba(0,240,255,0.3)" }}
+                    style={{ color: "var(--fai-accent)", border: "1px solid rgba(var(--fai-accent-rgb),0.3)" }}
                   >
                     Edit
                   </button>

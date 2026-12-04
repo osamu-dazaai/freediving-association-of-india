@@ -21,7 +21,7 @@ interface Post {
 const STATUS_STYLE: Record<PostStatus, { bg: string; color: string; border: string; label: string }> = {
   draft:     { bg: "rgba(57,71,95,0.5)",     color: "#a3abbd", border: "rgba(163,171,189,0.2)", label: "Draft" },
   submitted: { bg: "rgba(255,190,60,0.12)",  color: "#ffbe3c", border: "rgba(255,190,60,0.35)", label: "Pending Review" },
-  published: { bg: "rgba(0,240,255,0.1)",    color: "#00F0FF", border: "rgba(0,240,255,0.3)",   label: "Published" },
+  published: { bg: "rgba(var(--fai-accent-rgb),0.1)",    color: "var(--fai-accent)", border: "rgba(var(--fai-accent-rgb),0.3)",   label: "Published" },
 };
 
 export default function CMSDashboard() {
@@ -76,10 +76,10 @@ export default function CMSDashboard() {
     <main className="min-h-screen pt-28 pb-20 px-6 max-w-5xl mx-auto" style={{ position: "relative", zIndex: 10 }}>
       <div className="flex items-end justify-between mb-10">
         <div>
-          <span className="block font-label text-xs uppercase tracking-[0.3em] mb-2" style={{ color: "#00F0FF" }}>
+          <span className="block font-label text-xs uppercase tracking-[0.15em] mb-2" style={{ color: "var(--fai-accent)" }}>
             Admin · Content
           </span>
-          <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface">CMS Dashboard</h1>
+          <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface">CMS Dashboard</h1>
           {pendingCount > 0 && canApprove && (
             <p className="font-body text-sm mt-1" style={{ color: "#ffbe3c" }}>
               {pendingCount} post{pendingCount > 1 ? "s" : ""} pending review
@@ -87,7 +87,7 @@ export default function CMSDashboard() {
           )}
         </div>
         <div className="flex gap-3">
-          <Link href="/admin/ai-import" className="font-label text-sm py-3 px-5 uppercase tracking-wider transition-all" style={{ background: "rgba(0,240,255,0.08)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.3)" }}>
+          <Link href="/admin/ai-import" className="font-label text-sm py-3 px-5 uppercase tracking-wider transition-all" style={{ background: "rgba(var(--fai-accent-rgb),0.08)", color: "var(--fai-accent)", border: "1px solid rgba(var(--fai-accent-rgb),0.3)" }}>
             AI Import
           </Link>
           <Link href="/admin/cms/write/new" className="btn-primary text-sm py-3 px-6">+ New Post</Link>
@@ -104,7 +104,7 @@ export default function CMSDashboard() {
         </div>
       ) : (
         <div className="glass neon-border overflow-hidden">
-          <div className="grid px-6 py-3 text-left" style={{ gridTemplateColumns: "1fr 9rem 9rem 9rem 10rem", borderBottom: "1px solid rgba(0,240,255,0.1)" }}>
+          <div className="grid px-6 py-3 text-left" style={{ gridTemplateColumns: "1fr 9rem 9rem 9rem 10rem", borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}>
             {["Title", "Status", "Created", "Updated", "Actions"].map((h) => (
               <span key={h} className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">{h}</span>
             ))}
@@ -146,7 +146,7 @@ export default function CMSDashboard() {
                   {canApprove && post.status === "submitted" && (
                     <button onClick={() => updateStatus(post.id, "published")} disabled={actionId === post.id}
                       className="font-label text-[10px] uppercase tracking-wider px-2 py-1 transition-all"
-                      style={{ color: "#00F0FF", background: "rgba(0,240,255,0.1)", border: "1px solid rgba(0,240,255,0.3)" }}>
+                      style={{ color: "var(--fai-accent)", background: "rgba(var(--fai-accent-rgb),0.1)", border: "1px solid rgba(var(--fai-accent-rgb),0.3)" }}>
                       Approve
                     </button>
                   )}
@@ -166,7 +166,7 @@ export default function CMSDashboard() {
                   )}
                   <Link href={`/admin/cms/write/${post.id}`}
                     className="font-label text-[10px] uppercase tracking-wider px-2 py-1 transition-all"
-                    style={{ color: "#00F0FF", border: "1px solid rgba(0,240,255,0.3)" }}>
+                    style={{ color: "var(--fai-accent)", border: "1px solid rgba(var(--fai-accent-rgb),0.3)" }}>
                     Edit
                   </Link>
                   <button onClick={() => handleDelete(post.id, post.title)}

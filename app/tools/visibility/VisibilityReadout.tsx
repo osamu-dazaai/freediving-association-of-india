@@ -35,9 +35,9 @@ export default function VisibilityReadout({
     <div className="grid md:grid-cols-2 gap-4 mt-6">
       <div
         className="p-5 rounded-xl"
-        style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.12)" }}
+        style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}
       >
-        <h3 className="font-headline text-xl font-black text-on-surface mb-1">{grid.title}</h3>
+        <h3 className="font-headline text-xl font-bold text-on-surface mb-1">{grid.title}</h3>
         <p className="font-body text-xs mb-4" style={{ color: "rgba(163,171,189,0.8)" }}>
           Satellite clarity: {grid.satellite.cmemsDate ?? "unavailable"}
           {grid.satellite.cmemsAgeDays !== null && ` (${grid.satellite.cmemsAgeDays} d old)`}
@@ -113,7 +113,7 @@ export default function VisibilityReadout({
         className="p-5 rounded-xl"
         style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(64,72,87,0.35)" }}
       >
-        <h3 className="font-label text-xs uppercase tracking-[0.2em] mb-3" style={{ color: "#00F0FF" }}>
+        <h3 className="font-label text-xs uppercase tracking-[0.12em] mb-3" style={{ color: "var(--fai-accent)" }}>
           Best spots
         </h3>
         {top.length === 0 ? (

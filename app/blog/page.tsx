@@ -70,12 +70,12 @@ export default async function BlogPage() {
     >
       <div className="mb-16">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           Community Knowledge
         </span>
-        <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface">
+        <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface">
           The Depth Log
         </h1>
       </div>
@@ -96,10 +96,10 @@ export default async function BlogPage() {
               <span
                 className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5 mb-3 inline-block"
                 style={{
-                  background: "rgba(0,240,255,0.08)",
-                  border: "1px solid rgba(0,240,255,0.2)",
+                  background: "rgba(var(--fai-accent-rgb),0.08)",
+                  border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
                   borderRadius: 3,
-                  color: "#00F0FF",
+                  color: "var(--fai-accent)",
                 }}
               >
                 {g.tag}
@@ -112,7 +112,7 @@ export default async function BlogPage() {
               </p>
               <span
                 className="mt-4 inline-flex items-center gap-1 font-label text-xs uppercase tracking-wider"
-                style={{ color: "#00F0FF" }}
+                style={{ color: "var(--fai-accent)" }}
               >
                 Read guide
                 <span className="material-symbols-outlined text-sm">arrow_forward</span>

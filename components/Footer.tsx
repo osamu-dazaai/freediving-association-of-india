@@ -30,7 +30,7 @@ export default function Footer() {
       className="relative py-16 px-8 overflow-hidden"
       style={{
         background: "#040c18",
-        borderTop: "1px solid rgba(0,240,255,0.18)",
+        borderTop: "1px solid rgba(var(--fai-accent-rgb),0.18)",
         zIndex: 10,
       }}
     >
@@ -74,7 +74,7 @@ export default function Footer() {
           Made with{" "}
           <span
             className="material-symbols-outlined scale-75"
-            style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}
+            style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}
           >
             scuba_diving
           </span>{" "}

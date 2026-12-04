@@ -15,7 +15,7 @@ export default function JoinCTA() {
       </div>
 
       <div className="text-center max-w-4xl relative z-10 reveal">
-        <h2 className="text-5xl md:text-8xl font-headline font-black mb-8 glow text-on-surface">
+        <h2 className="text-5xl md:text-8xl font-headline font-bold mb-8 glow text-on-surface">
           This Could Be You
         </h2>
         <p className="text-xl md:text-2xl font-body text-on-surface/80 mb-12 leading-relaxed">
@@ -45,7 +45,7 @@ export default function JoinCTA() {
       >
         <span
           className="font-headline font-bold text-4xl select-none"
-          style={{ color: "rgba(0,240,255,0.2)" }}
+          style={{ color: "rgba(var(--fai-accent-rgb),0.2)" }}
         >
           -40m
         </span>

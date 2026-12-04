@@ -16,9 +16,9 @@ export default function FaqAccordion({ questions }: { questions: FaqItem[] }) {
             className="rounded-xl overflow-hidden transition-all"
             style={{
               background: isOpen
-                ? "rgba(0,240,255,0.06)"
+                ? "rgba(var(--fai-accent-rgb),0.06)"
                 : "rgba(255,255,255,0.03)",
-              border: `1px solid ${isOpen ? "rgba(0,240,255,0.3)" : "rgba(255,255,255,0.07)"}`,
+              border: `1px solid ${isOpen ? "rgba(var(--fai-accent-rgb),0.3)" : "rgba(255,255,255,0.07)"}`,
             }}
           >
             <button
@@ -35,7 +35,7 @@ export default function FaqAccordion({ questions }: { questions: FaqItem[] }) {
               <span
                 className="material-symbols-outlined shrink-0 transition-transform"
                 style={{
-                  color: "#00F0FF",
+                  color: "var(--fai-accent)",
                   transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
                 }}
               >

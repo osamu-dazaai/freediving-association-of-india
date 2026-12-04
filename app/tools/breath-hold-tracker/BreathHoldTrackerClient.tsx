@@ -1,5 +1,6 @@
 "use client";
 
+import { withAlpha } from "@/lib/color";
 import { useState, useEffect, useCallback } from "react";
 
 const STORAGE_KEY = "fai_breath_hold_v1";
@@ -70,7 +71,7 @@ function SparklineChart({ sessions }: { sessions: Session[] }) {
     return (
       <div
         className="flex items-center justify-center rounded-lg h-32"
-        style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.1)" }}
+        style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}
       >
         <p className="font-body text-sm text-on-surface-variant">
           Log at least 2 sessions to see your chart
@@ -105,10 +106,10 @@ function SparklineChart({ sessions }: { sessions: Session[] }) {
   return (
     <div
       className="rounded-lg p-4"
-      style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.1)" }}
+      style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}
     >
       <div className="flex items-center justify-between mb-3">
-        <span className="font-label text-xs uppercase tracking-widest" style={{ color: "#00F0FF" }}>
+        <span className="font-label text-xs uppercase tracking-widest" style={{ color: "var(--fai-accent)" }}>
           Last {last20.length} sessions
         </span>
         <span className="font-body text-xs text-on-surface-variant">
@@ -118,21 +119,21 @@ function SparklineChart({ sessions }: { sessions: Session[] }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ height: 120 }}>
         <defs>
           <linearGradient id="bht-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#00F0FF" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="#00F0FF" stopOpacity="0" />
+            <stop offset="0%" stopColor="#6fc2cf" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="#6fc2cf" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path d={area} fill="url(#bht-grad)" />
         <polyline
           points={polyline}
           fill="none"
-          stroke="#00F0FF"
+          stroke="#6fc2cf"
           strokeWidth="2"
           strokeLinejoin="round"
           strokeLinecap="round"
         />
         {pts.map((p, i) => (
-          <circle key={i} cx={p.x} cy={p.y} r="3" fill="#00F0FF" opacity="0.8" />
+          <circle key={i} cx={p.x} cy={p.y} r="3" fill="#6fc2cf" opacity="0.8" />
         ))}
       </svg>
     </div>
@@ -207,7 +208,7 @@ export default function BreathHoldTrackerClient() {
       {/* Stats strip */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "Personal Best", value: stats.pb > 0 ? secsToDisplay(stats.pb) : "—", color: "#00F0FF" },
+          { label: "Personal Best", value: stats.pb > 0 ? secsToDisplay(stats.pb) : "—", color: "var(--fai-accent)" },
           { label: "Sessions Logged", value: stats.count.toString(), color: "#7B61FF" },
           { label: "7-Day Average", value: stats.weeklyAvg > 0 ? secsToDisplay(stats.weeklyAvg) : "—", color: "#22c55e" },
           {
@@ -224,10 +225,10 @@ export default function BreathHoldTrackerClient() {
           <div
             key={stat.label}
             className="glass p-5 text-center"
-            style={{ border: `1px solid ${stat.color}25` }}
+            style={{ border: `1px solid ${withAlpha(stat.color, "25")}` }}
           >
             <div
-              className="font-headline text-3xl font-black mb-1"
+              className="font-headline text-3xl font-bold mb-1"
               style={{ color: stat.color }}
             >
               {stat.value}
@@ -245,7 +246,7 @@ export default function BreathHoldTrackerClient() {
       {/* Add session form */}
       <div
         className="glass p-8"
-        style={{ border: "1px solid rgba(0,240,255,0.15)" }}
+        style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.15)" }}
       >
         <h2 className="font-headline text-xl font-bold text-on-surface mb-6">Log a Session</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
@@ -336,7 +337,7 @@ export default function BreathHoldTrackerClient() {
             <button
               onClick={exportCSV}
               className="flex items-center gap-2 font-label text-xs uppercase tracking-wider transition-opacity hover:opacity-80"
-              style={{ color: "#00F0FF" }}
+              style={{ color: "var(--fai-accent)" }}
             >
               <span className="material-symbols-outlined text-sm">download</span>
               Export CSV
@@ -345,7 +346,7 @@ export default function BreathHoldTrackerClient() {
           <div className="overflow-x-auto rounded-lg" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
             <table className="w-full font-body text-sm">
               <thead>
-                <tr style={{ background: "rgba(0,240,255,0.06)" }}>
+                <tr style={{ background: "rgba(var(--fai-accent-rgb),0.06)" }}>
                   {["Date", "Hold Time", "Rest (min)", "Notes", ""].map((h) => (
                     <th
                       key={h}
@@ -369,12 +370,12 @@ export default function BreathHoldTrackerClient() {
                       }}
                     >
                       <td className="px-4 py-3 text-on-surface-variant">{s.date}</td>
-                      <td className="px-4 py-3 font-bold" style={{ color: isPb ? "#00F0FF" : "inherit" }}>
+                      <td className="px-4 py-3 font-bold" style={{ color: isPb ? "var(--fai-accent)" : "inherit" }}>
                         {secsToDisplay(secs)}
                         {isPb && (
                           <span
                             className="ml-2 font-label text-[9px] uppercase tracking-widest px-1.5 py-0.5"
-                            style={{ background: "rgba(0,240,255,0.12)", color: "#00F0FF", borderRadius: 3 }}
+                            style={{ background: "rgba(var(--fai-accent-rgb),0.12)", color: "var(--fai-accent)", borderRadius: 3 }}
                           >
                             PB
                           </span>
@@ -403,9 +404,9 @@ export default function BreathHoldTrackerClient() {
       {sessions.length === 0 && (
         <div
           className="text-center py-16 rounded-lg"
-          style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.08)" }}
+          style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
         >
-          <span className="material-symbols-outlined text-5xl mb-4 block" style={{ color: "rgba(0,240,255,0.3)" }}>
+          <span className="material-symbols-outlined text-5xl mb-4 block" style={{ color: "rgba(var(--fai-accent-rgb),0.3)" }}>
             air
           </span>
           <p className="font-body text-on-surface-variant mb-2">No sessions logged yet.</p>

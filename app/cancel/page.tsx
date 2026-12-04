@@ -70,7 +70,7 @@ function CancelPage() {
         <Link
           href="/directory"
           className="inline-flex items-center gap-1.5 font-label text-xs uppercase tracking-wider mb-10 transition-opacity hover:opacity-70"
-          style={{ color: "#00F0FF" }}
+          style={{ color: "var(--fai-accent)" }}
         >
           <span className="material-symbols-outlined text-sm">arrow_back</span>
           Directory
@@ -78,15 +78,15 @@ function CancelPage() {
 
         <div className="glass neon-border p-8">
           <span
-            className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
-            style={{ color: "#00F0FF" }}
+            className="block font-label text-xs uppercase tracking-[0.15em] mb-2"
+            style={{ color: "var(--fai-accent)" }}
           >
             Cancel Booking
           </span>
 
           {state.status === "loading" && (
             <>
-              <h1 className="font-headline text-2xl font-black tracking-tighter text-on-surface mb-3">
+              <h1 className="font-headline text-2xl font-bold tracking-tight text-on-surface mb-3">
                 Cancelling…
               </h1>
               <p className="font-body text-sm" style={{ color: "rgba(163,171,189,0.8)" }}>
@@ -97,7 +97,7 @@ function CancelPage() {
 
           {state.status === "success" && (
             <>
-              <h1 className="font-headline text-2xl font-black tracking-tighter text-on-surface mb-3">
+              <h1 className="font-headline text-2xl font-bold tracking-tight text-on-surface mb-3">
                 {state.entryType === "waitlist" ? "Removed from waitlist" : "Spot released"}
               </h1>
               <p className="font-body text-sm mb-4" style={{ color: "rgba(163,171,189,0.85)" }}>
@@ -114,7 +114,7 @@ function CancelPage() {
 
           {state.status === "error" && (
             <>
-              <h1 className="font-headline text-2xl font-black tracking-tighter text-on-surface mb-3">
+              <h1 className="font-headline text-2xl font-bold tracking-tight text-on-surface mb-3">
                 Couldn&apos;t cancel
               </h1>
               <p className="font-body text-sm mb-4" style={{ color: "#ff716c" }}>

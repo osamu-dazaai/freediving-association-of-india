@@ -95,7 +95,7 @@ export default function ElectionCard({
         <div>
           <span
             className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5 inline-block mb-2"
-            style={{ background: "rgba(101,175,255,0.1)", color: "#65afff", border: "1px solid rgba(101,175,255,0.2)" }}
+            style={{ background: "rgba(101,175,255,0.1)", color: "var(--color-secondary)", border: "1px solid rgba(101,175,255,0.2)" }}
           >
             election · secret ballot
           </span>
@@ -104,9 +104,9 @@ export default function ElectionCard({
         <span
           className="font-label text-[10px] uppercase tracking-wider px-2 py-1 flex-shrink-0 ml-3"
           style={{
-            background: closed ? "rgba(57,71,95,0.4)" : "rgba(0,240,255,0.08)",
-            color: closed ? "#a3abbd" : "#00F0FF",
-            border: `1px solid ${closed ? "rgba(163,171,189,0.15)" : "rgba(0,240,255,0.2)"}`,
+            background: closed ? "rgba(57,71,95,0.4)" : "rgba(var(--fai-accent-rgb),0.08)",
+            color: closed ? "#a3abbd" : "var(--fai-accent)",
+            border: `1px solid ${closed ? "rgba(163,171,189,0.15)" : "rgba(var(--fai-accent-rgb),0.2)"}`,
           }}
         >
           {timeLeft(election.ends_at)}
@@ -131,7 +131,7 @@ export default function ElectionCard({
               <div className="mb-4 flex flex-col gap-1">
                 {seated.map((s, i) => (
                   <p key={i} className="font-body text-sm text-on-surface">
-                    <span className="font-label text-xs uppercase tracking-wider" style={{ color: "#00F0FF" }}>{s.seat}: </span>
+                    <span className="font-label text-xs uppercase tracking-wider" style={{ color: "var(--fai-accent)" }}>{s.seat}: </span>
                     {s.tied ? `Tie between ${s.names.join(" and ")}. The committee decides.` : s.names[0]}
                   </p>
                 ))}
@@ -140,7 +140,7 @@ export default function ElectionCard({
             {results.map((r) => (
               <div key={r.choice} className="flex justify-between font-body text-sm py-1" style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
                 <span className="text-on-surface">{r.place}. {r.choice}</span>
-                <span className="font-label text-xs" style={{ color: "#00F0FF" }}>{r.votes} vote{r.votes !== 1 ? "s" : ""}</span>
+                <span className="font-label text-xs" style={{ color: "var(--fai-accent)" }}>{r.votes} vote{r.votes !== 1 ? "s" : ""}</span>
               </div>
             ))}
             {turnout && (
@@ -163,8 +163,8 @@ export default function ElectionCard({
               disabled={!!voting}
               className="w-full text-left px-4 py-3 font-body text-sm transition-all"
               style={{
-                background: voting === opt ? "rgba(0,240,255,0.15)" : "rgba(0,240,255,0.04)",
-                border: "1px solid rgba(0,240,255,0.2)",
+                background: voting === opt ? "rgba(var(--fai-accent-rgb),0.15)" : "rgba(var(--fai-accent-rgb),0.04)",
+                border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
                 color: "#dee8ff",
               }}
             >

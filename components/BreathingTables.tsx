@@ -1,5 +1,6 @@
 "use client";
 
+import { withAlpha } from "@/lib/color";
 import { useState, useEffect } from "react";
 import BreathingTableTimer, { type TableSet } from "./BreathingTableTimer";
 import { loadHistory, type SessionRecord } from "@/utils/breathingTableHistory";
@@ -57,7 +58,7 @@ const PRESETS: Protocol[] = [
     name: "O₂ Starter",
     desc: "Progressive holds from 1:00 to 2:00, constant 2:00 recovery.",
     detail: "Trains hypoxic tolerance by extending each hold. Each round pushes a little closer to your limit.",
-    color: "#00F0FF",
+    color: "var(--fai-accent)",
     sets: [
       { hold_s: 60, rest_s: 120 },
       { hold_s: 70, rest_s: 120 },
@@ -75,7 +76,7 @@ const PRESETS: Protocol[] = [
     name: "O₂ Intermediate",
     desc: "Progressive holds from 1:30 to 3:15, constant 2:00 recovery.",
     detail: "High-intensity. Only when well-rested. Always train with a buddy in water. Risk of blackout is real.",
-    color: "#00F0FF",
+    color: "var(--fai-accent)",
     sets: [
       { hold_s: 90, rest_s: 120 },
       { hold_s: 105, rest_s: 120 },
@@ -206,7 +207,7 @@ export default function BreathingTables() {
 
           return (
             <div key={p.key} className="glass neon-border p-5"
-              style={{ borderColor: isSelected ? `${p.color}50` : undefined }}>
+              style={{ borderColor: isSelected ? `${withAlpha(p.color, "50")}` : undefined }}>
               {/* Header */}
               <div className="flex items-start gap-3 mb-3">
                 <div>
@@ -217,7 +218,7 @@ export default function BreathingTables() {
                   <p className="font-body text-xs mt-0.5" style={{ color: "rgba(163,171,189,0.6)" }}>{p.desc}</p>
                 </div>
                 <span className="ml-auto font-label text-[10px] uppercase tracking-wider px-2 py-1 flex-shrink-0"
-                  style={{ background: `${p.color}12`, color: p.color, border: `1px solid ${p.color}30` }}>
+                  style={{ background: `${withAlpha(p.color, "12")}`, color: p.color, border: `1px solid ${withAlpha(p.color, "30")}` }}>
                   ~{totalMinutes(eSets)} min
                 </span>
               </div>
@@ -228,7 +229,7 @@ export default function BreathingTables() {
               <div className="flex gap-1.5 flex-wrap mb-4">
                 {eSets.map((s, i) => (
                   <div key={i} className="flex flex-col items-center px-2 py-1.5"
-                    style={{ border: "1px solid rgba(0,240,255,0.1)", borderRadius: 6, minWidth: 44 }}>
+                    style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.1)", borderRadius: 6, minWidth: 44 }}>
                     <span className="font-label text-[8px] font-bold mb-0.5" style={{ color: p.color }}>{i + 1}</span>
                     <span className="font-headline text-xs font-bold text-on-surface">{fmt(s.hold_s)}</span>
                     <span className="font-body text-[9px]" style={{ color: "rgba(163,171,189,0.4)" }}>{fmt(s.rest_s)}</span>
@@ -238,7 +239,7 @@ export default function BreathingTables() {
 
               {/* Inline set editor */}
               {isEditing && (
-                <div className="mb-4 p-3" style={{ background: "rgba(0,0,0,0.2)", borderRadius: 8, border: "1px solid rgba(0,240,255,0.1)" }}>
+                <div className="mb-4 p-3" style={{ background: "rgba(0,0,0,0.2)", borderRadius: 8, border: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}>
                   <div className="grid gap-2">
                     {editSets.map((s, i) => (
                       <div key={i} className="flex items-center gap-3">
@@ -252,10 +253,10 @@ export default function BreathingTables() {
                         </div>
                         <div className="flex items-center gap-1 flex-1">
                           <button onClick={() => { const n = [...editSets]; n[i] = { ...n[i], rest_s: Math.max(5, n[i].rest_s - 5) }; setEditSets(n); }}
-                            className="w-6 h-6 flex items-center justify-center" style={{ border: "1px solid rgba(0,240,255,0.3)", borderRadius: 4, color: "#00F0FF", fontSize: 16 }}>−</button>
-                          <span className="font-headline text-xs font-bold w-12 text-center" style={{ color: "#00F0FF" }}>{fmt(s.rest_s)}</span>
+                            className="w-6 h-6 flex items-center justify-center" style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.3)", borderRadius: 4, color: "var(--fai-accent)", fontSize: 16 }}>−</button>
+                          <span className="font-headline text-xs font-bold w-12 text-center" style={{ color: "var(--fai-accent)" }}>{fmt(s.rest_s)}</span>
                           <button onClick={() => { const n = [...editSets]; n[i] = { ...n[i], rest_s: Math.min(600, n[i].rest_s + 5) }; setEditSets(n); }}
-                            className="w-6 h-6 flex items-center justify-center" style={{ border: "1px solid rgba(0,240,255,0.3)", borderRadius: 4, color: "#00F0FF", fontSize: 16 }}>+</button>
+                            className="w-6 h-6 flex items-center justify-center" style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.3)", borderRadius: 4, color: "var(--fai-accent)", fontSize: 16 }}>+</button>
                         </div>
                       </div>
                     ))}
@@ -271,7 +272,7 @@ export default function BreathingTables() {
                       style={{ color: "rgba(163,171,189,0.5)" }}>Cancel</button>
                     <button onClick={() => { setOverrides((prev) => ({ ...prev, [p.key]: editSets })); setEditingKey(null); }}
                       className="ml-auto font-label text-[10px] uppercase tracking-wider px-4 py-1.5"
-                      style={{ background: `${p.color}15`, color: p.color, border: `1px solid ${p.color}40`, borderRadius: 6 }}>
+                      style={{ background: `${withAlpha(p.color, "15")}`, color: p.color, border: `1px solid ${withAlpha(p.color, "40")}`, borderRadius: 6 }}>
                       Save
                     </button>
                   </div>
@@ -284,7 +285,7 @@ export default function BreathingTables() {
                   <button
                     onClick={() => { setEditSets(eSets.map((s) => ({ ...s }))); setEditingKey(p.key); }}
                     className="font-label text-[10px] uppercase tracking-wider px-3 py-2 flex items-center gap-1"
-                    style={{ border: "1px dashed rgba(0,240,255,0.2)", color: "rgba(163,171,189,0.5)", borderRadius: 6 }}>
+                    style={{ border: "1px dashed rgba(var(--fai-accent-rgb),0.2)", color: "rgba(163,171,189,0.5)", borderRadius: 6 }}>
                     <span className="material-symbols-outlined text-xs">tune</span>
                     {overrides[p.key] ? "Edit" : "Customize"}
                   </button>
@@ -292,7 +293,7 @@ export default function BreathingTables() {
                 <button
                   onClick={() => launchSession(eSets, p.name, isO2)}
                   className="ml-auto font-label text-xs uppercase tracking-wider px-5 py-2 flex items-center gap-1.5"
-                  style={{ background: `${p.color}18`, color: p.color, border: `1px solid ${p.color}50`, borderRadius: 8, fontWeight: 700 }}>
+                  style={{ background: `${withAlpha(p.color, "18")}`, color: p.color, border: `1px solid ${withAlpha(p.color, "50")}`, borderRadius: 8, fontWeight: 700 }}>
                   <span className="material-symbols-outlined text-sm">play_arrow</span>
                   Start Session
                 </button>
@@ -326,7 +327,7 @@ export default function BreathingTables() {
               {(["co2", "o2"] as const).map((t) => (
                 <button key={t} onClick={() => { setCustomType(t); setCustomSets(null); }}
                   className="flex-1 font-label text-xs uppercase tracking-wider transition-all"
-                  style={{ background: customType === t ? "#00F0FF" : "rgba(0,240,255,0.06)", color: customType === t ? "#060e1b" : "#a3abbd", border: `1px solid ${customType === t ? "#00F0FF" : "rgba(0,240,255,0.2)"}` }}>
+                  style={{ background: customType === t ? "var(--fai-accent)" : "rgba(var(--fai-accent-rgb),0.06)", color: customType === t ? "#060e1b" : "#a3abbd", border: `1px solid ${customType === t ? "var(--fai-accent)" : "rgba(var(--fai-accent-rgb),0.2)"}` }}>
                   {t.toUpperCase()}
                 </button>
               ))}
@@ -342,8 +343,8 @@ export default function BreathingTables() {
             <div className="flex flex-wrap gap-2 mb-4">
               {customSets.map((s, i) => (
                 <div key={i} className="flex flex-col items-center px-2.5 py-2"
-                  style={{ border: "1px solid rgba(0,240,255,0.15)", borderRadius: 6, minWidth: 48 }}>
-                  <span className="font-label text-[8px] font-bold mb-0.5" style={{ color: "#00F0FF" }}>{i + 1}</span>
+                  style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.15)", borderRadius: 6, minWidth: 48 }}>
+                  <span className="font-label text-[8px] font-bold mb-0.5" style={{ color: "var(--fai-accent)" }}>{i + 1}</span>
                   <span className="font-headline text-xs font-bold text-on-surface">{fmt(s.hold_s)}</span>
                   <span className="font-body text-[9px]" style={{ color: "rgba(163,171,189,0.4)" }}>{fmt(s.rest_s)}</span>
                 </div>
@@ -369,16 +370,16 @@ export default function BreathingTables() {
               const dateStr = date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
               const timeStr = date.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
               const totalCx = rec.holdResults.reduce((sum, h) => sum + (h.contractions ?? 0), 0);
-              const accentColor = rec.isO2 ? "#00F0FF" : "#f97316";
+              const accentColor = rec.isO2 ? "var(--fai-accent)" : "#f97316";
 
               return (
-                <div key={rec.id} className="glass neon-border p-4" style={{ borderColor: `${accentColor}25` }}>
+                <div key={rec.id} className="glass neon-border p-4" style={{ borderColor: `${withAlpha(accentColor, "25")}` }}>
                   <button
                     className="w-full flex items-center gap-3 text-left"
                     onClick={() => setExpandedId(isExpanded ? null : rec.id)}
                   >
                     <span className="font-label text-[9px] uppercase tracking-widest px-2 py-0.5 flex-shrink-0"
-                      style={{ background: `${accentColor}12`, color: accentColor, border: `1px solid ${accentColor}30`, borderRadius: 4 }}>
+                      style={{ background: `${withAlpha(accentColor, "12")}`, color: accentColor, border: `1px solid ${withAlpha(accentColor, "30")}`, borderRadius: 4 }}>
                       {rec.isO2 ? "O₂" : "CO₂"}
                     </span>
                     <div className="flex-1 min-w-0">
@@ -411,11 +412,11 @@ export default function BreathingTables() {
                   </button>
 
                   {isExpanded && (
-                    <div className="mt-4 pt-4" style={{ borderTop: "1px solid rgba(0,240,255,0.08)" }}>
+                    <div className="mt-4 pt-4" style={{ borderTop: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}>
                       <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
                         {rec.holdResults.map((h, i) => (
                           <div key={i} className="flex flex-col items-center px-2 py-2 rounded"
-                            style={{ background: h.completed ? `${accentColor}08` : "rgba(255,113,108,0.06)", border: `1px solid ${h.completed ? accentColor + "20" : "rgba(255,113,108,0.2)"}` }}>
+                            style={{ background: h.completed ? `${withAlpha(accentColor, "08")}` : "rgba(255,113,108,0.06)", border: `1px solid ${h.completed ? accentColor + "20" : "rgba(255,113,108,0.2)"}` }}>
                             <span className="font-label text-[8px] font-bold mb-1" style={{ color: h.completed ? accentColor : "#ff716c" }}>#{i + 1}</span>
                             <span className="font-headline text-xs font-bold text-on-surface">
                               {Math.floor(h.hold_s / 60)}:{(h.hold_s % 60).toString().padStart(2, "0")}

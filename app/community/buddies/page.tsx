@@ -153,10 +153,10 @@ export default function BuddiesPage() {
       style={{ position: "relative", zIndex: 10 }}
     >
       <div className="mb-10">
-        <span className="block font-label text-xs uppercase tracking-[0.3em] mb-2" style={{ color: "#00F0FF" }}>
+        <span className="block font-label text-xs uppercase tracking-[0.15em] mb-2" style={{ color: "var(--fai-accent)" }}>
           Community · Members Only
         </span>
-        <h1 className="font-headline text-5xl font-black tracking-tighter text-on-surface">Find a Buddy</h1>
+        <h1 className="font-headline text-5xl font-bold tracking-tight text-on-surface">Find a Buddy</h1>
         <p className="font-body text-on-surface-variant mt-2 max-w-xl">
           Connect with freedivers who are looking for a dive buddy. Toggle your availability from your dashboard.
         </p>
@@ -165,12 +165,12 @@ export default function BuddiesPage() {
       {/* Incoming requests */}
       {incoming.length > 0 && (
         <section className="mb-10">
-          <h2 className="font-label text-xs uppercase tracking-[0.25em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
+          <h2 className="font-label text-xs uppercase tracking-[0.15em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
             Buddy Requests ({incoming.length})
           </h2>
           <div className="flex flex-col gap-3">
             {incoming.map((r) => (
-              <div key={r.id} className="glass neon-border p-5 flex flex-col sm:flex-row sm:items-center gap-4" style={{ borderColor: "rgba(0,240,255,0.35)" }}>
+              <div key={r.id} className="glass neon-border p-5 flex flex-col sm:flex-row sm:items-center gap-4" style={{ borderColor: "rgba(var(--fai-accent-rgb),0.35)" }}>
                 <div className="flex-1">
                   <p className="font-headline font-bold text-on-surface">{r.sender?.full_name ?? "Anonymous Diver"}</p>
                   {r.sender?.location && (
@@ -202,7 +202,7 @@ export default function BuddiesPage() {
       {/* Accepted — show contact */}
       {accepted.length > 0 && (
         <section className="mb-10">
-          <h2 className="font-label text-xs uppercase tracking-[0.25em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
+          <h2 className="font-label text-xs uppercase tracking-[0.15em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
             Connected Buddies
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -212,12 +212,12 @@ export default function BuddiesPage() {
               const otherId = r.sender_id === user.id ? r.recipient_id : r.sender_id;
               const pbCount = pbCountMap[otherId] ?? 0;
               return (
-                <div key={r.id} className="glass p-5" style={{ border: "1px solid rgba(0,240,255,0.2)" }}>
+                <div key={r.id} className="glass p-5" style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.2)" }}>
                   <div className="flex items-start justify-between gap-2 mb-1">
                     <p className="font-headline font-bold text-on-surface">{other?.full_name ?? "Diver"}</p>
                     {pbCount > 0 && (
                       <span className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5 shrink-0"
-                        style={{ background: "rgba(0,240,255,0.08)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)", borderRadius: 4 }}>
+                        style={{ background: "rgba(var(--fai-accent-rgb),0.08)", color: "var(--fai-accent)", border: "1px solid rgba(var(--fai-accent-rgb),0.2)", borderRadius: 4 }}>
                         {pbCount} PB{pbCount !== 1 ? "s" : ""}
                       </span>
                     )}
@@ -225,7 +225,7 @@ export default function BuddiesPage() {
                   <a
                     href={`mailto:${otherEmail}`}
                     className="font-body text-sm block"
-                    style={{ color: "#00F0FF" }}
+                    style={{ color: "var(--fai-accent)" }}
                   >
                     {otherEmail}
                   </a>
@@ -239,7 +239,7 @@ export default function BuddiesPage() {
       {/* Browse */}
       <section>
         <div className="flex items-center justify-between mb-4 gap-4 flex-wrap">
-          <h2 className="font-label text-xs uppercase tracking-[0.25em]" style={{ color: "rgba(163,171,189,0.6)" }}>
+          <h2 className="font-label text-xs uppercase tracking-[0.15em]" style={{ color: "rgba(163,171,189,0.6)" }}>
             Available Divers
           </h2>
           <div className="w-52">
@@ -255,7 +255,7 @@ export default function BuddiesPage() {
           <p className="font-body text-on-surface-variant">Loading…</p>
         ) : filtered.length === 0 ? (
           <div className="glass neon-border p-12 text-center">
-            <span className="material-symbols-outlined text-4xl mb-4 block" style={{ color: "#00F0FF" }}>
+            <span className="material-symbols-outlined text-4xl mb-4 block" style={{ color: "var(--fai-accent)" }}>
               scuba_diving
             </span>
             <p className="font-body text-on-surface-variant">
@@ -277,17 +277,17 @@ export default function BuddiesPage() {
                       {pbCount > 0 && (
                         <span
                           className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5"
-                          style={{ background: "rgba(0,240,255,0.08)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)", borderRadius: 4 }}
+                          style={{ background: "rgba(var(--fai-accent-rgb),0.08)", color: "var(--fai-accent)", border: "1px solid rgba(var(--fai-accent-rgb),0.2)", borderRadius: 4 }}
                         >
                           {pbCount} PB{pbCount !== 1 ? "s" : ""}
                         </span>
                       )}
-                      <div className="w-2 h-2 rounded-full" style={{ background: "#00F0FF", boxShadow: "0 0 8px #00F0FF" }} />
+                      <div className="w-2 h-2 rounded-full" style={{ background: "var(--fai-accent)", boxShadow: "none" }} />
                     </div>
                   </div>
                   {buddy.location && (
                     <div className="flex items-center gap-2 text-xs text-on-surface-variant mb-2">
-                      <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>location_on</span>
+                      <span className="material-symbols-outlined text-sm" style={{ color: "var(--fai-accent)" }}>location_on</span>
                       {buddy.location}
                     </div>
                   )}
@@ -299,9 +299,9 @@ export default function BuddiesPage() {
                     disabled={alreadySent || actionId === buddy.id}
                     className="font-label text-xs uppercase tracking-wider px-4 py-2 transition-all"
                     style={{
-                      background: alreadySent ? "rgba(0,240,255,0.1)" : "#00F0FF",
-                      color:      alreadySent ? "#00F0FF" : "#003640",
-                      border:     "1px solid rgba(0,240,255,0.4)",
+                      background: alreadySent ? "rgba(var(--fai-accent-rgb),0.1)" : "var(--fai-accent)",
+                      color:      alreadySent ? "var(--fai-accent)" : "#003640",
+                      border:     "1px solid rgba(var(--fai-accent-rgb),0.4)",
                     }}
                   >
                     {alreadySent ? "Request Sent ✓" : actionId === buddy.id ? "Sending…" : "Connect"}

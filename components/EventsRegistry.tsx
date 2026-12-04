@@ -68,11 +68,11 @@ export default function EventsRegistry() {
   };
 
   const statusColor: Record<string, string> = {
-    upcoming: "#00F0FF",
+    upcoming: "var(--fai-accent)",
     open: "#00d084",
     closed: "#a3abbd",
     "registration open": "#00d084",
-    announced: "#65afff",
+    announced: "var(--color-secondary)",
     completed: "#a3abbd",
   };
 
@@ -91,7 +91,7 @@ export default function EventsRegistry() {
             <div className="glass neon-border p-8">
               <span
                 className="material-symbols-outlined text-3xl mb-4 block"
-                style={{ color: "#00F0FF" }}
+                style={{ color: "var(--fai-accent)" }}
               >
                 notifications_active
               </span>
@@ -105,7 +105,7 @@ export default function EventsRegistry() {
                 Register Interest Below ↓
               </a>
             </div>
-            <div className="glass p-8" style={{ border: "1px solid rgba(0,240,255,0.08)" }}>
+            <div className="glass p-8" style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}>
               <h3 className="font-headline text-lg font-bold text-on-surface mb-4">What&apos;s Coming</h3>
               <ul className="space-y-3">
                 {[
@@ -114,7 +114,7 @@ export default function EventsRegistry() {
                   { icon: "group", label: "Community Meetups" },
                 ].map(({ icon, label }) => (
                   <li key={label} className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-lg" style={{ color: "#00F0FF" }}>{icon}</span>
+                    <span className="material-symbols-outlined text-lg" style={{ color: "var(--fai-accent)" }}>{icon}</span>
                     <span className="font-body text-sm text-on-surface-variant">{label}</span>
                   </li>
                 ))}
@@ -125,14 +125,14 @@ export default function EventsRegistry() {
           <div
             className="flex items-center gap-4 p-5 max-w-2xl"
             style={{
-              background: "rgba(0,240,255,0.04)",
-              border: "1px solid rgba(0,240,255,0.12)",
+              background: "rgba(var(--fai-accent-rgb),0.04)",
+              border: "1px solid rgba(var(--fai-accent-rgb),0.12)",
               borderRadius: 8,
             }}
           >
             <span
               className="material-symbols-outlined text-2xl shrink-0"
-              style={{ color: "rgba(0,240,255,0.5)" }}
+              style={{ color: "rgba(var(--fai-accent-rgb),0.5)" }}
             >
               event
             </span>
@@ -181,12 +181,12 @@ export default function EventsRegistry() {
               )}
               <div className="flex items-center gap-4 mb-4">
                 <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>calendar_today</span>
+                  <span className="material-symbols-outlined text-sm" style={{ color: "var(--fai-accent)" }}>calendar_today</span>
                   <span className="font-body text-xs text-on-surface-variant">{event.date}</span>
                 </div>
                 {event.location && (
                   <div className="flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>location_on</span>
+                    <span className="material-symbols-outlined text-sm" style={{ color: "var(--fai-accent)" }}>location_on</span>
                     <span className="font-body text-xs text-on-surface-variant">{event.location}</span>
                   </div>
                 )}
@@ -295,7 +295,7 @@ export default function EventsRegistry() {
             {submitMsg && (
               <p
                 className="font-body text-sm"
-                style={{ color: submitMsg.includes("received") ? "#00F0FF" : "#ff716c" }}
+                style={{ color: submitMsg.includes("received") ? "var(--fai-accent)" : "#ff716c" }}
               >
                 {submitMsg}
               </p>
@@ -327,7 +327,7 @@ export default function EventsRegistry() {
               { icon: "group", title: "Community Meetups", body: "Informal freediving sessions, buddy matchmaking, and technique clinics at key locations." },
             ].map(({ icon, title, body }) => (
               <li key={title} className="flex gap-3">
-                <span className="material-symbols-outlined text-xl flex-shrink-0 mt-0.5" style={{ color: "#00F0FF" }}>
+                <span className="material-symbols-outlined text-xl flex-shrink-0 mt-0.5" style={{ color: "var(--fai-accent)" }}>
                   {icon}
                 </span>
                 <div>

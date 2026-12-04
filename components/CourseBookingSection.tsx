@@ -173,7 +173,7 @@ export default function CourseBookingSection({
           </p>
         </div>
         {upcoming.length > 0 && (
-          <div className="inline-flex" style={{ border: "1px solid rgba(0,240,255,0.3)" }}>
+          <div className="inline-flex" style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.3)" }}>
             {(["list", "calendar"] as const).map((v) => (
               <button
                 key={v}
@@ -181,8 +181,8 @@ export default function CourseBookingSection({
                 onClick={() => setView(v)}
                 className="font-label text-xs uppercase tracking-wider px-4 py-2 transition-colors"
                 style={{
-                  background: view === v ? "#00F0FF" : "transparent",
-                  color: view === v ? "#060e1b" : "#00F0FF",
+                  background: view === v ? "var(--fai-accent)" : "transparent",
+                  color: view === v ? "#060e1b" : "var(--fai-accent)",
                 }}
               >
                 {v}
@@ -241,7 +241,7 @@ export default function CourseBookingSection({
                   <div className="flex items-center gap-3 flex-wrap">
                     <p className="font-headline font-bold text-on-surface">{c.title}</p>
                     <span className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5"
-                      style={{ background: "rgba(0,240,255,0.1)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)" }}>
+                      style={{ background: "rgba(var(--fai-accent-rgb),0.1)", color: "var(--fai-accent)", border: "1px solid rgba(var(--fai-accent-rgb),0.2)" }}>
                       {c.type}
                     </span>
                   </div>
@@ -294,7 +294,7 @@ export default function CourseBookingSection({
             onClick={(e) => e.stopPropagation()}
             className="glass neon-border p-7 w-full max-w-md"
           >
-            <p className="font-label text-xs uppercase tracking-[0.3em] mb-1" style={{ color: mode === "register" ? "#00F0FF" : "#ffb84d" }}>
+            <p className="font-label text-xs uppercase tracking-[0.15em] mb-1" style={{ color: mode === "register" ? "var(--fai-accent)" : "#ffb84d" }}>
               {mode === "register" ? "Register" : "Join waitlist"}
             </p>
             <h3 className="font-headline text-xl font-bold text-on-surface mb-1">{openFor.title}</h3>
@@ -304,7 +304,7 @@ export default function CourseBookingSection({
 
             {success ? (
               <div>
-                <p className="font-body text-sm mb-4" style={{ color: success.kind === "confirmed" ? "#00F0FF" : "#ffb84d" }}>
+                <p className="font-body text-sm mb-4" style={{ color: success.kind === "confirmed" ? "var(--fai-accent)" : "#ffb84d" }}>
                   {success.kind === "confirmed"
                     ? "You're registered ✓ — the instructor will reach out on WhatsApp with course details."
                     : `You're on the waitlist at position ${success.position} — the instructor will contact you if a spot opens.`}
@@ -314,7 +314,7 @@ export default function CourseBookingSection({
                     Cancel link — save this
                   </p>
                   <a href={`/cancel?token=${success.cancelToken}`}
-                    className="font-body text-xs break-all" style={{ color: "#00F0FF" }}>
+                    className="font-body text-xs break-all" style={{ color: "var(--fai-accent)" }}>
                     {typeof window !== "undefined" ? `${window.location.origin}/cancel?token=${success.cancelToken}` : `/cancel?token=${success.cancelToken}`}
                   </a>
                 </div>
@@ -325,19 +325,19 @@ export default function CourseBookingSection({
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                 <div>
-                  <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
+                  <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
                     Full name
                   </label>
                   <input type="text" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} className="fai-input w-full" required />
                 </div>
                 <div>
-                  <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
+                  <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
                     WhatsApp number (with country code)
                   </label>
                   <input type="tel" value={form.whatsapp} onChange={(e) => setForm((f) => ({ ...f, whatsapp: e.target.value }))} className="fai-input w-full" placeholder="+91 98765 43210" required />
                 </div>
                 <div>
-                  <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
+                  <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
                     Email
                   </label>
                   <input type="email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} className="fai-input w-full" required />

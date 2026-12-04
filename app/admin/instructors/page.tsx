@@ -104,7 +104,7 @@ export default function InstructorsAdminPage() {
 
   const field = (key: keyof typeof form, label: string, placeholder: string, multiline?: boolean) => (
     <div>
-      <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
+      <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
         {label}
       </label>
       {multiline ? (
@@ -118,8 +118,8 @@ export default function InstructorsAdminPage() {
   return (
     <main className="min-h-screen pt-28 pb-20 px-6 max-w-4xl mx-auto" style={{ position: "relative", zIndex: 10 }}>
       <div className="mb-10">
-        <span className="block font-label text-xs uppercase tracking-[0.3em] mb-2" style={{ color: "#00F0FF" }}>Admin</span>
-        <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface">Manage Instructors</h1>
+        <span className="block font-label text-xs uppercase tracking-[0.15em] mb-2" style={{ color: "var(--fai-accent)" }}>Admin</span>
+        <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface">Manage Instructors</h1>
         <p className="font-body text-on-surface-variant mt-1">Add or remove instructors from the public directory.</p>
       </div>
 
@@ -132,7 +132,7 @@ export default function InstructorsAdminPage() {
           {field("name", "Name *", "Full name")}
           {field("location", "Location *", "City, State")}
           <div>
-            <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
+            <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
               Certification *
             </label>
             <select
@@ -157,13 +157,13 @@ export default function InstructorsAdminPage() {
           <button onClick={handleAdd} disabled={saving} className="btn-primary text-sm py-3 px-8">
             {saving ? "Adding…" : "Add Instructor"}
           </button>
-          {success && <span className="font-label text-xs uppercase tracking-widest" style={{ color: "#00F0FF" }}>Added ✓</span>}
+          {success && <span className="font-label text-xs uppercase tracking-widest" style={{ color: "var(--fai-accent)" }}>Added ✓</span>}
         </div>
       </section>
 
       {/* List */}
       <section>
-        <h2 className="font-label text-xs uppercase tracking-[0.25em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
+        <h2 className="font-label text-xs uppercase tracking-[0.15em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
           Current Instructors ({instructors.length})
         </h2>
 
@@ -178,7 +178,7 @@ export default function InstructorsAdminPage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-3 flex-wrap">
                     <p className="font-headline font-bold text-on-surface">{i.name}</p>
-                    <span className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5" style={{ background: "rgba(0,240,255,0.1)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)" }}>
+                    <span className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5" style={{ background: "rgba(var(--fai-accent-rgb),0.1)", color: "var(--fai-accent)", border: "1px solid rgba(var(--fai-accent-rgb),0.2)" }}>
                       {i.agency}
                     </span>
                   </div>

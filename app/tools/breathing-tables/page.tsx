@@ -75,12 +75,12 @@ export default function BreathingTablesPage() {
       <main className="min-h-screen pt-28 pb-24" style={{ position: "relative", zIndex: 10 }}>
         <section className="px-6 max-w-4xl mx-auto mb-12">
           <span
-            className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-            style={{ color: "#00F0FF" }}
+            className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+            style={{ color: "var(--fai-accent)" }}
           >
             Free Training Tool
           </span>
-          <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-4 leading-none">
+          <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-4 leading-none">
             Breathing<br />Table Generator
           </h1>
           <p className="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl">
@@ -97,7 +97,7 @@ export default function BreathingTablesPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             <div className="glass neon-border p-7">
-              <h3 className="font-headline text-xl font-bold mb-3" style={{ color: "#00F0FF" }}>
+              <h3 className="font-headline text-xl font-bold mb-3" style={{ color: "var(--fai-accent)" }}>
                 CO₂ Table
               </h3>
               <p className="font-body text-sm text-on-surface-variant leading-relaxed mb-3">
@@ -111,7 +111,7 @@ export default function BreathingTablesPage() {
               </p>
             </div>
             <div className="glass neon-border p-7">
-              <h3 className="font-headline text-xl font-bold mb-3" style={{ color: "#65afff" }}>
+              <h3 className="font-headline text-xl font-bold mb-3" style={{ color: "var(--color-secondary)" }}>
                 O₂ Table
               </h3>
               <p className="font-body text-sm text-on-surface-variant leading-relaxed mb-3">

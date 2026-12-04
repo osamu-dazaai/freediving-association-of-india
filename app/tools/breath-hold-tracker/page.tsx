@@ -29,12 +29,12 @@ export default function BreathHoldTrackerPage() {
     >
       <div className="mb-12">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           FAI Tools
         </span>
-        <h1 className="font-headline text-5xl md:text-6xl font-black tracking-tighter text-on-surface mb-4">
+        <h1 className="font-headline text-5xl md:text-6xl font-bold tracking-tight text-on-surface mb-4">
           Breath-Hold Tracker
         </h1>
         <p className="font-body text-lg text-on-surface-variant max-w-2xl leading-relaxed">

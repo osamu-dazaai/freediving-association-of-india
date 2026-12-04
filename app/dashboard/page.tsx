@@ -263,13 +263,13 @@ function BuddyFeedWidget({ userId }: { userId: string }) {
   return (
     <div className="mb-10">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="font-label text-xs uppercase tracking-[0.25em]" style={{ color: "rgba(163,171,189,0.6)" }}>
+        <h2 className="font-label text-xs uppercase tracking-[0.15em]" style={{ color: "rgba(163,171,189,0.6)" }}>
           Buddy Feed
         </h2>
         <Link
           href="/community/feed"
           className="font-label text-xs uppercase tracking-wider"
-          style={{ color: "#00F0FF" }}
+          style={{ color: "var(--fai-accent)" }}
         >
           See all →
         </Link>
@@ -281,11 +281,11 @@ function BuddyFeedWidget({ userId }: { userId: string }) {
             <div
               key={item.id}
               className="glass px-4 py-3 flex items-center gap-3"
-              style={{ border: "1px solid rgba(0,240,255,0.1)", borderRadius: 8 }}
+              style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.1)", borderRadius: 8 }}
             >
               <div
-                className="w-8 h-8 rounded-full flex items-center justify-center font-headline text-xs font-black flex-shrink-0"
-                style={{ background: "rgba(0,240,255,0.1)", color: "#00F0FF" }}
+                className="w-8 h-8 rounded-full flex items-center justify-center font-headline text-xs font-bold flex-shrink-0"
+                style={{ background: "rgba(var(--fai-accent-rgb),0.1)", color: "var(--fai-accent)" }}
               >
                 {inits}
               </div>
@@ -356,10 +356,10 @@ function BuddyToggle({ userId }: { userId: string }) {
     <div className="mb-10">
       <div
         className="glass neon-border px-6 py-4 flex items-center justify-between"
-        style={{ borderColor: available ? "rgba(0,240,255,0.35)" : "rgba(64,72,87,0.3)" }}
+        style={{ borderColor: available ? "rgba(var(--fai-accent-rgb),0.35)" : "rgba(64,72,87,0.3)" }}
       >
         <div>
-          <p className="font-label text-xs uppercase tracking-[0.2em] mb-0.5" style={{ color: "rgba(163,171,189,0.6)" }}>
+          <p className="font-label text-xs uppercase tracking-[0.12em] mb-0.5" style={{ color: "rgba(163,171,189,0.6)" }}>
             Dive Buddy Status
           </p>
           <p className="font-body text-sm text-on-surface">
@@ -374,8 +374,8 @@ function BuddyToggle({ userId }: { userId: string }) {
           aria-label="Toggle buddy availability"
           className="relative ml-6 shrink-0 w-12 h-6 rounded-full transition-all duration-300"
           style={{
-            background: available ? "#00F0FF" : "rgba(64,72,87,0.5)",
-            boxShadow:  available ? "0 0 12px rgba(0,240,255,0.5)" : "none",
+            background: available ? "var(--fai-accent)" : "rgba(64,72,87,0.5)",
+            boxShadow:  available ? "0 0 12px rgba(var(--fai-accent-rgb),0.5)" : "none",
             opacity:    toggling ? 0.6 : 1,
           }}
         >
@@ -390,7 +390,7 @@ function BuddyToggle({ userId }: { userId: string }) {
       </div>
 
       {needsCity && (
-        <div className="glass neon-border px-6 py-5 mt-2" style={{ borderColor: "rgba(0,240,255,0.25)" }}>
+        <div className="glass neon-border px-6 py-5 mt-2" style={{ borderColor: "rgba(var(--fai-accent-rgb),0.25)" }}>
           <p className="font-body text-sm text-on-surface mb-3">
             Select your city to appear in the buddy finder:
           </p>
@@ -440,12 +440,12 @@ export default function DashboardPage() {
       {/* Header */}
       <div className="mb-10">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-2"
+          style={{ color: "var(--fai-accent)" }}
         >
           {roleLabel} Portal
         </span>
-        <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface">
+        <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface">
           Dashboard
         </h1>
         <p className="font-body text-on-surface-variant mt-1">{tagline}</p>
@@ -464,7 +464,7 @@ export default function DashboardPage() {
           <div key={section.title ?? "main"}>
             {section.title && (
               <h2
-                className="font-label text-xs uppercase tracking-[0.25em] mb-4"
+                className="font-label text-xs uppercase tracking-[0.15em] mb-4"
                 style={{ color: "rgba(163,171,189,0.6)" }}
               >
                 {section.title}
@@ -476,11 +476,11 @@ export default function DashboardPage() {
                   key={label}
                   href={href}
                   className="glass neon-border p-6 block card-hover"
-                  style={accent ? { borderColor: "rgba(0,240,255,0.35)" } : undefined}
+                  style={accent ? { borderColor: "rgba(var(--fai-accent-rgb),0.35)" } : undefined}
                 >
                   <span
                     className="material-symbols-outlined text-3xl mb-3 block"
-                    style={{ color: accent ? "#00F0FF" : "rgba(163,171,189,0.7)" }}
+                    style={{ color: accent ? "var(--fai-accent)" : "rgba(163,171,189,0.7)" }}
                   >
                     {icon}
                   </span>

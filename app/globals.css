@@ -18,20 +18,20 @@
   --color-on-surface:                #e0e8fb;
   --color-on-surface-variant:        #a3abbd;
 
-  --color-primary:                   #8ff5ff;
-  --color-primary-dim:               #00deec;
-  --color-primary-fixed:             #00eefc;
-  --color-primary-fixed-dim:         #00deec;
-  --color-primary-container:         #00eefc;
+  --color-primary:                   #a8d8df;
+  --color-primary-dim:               #6fb8c4;
+  --color-primary-fixed:             #7cc0ca;
+  --color-primary-fixed-dim:         #6fb8c4;
+  --color-primary-container:         #7cc0ca;
   --color-on-primary:                #005d63;
   --color-on-primary-fixed:          #003f43;
   --color-on-primary-fixed-variant:  #005e64;
   --color-on-primary-container:      #005359;
   --color-inverse-primary:           #006a71;
-  --color-surface-tint:              #8ff5ff;
+  --color-surface-tint:              #a8d8df;
 
-  --color-secondary:                 #65afff;
-  --color-secondary-dim:             #56a2f1;
+  --color-secondary:                 #7fa6cf;
+  --color-secondary-dim:             #6f95bd;
   --color-secondary-fixed:           #b4d4ff;
   --color-secondary-fixed-dim:       #9ac7ff;
   --color-secondary-container:       #0061a5;
@@ -83,11 +83,18 @@ body {
 :root {
   --radius-control: 10px;
   --radius-card: 14px;
-  --accent-solid: #5ccad6;       /* flat fill for primary buttons: the cyan, calmed */
-  --accent-solid-hover: #74d6e0;
+  /* 2026-12-04: the neon #00F0FF retired. Every former use of it now reads
+     --fai-accent (or its -rgb triple inside rgba()), so the whole site's accent
+     is set here. Canvas/three.js and SVG presentation attributes can't resolve
+     var() and hold literals of the same value. */
+  --fai-accent: #6fb8c4;
+  --fai-accent-rgb: 111, 184, 196;
+  --fai-primary-rgb: 168, 216, 223;   /* --color-primary as a triple */
+  --accent-solid: #6fb8c4;       /* flat fill for primary buttons */
+  --accent-solid-hover: #86c6d0;
   --on-accent: #04232a;
   --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-strong: rgba(143, 245, 255, 0.28);
+  --hairline-strong: rgba(var(--fai-primary-rgb), 0.24);
 }
 
 /* Buttons styled inline on individual pages get the same corner by default;
@@ -152,7 +159,7 @@ body {
   display: inline-block;
   text-align: center;
 }
-.btn-outline:hover, .fai-btn-ghost:hover { background: rgba(143, 245, 255, 0.06); border-color: rgba(143, 245, 255, 0.45); }
+.btn-outline:hover, .fai-btn-ghost:hover { background: rgba(var(--fai-primary-rgb), 0.06); border-color: rgba(var(--fai-primary-rgb), 0.45); }
 
 .btn-primary:focus-visible, .btn-outline:focus-visible, .fai-btn:focus-visible, .fai-btn-ghost:focus-visible {
   outline: 2px solid var(--accent-solid-hover);
@@ -163,15 +170,15 @@ body {
 .card-hover { transition: border-color 0.2s; }
 
 /* ── Records table rows ── */
-.rec-row { border-bottom: 1px solid rgba(0,240,255,0.06); transition: background 0.2s; }
-.rec-row:hover { background: rgba(0,240,255,0.04); }
+.rec-row { border-bottom: 1px solid rgba(var(--fai-accent-rgb),0.06); transition: background 0.2s; }
+.rec-row:hover { background: rgba(var(--fai-accent-rgb),0.04); }
 
 /* ── Event cards ── */
 .event-card {
-  border-top: 2px solid rgba(143, 245, 255, 0.35);
+  border-top: 2px solid rgba(var(--fai-primary-rgb), 0.35);
   transition: border-color 0.2s;
 }
-.event-card:hover { border-top-color: rgba(143, 245, 255, 0.6); }
+.event-card:hover { border-top-color: rgba(var(--fai-primary-rgb), 0.6); }
 
 /* ── Waterline divider ── */
 .waterline { position: relative; height: 80px; overflow: hidden; z-index: 10; }
@@ -179,16 +186,13 @@ body {
   content: '';
   position: absolute; top: 50%; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0,240,255,0.6) 50%, transparent);
-  box-shadow: 0 0 16px rgba(0,240,255,0.3);
-  animation: wl-shimmer 4s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, rgba(var(--fai-accent-rgb),0.35) 50%, transparent);
 }
-@keyframes wl-shimmer { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
 
 /* ── Dive rope markers ── */
 .rope-mark { display:flex; flex-direction:column; align-items:center; gap:4px; padding:2px 0; pointer-events:none; }
-.rope-mark .rl { width:18px; height:2px; background:rgba(0,240,255,0.55); border-radius:1px; }
-.rope-mark.rm-deep .rl { width:26px; background:rgba(0,240,255,0.85); box-shadow:0 0 6px rgba(0,240,255,0.45); }
+.rope-mark .rl { width:18px; height:2px; background:rgba(var(--fai-accent-rgb),0.55); border-radius:1px; }
+.rope-mark.rm-deep .rl { width:26px; background:rgba(var(--fai-accent-rgb),0.75); }
 
 /* ── Scroll reveal ── */
 .reveal       { opacity:0; transform:translateY(36px);  transition:opacity 0.8s ease,transform 0.8s ease; }
@@ -207,17 +211,14 @@ body {
 }
 .bubble {
   position:fixed; left:50%; border-radius:50%;
-  background:transparent; border:1px solid rgba(143,245,255,0.4);
+  background:transparent; border:1px solid rgba(var(--fai-primary-rgb),0.4);
   pointer-events:none; z-index:4;
   animation:bubble-rise linear infinite;
 }
 
 /* ── Pulse dot ── */
-@keyframes pulse-glow {
-  0%,100%{box-shadow:0 0 6px #00F0FF;}
-  50%{box-shadow:0 0 14px #00F0FF,0 0 28px rgba(0,240,255,0.4);opacity:0.7;}
-}
-.pulse-dot { width:8px;height:8px;border-radius:50%;background:#00F0FF;animation:pulse-glow 2s ease-in-out infinite; }
+@keyframes pulse-soft { 0%,100%{opacity:1;} 50%{opacity:0.55;} }
+.pulse-dot { width:8px;height:8px;border-radius:50%;background:var(--fai-accent);animation:pulse-soft 2.4s ease-in-out infinite; }
 
 /* ── Form inputs ── */
 .fai-input {
@@ -233,7 +234,7 @@ body {
 }
 .fai-input:focus {
   border-color: var(--hairline-strong);
-  box-shadow: 0 0 0 3px rgba(143, 245, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(var(--fai-primary-rgb), 0.08);
 }
 .fai-input::placeholder { color: rgba(163, 171, 189, 0.5); }
 
@@ -250,8 +251,8 @@ button:disabled, [aria-disabled="true"], input:disabled, select:disabled { curso
 
 /* ── Depth counter badge (records page) ── */
 @keyframes depth-pulse {
-  0%, 100% { box-shadow: 0 0 40px rgba(0,240,255,0.1), inset 0 0 30px rgba(0,240,255,0.04); border-color: rgba(0,240,255,0.3); }
-  50%       { box-shadow: 0 0 60px rgba(0,240,255,0.25), inset 0 0 40px rgba(0,240,255,0.08); border-color: rgba(0,240,255,0.6); }
+  0%, 100% { border-color: rgba(var(--fai-accent-rgb),0.25); }
+  50%       { border-color: rgba(var(--fai-accent-rgb),0.45); }
 }
 @keyframes depth-counter-fade {
   from { opacity: 0; transform: translateY(8px); }
@@ -259,3 +260,22 @@ button:disabled, [aria-disabled="true"], input:disabled, select:disabled { curso
 }
 .depth-badge { animation: depth-pulse 3s ease-in-out infinite; }
 .depth-counter-anim { animation: depth-counter-fade 1.2s ease-out forwards; }
+
+/* ── Navigation: the current section stays marked ── */
+.nav-link {
+  color: rgba(224, 232, 251, 0.7);
+  transition: color 0.2s;
+}
+.nav-link:hover { color: var(--color-primary); }
+.nav-link[aria-current="page"] { color: var(--color-primary); }
+.nav-link-desktop { position: relative; padding: 0.35rem 0; }
+.nav-link-desktop[aria-current="page"]::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -2px;
+  height: 2px; border-radius: 1px;
+  background: var(--fai-accent);
+}
+.nav-link-mobile[aria-current="page"] {
+  box-shadow: inset 2px 0 0 var(--fai-accent);
+  padding-left: 0.75rem;
+}

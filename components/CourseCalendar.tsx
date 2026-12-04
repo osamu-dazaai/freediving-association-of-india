@@ -45,7 +45,7 @@ function courseColor(c: CalendarCourse): { fill: string; border: string; text: s
   if (c.status === "completed") return { fill: "rgba(163,171,189,0.08)", border: "rgba(163,171,189,0.35)", text: "#a3abbd" };
   const isFull = c.status === "full" || (c.max_students != null && (c.confirmed ?? 0) >= c.max_students);
   if (isFull) return { fill: "rgba(255,184,77,0.12)", border: "rgba(255,184,77,0.5)", text: "#ffb84d" };
-  return { fill: "rgba(0,240,255,0.12)", border: "rgba(0,240,255,0.5)", text: "#00F0FF" };
+  return { fill: "rgba(var(--fai-accent-rgb),0.12)", border: "rgba(var(--fai-accent-rgb),0.5)", text: "var(--fai-accent)" };
 }
 
 export default function CourseCalendar({ courses, onCourseClick, initialMonth }: Props) {
@@ -90,7 +90,7 @@ export default function CourseCalendar({ courses, onCourseClick, initialMonth }:
           type="button"
           onClick={() => setMonth((m) => addMonths(m, -1))}
           className="font-label text-xs uppercase tracking-wider px-3 py-1.5 transition-opacity hover:opacity-70"
-          style={{ border: "1px solid rgba(0,240,255,0.3)", color: "#00F0FF", background: "transparent" }}
+          style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.3)", color: "var(--fai-accent)", background: "transparent" }}
         >
           ← Prev
         </button>
@@ -99,7 +99,7 @@ export default function CourseCalendar({ courses, onCourseClick, initialMonth }:
           type="button"
           onClick={() => setMonth((m) => addMonths(m, 1))}
           className="font-label text-xs uppercase tracking-wider px-3 py-1.5 transition-opacity hover:opacity-70"
-          style={{ border: "1px solid rgba(0,240,255,0.3)", color: "#00F0FF", background: "transparent" }}
+          style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.3)", color: "var(--fai-accent)", background: "transparent" }}
         >
           Next →
         </button>
@@ -129,12 +129,12 @@ export default function CourseCalendar({ courses, onCourseClick, initialMonth }:
               className="min-h-[90px] p-1 flex flex-col gap-1"
               style={{
                 background: inMonth ? "rgba(6,14,27,0.4)" : "rgba(6,14,27,0.15)",
-                border: `1px solid ${isToday ? "rgba(0,240,255,0.5)" : "rgba(64,72,87,0.25)"}`,
+                border: `1px solid ${isToday ? "rgba(var(--fai-accent-rgb),0.5)" : "rgba(64,72,87,0.25)"}`,
                 opacity: inMonth ? 1 : 0.4,
               }}
             >
               <div className="flex items-center justify-between">
-                <span className="font-label text-[10px]" style={{ color: isToday ? "#00F0FF" : "rgba(163,171,189,0.7)" }}>
+                <span className="font-label text-[10px]" style={{ color: isToday ? "var(--fai-accent)" : "rgba(163,171,189,0.7)" }}>
                   {d.getDate()}
                 </span>
               </div>
@@ -180,7 +180,7 @@ export default function CourseCalendar({ courses, onCourseClick, initialMonth }:
 
       {/* Legend */}
       <div className="flex flex-wrap gap-4 mt-4 pt-3" style={{ borderTop: "1px solid rgba(64,72,87,0.3)" }}>
-        <LegendDot color="#00F0FF" label="Open" />
+        <LegendDot color="var(--fai-accent)" label="Open" />
         <LegendDot color="#ffb84d" label="Full / waitlist" />
         <LegendDot color="#ff716c" label="Cancelled" />
         <LegendDot color="#a3abbd" label="Completed" />

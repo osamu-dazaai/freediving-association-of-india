@@ -143,8 +143,8 @@ export default function DiveLogClient() {
             className="glass neon-border p-5 text-center"
           >
             <div
-              className="font-headline text-3xl font-black mb-1"
-              style={{ color: "#00F0FF" }}
+              className="font-headline text-3xl font-bold mb-1"
+              style={{ color: "var(--fai-accent)" }}
             >
               {value}
             </div>
@@ -165,12 +165,12 @@ export default function DiveLogClient() {
                 key={disc}
                 className="px-4 py-2 flex gap-2 items-center"
                 style={{
-                  background: "rgba(0,240,255,0.07)",
-                  border: "1px solid rgba(0,240,255,0.2)",
+                  background: "rgba(var(--fai-accent-rgb),0.07)",
+                  border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
                   borderRadius: 6,
                 }}
               >
-                <span className="font-label text-xs uppercase tracking-wider" style={{ color: "#00F0FF" }}>
+                <span className="font-label text-xs uppercase tracking-wider" style={{ color: "var(--fai-accent)" }}>
                   {disc}
                 </span>
                 <span className="font-body text-sm font-semibold text-on-surface">{pb}m</span>
@@ -309,8 +309,8 @@ export default function DiveLogClient() {
         <div
           className="p-12 text-center"
           style={{
-            background: "rgba(0,240,255,0.04)",
-            border: "1px dashed rgba(0,240,255,0.2)",
+            background: "rgba(var(--fai-accent-rgb),0.04)",
+            border: "1px dashed rgba(var(--fai-accent-rgb),0.2)",
             borderRadius: 12,
           }}
         >
@@ -332,7 +332,7 @@ export default function DiveLogClient() {
                     <th
                       key={h}
                       className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant text-left px-3 py-3"
-                      style={{ borderBottom: "1px solid rgba(0,240,255,0.12)" }}
+                      style={{ borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}
                     >
                       {h}
                     </th>
@@ -344,7 +344,7 @@ export default function DiveLogClient() {
                   <tr
                     key={d.id}
                     style={{
-                      background: i % 2 === 0 ? "rgba(0,240,255,0.02)" : "transparent",
+                      background: i % 2 === 0 ? "rgba(var(--fai-accent-rgb),0.02)" : "transparent",
                     }}
                   >
                     <td className="px-3 py-3 text-on-surface-variant">{d.date}</td>
@@ -354,10 +354,10 @@ export default function DiveLogClient() {
                       <span
                         className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5"
                         style={{
-                          background: "rgba(0,240,255,0.08)",
-                          border: "1px solid rgba(0,240,255,0.2)",
+                          background: "rgba(var(--fai-accent-rgb),0.08)",
+                          border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
                           borderRadius: 3,
-                          color: "#00F0FF",
+                          color: "var(--fai-accent)",
                         }}
                       >
                         {d.discipline}
@@ -387,7 +387,7 @@ export default function DiveLogClient() {
                 <div
                   key={d.id}
                   className="p-4 rounded-lg"
-                  style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.1)" }}
+                  style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}
                 >
                   <div className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">
                     {d.date} · {d.discipline} · {d.depth}m

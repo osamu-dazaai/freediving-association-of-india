@@ -4,13 +4,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import NotificationBell from "@/components/NotificationBell";
 
 export default function Navbar() {
   const { user, loading, role, signOut } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // A section stays marked on its own sub-pages too (/blog/<slug> → Blog).
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
+  const current = (href: string) => (isActive(href) ? "page" : undefined);
 
   const handleSignOut = async () => {
     await signOut();
@@ -48,7 +54,7 @@ export default function Navbar() {
           background: "rgba(6,14,27,0.78)",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(0,240,255,0.10)",
+          borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.10)",
         }}
       >
         {/* Mobile: hamburger on the left */}
@@ -60,18 +66,18 @@ export default function Navbar() {
           <span
             className="block h-px w-6 transition-all origin-center"
             style={{
-              background: "#00F0FF",
+              background: "var(--fai-accent)",
               transform: menuOpen ? "rotate(45deg) translate(3px, 3px)" : "none",
             }}
           />
           <span
             className="block h-px w-6 transition-all"
-            style={{ background: "#00F0FF", opacity: menuOpen ? 0 : 1 }}
+            style={{ background: "var(--fai-accent)", opacity: menuOpen ? 0 : 1 }}
           />
           <span
             className="block h-px w-6 transition-all origin-center"
             style={{
-              background: "#00F0FF",
+              background: "var(--fai-accent)",
               transform: menuOpen ? "rotate(-45deg) translate(3px, -3px)" : "none",
             }}
           />
@@ -92,7 +98,7 @@ export default function Navbar() {
             <Image src="/logo.png" alt="" width={30} height={30} priority />
           </span>
           <span
-            className="text-2xl font-black tracking-tighter font-headline"
+            className="text-2xl font-bold tracking-tight font-headline"
             style={{ color: "var(--color-primary)" }}
           >
             FAI
@@ -105,10 +111,8 @@ export default function Navbar() {
             <Link
               key={label}
               href={href}
-              className="font-label text-xs uppercase tracking-[0.2em] transition-colors"
-              style={{ color: "rgba(224,232,251,0.70)" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#00F0FF")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(224,232,251,0.70)")}
+              aria-current={current(href)}
+              className="nav-link nav-link-desktop font-label text-xs uppercase tracking-[0.12em]"
             >
               {label}
             </Link>
@@ -116,10 +120,8 @@ export default function Navbar() {
           {role === "admin" && (
             <Link
               href="/admin/cms"
-              className="font-label text-xs uppercase tracking-[0.2em] transition-colors"
-              style={{ color: "#00F0FF" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "#00F0FF")}
+              aria-current={current("/admin/cms")}
+              className="nav-link nav-link-desktop font-label text-xs uppercase tracking-[0.12em]"
             >
               CMS
             </Link>
@@ -185,7 +187,7 @@ export default function Navbar() {
           maxWidth: 300,
           background: "rgba(4,10,20,0.98)",
           backdropFilter: "blur(24px)",
-          borderRight: "1px solid rgba(0,240,255,0.12)",
+          borderRight: "1px solid rgba(var(--fai-accent-rgb),0.12)",
           transform: menuOpen ? "translateX(0)" : "translateX(-100%)",
           transition: "transform 0.3s cubic-bezier(0.4,0,0.2,1)",
         }}
@@ -196,17 +198,15 @@ export default function Navbar() {
               key={label}
               href={href}
               onClick={() => setMenuOpen(false)}
-              className="font-label text-sm uppercase tracking-[0.2em] py-4 border-b transition-colors"
-              style={{
-                color: "rgba(224,232,251,0.70)",
-                borderColor: "rgba(64,72,87,0.2)",
-              }}
+              aria-current={current(href)}
+              className="nav-link nav-link-mobile font-label text-sm uppercase tracking-[0.12em] py-4 border-b"
+              style={{ borderColor: "rgba(64,72,87,0.2)" }}
             >
               {label}
             </Link>
           ))}
           {/* Secondary mobile links */}
-          <div className="mt-2 pt-2" style={{ borderTop: "1px solid rgba(0,240,255,0.08)" }}>
+          <div className="mt-2 pt-2" style={{ borderTop: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}>
             {[
               ["/community/feed", "Activity Feed"],
               ["/community/buddies", "Find a Buddy"],
@@ -220,7 +220,7 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 onClick={() => setMenuOpen(false)}
-                className="font-label text-xs uppercase tracking-[0.2em] py-3 border-b block transition-colors"
+                className="font-label text-xs uppercase tracking-[0.12em] py-3 border-b block transition-colors"
                 style={{
                   color: "rgba(163,171,189,0.6)",
                   borderColor: "rgba(64,72,87,0.15)",

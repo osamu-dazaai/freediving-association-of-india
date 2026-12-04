@@ -67,12 +67,12 @@ export default function AdminWritePage() {
     >
       <div className="mb-10">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-2"
+          style={{ color: "var(--fai-accent)" }}
         >
           Admin · CMS
         </span>
-        <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface">
+        <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface">
           Write a Post
         </h1>
       </div>
@@ -143,7 +143,7 @@ export default function AdminWritePage() {
         )}
 
         {success && (
-          <p className="text-sm font-body" style={{ color: "#00F0FF" }}>
+          <p className="text-sm font-body" style={{ color: "var(--fai-accent)" }}>
             Post published! Redirecting…
           </p>
         )}

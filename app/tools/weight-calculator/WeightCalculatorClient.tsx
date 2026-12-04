@@ -73,7 +73,7 @@ export default function WeightCalculatorClient() {
       {/* Inputs */}
       <div
         className="p-7 rounded-2xl"
-        style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.14)" }}
+        style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.14)" }}
       >
         <h2 className="font-headline text-2xl font-bold text-on-surface mb-6">Your Details</h2>
         <div className="space-y-5">
@@ -104,13 +104,13 @@ export default function WeightCalculatorClient() {
                   style={{
                     background:
                       inputs.wetsuitMm === v
-                        ? "rgba(0,240,255,0.18)"
+                        ? "rgba(var(--fai-accent-rgb),0.18)"
                         : "rgba(255,255,255,0.04)",
                     border:
                       inputs.wetsuitMm === v
-                        ? "1px solid rgba(0,240,255,0.6)"
+                        ? "1px solid rgba(var(--fai-accent-rgb),0.6)"
                         : "1px solid rgba(255,255,255,0.1)",
-                    color: inputs.wetsuitMm === v ? "#00F0FF" : "#a3abbd",
+                    color: inputs.wetsuitMm === v ? "var(--fai-accent)" : "#a3abbd",
                   }}
                 >
                   {v === "0" ? "None" : `${v}mm`}
@@ -137,13 +137,13 @@ export default function WeightCalculatorClient() {
                   style={{
                     background:
                       inputs.material === value
-                        ? "rgba(0,240,255,0.18)"
+                        ? "rgba(var(--fai-accent-rgb),0.18)"
                         : "rgba(255,255,255,0.04)",
                     border:
                       inputs.material === value
-                        ? "1px solid rgba(0,240,255,0.6)"
+                        ? "1px solid rgba(var(--fai-accent-rgb),0.6)"
                         : "1px solid rgba(255,255,255,0.1)",
-                    color: inputs.material === value ? "#00F0FF" : "#a3abbd",
+                    color: inputs.material === value ? "var(--fai-accent)" : "#a3abbd",
                   }}
                 >
                   {label}
@@ -191,7 +191,7 @@ export default function WeightCalculatorClient() {
       <div>
         <div
           className="p-7 rounded-2xl mb-5"
-          style={{ background: "rgba(0,240,255,0.05)", border: "1px solid rgba(0,240,255,0.2)" }}
+          style={{ background: "rgba(var(--fai-accent-rgb),0.05)", border: "1px solid rgba(var(--fai-accent-rgb),0.2)" }}
         >
           <h2 className="font-headline text-2xl font-bold text-on-surface mb-5">
             Recommended Ballast
@@ -200,8 +200,8 @@ export default function WeightCalculatorClient() {
             <>
               <div className="text-center py-6">
                 <div
-                  className="font-headline text-7xl font-black mb-1"
-                  style={{ color: "#00F0FF" }}
+                  className="font-headline text-7xl font-bold mb-1"
+                  style={{ color: "var(--fai-accent)" }}
                 >
                   {result.recommended}
                 </div>
@@ -233,7 +233,7 @@ export default function WeightCalculatorClient() {
             </>
           ) : (
             <div className="text-center py-10">
-              <span className="material-symbols-outlined text-5xl mb-3 block" style={{ color: "rgba(0,240,255,0.3)" }}>
+              <span className="material-symbols-outlined text-5xl mb-3 block" style={{ color: "rgba(var(--fai-accent-rgb),0.3)" }}>
                 monitor_weight
               </span>
               <p className="font-body text-sm text-on-surface-variant">
