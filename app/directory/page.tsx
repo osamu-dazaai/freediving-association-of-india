@@ -27,7 +27,7 @@ interface Safety {
 const TABS = ["athletes", "instructors", "judges", "safeties"] as const;
 type Tab = (typeof TABS)[number];
 const isTab = (v: string | null): v is Tab => (TABS as readonly string[]).includes(v ?? "");
-const AGENCIES = ["All", "Molchanovs", "AIDA", "SSI", "PADI", "Other"];
+const AGENCIES = ["All", "Molchanovs", "AIDA", "SSI", "PADI", "Apnea Total", "Other"];
 
 // Blog slugs for athletes who have profile articles. Only list posts that
 // exist in `posts` — the Poorva Ghiya / Smruti Mirani entries pointed at
