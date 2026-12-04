@@ -84,10 +84,10 @@ const faqJsonLd = {
     },
     {
       "@type": "Question",
-      name: "What is the best underwater photography location in India?",
+      name: "Where can I do underwater photography in India?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The Andaman Islands (especially Havelock / Swaraj Dweep) offer the best visibility — 15–30m in the dry season. Netrani Island in Karnataka is exceptional for whale sharks and manta rays. Lakshadweep is world-class but access is restricted.",
+        text: "Each location offers something different: the Andaman Islands have 15–30m visibility in the dry season; Netrani Island in Karnataka is known for whale sharks and manta rays; Bhogwe on the Konkan coast, home to the Divers of Vingoria, has rich macro life on its rocky ledges; and Lakshadweep has very clear lagoons, though access is restricted.",
       },
     },
     {
@@ -210,36 +210,31 @@ const locations = [
     name: "Andaman Islands — Havelock / Neil",
     visibility: "15–30m",
     season: "Nov – May",
-    highlights: "Reef sharks, turtles, giant clams, Napoleon wrasse, manta rays (season-dependent). The most consistent visibility in India.",
-    rating: 5,
+    highlights: "Reef sharks, turtles, giant clams, Napoleon wrasse, manta rays (season-dependent).",
   },
   {
     name: "Netrani Island, Karnataka",
     visibility: "10–25m",
     season: "Oct – Feb",
     highlights: "Whale sharks (seasonal), leopard sharks, enormous schools of barracuda and snapper, reef environments at 5–20m.",
-    rating: 5,
   },
   {
     name: "Lakshadweep",
     visibility: "20–40m",
     season: "Oct – May",
     highlights: "World-class hammerhead aggregations, mantas, pristine coral, crystal lagoons. Limited access — requires special permits.",
-    rating: 5,
   },
   {
     name: "Pondicherry / Tamil Nadu Coast",
     visibility: "3–10m",
     season: "Jan – Mar",
     highlights: "Rocky reef, moray eels, octopus, Pondicherry sharks, colourful coral at 5–15m. Variable conditions but accessible.",
-    rating: 3,
   },
   {
     name: "Bhogwe / Tarkarli, Maharashtra",
     visibility: "3–8m",
     season: "Oct – Feb",
-    highlights: "River-meets-ocean environments, Olive Ridley turtles during season. Lower visibility but lush macro subjects near rocky ledges.",
-    rating: 3,
+    highlights: "River-meets-ocean environments, Olive Ridley turtles during season. Lush macro subjects near rocky ledges; the Divers of Vingoria at Bhogwe know the local sites.",
   },
 ];
 
@@ -491,11 +486,6 @@ export default function UnderwaterPhotographyPage() {
             >
               <div className="flex flex-wrap items-start gap-4 mb-3">
                 <h3 className="font-headline text-xl font-bold text-on-surface flex-1">{loc.name}</h3>
-                <div className="flex gap-1">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <span key={i} style={{ color: i < loc.rating ? "var(--fai-accent)" : "rgba(163,171,189,0.3)", fontSize: 16 }}>★</span>
-                  ))}
-                </div>
               </div>
               <div className="flex flex-wrap gap-6 mb-3">
                 <div>

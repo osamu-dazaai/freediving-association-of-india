@@ -82,7 +82,7 @@ const locations: Location[] = [
     shortName: "Bhogwe",
     state: "Maharashtra",
     bestMonths: "Oct – Feb",
-    whyBest: "Post-monsoon clears the water. The rocky reef wall drops to 25m with good visibility. Cooler water (24–26°C) rewards those who wear a 5mm wetsuit.",
+    whyBest: "Post-monsoon clears the water. The rocky reef wall drops to 25m with good visibility. Cooler water (24–26°C) rewards those who wear a 5mm wetsuit. The Divers of Vingoria run training and guided dives here.",
     tempRange: "22–29°C",
     visRange: "5–20m",
     depthRange: "0–25m",
@@ -191,8 +191,8 @@ const faqs = [
     a: "November to April is the prime window for most Indian freediving destinations. The northeast monsoon ends by November on the Andaman and Lakshadweep coasts, while the southwest monsoon (June–September) affects the west coast and Konkan. For year-round diving, the Andaman Islands and Lakshadweep offer the longest peak seasons.",
   },
   {
-    q: "Which Indian location has the best underwater visibility for freediving?",
-    a: "Lakshadweep consistently offers the best visibility in India — up to 30–40m in its lagoons during the peak season (November to April). The Andaman Islands come second at 20–30m. Both require permits and advance planning. Netrani and Bhogwe on the mainland coast offer 15–20m visibility in their best months.",
+    q: "How does underwater visibility compare across Indian freediving locations?",
+    a: "It depends on the place and the month. In their best months, Lakshadweep's lagoons reach 30–40m, the Andaman Islands 20–30m, and Netrani and Bhogwe on the mainland coast 15–20m. Lakshadweep and the Andamans need permits and advance planning; the mainland sites are easier to reach. Use the month-by-month guide above to compare.",
   },
   {
     q: "Can I freedive in India during the monsoon season?",

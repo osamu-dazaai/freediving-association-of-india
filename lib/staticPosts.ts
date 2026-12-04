@@ -40,7 +40,7 @@ export const STATIC_POSTS: StaticPost[] = [
       "Planning a freediving trip to the Andaman Islands? This complete guide covers the best dive spots, season calendar, how to get there, courses available, and practical tips for beginners and advanced freedivers.",
     publishedAt: "2026-01-15",
     tags: ["locations", "andaman", "beginner"],
-    content: `The Andaman Islands are India's freediving capital. With water visibility regularly exceeding 25 metres, year-round warm temperatures (27–29°C), and a protected marine ecosystem, Havelock and Neil islands offer conditions that rival Southeast Asia's top destinations — but without the crowds.
+    content: `The Andaman Islands are one of India's freediving regions. With water visibility regularly exceeding 25 metres, year-round warm temperatures (27–29°C), and a protected marine ecosystem, Havelock and Neil islands offer excellent conditions for learning and training.
 
 ## Why Andaman?
 

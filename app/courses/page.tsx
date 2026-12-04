@@ -230,7 +230,7 @@ const faqs = [
   {
     question: "Where in India can I take a Molchanovs course?",
     answer:
-      "Havelock Island (Andaman) is the best location for Molchanovs open-water training due to visibility and depth access. Check the FAI Directory for verified Molchanovs instructors near you.",
+      "Molchanovs instructors teach in several parts of India. Check the FAI Directory for verified instructors near you.",
   },
 ];
 
@@ -422,11 +422,11 @@ export default function CoursesPage() {
           {[
             {
               location: "Andaman Islands",
-              detail: "Havelock Island — best open-water conditions in India",
+              detail: "Havelock and Neil — clear, warm water with reef and wall sites",
               season: "Nov – Apr",
               courses: ["Molchanovs Wave 1", "Molchanovs Wave 2", "AIDA 2★", "AIDA 3★", "PADI Freediver"],
               operators: ["DIVEIndia", "ScubaLov", "Ocean School Andaman"],
-              highlight: "Premier",
+              highlight: "Islands",
             },
             {
               location: "Bhogwe, Maharashtra",
@@ -527,8 +527,7 @@ export default function CoursesPage() {
           Ready to Get Certified?
         </h2>
         <p className="font-body text-on-surface-variant mb-8 max-w-lg mx-auto">
-          Find a verified FAI instructor near you or at the Andaman Islands —
-          India&apos;s premier freediving destination.
+          Find a verified FAI instructor near you, wherever you are in India.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <Link href="/directory" className="fai-btn">Find an Instructor</Link>

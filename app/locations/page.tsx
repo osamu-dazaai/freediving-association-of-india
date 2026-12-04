@@ -61,7 +61,7 @@ const locations: Location[] = [
     visibility: "20–30m",
     temperature: "27–30°C",
     level: "Beginner",
-    tag: "Most Popular",
+    tag: "Shallow Reefs",
     highlights: [
       "Elephant Beach — shallow reef, perfect for beginners",
       "Neill's Cove — wall dive to 30m+",
@@ -69,7 +69,7 @@ const locations: Location[] = [
       "Multiple AIDA-certified schools on-island",
     ],
     description:
-      "Havelock is India's freediving capital. Extraordinarily clear water, warm temperatures year-round, and a thriving community of certified instructors make it the ideal place to take your first breath-hold dive. The coral reefs around Elephant Beach are shallow enough for complete beginners, while the drop-offs near Neill's Cove offer wall dives for advanced students.",
+      "Havelock has clear water, warm temperatures year-round, and a community of certified instructors, which makes it a comfortable place for a first breath-hold dive. The coral reefs around Elephant Beach are shallow enough for complete beginners, while the drop-offs near Neill's Cove offer wall dives for advanced students.",
     gettingThere:
       "Fly to Port Blair from Chennai, Kolkata, or Delhi, then take a government ferry or private catamaran (Makruzz, Green Ocean) to Havelock. Ferry takes 1.5–2.5 hours.",
   },
@@ -103,13 +103,13 @@ const locations: Location[] = [
     level: "Intermediate",
     tag: "Community Hub",
     highlights: [
-      "Home of the Divers of Vingoria — one of India's most active freediving communities",
+      "Home of the Divers of Vingoria freediving community",
       "Rocky reefs and underwater caves along the Konkan coast",
       "Guitar sharks and rays along the rocky Konkan reefs",
       "Accessible from Mumbai (6 hours) and Goa (2 hours)",
     ],
     description:
-      "Bhogwe is a quiet fishing village on the Sindhudurg coast of Maharashtra, and home to the Divers of Vingoria — one of India's most grassroots and dedicated freediving communities. The rocky Konkan coastline features natural reef formations, underwater caves, and seasonal pelagic visitors including rays, guitarfish, and open-water species. It is a genuine local diving culture with none of the commercial tourism of the Andamans, making it ideal for freedivers who want a real community experience.",
+      "Bhogwe is a quiet fishing village on the Sindhudurg coast of Maharashtra, and home to the Divers of Vingoria, a local freediving community that runs group dives and training. The rocky Konkan coastline features natural reef formations, underwater caves, and seasonal pelagic visitors including rays, guitarfish, and open-water species. It has a genuine local diving culture, suited to freedivers who want a community experience.",
     gettingThere:
       "Drive from Goa (approximately 2 hours north via NH66) or from Mumbai (6–7 hours). The nearest railway station is Kudal (20km). Local transport from Kudal to Bhogwe by auto or taxi.",
   },
@@ -129,7 +129,7 @@ const locations: Location[] = [
       "Only 2.5 hours from Goa",
     ],
     description:
-      "Netrani — also called Pigeon Island — is a small uninhabited island off the Karnataka coast and one of India's best-kept diving secrets. The waters feature dramatic underwater topography with steep walls descending past 40m. Whale sharks are commonly sighted from October through March, making Netrani one of the few places in India where freedivers regularly encounter them.",
+      "Netrani — also called Pigeon Island — is a small uninhabited island off the Karnataka coast. The waters feature dramatic underwater topography with steep walls descending past 40m. Whale sharks are commonly sighted from October through March, making Netrani one of the few places in India where freedivers regularly encounter them.",
     gettingThere:
       "Drive or fly to Bhatkal or Murdeshwar (Karnataka). Day-trip boats run from Murdeshwar and Bhatkal jetties — approximately 1.5–2 hours each way.",
   },
