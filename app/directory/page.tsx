@@ -355,7 +355,7 @@ export default function DirectoryPage() {
                     <thead>
                       <tr>
                         {["Safety", "Location"].map(h => (
-                          <th key={h} className="font-label text-[10px] uppercase tracking-[0.2em] pb-3 text-left" style={{ color: "rgba(0,240,255,0.5)", borderBottom: "1px solid rgba(0,240,255,0.1)", paddingRight: "1.5rem" }}>
+                          <th key={h} className="font-label text-[10px] uppercase tracking-[0.12em] pb-3 text-left" style={{ color: "rgba(var(--fai-accent-rgb),0.5)", borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.1)", paddingRight: "1.5rem" }}>
                             {h}
                           </th>
                         ))}
@@ -373,7 +373,7 @@ export default function DirectoryPage() {
                           <td style={{ padding: "1rem 1rem 1rem 0", verticalAlign: "middle" }}>
                             {s.location && (
                               <div className="flex items-center gap-1.5 font-body text-xs text-on-surface-variant">
-                                <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>location_on</span>
+                                <span className="material-symbols-outlined text-sm" style={{ color: "var(--fai-accent)" }}>location_on</span>
                                 {s.location}
                               </div>
                             )}

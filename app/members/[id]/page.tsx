@@ -142,7 +142,7 @@ export default function MemberProfilePage() {
             {profile.is_judge && (
               <span
                 className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5"
-                style={{ background: "rgba(0,240,255,0.08)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)", borderRadius: 4 }}
+                style={{ background: "rgba(var(--fai-accent-rgb),0.08)", color: "var(--fai-accent)", border: "1px solid rgba(var(--fai-accent-rgb),0.2)", borderRadius: 4 }}
               >
                 FAI Judge
               </span>
