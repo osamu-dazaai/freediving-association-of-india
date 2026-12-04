@@ -5,12 +5,14 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 import CitySelect from "@/components/CitySelect";
+import MemberAvatar from "@/components/MemberAvatar";
 
 interface BuddyProfile {
   id:        string;
   full_name: string | null;
   location:  string | null;
   bio:       string | null;
+  avatar_url: string | null;
 }
 
 interface BuddyRequest {
@@ -58,7 +60,7 @@ export default function BuddiesPage() {
       // returns safe columns only (no email or role).
       supabase
         .rpc("public_profiles")
-        .select("id, full_name, location, bio")
+        .select("id, full_name, location, bio, avatar_url")
         .eq("looking_for_buddy", true)
         .neq("id", user.id),
       // Emails come back only once a request is accepted.
@@ -270,9 +272,12 @@ export default function BuddiesPage() {
               return (
                 <div key={buddy.id} className="glass neon-border p-6 card-hover">
                   <div className="flex items-start justify-between mb-3">
-                    <h3 className="font-headline text-lg font-bold text-on-surface">
-                      {buddy.full_name ?? "Anonymous Diver"}
-                    </h3>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <MemberAvatar name={buddy.full_name} url={buddy.avatar_url} size={40} />
+                      <h3 className="font-headline text-lg font-bold text-on-surface">
+                        {buddy.full_name ?? "Anonymous Diver"}
+                      </h3>
+                    </div>
                     <div className="flex items-center gap-2">
                       {pbCount > 0 && (
                         <span

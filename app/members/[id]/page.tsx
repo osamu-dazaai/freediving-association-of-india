@@ -6,6 +6,7 @@ import { useRouter, useParams } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import MemberAvatar from "@/components/MemberAvatar";
 
 interface PublicProfile {
   id: string;
@@ -17,6 +18,7 @@ interface PublicProfile {
   is_public: boolean;
   is_safety: boolean;
   is_judge: boolean;
+  avatar_url: string | null;
 }
 
 const DISC_COLOR: Record<string, string> = {
@@ -30,7 +32,7 @@ const DISC_LABEL: Record<string, string> = {
 };
 
 export default function MemberProfilePage() {
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, role } = useAuth();
   const router = useRouter();
   const params = useParams<{ id: string }>();
   const memberId = params?.id ?? "";
@@ -50,7 +52,7 @@ export default function MemberProfilePage() {
     const fetchProfile = async () => {
       const { data } = await supabase
         .rpc("public_profiles")
-        .select("id, full_name, bio, location, certifications, personal_bests, is_public, is_safety, is_judge")
+        .select("id, full_name, bio, location, certifications, personal_bests, is_public, is_safety, is_judge, avatar_url")
         .eq("id", memberId)
         .maybeSingle<PublicProfile>();
 
@@ -115,6 +117,7 @@ export default function MemberProfilePage() {
   const pbs = profile.personal_bests ?? {};
   const pbEntries = Object.entries(pbs).filter(([, v]) => v && v.trim() !== "");
   const isOwnProfile = user?.id === memberId;
+  const canEdit = isOwnProfile || role === "admin" || role === "president";
 
   return (
     <main
@@ -123,9 +126,16 @@ export default function MemberProfilePage() {
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-10">
-        <div>
+        <div className="flex items-center gap-5 min-w-0">
+        <MemberAvatar name={profile.full_name} url={profile.avatar_url} size={80} />
+        <div className="min-w-0">
           <span className="block font-label text-xs uppercase tracking-[0.15em] mb-2" style={{ color: "var(--fai-accent)" }}>
             Member Profile
+            {canEdit && (
+              <Link href={isOwnProfile ? "/profile" : `/admin/users/${profile.id}`} className="ml-3 underline" style={{ color: "var(--fai-accent)" }}>
+                Edit
+              </Link>
+            )}
           </span>
           <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight text-on-surface leading-none">
             {profile.full_name ?? "Anonymous Diver"}
@@ -162,6 +172,7 @@ export default function MemberProfilePage() {
               </span>
             )}
           </div>
+        </div>
         </div>
 
         {/* Connect button */}

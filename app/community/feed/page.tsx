@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import MemberAvatar from "@/components/MemberAvatar";
 
 const EMOJIS = ["🎂", "🔥", "🤿", "💪"];
 
@@ -39,6 +40,7 @@ interface PbEntry {
   unit: string;
   created_at: string;
   celebrations: CelebGroup[];
+  avatar_url: string | null;
 }
 
 function nameColor(name: string | null): [string, string] {
@@ -135,7 +137,14 @@ export default function FeedPage() {
       celebMap[pb.id] = Object.values(groups);
     }
 
-    setEntries(pbs.map((pb) => ({ ...pb, celebrations: celebMap[pb.id] ?? [] })));
+    const avatarMap: Record<string, string | null> = {};
+    const { data: buddyProfiles } = await supabase
+      .rpc("public_profiles")
+      .select("id, avatar_url")
+      .in("id", [...new Set(pbs.map((p) => p.user_id))]);
+    for (const p of (buddyProfiles ?? []) as { id: string; avatar_url: string | null }[]) avatarMap[p.id] = p.avatar_url;
+
+    setEntries(pbs.map((pb) => ({ ...pb, celebrations: celebMap[pb.id] ?? [], avatar_url: avatarMap[pb.user_id] ?? null })));
     setLoading(false);
   }, [user]);
 
@@ -278,12 +287,12 @@ export default function FeedPage() {
                 <div className="p-5">
                   {/* Header row */}
                   <div className="flex items-center gap-3 mb-4">
-                    <div
-                      className="w-11 h-11 rounded-full flex items-center justify-center font-headline text-sm font-bold flex-shrink-0"
-                      style={{ background: avatarBg, border: `2px solid ${withAlpha(avatarText, "55")}`, color: avatarText }}
-                    >
-                      {initials(entry.display_name)}
-                    </div>
+                    <MemberAvatar
+                      name={entry.display_name}
+                      url={entry.avatar_url}
+                      size={44}
+                      tint={{ bg: avatarBg, text: avatarText, border: withAlpha(avatarText, "55") }}
+                    />
                     <div className="flex-1 min-w-0">
                       <p className="font-headline text-sm font-bold text-on-surface leading-tight truncate">
                         {entry.display_name ?? "A diver"}
