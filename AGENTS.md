@@ -27,9 +27,9 @@ Approved desktop nav (do not change):
 
 FAI = Freediving Association of India. The site is dark-themed, ocean/underwater aesthetic. The accent is a calm sea blue, `var(--fai-accent)` (`rgba(var(--fai-accent-rgb), a)` for transparency), set once in `app/globals.css`. Background is `#060e1b`.
 
-The site is **production-deployed** via `next start -p 8888`. After any change, a rebuild is required:
+The site runs as a production build (`next start`), so after any change a rebuild is required:
 ```bash
-npm run build && npx next start -p 8888
+npm run build && npm start
 ```
 
 ---

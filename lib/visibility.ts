@@ -2,9 +2,13 @@
  * Underwater visibility outlook — server-side data access.
  *
  * The forecast itself is produced outside this app by the vizforecast pipeline
- * (cron, twice daily for the featured destinations; on demand for a tapped
- * point via its loopback API on :8734). This module only reads what that
- * pipeline has already written and shrinks it for the browser.
+ * (on a schedule for the featured destinations; on demand for a tapped
+ * point via its local API). This module only reads what that pipeline has
+ * already written and shrinks it for the browser.
+ *
+ * Both locations come from the environment (VIZ_HOME, VIZ_API) and have no
+ * default: without them the visibility tool simply has no data, as in CI or a
+ * contributor's checkout.
  *
  * Nothing here is safe to import from a client component: it touches the
  * filesystem and reads a registry outside the Next.js project.
@@ -12,15 +16,14 @@
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import os from "node:os";
 
 import { DepthKind } from "./visibilityWire";
 
-/** Where the forecast pipeline lives. Overridable so this isn't pinned to one box. */
-const VIZ_HOME = process.env.VIZ_HOME ?? path.join(os.homedir(), "varkala-vis");
+/** Where the forecast pipeline writes its output (absolute path), if configured. */
+const VIZ_HOME: string | null = process.env.VIZ_HOME ? path.resolve(process.env.VIZ_HOME) : null;
 
-/** The on-demand forecast API (loopback only — never reachable from a browser). */
-export const VIZ_API = process.env.VIZ_API ?? "http://127.0.0.1:8734";
+/** Base URL of the on-demand forecast API, if configured. Server-side only. */
+export const VIZ_API: string | null = process.env.VIZ_API || null;
 
 /**
  * Tap targets are snapped to this grid before anything else looks at them.
@@ -70,6 +73,7 @@ interface RawRegistry {
 let registryCache: { mtimeMs: number; sites: RawSite[] } | null = null;
 
 async function rawSites(): Promise<RawSite[]> {
+  if (!VIZ_HOME) return [];
   const file = path.join(VIZ_HOME, "sites.json");
   // No pipeline on this machine (CI, a contributor's checkout): no destinations,
   // rather than a build that dies prerendering /tools/visibility.
@@ -107,7 +111,7 @@ export async function destinations(): Promise<Destination[]> {
 }
 
 async function dataDirFor(slug: string): Promise<string | null> {
-  if (!SLUG_RE.test(slug)) return null;
+  if (!VIZ_HOME || !SLUG_RE.test(slug)) return null;
   const site = (await rawSites()).find((s) => s.slug === slug);
   if (!site) return null;
   // data_dir comes from the registry, not the request, but keep it inside
@@ -383,7 +387,7 @@ export async function siteGrid(slug: string): Promise<CompactGrid | null> {
 
 /** Full grid for an on-demand tapped area, or null if it isn't ready. */
 export async function areaGrid(key: string): Promise<CompactGrid | null> {
-  if (!AREA_KEY_RE.test(key)) return null;
+  if (!VIZ_HOME || !AREA_KEY_RE.test(key)) return null;
   const dir = path.resolve(VIZ_HOME, "public", "area", key);
   const root = path.join(VIZ_HOME, "public", "area");
   if (!dir.startsWith(root + path.sep)) return null;
