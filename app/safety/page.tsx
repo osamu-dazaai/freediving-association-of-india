@@ -296,7 +296,7 @@ export default function SafetyPage() {
           </h2>
           <p className="font-body text-on-surface-variant mb-8 max-w-xl mx-auto leading-relaxed">
             The safest way to learn freediving is under qualified supervision.
-            Find a certified AIDA or Molchanovs instructor in India through our
+            Find a certified freediving instructor in India through our
             directory.
           </p>
           <div className="flex gap-4 justify-center flex-wrap">

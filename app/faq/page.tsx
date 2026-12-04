@@ -57,7 +57,7 @@ const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "What is the minimum age for freediving?",
         answer:
-          "Most AIDA and Molchanovs courses require participants to be at least 18 years old, though some agencies allow 16-year-olds with written parental consent. Children as young as 12 can take junior-specific introduction courses under appropriate supervision. Always check with your chosen school before booking.",
+          "Most freediving courses require participants to be at least 18 years old, though some agencies allow 16-year-olds with written parental consent. Children as young as 12 can take junior-specific introduction courses under appropriate supervision. Always check with your chosen school before booking.",
       },
       {
         question: "Is freediving dangerous?",
@@ -89,7 +89,7 @@ const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "Which freediving certification should I get in India?",
         answer:
-          "AIDA International and Molchanovs are the most popular in India. Both are globally recognised. AIDA has wider school availability; Molchanovs has a slightly more structured progression. For beginners, an AIDA 1★ + 2★ combo package is the most common starting point. SSI and PADI freediving certifications are also available at some schools.",
+          "AIDA, Molchanovs, SSI and PADI all teach freediving in India, and all four are globally recognised. Their entry-level courses cover much the same ground, so the instructor matters more than the agency. If you want to compete at AIDA events, you will need an AIDA certification.",
       },
       {
         question: "What is AIDA 1★ vs AIDA 2★?",

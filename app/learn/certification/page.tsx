@@ -4,7 +4,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Freediving Certification Guide India — AIDA, Molchanovs, SSI | FAI",
+  title: "Freediving Certification Guide India — AIDA, Molchanovs, SSI, PADI | FAI",
   description:
     "Complete guide to freediving certifications in India: AIDA 1★–4★, Molchanovs Wave 1–4, SSI, and PADI. Prerequisites, skills, depth limits, INR costs, and where to certify in India.",
   keywords: [
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://freedivingindia.org/learn/certification" },
   openGraph: {
-    title: "Freediving Certification Guide India — AIDA, Molchanovs, SSI | FAI",
+    title: "Freediving Certification Guide India — AIDA, Molchanovs, SSI, PADI | FAI",
     description:
-      "AIDA 1★–4★, Molchanovs Wave 1–4: prerequisites, skills, depth limits, and INR cost ranges for every freediving certification level in India.",
+      "AIDA 1★–4★, Molchanovs Wave 1–4, SSI and PADI: prerequisites, skills, depth limits, and INR cost ranges for every freediving certification level in India.",
     url: "https://freedivingindia.org/learn/certification",
     type: "article",
   },
@@ -232,12 +232,12 @@ const COMPARISON: ComparisonRow[] = [
 
 const faqs = [
   {
-    q: "Which certification is best for beginners in India — AIDA or Molchanovs?",
-    a: "Either is excellent. AIDA has wider school availability across India, so you'll have more options for where to learn. Molchanovs tends to have a more structured technique curriculum. If there's a Molchanovs school near you, it's worth considering. Otherwise, start with AIDA — you can cross-train later if needed.",
+    q: "Which certification is best for beginners in India?",
+    a: "Any of them. AIDA, Molchanovs, SSI and PADI all teach a recognised entry-level course covering much the same skills, and you can cross-train later. Choose an experienced, safety-first instructor teaching somewhere you can get to; that matters more than the agency.",
   },
   {
-    q: "Are AIDA and Molchanovs certifications interchangeable?",
-    a: "They are generally accepted interchangeably by dive operators. For competition, AIDA certifications are the standard, though Molchanovs schools typically teach AIDA-aligned standards for depth and time minimums. Check with your destination operator if you have specific requirements.",
+    q: "Are certifications from different agencies interchangeable?",
+    a: "Dive operators generally accept AIDA, Molchanovs, SSI and PADI certifications at equivalent levels. For AIDA competitions you need an AIDA certification. Check with your destination operator if you have specific requirements.",
   },
   {
     q: "How long should I wait between AIDA 2★ and AIDA 3★?",
@@ -249,7 +249,7 @@ const faqs = [
   },
   {
     q: "Is PADI freediving certification good?",
-    a: "PADI Freediver certifications (Basic, Freediver, Advanced) are recognised internationally. However, PADI certification is less common in India — most schools here run AIDA or Molchanovs programmes. PADI Freediver is generally equivalent to AIDA 2★ for recreational purposes.",
+    a: "PADI Freediver certifications (Basic, Freediver, Advanced) are recognised internationally. However, PADI freediving courses are less widely offered in India than some other agencies'. PADI Freediver is generally equivalent to AIDA 2★ for recreational purposes.",
   },
   {
     q: "Where can I get certified in India?",
@@ -271,7 +271,7 @@ const howToSchema = {
   name: "How to Get Freediving Certified in India",
   description: "Step-by-step guide to choosing and completing a freediving certification in India — from AIDA 1★ to advanced levels.",
   step: [
-    { "@type": "HowToStep", name: "Choose your agency (AIDA or Molchanovs)", text: "AIDA has wider India availability; Molchanovs has a structured technique focus. Both are globally recognised." },
+    { "@type": "HowToStep", name: "Choose an instructor", text: "AIDA, Molchanovs, SSI and PADI are all globally recognised. Pick an experienced instructor you trust; the agency matters less." },
     { "@type": "HowToStep", name: "Book a beginner course (AIDA 1★/2★ or Wave 1)", text: "Most beginners do a combined 1★+2★ package over 2–3 days in the Andamans, Bhogwe, or Pondicherry." },
     { "@type": "HowToStep", name: "Complete pool and open water sessions", text: "Theory, pool practice (static + dynamic), then open water depth dives. Equalization is the key skill." },
     { "@type": "HowToStep", name: "Pass the assessments", text: "Each level has minimum depth, static time, and dynamic distance requirements. Instructors guide you through each." },
@@ -398,7 +398,7 @@ export default function CertificationPage() {
             <br /><span style={{ color: "var(--fai-accent)" }}>in India</span>
           </h1>
           <p className="text-xl font-body leading-relaxed" style={{ color: "#a3abbd" }}>
-            Every AIDA and Molchanovs level explained — prerequisites, skills, depth limits,
+            Every freediving certification level explained — prerequisites, skills, depth limits,
             INR costs, and where to certify across India.
           </p>
           <div className="flex gap-4 mt-8 justify-center flex-wrap">
@@ -666,7 +666,7 @@ export default function CertificationPage() {
               Ready to get certified?
             </h2>
             <p className="font-body mb-8" style={{ color: "#a3abbd" }}>
-              Find a certified AIDA or Molchanovs instructor near you, or explore dive locations
+              Find a certified freediving instructor near you, or explore dive locations
               to plan your first course.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
