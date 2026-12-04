@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useAuth, UserRole } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
 import CitySelect from "@/components/CitySelect";
+import ApprovalsPanel from "@/components/ApprovalsPanel";
 
 interface Card {
   href: string;
@@ -59,8 +60,8 @@ function getSections(role: UserRole): Section[] {
       {
         title: "Overview",
         cards: [
-          { href: "/admin/users", icon: "group", label: "Member Management", desc: "View all members, search, and assign roles.", accent: true },
-          { href: "/admin/instructors", icon: "school", label: "Manage Instructors", desc: "Add or remove instructors from the directory.", accent: true },
+          { href: "/admin/users", icon: "group", label: "Member Management", desc: "Members and roles; safety and judge invite links and approvals.", accent: true },
+          { href: "/admin/instructors", icon: "school", label: "Manage Instructors", desc: "Instructor invite link and approvals; add or remove directory listings.", accent: true },
           { href: "/admin/records", icon: "trophy", label: "National Records", desc: "Edit the AIDA records shown on the Records page and the Abyss.", accent: true },
           { href: "/dashboard/courses", icon: "calendar_today", label: "My Courses", desc: "Manage your bookable courses (if you're listed as an instructor).", accent: true },
           { href: "/admin/events", icon: "event", label: "Manage Events", desc: "Create, edit, and delete events on the public calendar.", accent: true },
@@ -460,6 +461,7 @@ export default function DashboardPage() {
 
       {/* Sections */}
       <div className="flex flex-col gap-10">
+        {(role === "admin" || role === "president") && <ApprovalsPanel />}
         {sections.map((section) => (
           <div key={section.title ?? "main"}>
             {section.title && (

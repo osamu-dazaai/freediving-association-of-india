@@ -31,6 +31,12 @@ export default function SafetyAdmin() {
   // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
   useEffect(() => { load(); }, [load]);
 
+  // Dashboard links land here with #<id>; the panel renders after auth
+  // loads, too late for the browser's own jump, so scroll once it exists.
+  useEffect(() => {
+    if (window.location.hash === `#safeties`) document.getElementById("safeties")?.scrollIntoView({ block: "start" });
+  }, []);
+
   const run = async (key: string, fn: () => PromiseLike<{ error: { message: string } | null }>) => {
     setBusy(key);
     setError(null);
@@ -51,7 +57,7 @@ export default function SafetyAdmin() {
   const label = (p: Person) => p.full_name || p.email || "Unnamed member";
 
   return (
-    <section className="glass neon-border p-6 mb-10">
+    <section id="safeties" className="glass neon-border p-6 mb-10 scroll-mt-28">
       <h2 className="font-headline text-xl font-bold text-on-surface mb-1">Safeties</h2>
       <p className="font-body text-sm text-on-surface-variant mb-5 leading-relaxed">
         Share the link with the safeties. Anyone who signs up or signs in through it waits here until you approve

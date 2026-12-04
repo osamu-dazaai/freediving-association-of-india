@@ -93,6 +93,13 @@ export default function ApplicationsAdmin({ kind, onApproved }: { kind: Applicat
   // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
   useEffect(() => { load(); }, [load]);
 
+  const SECTION_ID = `${kind}-applications`;
+  // Dashboard links land here with #<id>; the panel renders after auth
+  // loads, too late for the browser's own jump, so scroll once it exists.
+  useEffect(() => {
+    if (window.location.hash === `#${SECTION_ID}`) document.getElementById(SECTION_ID)?.scrollIntoView({ block: "start" });
+  }, [SECTION_ID]);
+
   const act = async (userId: string, fn: () => PromiseLike<{ error: { message: string } | null }>) => {
     setBusy(userId);
     setError(null);
@@ -116,7 +123,7 @@ export default function ApplicationsAdmin({ kind, onApproved }: { kind: Applicat
   };
 
   return (
-    <section className="glass neon-border p-6 mb-10">
+    <section id={SECTION_ID} className="glass neon-border p-6 mb-10 scroll-mt-28">
       <h2 className="font-headline text-xl font-bold text-on-surface mb-1">{cfg.title}</h2>
       <p className="font-body text-sm text-on-surface-variant mb-5 leading-relaxed">{cfg.blurb}</p>
 
