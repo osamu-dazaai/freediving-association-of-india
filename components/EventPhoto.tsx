@@ -13,7 +13,7 @@ export default function EventPhoto({
   caption,
   priority = false,
   className = "",
-  focus = "50% 50%",
+  focus,
 }: {
   photo: Photo;
   aspect?: string;
@@ -23,13 +23,13 @@ export default function EventPhoto({
   caption?: string;
   priority?: boolean;
   className?: string;
-  /** object-position: where to anchor the crop, e.g. "50% 15%" to keep a raised hand. */
+  /** object-position override; defaults to the photo's own focus, else centred. */
   focus?: string;
 }) {
   return (
     <figure className={`m-0 min-w-0 ${className}`}>
       <div className="relative overflow-hidden" style={{ aspectRatio: aspect, borderRadius: "var(--radius-card)" }}>
-        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" style={{ objectPosition: focus }} />
+        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" style={{ objectPosition: focus ?? photo.focus ?? "50% 50%" }} />
       </div>
       <figcaption className="font-body text-xs text-on-surface-variant mt-2">
         {caption ?? photo.title} <span style={{ opacity: 0.6 }}>· {PHOTO_CREDIT}</span>

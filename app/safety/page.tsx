@@ -162,7 +162,6 @@ export default function SafetyPage() {
         <EventPhoto
           photo={photo("viky4475")}
           sizes="(min-width: 768px) 560px, 100vw"
-          focus="50% 8%"
           caption="The surface protocol: breathe, mask off, OK sign, “I am OK”"
         />
         <EventPhoto
