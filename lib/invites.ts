@@ -37,17 +37,37 @@ interface Remembered {
 
 const KEY = "fai_invite";
 
-export function rememberInvite(invite: Remembered): void {
-  try { localStorage.setItem(KEY, JSON.stringify(invite)); } catch { /* storage blocked: the page redeems directly instead */ }
+/**
+ * One person can be a safety, a judge and an instructor, and may open all
+ * three links before they have an account — so one invite is kept per kind,
+ * and a newer link of the same kind replaces the older one.
+ */
+function readRemembered(): Remembered[] {
+  const raw = localStorage.getItem(KEY);
+  if (!raw) return [];
+  const parsed: unknown = JSON.parse(raw);
+  // Before 2026-12-04 a single invite object was stored here.
+  const list = Array.isArray(parsed) ? parsed : [parsed];
+  return list.filter((i): i is Remembered =>
+    !!i && typeof i === "object" && typeof (i as Remembered).token === "string"
+    && (INVITE_KINDS as readonly string[]).includes((i as Remembered).kind));
 }
 
-function takeInvite(): Remembered | null {
+export function rememberInvite(invite: Remembered): void {
   try {
-    const raw = localStorage.getItem(KEY);
+    const others = readRemembered().filter((i) => i.kind !== invite.kind);
+    localStorage.setItem(KEY, JSON.stringify([...others, invite]));
+  } catch { /* storage blocked: the page redeems directly instead */ }
+}
+
+function takeInvites(): Remembered[] {
+  try {
+    const list = readRemembered();
     localStorage.removeItem(KEY);
-    return raw ? (JSON.parse(raw) as Remembered) : null;
+    return list;
   } catch {
-    return null;
+    try { localStorage.removeItem(KEY); } catch { /* storage blocked */ }
+    return [];
   }
 }
 
@@ -62,11 +82,11 @@ export async function redeemInvite(
   return { status: data as InviteStatus };
 }
 
-/** Called once a session exists; does nothing unless an invite was remembered. */
+/** Called once a session exists; redeems every invite remembered in this browser. */
 export async function redeemRememberedInvite(): Promise<void> {
-  const invite = takeInvite();
   // An application without details cannot be redeemed; the person finishes
-  // it by reopening the link while signed in.
-  if (!invite || (needsDetails(invite.kind) && !invite.details)) return;
-  await redeemInvite(invite.token, invite.kind, invite.details);
+  // it by reopening the link while signed in. One failing (say, an expired
+  // link) must not stop the others.
+  const ready = takeInvites().filter((i) => !needsDetails(i.kind) || i.details);
+  await Promise.allSettled(ready.map((i) => redeemInvite(i.token, i.kind, i.details)));
 }
