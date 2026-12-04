@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
-import InstructorApplications from "@/components/InstructorApplications";
+import ApplicationsAdmin from "@/components/ApplicationsAdmin";
 
 const CERTIFICATIONS = ["Molchanovs", "AIDA", "SSI", "PADI"] as const;
 type Certification = typeof CERTIFICATIONS[number];
@@ -123,7 +123,7 @@ export default function InstructorsAdminPage() {
         <p className="font-body text-on-surface-variant mt-1">Add or remove instructors from the public directory.</p>
       </div>
 
-      <InstructorApplications onApproved={() => setListVersion((v) => v + 1)} />
+      <ApplicationsAdmin kind="instructor" onApproved={() => setListVersion((v) => v + 1)} />
 
       {/* Add form */}
       <section className="glass neon-border p-6 mb-10">
