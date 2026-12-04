@@ -1,3 +1,4 @@
+import { withAlpha } from "@/lib/color";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -96,12 +97,12 @@ export default function MentalTrainingPage() {
       {/* Header */}
       <div className="mb-16">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           Learn · Freediving Psychology
         </span>
-        <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6">
+        <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6">
           Mental Training for Freediving
         </h1>
         <p className="font-body text-xl text-on-surface-variant max-w-2xl leading-relaxed">
@@ -136,7 +137,7 @@ export default function MentalTrainingPage() {
             { icon: "psychology", label: "CO₂ Tolerance", body: "Mental framing of the urge to breathe as information, not danger, extends dives safely." },
           ].map((c) => (
             <div key={c.label} className="glass p-6 neon-border">
-              <span className="material-symbols-outlined text-3xl mb-3 block" style={{ color: "#00F0FF" }}>
+              <span className="material-symbols-outlined text-3xl mb-3 block" style={{ color: "var(--fai-accent)" }}>
                 {c.icon}
               </span>
               <h3 className="font-headline text-lg font-bold text-on-surface mb-2">{c.label}</h3>
@@ -153,7 +154,7 @@ export default function MentalTrainingPage() {
         </h2>
         <p className="font-body text-on-surface-variant leading-relaxed mb-8">
           A consistent pre-dive routine trains the nervous system to enter a calm state
-          on cue — the same way a musician's fingers know a piece before the brain
+          on cue — the same way a musician&apos;s fingers know a piece before the brain
           consciously starts. Run this sequence before every training session and it
           becomes automatic before every competition.
         </p>
@@ -193,11 +194,11 @@ export default function MentalTrainingPage() {
             <div
               key={item.step}
               className="flex gap-6 glass p-6"
-              style={{ border: "1px solid rgba(0,240,255,0.1)" }}
+              style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}
             >
               <div
-                className="font-headline text-2xl font-black flex-shrink-0 w-12"
-                style={{ color: "#00F0FF" }}
+                className="font-headline text-2xl font-bold flex-shrink-0 w-12"
+                style={{ color: "var(--fai-accent)" }}
               >
                 {item.step}
               </div>
@@ -225,7 +226,7 @@ export default function MentalTrainingPage() {
               title: "Internal visualization",
               desc: "You are inside your body, experiencing the dive as you would in reality — feeling the water, the pressure, the rhythm of your kick. Most effective for technique refinement.",
               tag: "Most effective",
-              tagColor: "#00F0FF",
+              tagColor: "var(--fai-accent)",
             },
             {
               title: "External visualization",
@@ -243,11 +244,11 @@ export default function MentalTrainingPage() {
             <div
               key={v.title}
               className="glass p-6"
-              style={{ border: `1px solid ${v.tagColor}25` }}
+              style={{ border: `1px solid ${withAlpha(v.tagColor, "25")}` }}
             >
               <span
                 className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5 inline-block mb-3"
-                style={{ background: `${v.tagColor}12`, color: v.tagColor, borderRadius: 3 }}
+                style={{ background: `${withAlpha(v.tagColor, "12")}`, color: v.tagColor, borderRadius: 3 }}
               >
                 {v.tag}
               </span>
@@ -258,18 +259,18 @@ export default function MentalTrainingPage() {
         </div>
         <div
           className="mt-8 p-6 rounded-lg"
-          style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.1)" }}
+          style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}
         >
           <h3 className="font-headline text-lg font-bold text-on-surface mb-2">Visualization script template</h3>
           <p className="font-body text-sm text-on-surface-variant leading-relaxed">
             <em>
-              "I float face-down at the surface. My body is heavy and warm. I take my
+              &quot;I float face-down at the surface. My body is heavy and warm. I take my
               final breath and relax my face. I duck-dive — the water closes over me. I
               feel my body become weightless. My arms are at my side, my kick is slow and
               rhythmic. The pressure builds around my ears — I equalize — no resistance.
               The blue fades to deep indigo. I reach the plate, touch it, and begin
               rising. The light grows. I surface — my airway opens — I breathe easily.
-              I'm calm. I'm complete."
+              I&apos;m calm. I&apos;m complete.&quot;
             </em>
           </p>
         </div>
@@ -299,12 +300,12 @@ export default function MentalTrainingPage() {
               <li>Diver surfaces early or panics</li>
             </ol>
           </div>
-          <div className="glass p-6" style={{ border: "1px solid rgba(0,240,255,0.2)" }}>
-            <h3 className="font-headline text-base font-bold mb-3" style={{ color: "#00F0FF" }}>
+          <div className="glass p-6" style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.2)" }}>
+            <h3 className="font-headline text-base font-bold mb-3" style={{ color: "var(--fai-accent)" }}>
               The relaxation cycle (trained)
             </h3>
             <ol className="font-body text-sm text-on-surface-variant space-y-2 list-decimal list-inside">
-              <li>Contraction occurs — diver labels it "CO₂, not danger"</li>
+              <li>Contraction occurs — diver labels it &quot;CO₂, not danger&quot;</li>
               <li>Brain does not escalate arousal</li>
               <li>Diver consciously relaxes face and shoulders</li>
               <li>O₂ consumption stays low</li>
@@ -313,8 +314,8 @@ export default function MentalTrainingPage() {
           </div>
         </div>
         <p className="font-body text-on-surface-variant leading-relaxed">
-          The labelling technique — silently naming what you feel ("contraction", "urge",
-          "CO₂") — creates psychological distance from the sensation. Instead of
+          The labelling technique — silently naming what you feel (&quot;contraction&quot;, &quot;urge&quot;,
+          &quot;CO₂&quot;) — creates psychological distance from the sensation. Instead of
           <em> being</em> the panic, you are <em>observing</em> it. This metacognitive
           shift is trainable through meditation and is one reason why experienced meditators
           often progress quickly in freediving.
@@ -347,7 +348,7 @@ export default function MentalTrainingPage() {
             >
               <span
                 className="material-symbols-outlined text-xl flex-shrink-0 mt-0.5"
-                style={{ color: "#00F0FF" }}
+                style={{ color: "var(--fai-accent)" }}
               >
                 check_circle
               </span>
@@ -382,7 +383,7 @@ export default function MentalTrainingPage() {
                 "If you feel very nervous, reframe: 'arousal = readiness' — the physiology is the same",
               ].map((tip) => (
                 <li key={tip} className="flex gap-3">
-                  <span style={{ color: "#00F0FF" }}>→</span>
+                  <span style={{ color: "var(--fai-accent)" }}>→</span>
                   {tip}
                 </li>
               ))}
@@ -427,14 +428,14 @@ export default function MentalTrainingPage() {
             { icon: "sports", title: "Dry static practice", duration: "1–2 sessions/week", desc: "Lie on a mat, hyperventilate safely (2–3 breaths only), then hold. Observe contractions without acting. Always have a buddy present." },
           ].map((p) => (
             <div key={p.title} className="glass p-6 card-hover" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
-              <span className="material-symbols-outlined text-2xl mb-3 block" style={{ color: "#00F0FF" }}>
+              <span className="material-symbols-outlined text-2xl mb-3 block" style={{ color: "var(--fai-accent)" }}>
                 {p.icon}
               </span>
               <div className="flex items-start justify-between gap-2 mb-2">
                 <h3 className="font-headline text-base font-bold text-on-surface">{p.title}</h3>
                 <span
                   className="font-label text-[9px] uppercase tracking-widest px-2 py-0.5 flex-shrink-0"
-                  style={{ background: "rgba(0,240,255,0.1)", color: "#00F0FF", borderRadius: 3 }}
+                  style={{ background: "rgba(var(--fai-accent-rgb),0.1)", color: "var(--fai-accent)", borderRadius: 3 }}
                 >
                   {p.duration}
                 </span>
@@ -461,7 +462,7 @@ export default function MentalTrainingPage() {
                 {faq.q}
                 <span
                   className="material-symbols-outlined text-xl flex-shrink-0 transition-transform group-open:rotate-180"
-                  style={{ color: "#00F0FF" }}
+                  style={{ color: "var(--fai-accent)" }}
                 >
                   expand_more
                 </span>
@@ -487,10 +488,10 @@ export default function MentalTrainingPage() {
           <Link href="/training" className="fai-btn">
             Training Plans & Drills
           </Link>
-          <Link href="/tools/breathing-tables" className="fai-btn" style={{ background: "transparent", border: "1px solid rgba(0,240,255,0.4)" }}>
+          <Link href="/tools/breathing-tables" className="fai-btn" style={{ background: "transparent", border: "1px solid rgba(var(--fai-accent-rgb),0.4)" }}>
             Breathing Table Generator
           </Link>
-          <Link href="/learn/physiology" className="fai-btn" style={{ background: "transparent", border: "1px solid rgba(0,240,255,0.4)" }}>
+          <Link href="/learn/physiology" className="fai-btn" style={{ background: "transparent", border: "1px solid rgba(var(--fai-accent-rgb),0.4)" }}>
             Physiology Guide
           </Link>
         </div>

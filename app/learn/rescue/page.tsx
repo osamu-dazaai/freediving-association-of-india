@@ -1,3 +1,4 @@
+import { withAlpha } from "@/lib/color";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -196,12 +197,12 @@ export default function RescuePage() {
         {/* Hero */}
         <section className="px-6 max-w-4xl mx-auto mb-20">
           <span
-            className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
+            className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
             style={{ color: "#ff716c" }}
           >
             Critical Safety Knowledge
           </span>
-          <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
+          <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6 leading-none">
             Buddy Rescue<br />& Emergency<br />Response
           </h1>
           <p className="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl">
@@ -294,7 +295,7 @@ export default function RescuePage() {
               <div key={step} className="glass p-7 flex gap-6 items-start" style={{ border: "1px solid rgba(255,113,108,0.2)" }}>
                 <div className="flex-shrink-0 flex flex-col items-center gap-2">
                   <div
-                    className="font-headline text-3xl font-black leading-none"
+                    className="font-headline text-3xl font-bold leading-none"
                     style={{ color: "rgba(255,113,108,0.3)" }}
                   >
                     {step}
@@ -333,7 +334,7 @@ export default function RescuePage() {
                 <ul className="space-y-3">
                   {duties.map((d) => (
                     <li key={d} className="flex gap-3 items-start font-body text-sm text-on-surface-variant">
-                      <span style={{ color: "#00F0FF" }} className="mt-0.5 flex-shrink-0">▸</span>
+                      <span style={{ color: "var(--fai-accent)" }} className="mt-0.5 flex-shrink-0">▸</span>
                       {d}
                     </li>
                   ))}
@@ -353,12 +354,12 @@ export default function RescuePage() {
           </p>
           <div className="space-y-4">
             {scenarios.map(({ scenario, action, severity, color }) => (
-              <div key={scenario} className="glass p-6" style={{ border: `1px solid ${color}25` }}>
+              <div key={scenario} className="glass p-6" style={{ border: `1px solid ${withAlpha(color, "25")}` }}>
                 <div className="flex flex-wrap items-center gap-3 mb-3">
                   <h3 className="font-headline text-sm font-bold text-on-surface">{scenario}</h3>
                   <span
                     className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5 ml-auto flex-shrink-0"
-                    style={{ background: `${color}15`, border: `1px solid ${color}40`, borderRadius: 3, color }}
+                    style={{ background: `${withAlpha(color, "15")}`, border: `1px solid ${withAlpha(color, "40")}`, borderRadius: 3, color }}
                   >
                     {severity}
                   </span>

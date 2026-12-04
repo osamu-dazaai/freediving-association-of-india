@@ -93,7 +93,7 @@ export default function DepthCalculator() {
 
   const inputStyle: React.CSSProperties = {
     background: "rgba(255,255,255,0.04)",
-    border: "1px solid rgba(0,240,255,0.18)",
+    border: "1px solid rgba(var(--fai-accent-rgb),0.18)",
     borderRadius: 8,
     color: "#e0e8fb",
     fontFamily: "inherit",
@@ -134,10 +134,10 @@ export default function DepthCalculator() {
                   onClick={() => setUnit(u)}
                   className="px-4 py-3 font-label text-sm uppercase tracking-wider transition-colors"
                   style={{
-                    background: unit === u ? "rgba(0,240,255,0.15)" : "rgba(255,255,255,0.04)",
-                    border: `1px solid ${unit === u ? "rgba(0,240,255,0.5)" : "rgba(255,255,255,0.1)"}`,
+                    background: unit === u ? "rgba(var(--fai-accent-rgb),0.15)" : "rgba(255,255,255,0.04)",
+                    border: `1px solid ${unit === u ? "rgba(var(--fai-accent-rgb),0.5)" : "rgba(255,255,255,0.1)"}`,
                     borderRadius: 8,
-                    color: unit === u ? "#00F0FF" : "#a3abbd",
+                    color: unit === u ? "var(--fai-accent)" : "#a3abbd",
                   }}
                 >
                   {u}
@@ -211,12 +211,12 @@ export default function DepthCalculator() {
                 key={label}
                 className="p-4 text-center"
                 style={{
-                  background: "rgba(0,240,255,0.05)",
-                  border: "1px solid rgba(0,240,255,0.12)",
+                  background: "rgba(var(--fai-accent-rgb),0.05)",
+                  border: "1px solid rgba(var(--fai-accent-rgb),0.12)",
                   borderRadius: 8,
                 }}
               >
-                <span className="font-headline text-2xl font-black text-on-surface block">
+                <span className="font-headline text-2xl font-bold text-on-surface block">
                   {value}
                 </span>
                 <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">
@@ -247,7 +247,7 @@ export default function DepthCalculator() {
                   borderRadius: 8,
                 }}
               >
-                <span className="font-headline text-2xl font-black text-on-surface block">
+                <span className="font-headline text-2xl font-bold text-on-surface block">
                   {value}
                 </span>
                 <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">
@@ -272,7 +272,7 @@ export default function DepthCalculator() {
                 borderRadius: 8,
               }}
             >
-              <span className="font-headline text-2xl font-black text-on-surface block">
+              <span className="font-headline text-2xl font-bold text-on-surface block">
                 {(result.lungFraction * 100).toFixed(1)}%
               </span>
               <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">
@@ -287,7 +287,7 @@ export default function DepthCalculator() {
                 borderRadius: 8,
               }}
             >
-              <span className="font-headline text-2xl font-black text-on-surface block">
+              <span className="font-headline text-2xl font-bold text-on-surface block">
                 {result.lungVolume} L
               </span>
               <span className="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">
@@ -297,14 +297,14 @@ export default function DepthCalculator() {
             <div
               className="p-4 text-center"
               style={{
-                background: result.bloodShift ? "rgba(0,240,255,0.06)" : "rgba(255,255,255,0.03)",
-                border: `1px solid ${result.bloodShift ? "rgba(0,240,255,0.2)" : "rgba(255,255,255,0.08)"}`,
+                background: result.bloodShift ? "rgba(var(--fai-accent-rgb),0.06)" : "rgba(255,255,255,0.03)",
+                border: `1px solid ${result.bloodShift ? "rgba(var(--fai-accent-rgb),0.2)" : "rgba(255,255,255,0.08)"}`,
                 borderRadius: 8,
               }}
             >
               <span
-                className="font-headline text-xl font-black block"
-                style={{ color: result.bloodShift ? "#00F0FF" : "#a3abbd" }}
+                className="font-headline text-xl font-bold block"
+                style={{ color: result.bloodShift ? "var(--fai-accent)" : "#a3abbd" }}
               >
                 {result.bloodShift ? "Active" : "Not Active"}
               </span>
@@ -357,7 +357,7 @@ export default function DepthCalculator() {
         <div className="overflow-x-auto">
           <table className="w-full font-body text-sm">
             <thead>
-              <tr style={{ borderBottom: "1px solid rgba(0,240,255,0.15)" }}>
+              <tr style={{ borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.15)" }}>
                 {["Depth (m)", "Pressure (ATM)", "Lung Volume", "Notes"].map((h) => (
                   <th
                     key={h}
@@ -384,7 +384,7 @@ export default function DepthCalculator() {
                     key={d}
                     style={{
                       borderBottom: "1px solid rgba(255,255,255,0.05)",
-                      background: d === result.metres ? "rgba(0,240,255,0.05)" : "transparent",
+                      background: d === result.metres ? "rgba(var(--fai-accent-rgb),0.05)" : "transparent",
                     }}
                   >
                     <td className="py-3 pr-4 font-bold text-on-surface">{d} m</td>

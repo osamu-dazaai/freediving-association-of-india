@@ -32,7 +32,7 @@ export default function CMSEditor() {
   const [content, setContent]   = useState("");
   const [status, setStatus]     = useState<PostStatus>("draft");
 
-  const [fetching, setFetching]   = useState(!isNew);
+  const [fetching, setFetching]   = useState(!isNew && isSupabaseConfigured);
   const [saving, setSaving]       = useState(false);
   const [saveMsg, setSaveMsg]     = useState<string | null>(null);
   const [dirty, setDirty]         = useState(false);
@@ -51,7 +51,7 @@ export default function CMSEditor() {
 
   // ── Load existing post ────────────────────────────────────────────────────
   useEffect(() => {
-    if (isNew || !isSupabaseConfigured) { setFetching(false); return; }
+    if (isNew || !isSupabaseConfigured) return;
     supabase
       .from("posts")
       .select("*")
@@ -85,6 +85,7 @@ export default function CMSEditor() {
     setSlugConflict((data?.length ?? 0) > 0);
   }, [isNew, params.id]);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
   useEffect(() => { checkSlug(slug); }, [slug, checkSlug]);
 
   // ── Save with explicit status ─────────────────────────────────────────────
@@ -152,7 +153,7 @@ export default function CMSEditor() {
       {/* Top bar — sits below the fixed site Navbar (h-20 = 80px) */}
       <header
         className="flex items-center justify-between px-6 h-16 shrink-0 sticky top-20"
-        style={{ borderBottom: "1px solid rgba(0,240,255,0.1)", background: "rgba(6,14,27,0.95)" }}
+        style={{ borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.1)", background: "rgba(6,14,27,0.95)" }}
       >
         <div className="flex items-center gap-4">
           <Link
@@ -176,7 +177,7 @@ export default function CMSEditor() {
           {saveMsg && (
             <span
               className="font-body text-xs"
-              style={{ color: saveMsg.includes("!") || saveMsg.includes("draft") ? "#00F0FF" : "#ff716c" }}
+              style={{ color: saveMsg.includes("!") || saveMsg.includes("draft") ? "var(--fai-accent)" : "#ff716c" }}
             >
               {saveMsg}
             </span>
@@ -194,7 +195,7 @@ export default function CMSEditor() {
             onClick={() => save("draft")}
             disabled={saving || slugConflict}
             className="font-label text-xs uppercase tracking-wider px-4 py-2 transition-all"
-            style={{ background: "rgba(57,71,95,0.5)", color: "#a3abbd", border: "1px solid rgba(0,240,255,0.2)" }}
+            style={{ background: "rgba(57,71,95,0.5)", color: "#a3abbd", border: "1px solid rgba(var(--fai-accent-rgb),0.2)" }}
           >
             {saving ? "Saving…" : "Save Draft"}
           </button>
@@ -275,15 +276,15 @@ export default function CMSEditor() {
 
           {/* Write / Preview tabs */}
           <div>
-            <div className="flex gap-0 mb-0" style={{ borderBottom: "1px solid rgba(0,240,255,0.15)" }}>
+            <div className="flex gap-0 mb-0" style={{ borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.15)" }}>
               {(["write", "preview"] as Tab[]).map((t) => (
                 <button
                   key={t}
                   onClick={() => setTab(t)}
                   className="font-label text-xs uppercase tracking-wider px-5 py-3 transition-all"
                   style={{
-                    color:        tab === t ? "#00F0FF" : "rgba(163,171,189,0.6)",
-                    borderBottom: tab === t ? "2px solid #00F0FF" : "2px solid transparent",
+                    color:        tab === t ? "var(--fai-accent)" : "rgba(163,171,189,0.6)",
+                    borderBottom: tab === t ? "2px solid var(--fai-accent)" : "2px solid transparent",
                     marginBottom: "-1px",
                   }}
                 >

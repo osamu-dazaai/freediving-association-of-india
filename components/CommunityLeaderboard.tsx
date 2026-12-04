@@ -143,9 +143,9 @@ export default function CommunityLeaderboard() {
             <div
               key={label}
               className="glass text-center py-4 px-3"
-              style={{ border: "1px solid rgba(0,240,255,0.12)" }}
+              style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}
             >
-              <div className="font-headline text-xl font-black" style={{ color: "#00F0FF" }}>{value}</div>
+              <div className="font-headline text-xl font-bold" style={{ color: "var(--fai-accent)" }}>{value}</div>
               <div className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant mt-0.5">{label}</div>
             </div>
           ))}
@@ -160,9 +160,9 @@ export default function CommunityLeaderboard() {
             onClick={() => { setActive(d); resetForm(); }}
             className="px-6 py-3 font-headline font-bold text-sm uppercase tracking-wider transition-all"
             style={{
-              background: active === d ? "#00F0FF" : "rgba(57,71,95,0.38)",
+              background: active === d ? "var(--fai-accent)" : "rgba(57,71,95,0.38)",
               color:      active === d ? "#003640" : "#a3abbd",
-              border:     `1px solid ${active === d ? "#00F0FF" : "rgba(0,240,255,0.2)"}`,
+              border:     `1px solid ${active === d ? "var(--fai-accent)" : "rgba(var(--fai-accent-rgb),0.2)"}`,
             }}
           >
             {d}
@@ -195,7 +195,7 @@ export default function CommunityLeaderboard() {
                 className="grid px-5 py-3"
                 style={{
                   gridTemplateColumns: canManage ? "2rem 1fr auto auto auto" : "2rem 1fr auto auto",
-                  borderBottom: "1px solid rgba(0,240,255,0.1)",
+                  borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.1)",
                 }}
               >
                 {["#", "Name", "Result", "Date", ...(canManage ? [""] : [])].map((h) => (
@@ -212,7 +212,7 @@ export default function CommunityLeaderboard() {
                     gridTemplateColumns: canManage ? "2rem 1fr auto auto auto" : "2rem 1fr auto auto",
                   }}
                 >
-                  <span className="font-headline text-sm font-bold" style={{ color: i === 0 ? "#00F0FF" : "#a3abbd" }}>
+                  <span className="font-headline text-sm font-bold" style={{ color: i === 0 ? "var(--fai-accent)" : "#a3abbd" }}>
                     {i + 1}
                   </span>
                   <Link
@@ -221,7 +221,7 @@ export default function CommunityLeaderboard() {
                   >
                     {entry.display_name}
                   </Link>
-                  <span className="font-headline text-sm font-black" style={{ color: "#00F0FF" }}>
+                  <span className="font-headline text-sm font-bold" style={{ color: "var(--fai-accent)" }}>
                     {entry.result}
                   </span>
                   <span className="font-body text-xs text-on-surface-variant">
@@ -232,7 +232,7 @@ export default function CommunityLeaderboard() {
                       <button
                         onClick={() => startEdit(entry)}
                         className="font-label text-[10px] uppercase tracking-wider px-2 py-1 transition-all"
-                        style={{ color: "#00F0FF", border: "1px solid rgba(0,240,255,0.3)" }}
+                        style={{ color: "var(--fai-accent)", border: "1px solid rgba(var(--fai-accent-rgb),0.3)" }}
                       >
                         Edit
                       </button>
@@ -289,7 +289,7 @@ export default function CommunityLeaderboard() {
                   />
                 </div>
                 {submitMsg && (
-                  <p className="text-xs font-body" style={{ color: submitMsg.includes("!") ? "#00F0FF" : "#ff716c" }}>
+                  <p className="text-xs font-body" style={{ color: submitMsg.includes("!") ? "var(--fai-accent)" : "#ff716c" }}>
                     {submitMsg}
                   </p>
                 )}
@@ -307,7 +307,7 @@ export default function CommunityLeaderboard() {
             </div>
           ) : user ? (
             <div className="glass neon-border p-6 text-center">
-              <span className="material-symbols-outlined text-3xl mb-3 block" style={{ color: "#00F0FF" }}>
+              <span className="material-symbols-outlined text-3xl mb-3 block" style={{ color: "var(--fai-accent)" }}>
                 person
               </span>
               <p className="font-body text-sm text-on-surface-variant mb-4">

@@ -1,3 +1,4 @@
+import { withAlpha } from "@/lib/color";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -225,7 +226,7 @@ const itemListJsonLd = {
 
 const TIERS = [
   { key: "budget" as const, label: "Beginner", sub: "< ₹5k", color: "#4ade80" },
-  { key: "intermediate" as const, label: "Intermediate", sub: "₹5k–₹20k", color: "#00F0FF" },
+  { key: "intermediate" as const, label: "Intermediate", sub: "₹5k–₹20k", color: "var(--fai-accent)" },
   { key: "advanced" as const, label: "Advanced", sub: "₹20k+", color: "#c084fc" },
 ];
 
@@ -238,12 +239,12 @@ export default function GearPage() {
       <main className="min-h-screen pt-28 pb-24" style={{ background: "#060e1b" }}>
         {/* Hero */}
         <section className="max-w-4xl mx-auto px-6 mb-16 text-center reveal">
-          <p className="font-label text-xs uppercase tracking-[0.3em] mb-3" style={{ color: "#00F0FF" }}>
+          <p className="font-label text-xs uppercase tracking-[0.15em] mb-3" style={{ color: "var(--fai-accent)" }}>
             Equipment
           </p>
-          <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
+          <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6 leading-none">
             Freediving Gear Guide
-            <span style={{ color: "#00F0FF" }}> India</span>
+            <span style={{ color: "var(--fai-accent)" }}> India</span>
           </h1>
           <p className="font-body text-xl max-w-2xl mx-auto leading-relaxed text-on-surface-variant">
             The right gear makes every dive safer and more efficient. This guide covers every category
@@ -272,9 +273,9 @@ export default function GearPage() {
                 key={cat.id}
                 href={`#${cat.id}`}
                 className="glass px-4 py-2 font-label text-xs uppercase tracking-wider transition-colors hover:text-primary"
-                style={{ color: "#a3abbd", borderRadius: 8, border: "1px solid rgba(0,240,255,0.10)" }}
+                style={{ color: "#a3abbd", borderRadius: 8, border: "1px solid rgba(var(--fai-accent-rgb),0.10)" }}
               >
-                <span className="material-symbols-outlined text-sm align-middle mr-1" style={{ color: "#00F0FF" }}>
+                <span className="material-symbols-outlined text-sm align-middle mr-1" style={{ color: "var(--fai-accent)" }}>
                   {cat.icon}
                 </span>
                 {cat.title}
@@ -288,7 +289,7 @@ export default function GearPage() {
           {CATEGORIES.map((cat) => (
             <section key={cat.id} id={cat.id} className="reveal">
               <div className="flex items-center gap-3 mb-4">
-                <span className="material-symbols-outlined text-3xl" style={{ color: "#00F0FF" }}>
+                <span className="material-symbols-outlined text-3xl" style={{ color: "var(--fai-accent)" }}>
                   {cat.icon}
                 </span>
                 <h2 className="font-headline text-2xl md:text-3xl font-bold text-white">{cat.title}</h2>
@@ -303,7 +304,7 @@ export default function GearPage() {
                   <div
                     key={tier.key}
                     className="glass p-5"
-                    style={{ borderRadius: 12, border: `1px solid ${tier.color}22` }}
+                    style={{ borderRadius: 12, border: `1px solid ${withAlpha(tier.color, "22")}` }}
                   >
                     <div className="flex items-center gap-2 mb-4">
                       <span
@@ -338,12 +339,12 @@ export default function GearPage() {
               <div
                 className="flex gap-3 p-4"
                 style={{
-                  background: "rgba(0,240,255,0.05)",
-                  borderLeft: "3px solid #00F0FF",
+                  background: "rgba(var(--fai-accent-rgb),0.05)",
+                  borderLeft: "3px solid var(--fai-accent)",
                   borderRadius: "0 8px 8px 0",
                 }}
               >
-                <span className="material-symbols-outlined text-sm mt-0.5 shrink-0" style={{ color: "#00F0FF" }}>
+                <span className="material-symbols-outlined text-sm mt-0.5 shrink-0" style={{ color: "var(--fai-accent)" }}>
                   lightbulb
                 </span>
                 <p className="font-body text-sm leading-relaxed" style={{ color: "#a3abbd" }}>
@@ -364,7 +365,7 @@ export default function GearPage() {
               <div
                 key={q}
                 className="glass p-6"
-                style={{ borderRadius: 12, border: "1px solid rgba(0,240,255,0.08)" }}
+                style={{ borderRadius: 12, border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
               >
                 <h3 className="font-headline font-bold text-white mb-2">{q}</h3>
                 <p className="font-body text-sm leading-relaxed" style={{ color: "#a3abbd" }}>

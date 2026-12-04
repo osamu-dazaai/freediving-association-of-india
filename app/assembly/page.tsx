@@ -49,13 +49,13 @@ function ResultBar({ option, count, total, chosen }: { option: string; count: nu
     <div className="mb-3">
       <div className="flex justify-between items-center mb-1">
         <span className="font-body text-sm text-on-surface flex items-center gap-1.5">
-          {chosen && <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}>check_circle</span>}
+          {chosen && <span className="material-symbols-outlined text-sm" style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}>check_circle</span>}
           {option}
         </span>
-        <span className="font-label text-xs" style={{ color: "#00F0FF" }}>{pct}% · {count}</span>
+        <span className="font-label text-xs" style={{ color: "var(--fai-accent)" }}>{pct}% · {count}</span>
       </div>
-      <div style={{ height: 4, background: "rgba(0,240,255,0.08)", borderRadius: 2, overflow: "hidden" }}>
-        <div style={{ height: "100%", width: `${pct}%`, background: chosen ? "#00F0FF" : "rgba(0,240,255,0.35)", borderRadius: 2, transition: "width 0.5s ease" }} />
+      <div style={{ height: 4, background: "rgba(var(--fai-accent-rgb),0.08)", borderRadius: 2, overflow: "hidden" }}>
+        <div style={{ height: "100%", width: `${pct}%`, background: chosen ? "var(--fai-accent)" : "rgba(var(--fai-accent-rgb),0.35)", borderRadius: 2, transition: "width 0.5s ease" }} />
       </div>
     </div>
   );
@@ -90,9 +90,9 @@ function PollCard({
           <span
             className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5 inline-block mb-2"
             style={{
-              background: poll.type === "election" ? "rgba(101,175,255,0.1)" : "rgba(0,240,255,0.08)",
-              color: poll.type === "election" ? "#65afff" : "#00F0FF",
-              border: `1px solid ${poll.type === "election" ? "rgba(101,175,255,0.2)" : "rgba(0,240,255,0.15)"}`,
+              background: poll.type === "election" ? "rgba(101,175,255,0.1)" : "rgba(var(--fai-accent-rgb),0.08)",
+              color: poll.type === "election" ? "var(--color-secondary)" : "var(--fai-accent)",
+              border: `1px solid ${poll.type === "election" ? "rgba(101,175,255,0.2)" : "rgba(var(--fai-accent-rgb),0.15)"}`,
             }}
           >
             {poll.type}
@@ -102,9 +102,9 @@ function PollCard({
         <span
           className="font-label text-[10px] uppercase tracking-wider px-2 py-1 flex-shrink-0 ml-3"
           style={{
-            background: closed ? "rgba(57,71,95,0.4)" : "rgba(0,240,255,0.08)",
-            color: closed ? "#a3abbd" : "#00F0FF",
-            border: `1px solid ${closed ? "rgba(163,171,189,0.15)" : "rgba(0,240,255,0.2)"}`,
+            background: closed ? "rgba(57,71,95,0.4)" : "rgba(var(--fai-accent-rgb),0.08)",
+            color: closed ? "#a3abbd" : "var(--fai-accent)",
+            border: `1px solid ${closed ? "rgba(163,171,189,0.15)" : "rgba(var(--fai-accent-rgb),0.2)"}`,
           }}
         >
           {timeLeft(poll)}
@@ -135,8 +135,8 @@ function PollCard({
               disabled={!!voting}
               className="w-full text-left px-4 py-3 font-body text-sm transition-all"
               style={{
-                background: voting === opt ? "rgba(0,240,255,0.15)" : "rgba(0,240,255,0.04)",
-                border: "1px solid rgba(0,240,255,0.2)",
+                background: voting === opt ? "rgba(var(--fai-accent-rgb),0.15)" : "rgba(var(--fai-accent-rgb),0.04)",
+                border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
                 color: "#dee8ff",
               }}
             >
@@ -146,7 +146,7 @@ function PollCard({
         </div>
       ) : myVote && !showResults ? (
         <p className="font-body text-sm mt-3" style={{ color: "rgba(163,171,189,0.6)" }}>
-          You voted: <span style={{ color: "#00F0FF" }}>{myVote}</span>. Results visible after the poll closes.
+          You voted: <span style={{ color: "var(--fai-accent)" }}>{myVote}</span>. Results visible after the poll closes.
         </p>
       ) : !canVote && !closed ? (
         <p className="font-body text-xs mt-3" style={{ color: "rgba(163,171,189,0.4)" }}>
@@ -255,10 +255,10 @@ export default function AssemblyPage() {
 
       <div className="flex items-end justify-between mb-10">
         <div>
-          <span className="block font-label text-xs uppercase tracking-[0.3em] mb-2" style={{ color: "#00F0FF" }}>
+          <span className="block font-label text-xs uppercase tracking-[0.15em] mb-2" style={{ color: "var(--fai-accent)" }}>
             FAI Governance
           </span>
-          <h1 className="font-headline text-5xl font-black tracking-tighter text-on-surface">Assembly</h1>
+          <h1 className="font-headline text-5xl font-bold tracking-tight text-on-surface">Assembly</h1>
         </div>
         {canCreate && (
           <button onClick={() => setShowModal(true)} className="btn-primary text-sm py-3 px-6">

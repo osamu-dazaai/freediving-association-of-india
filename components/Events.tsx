@@ -15,10 +15,10 @@ interface Event {
 
 export default function Events() {
   const [events, setEvents] = useState<Event[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
 
   useEffect(() => {
-    if (!isSupabaseConfigured) { setLoading(false); return; }
+    if (!isSupabaseConfigured) return;
     supabase
       .from("events")
       .select("*")
@@ -44,7 +44,7 @@ export default function Events() {
       </div>
 
       <div className="text-center mb-16 reveal">
-        <h2 className="text-6xl md:text-8xl font-headline font-black uppercase tracking-tighter mb-4 text-on-surface">
+        <h2 className="text-6xl md:text-8xl font-headline font-bold tracking-tight mb-4 text-on-surface">
           Events
         </h2>
         <p className="text-on-surface-variant text-xl max-w-2xl mx-auto font-body">
@@ -70,13 +70,13 @@ export default function Events() {
                   className="flex items-center gap-2 px-3 py-1 w-fit rounded-full"
                   style={{
                     background: "rgba(6,14,27,0.6)",
-                    border: "1px solid rgba(0,240,255,0.2)",
+                    border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
                   }}
                 >
                   <div className="pulse-dot" />
                   <span
                     className="text-[10px] uppercase tracking-widest font-headline font-bold"
-                    style={{ color: "#00F0FF" }}
+                    style={{ color: "var(--fai-accent)" }}
                   >
                     {status}
                   </span>
@@ -94,7 +94,7 @@ export default function Events() {
                 )}
                 <div
                   className="flex items-center gap-2 mb-2"
-                  style={{ color: "rgba(0,240,255,0.7)" }}
+                  style={{ color: "rgba(var(--fai-accent-rgb),0.7)" }}
                 >
                   <span className="material-symbols-outlined text-sm">calendar_today</span>
                   <span className="text-xs font-headline uppercase tracking-widest">{date}</span>
@@ -102,7 +102,7 @@ export default function Events() {
                 {location && (
                   <div
                     className="flex items-center gap-2 mb-5"
-                    style={{ color: "rgba(0,240,255,0.7)" }}
+                    style={{ color: "rgba(var(--fai-accent-rgb),0.7)" }}
                   >
                     <span className="material-symbols-outlined text-sm">location_on</span>
                     <span className="text-xs font-headline uppercase tracking-widest">{location}</span>
@@ -115,7 +115,7 @@ export default function Events() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sm font-headline uppercase tracking-widest"
-                      style={{ color: "#00F0FF" }}
+                      style={{ color: "var(--fai-accent)" }}
                     >
                       Learn More
                     </a>
@@ -132,7 +132,7 @@ export default function Events() {
         <div className="glass neon-border p-16 text-center reveal max-w-2xl mx-auto">
           <span
             className="material-symbols-outlined text-4xl mb-4 block"
-            style={{ color: "rgba(0,240,255,0.4)" }}
+            style={{ color: "rgba(var(--fai-accent-rgb),0.4)" }}
           >
             event
           </span>

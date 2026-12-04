@@ -38,9 +38,9 @@ export default function BlogFilterClient({ staticPosts, dbPosts }: Props) {
             onClick={() => setTab(t)}
             className="font-label text-xs uppercase tracking-widest px-4 py-2 transition-all"
             style={{
-              background: tab === t ? "#00F0FF" : "rgba(0,240,255,0.06)",
+              background: tab === t ? "var(--fai-accent)" : "rgba(var(--fai-accent-rgb),0.06)",
               color: tab === t ? "#060e1b" : "#a3abbd",
-              border: `1px solid ${tab === t ? "#00F0FF" : "rgba(0,240,255,0.15)"}`,
+              border: `1px solid ${tab === t ? "var(--fai-accent)" : "rgba(var(--fai-accent-rgb),0.15)"}`,
               borderRadius: 4,
             }}
           >
@@ -71,9 +71,9 @@ export default function BlogFilterClient({ staticPosts, dbPosts }: Props) {
               <span
                 className="font-label text-[9px] uppercase tracking-widest px-2 py-0.5"
                 style={{
-                  background: "rgba(0,240,255,0.07)",
-                  color: "#00F0FF",
-                  border: "1px solid rgba(0,240,255,0.18)",
+                  background: "rgba(var(--fai-accent-rgb),0.07)",
+                  color: "var(--fai-accent)",
+                  border: "1px solid rgba(var(--fai-accent-rgb),0.18)",
                   borderRadius: 3,
                 }}
               >
@@ -89,7 +89,7 @@ export default function BlogFilterClient({ staticPosts, dbPosts }: Props) {
             <div className="mt-4 flex items-center justify-between">
               <span
                 className="inline-flex items-center gap-1 font-label text-xs uppercase tracking-wider"
-                style={{ color: "#00F0FF" }}
+                style={{ color: "var(--fai-accent)" }}
               >
                 Read article
                 <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -111,7 +111,7 @@ export default function BlogFilterClient({ staticPosts, dbPosts }: Props) {
       </div>
 
       {filtered.length === 0 && (
-        <div className="glass p-10 text-center" style={{ border: "1px solid rgba(0,240,255,0.08)" }}>
+        <div className="glass p-10 text-center" style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}>
           <p className="font-body text-on-surface-variant">No articles in this category yet.</p>
         </div>
       )}
@@ -149,7 +149,7 @@ export default function BlogFilterClient({ staticPosts, dbPosts }: Props) {
                 )}
                 <span
                   className="mt-4 inline-flex items-center gap-1 font-label text-xs uppercase tracking-wider"
-                  style={{ color: "#00F0FF" }}
+                  style={{ color: "var(--fai-accent)" }}
                 >
                   Read more
                   <span className="material-symbols-outlined text-sm">arrow_forward</span>

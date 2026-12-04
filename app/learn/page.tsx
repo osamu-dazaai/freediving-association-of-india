@@ -111,7 +111,7 @@ const faqs = [
   },
   {
     q: "What is the difference between AIDA, Molchanovs, SSI, and PADI freediving?",
-    a: "All four are internationally recognised freediving certification agencies. Molchanovs (founded by world record holder Natalia Molchanovs and continued by her son Alexey Molchanovs) is widely regarded as the gold standard for technique and education. AIDA International is the oldest body and runs the World Freediving Championships. SSI and PADI freediving courses are popular because many dive shops already teach these agencies. FAI recommends Molchanovs for the depth and quality of its curriculum.",
+    a: "All four are internationally recognised freediving certification agencies. AIDA International is the oldest freediving body and runs the World Freediving Championships. Molchanovs was founded by world record holder Alexey Molchanov. SSI and PADI freediving courses are widely available because many dive shops already teach these agencies. FAI does not favour one agency over another — the quality of your instructor matters more than the logo on the card.",
   },
   {
     q: "What is static apnea and why should I practise it?",
@@ -158,12 +158,12 @@ export default function LearnPage() {
       {/* Hero */}
       <section className="px-6 max-w-4xl mx-auto mb-20">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           Beginner&apos;s Guide
         </span>
-        <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
+        <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6 leading-none">
           How to Start<br />Freediving in India
         </h1>
         <p className="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl">
@@ -193,8 +193,8 @@ export default function LearnPage() {
               className="glass neon-border p-7 flex gap-6 items-start"
             >
               <div
-                className="font-headline text-4xl font-black flex-shrink-0 leading-none mt-1"
-                style={{ color: "rgba(0,240,255,0.18)" }}
+                className="font-headline text-4xl font-bold flex-shrink-0 leading-none mt-1"
+                style={{ color: "rgba(var(--fai-accent-rgb),0.18)" }}
               >
                 {number}
               </div>
@@ -217,7 +217,7 @@ export default function LearnPage() {
           Certification Levels at a Glance
         </h2>
         <p className="font-body text-on-surface-variant mb-10 max-w-2xl">
-          Most agencies follow a similar progression. FAI recommends Molchanovs for the quality and depth of its curriculum.
+          Most agencies follow a similar progression. The levels below use Molchanovs names; AIDA, SSI and PADI have close equivalents.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
@@ -228,8 +228,8 @@ export default function LearnPage() {
           ].map(({ level, duration, depth, focus }) => (
             <div key={level} className="glass neon-border p-6">
               <div
-                className="font-headline text-2xl font-black mb-1"
-                style={{ color: "#00F0FF" }}
+                className="font-headline text-2xl font-bold mb-1"
+                style={{ color: "var(--fai-accent)" }}
               >
                 {level}
               </div>

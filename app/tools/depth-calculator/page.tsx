@@ -72,12 +72,12 @@ export default function DepthCalculatorPage() {
           All Tools
         </a>
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
           style={{ color: "#7B61FF" }}
         >
           Planning Tool
         </span>
-        <h1 className="font-headline text-5xl md:text-6xl font-black tracking-tighter text-on-surface mb-4">
+        <h1 className="font-headline text-5xl md:text-6xl font-bold tracking-tight text-on-surface mb-4">
           Depth &amp; Pressure
           <br />Calculator
         </h1>

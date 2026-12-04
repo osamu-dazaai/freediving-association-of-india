@@ -1,3 +1,4 @@
+import { withAlpha } from "@/lib/color";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -179,7 +180,7 @@ const locations: Location[] = [
 
 const ratingStyle: Record<Rating, { bg: string; text: string; label: string }> = {
   best:  { bg: "rgba(34,197,94,0.18)",   text: "#22c55e", label: "Best" },
-  good:  { bg: "rgba(0,240,255,0.14)",   text: "#00F0FF", label: "Good" },
+  good:  { bg: "rgba(var(--fai-accent-rgb),0.14)",   text: "var(--fai-accent)", label: "Good" },
   fair:  { bg: "rgba(245,158,11,0.14)",  text: "#f59e0b", label: "Fair" },
   avoid: { bg: "rgba(255,113,108,0.12)", text: "#ff716c", label: "Avoid" },
 };
@@ -240,12 +241,12 @@ export default function PlanPage() {
       {/* Header */}
       <div className="mb-16">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           Trip Planning
         </span>
-        <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6">
+        <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6">
           India Season Planner
         </h1>
         <p className="font-body text-xl text-on-surface-variant max-w-2xl leading-relaxed">
@@ -261,7 +262,7 @@ export default function PlanPage() {
           <div
             key={key}
             className="flex items-center gap-2 px-3 py-1.5 rounded"
-            style={{ background: s.bg, border: `1px solid ${s.text}30` }}
+            style={{ background: s.bg, border: `1px solid ${withAlpha(s.text, "30")}` }}
           >
             <div className="w-2.5 h-2.5 rounded-full" style={{ background: s.text }} />
             <span className="font-label text-[11px] uppercase tracking-wider" style={{ color: s.text }}>
@@ -297,7 +298,7 @@ export default function PlanPage() {
                 <div
                   key={s.label}
                   className="text-center px-3 py-2 rounded"
-                  style={{ background: "rgba(0,240,255,0.06)", border: "1px solid rgba(0,240,255,0.12)" }}
+                  style={{ background: "rgba(var(--fai-accent-rgb),0.06)", border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}
                 >
                   <div className="font-body text-sm font-bold text-on-surface">{s.value}</div>
                   <div className="font-label text-[9px] uppercase tracking-widest text-on-surface-variant">{s.label}</div>
@@ -314,7 +315,7 @@ export default function PlanPage() {
                 <div
                   key={i}
                   className="rounded p-2 text-center"
-                  style={{ background: s.bg, border: `1px solid ${s.text}25` }}
+                  style={{ background: s.bg, border: `1px solid ${withAlpha(s.text, "25")}` }}
                   title={`${MONTHS[i]}: ${m.tempC}°C, ${m.visM}m vis, ${m.crowds} crowds`}
                 >
                   <div className="font-label text-[9px] uppercase tracking-wide text-on-surface-variant mb-1">
@@ -353,7 +354,7 @@ export default function PlanPage() {
             <Link
               href={`/locations/${loc.id}`}
               className="font-label text-xs uppercase tracking-wider transition-opacity hover:opacity-70"
-              style={{ color: "#00F0FF" }}
+              style={{ color: "var(--fai-accent)" }}
             >
               Full location guide →
             </Link>
@@ -376,7 +377,7 @@ export default function PlanPage() {
         <div className="overflow-x-auto rounded-lg" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
           <table className="w-full font-body text-sm">
             <thead>
-              <tr style={{ background: "rgba(0,240,255,0.06)" }}>
+              <tr style={{ background: "rgba(var(--fai-accent-rgb),0.06)" }}>
                 <th className="px-4 py-3 text-left font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Month</th>
                 {locations.map((l) => (
                   <th key={l.id} className="px-4 py-3 text-center font-label text-[10px] uppercase tracking-widest text-on-surface-variant">
@@ -464,7 +465,7 @@ export default function PlanPage() {
             <div
               key={s.season}
               className="glass p-6"
-              style={{ border: `1px solid ${s.color}25` }}
+              style={{ border: `1px solid ${withAlpha(s.color, "25")}` }}
             >
               <h3
                 className="font-headline text-base font-bold mb-4"
@@ -501,7 +502,7 @@ export default function PlanPage() {
                 {faq.q}
                 <span
                   className="material-symbols-outlined text-xl flex-shrink-0 transition-transform group-open:rotate-180"
-                  style={{ color: "#00F0FF" }}
+                  style={{ color: "var(--fai-accent)" }}
                 >
                   expand_more
                 </span>
@@ -525,10 +526,10 @@ export default function PlanPage() {
           <Link href="/courses" className="fai-btn">
             Find a Course
           </Link>
-          <Link href="/locations" className="fai-btn" style={{ background: "transparent", border: "1px solid rgba(0,240,255,0.4)" }}>
+          <Link href="/locations" className="fai-btn" style={{ background: "transparent", border: "1px solid rgba(var(--fai-accent-rgb),0.4)" }}>
             Location Guides
           </Link>
-          <Link href="/tools/safety-checklist" className="fai-btn" style={{ background: "transparent", border: "1px solid rgba(0,240,255,0.4)" }}>
+          <Link href="/tools/safety-checklist" className="fai-btn" style={{ background: "transparent", border: "1px solid rgba(var(--fai-accent-rgb),0.4)" }}>
             Pre-Dive Checklist
           </Link>
         </div>

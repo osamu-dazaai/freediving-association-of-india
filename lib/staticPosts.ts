@@ -153,7 +153,7 @@ Equalisation is a technique, not a talent. Train it dry, practise it consistentl
       "Considering a Molchanovs Wave 2 freediving course in India? This guide covers prerequisites, what you will learn, certification requirements, where to take the course, and typical costs in 2026.",
     publishedAt: "2026-02-01",
     tags: ["courses", "molchanovs", "certification"],
-    content: `Molchanovs Wave 2 is the first internationally recognised open-water freediving certification — the level where you learn proper technique, safety protocols, and equalisation, and certify to depths of around 20 metres. Developed by world record holder Alexey Molchanovs and his mother Natalia Molchanovs, the Molchanovs curriculum is widely regarded as the most technically rigorous freediving education available. In India, courses are run at a handful of locations year-round, primarily in the Andaman Islands, Goa, and Pondicherry.
+    content: `Molchanovs Wave 2 is Molchanovs' first open-water freediving certification — the level where you learn proper technique, safety protocols, and equalisation, and certify to depths of around 20 metres. It sits alongside AIDA 2, SSI Level 1 and PADI Freediver, which cover much the same ground; FAI does not favour one agency over another. Molchanovs was founded by world record holder Alexey Molchanov and builds on the teaching of his mother, Natalia Molchanova. In India, courses are run at a handful of locations year-round, primarily in the Andaman Islands, Goa, and Pondicherry.
 
 ## Prerequisites
 

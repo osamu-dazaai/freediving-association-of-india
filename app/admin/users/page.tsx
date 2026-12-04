@@ -93,12 +93,12 @@ export default function UsersPage() {
     >
       <div className="mb-10">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-2"
+          style={{ color: "var(--fai-accent)" }}
         >
           Admin
         </span>
-        <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface">
+        <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface">
           Member Management
         </h1>
         <p className="font-body text-on-surface-variant mt-1">
@@ -157,7 +157,7 @@ export default function UsersPage() {
                   ))}
                 </select>
                 {saving === m.id && (
-                  <span className="font-label text-xs" style={{ color: "#00F0FF" }}>
+                  <span className="font-label text-xs" style={{ color: "var(--fai-accent)" }}>
                     Saving…
                   </span>
                 )}

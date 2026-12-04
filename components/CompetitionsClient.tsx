@@ -223,7 +223,7 @@ const PAST_RESULTS: NationalResult[] = [
 ];
 
 const STATUS_COLOR: Record<string, string> = {
-  "Registration open": "#00F0FF",
+  "Registration open": "var(--fai-accent)",
   "Registration closed": "#a3abbd",
   "Completed": "#a3abbd",
   "Announced": "#f5c842",
@@ -252,12 +252,12 @@ export default function CompetitionsClient() {
         {/* Header */}
         <div className="text-center mb-14 reveal">
           <span
-            className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-            style={{ color: "#00F0FF" }}
+            className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+            style={{ color: "var(--fai-accent)" }}
           >
             Official FAI
           </span>
-          <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
+          <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6 leading-none">
             Competition Calendar
           </h1>
           <p className="font-body text-xl max-w-2xl mx-auto leading-relaxed text-on-surface-variant">
@@ -274,9 +274,9 @@ export default function CompetitionsClient() {
               onClick={() => setTab(t)}
               className="font-label text-xs uppercase tracking-widest px-8 py-3 rounded-full transition-all"
               style={{
-                background: tab === t ? "#00F0FF" : "rgba(0,240,255,0.06)",
+                background: tab === t ? "var(--fai-accent)" : "rgba(var(--fai-accent-rgb),0.06)",
                 color: tab === t ? "#060e1b" : "#a3abbd",
-                border: `1px solid ${tab === t ? "#00F0FF" : "rgba(0,240,255,0.15)"}`,
+                border: `1px solid ${tab === t ? "var(--fai-accent)" : "rgba(var(--fai-accent-rgb),0.15)"}`,
               }}
             >
               {t === "upcoming" ? "Upcoming 2026" : "Past Results"}
@@ -303,7 +303,7 @@ export default function CompetitionsClient() {
                     <div className="flex items-center gap-2 flex-wrap">
                       <span
                         className="material-symbols-outlined text-sm"
-                        style={{ color: "#00F0FF" }}
+                        style={{ color: "var(--fai-accent)" }}
                       >
                         calendar_month
                       </span>
@@ -316,7 +316,7 @@ export default function CompetitionsClient() {
                       <span style={{ color: "rgba(163,171,189,0.3)" }}>·</span>
                       <span
                         className="material-symbols-outlined text-sm"
-                        style={{ color: "#00F0FF" }}
+                        style={{ color: "var(--fai-accent)" }}
                       >
                         location_on
                       </span>
@@ -344,9 +344,9 @@ export default function CompetitionsClient() {
                   <span
                     className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5 rounded"
                     style={{
-                      background: "rgba(0,240,255,0.10)",
-                      color: "#00F0FF",
-                      border: "1px solid rgba(0,240,255,0.2)",
+                      background: "rgba(var(--fai-accent-rgb),0.10)",
+                      color: "var(--fai-accent)",
+                      border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
                     }}
                   >
                     {comp.type}
@@ -381,7 +381,7 @@ export default function CompetitionsClient() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-label text-[11px] uppercase tracking-widest mt-4"
-                    style={{ color: "#00F0FF" }}
+                    style={{ color: "var(--fai-accent)" }}
                   >
                     {comp.linkLabel ?? "More details"}
                     <span className="material-symbols-outlined text-sm">open_in_new</span>
@@ -393,8 +393,8 @@ export default function CompetitionsClient() {
             <div
               className="rounded-2xl p-6 text-center"
               style={{
-                background: "rgba(0,240,255,0.05)",
-                border: "1px solid rgba(0,240,255,0.15)",
+                background: "rgba(var(--fai-accent-rgb),0.05)",
+                border: "1px solid rgba(var(--fai-accent-rgb),0.15)",
               }}
             >
               <p
@@ -419,9 +419,9 @@ export default function CompetitionsClient() {
                 onClick={() => setResultYear("all")}
                 className="font-label text-xs uppercase tracking-widest px-5 py-2 rounded-full transition-all"
                 style={{
-                  background: resultYear === "all" ? "#00F0FF" : "rgba(0,240,255,0.06)",
+                  background: resultYear === "all" ? "var(--fai-accent)" : "rgba(var(--fai-accent-rgb),0.06)",
                   color: resultYear === "all" ? "#060e1b" : "#a3abbd",
-                  border: `1px solid ${resultYear === "all" ? "#00F0FF" : "rgba(0,240,255,0.15)"}`,
+                  border: `1px solid ${resultYear === "all" ? "var(--fai-accent)" : "rgba(var(--fai-accent-rgb),0.15)"}`,
                 }}
               >
                 All Years
@@ -432,9 +432,9 @@ export default function CompetitionsClient() {
                   onClick={() => setResultYear(y)}
                   className="font-label text-xs uppercase tracking-widest px-5 py-2 rounded-full transition-all"
                   style={{
-                    background: resultYear === y ? "#00F0FF" : "rgba(0,240,255,0.06)",
+                    background: resultYear === y ? "var(--fai-accent)" : "rgba(var(--fai-accent-rgb),0.06)",
                     color: resultYear === y ? "#060e1b" : "#a3abbd",
-                    border: `1px solid ${resultYear === y ? "#00F0FF" : "rgba(0,240,255,0.15)"}`,
+                    border: `1px solid ${resultYear === y ? "var(--fai-accent)" : "rgba(var(--fai-accent-rgb),0.15)"}`,
                   }}
                 >
                   {y}
@@ -447,8 +447,8 @@ export default function CompetitionsClient() {
                 <div key={ri} className="glass rounded-2xl p-6">
                   <div className="flex items-center gap-4 flex-wrap mb-6">
                     <span
-                      className="font-headline text-4xl font-black"
-                      style={{ color: "#00F0FF" }}
+                      className="font-headline text-4xl font-bold"
+                      style={{ color: "var(--fai-accent)" }}
                     >
                       {result.year}
                     </span>
@@ -474,7 +474,7 @@ export default function CompetitionsClient() {
                       >
                         <p
                           className="font-label text-xs uppercase tracking-widest mb-3"
-                          style={{ color: "#00F0FF" }}
+                          style={{ color: "var(--fai-accent)" }}
                         >
                           {p.discipline}
                         </p>

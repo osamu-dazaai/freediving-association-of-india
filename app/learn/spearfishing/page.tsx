@@ -1,3 +1,4 @@
+import { withAlpha } from "@/lib/color";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -207,10 +208,10 @@ export default function SpearfishingPage() {
 
       {/* Header */}
       <div className="mb-16">
-        <span className="block font-label text-xs uppercase tracking-[0.3em] mb-3" style={{ color: "#00F0FF" }}>
+        <span className="block font-label text-xs uppercase tracking-[0.15em] mb-3" style={{ color: "var(--fai-accent)" }}>
           Learn · Spearfishing
         </span>
-        <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6">
+        <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6">
           Spearfishing in India
         </h1>
         <p className="font-body text-lg text-on-surface-variant max-w-2xl leading-relaxed">
@@ -244,7 +245,7 @@ export default function SpearfishingPage() {
           1. Legal Framework in India
         </h2>
         <div className="grid md:grid-cols-2 gap-6 mb-8">
-          <div className="p-6 rounded-xl" style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.1)" }}>
+          <div className="p-6 rounded-xl" style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}>
             <h3 className="font-headline text-xl font-bold text-on-surface mb-3">Wildlife Protection Act 1972</h3>
             <p className="font-body text-sm text-on-surface-variant leading-relaxed">
               The primary federal law protecting marine species in India. Schedule I and II list species
@@ -252,7 +253,7 @@ export default function SpearfishingPage() {
               ₹10,000 to ₹25 lakh and up to 7 years imprisonment for repeat offences.
             </p>
           </div>
-          <div className="p-6 rounded-xl" style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.1)" }}>
+          <div className="p-6 rounded-xl" style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}>
             <h3 className="font-headline text-xl font-bold text-on-surface mb-3">Marine Protected Areas (MPAs)</h3>
             <p className="font-body text-sm text-on-surface-variant leading-relaxed">
               India has 31+ marine protected areas where all fishing including spearfishing is
@@ -261,7 +262,7 @@ export default function SpearfishingPage() {
               (Odisha).
             </p>
           </div>
-          <div className="p-6 rounded-xl" style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.1)" }}>
+          <div className="p-6 rounded-xl" style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}>
             <h3 className="font-headline text-xl font-bold text-on-surface mb-3">State Fisheries Acts</h3>
             <p className="font-body text-sm text-on-surface-variant leading-relaxed">
               Each coastal state has its own Marine Fishing Regulation Act with size limits, seasonal
@@ -270,7 +271,7 @@ export default function SpearfishingPage() {
               the most current information.
             </p>
           </div>
-          <div className="p-6 rounded-xl" style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.1)" }}>
+          <div className="p-6 rounded-xl" style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}>
             <h3 className="font-headline text-xl font-bold text-on-surface mb-3">Scuba Spearfishing</h3>
             <p className="font-body text-sm text-on-surface-variant leading-relaxed">
               Spearfishing using scuba equipment is{" "}
@@ -347,7 +348,7 @@ export default function SpearfishingPage() {
               className="p-6 rounded-xl"
               style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.07)" }}
             >
-              <span className="material-symbols-outlined text-2xl mb-3 block" style={{ color: "#00F0FF" }}>
+              <span className="material-symbols-outlined text-2xl mb-3 block" style={{ color: "var(--fai-accent)" }}>
                 {item.icon}
               </span>
               <h3 className="font-headline text-lg font-bold text-on-surface mb-2">{item.title}</h3>
@@ -370,7 +371,7 @@ export default function SpearfishingPage() {
             <div
               key={item.name}
               className="p-6 rounded-xl grid md:grid-cols-[1fr_auto_auto] gap-4 items-start"
-              style={{ background: "rgba(0,240,255,0.03)", border: "1px solid rgba(0,240,255,0.08)" }}
+              style={{ background: "rgba(var(--fai-accent-rgb),0.03)", border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
             >
               <div>
                 <h3 className="font-headline text-lg font-bold text-on-surface mb-1">{item.name}</h3>
@@ -382,7 +383,7 @@ export default function SpearfishingPage() {
               </div>
               <div className="text-right whitespace-nowrap">
                 <div className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Est. Cost</div>
-                <div className="font-body text-sm font-medium" style={{ color: "#00F0FF" }}>{item.cost}</div>
+                <div className="font-body text-sm font-medium" style={{ color: "var(--fai-accent)" }}>{item.cost}</div>
               </div>
             </div>
           ))}
@@ -399,12 +400,12 @@ export default function SpearfishingPage() {
             <div
               key={t.title}
               className="p-6 rounded-xl"
-              style={{ background: "rgba(0,240,255,0.03)", border: "1px solid rgba(0,240,255,0.08)" }}
+              style={{ background: "rgba(var(--fai-accent-rgb),0.03)", border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
             >
               <div className="flex items-center gap-3 mb-3">
                 <span
                   className="font-label text-[10px] uppercase tracking-wider px-2 py-1 rounded"
-                  style={{ background: `${t.levelColor}15`, color: t.levelColor, border: `1px solid ${t.levelColor}30` }}
+                  style={{ background: `${withAlpha(t.levelColor, "15")}`, color: t.levelColor, border: `1px solid ${withAlpha(t.levelColor, "30")}` }}
                 >
                   {t.level}
                 </span>
@@ -464,7 +465,7 @@ export default function SpearfishingPage() {
                   <h3 className="font-headline text-lg font-bold text-on-surface">{loc.name}</h3>
                   <span
                     className="font-label text-[10px] uppercase tracking-wider px-2 py-1 rounded"
-                    style={{ background: `${loc.statusColor}15`, color: loc.statusColor, border: `1px solid ${loc.statusColor}30` }}
+                    style={{ background: `${withAlpha(loc.statusColor, "15")}`, color: loc.statusColor, border: `1px solid ${withAlpha(loc.statusColor, "30")}` }}
                   >
                     {loc.status}
                   </span>
@@ -483,12 +484,12 @@ export default function SpearfishingPage() {
         </h2>
         <div
           className="p-7 rounded-xl"
-          style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.12)" }}
+          style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}
         >
           <ul className="space-y-3">
             {safetyRules.map((rule) => (
               <li key={rule} className="flex items-start gap-3 font-body text-sm text-on-surface-variant">
-                <span className="material-symbols-outlined text-base flex-shrink-0 mt-0.5" style={{ color: "#00F0FF" }}>
+                <span className="material-symbols-outlined text-base flex-shrink-0 mt-0.5" style={{ color: "var(--fai-accent)" }}>
                   check_circle
                 </span>
                 {rule}
@@ -515,7 +516,7 @@ export default function SpearfishingPage() {
             <div
               key={sp.name}
               className="p-5 rounded-xl"
-              style={{ background: "rgba(0,240,255,0.03)", border: "1px solid rgba(0,240,255,0.08)" }}
+              style={{ background: "rgba(var(--fai-accent-rgb),0.03)", border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
             >
               <div className="text-3xl mb-3">{sp.icon}</div>
               <h3 className="font-headline text-base font-bold text-on-surface mb-2 italic">{sp.name}</h3>
@@ -538,7 +539,7 @@ export default function SpearfishingPage() {
             <div
               key={q.name}
               className="p-6 rounded-xl"
-              style={{ background: "rgba(0,240,255,0.03)", border: "1px solid rgba(0,240,255,0.08)" }}
+              style={{ background: "rgba(var(--fai-accent-rgb),0.03)", border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
             >
               <h3 className="font-headline text-base font-bold text-on-surface mb-2">{q.name}</h3>
               <p className="font-body text-sm text-on-surface-variant leading-relaxed">
@@ -552,7 +553,7 @@ export default function SpearfishingPage() {
       {/* CTA */}
       <section
         className="p-8 rounded-xl text-center"
-        style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.12)" }}
+        style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}
       >
         <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">
           Build Your Freediving Foundation First

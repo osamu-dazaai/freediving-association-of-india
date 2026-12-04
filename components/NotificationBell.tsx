@@ -77,7 +77,7 @@ export default function NotificationBell({ userId }: { userId: string }) {
   return (
     <div ref={ref} className="relative">
       <button onClick={handleOpen} className="relative flex items-center justify-center w-8 h-8" aria-label="Notifications">
-        <span className="material-symbols-outlined text-xl" style={{ color: unread > 0 ? "#00F0FF" : "rgba(163,171,189,0.6)" }}>
+        <span className="material-symbols-outlined text-xl" style={{ color: unread > 0 ? "var(--fai-accent)" : "rgba(163,171,189,0.6)" }}>
           notifications
         </span>
         {unread > 0 && (
@@ -90,8 +90,8 @@ export default function NotificationBell({ userId }: { userId: string }) {
 
       {open && (
         <div className="absolute right-0 top-10 w-80 rounded-lg shadow-2xl overflow-hidden"
-          style={{ background: "rgba(6,14,27,0.98)", border: "1px solid rgba(0,240,255,0.15)", zIndex: 100 }}>
-          <div className="px-4 py-3 flex items-center justify-between" style={{ borderBottom: "1px solid rgba(0,240,255,0.08)" }}>
+          style={{ background: "rgba(6,14,27,0.98)", border: "1px solid rgba(var(--fai-accent-rgb),0.15)", zIndex: 100 }}>
+          <div className="px-4 py-3 flex items-center justify-between" style={{ borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}>
             <span className="font-label text-xs uppercase tracking-widest text-on-surface">Notifications</span>
             {unread === 0 && notifs.length > 0 && (
               <span className="font-body text-[10px]" style={{ color: "rgba(163,171,189,0.4)" }}>all caught up</span>
@@ -116,7 +116,7 @@ export default function NotificationBell({ userId }: { userId: string }) {
                     className="px-4 py-3 flex items-start gap-3 transition-colors"
                     style={{
                       borderBottom: "1px solid rgba(255,255,255,0.04)",
-                      background: n.read ? "transparent" : "rgba(0,240,255,0.03)",
+                      background: n.read ? "transparent" : "rgba(var(--fai-accent-rgb),0.03)",
                       cursor: clickable ? "pointer" : "default",
                     }}
                     onClick={() => {
@@ -126,7 +126,7 @@ export default function NotificationBell({ userId }: { userId: string }) {
                     }}
                   >
                     {!n.read && (
-                      <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: "#00F0FF" }} />
+                      <div className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: "var(--fai-accent)" }} />
                     )}
                     <div style={{ paddingLeft: n.read ? "0.875rem" : undefined }}>
                       <p className="font-body text-xs text-on-surface leading-relaxed">{notifText(n)}</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { withAlpha } from "@/lib/color";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
@@ -40,7 +41,7 @@ const CATEGORIES: Category[] = [
     id: "conditions",
     label: "Conditions Assessment",
     icon: "waves",
-    color: "#00F0FF",
+    color: "var(--fai-accent)",
     items: [
       { id: "cond-current", label: "Current strength assessed — dive abandoned if current is strong or unpredictable", risk: "critical" },
       { id: "cond-visibility", label: "Visibility acceptable — buddy can see the diver at depth", risk: "critical" },
@@ -105,7 +106,7 @@ const STORAGE_KEY = "fai-safety-checklist-v1";
 const RISK_CONFIG: Record<RiskLevel, { label: string; color: string; bg: string }> = {
   critical:    { label: "Critical",    color: "#ff716c", bg: "rgba(255,113,108,0.12)" },
   important:   { label: "Important",   color: "#fbbf24", bg: "rgba(251,191,36,0.10)" },
-  recommended: { label: "Recommended", color: "#00F0FF", bg: "rgba(0,240,255,0.08)" },
+  recommended: { label: "Recommended", color: "var(--fai-accent)", bg: "rgba(var(--fai-accent-rgb),0.08)" },
 };
 
 function getReadinessLevel(checked: number, total: number, criticalMissed: number): {
@@ -125,6 +126,7 @@ export default function SafetyChecklistClient() {
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- saved data lives in localStorage, which the server render cannot read; loading it after mount avoids a hydration mismatch
       if (stored) setChecked(JSON.parse(stored) as Record<string, boolean>);
     } catch {
       // ignore
@@ -174,7 +176,7 @@ export default function SafetyChecklistClient() {
         className="sticky top-20 z-20 rounded-xl px-6 py-4 mb-8 flex items-center justify-between gap-4 print:hidden"
         style={{
           background: "rgba(6,14,27,0.92)",
-          border: `1px solid ${readiness.color}40`,
+          border: `1px solid ${withAlpha(readiness.color, "40")}`,
           backdropFilter: "blur(10px)",
         }}
       >

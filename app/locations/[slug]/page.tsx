@@ -517,8 +517,8 @@ export async function generateMetadata({
 }
 
 const ratingColor: Record<"good" | "ok" | "poor", string> = {
-  good: "#00F0FF",
-  ok: "#65afff",
+  good: "var(--fai-accent)",
+  ok: "var(--color-secondary)",
   poor: "rgba(255,255,255,0.15)",
 };
 
@@ -549,7 +549,7 @@ export default async function LocationPage({
         {/* Breadcrumb */}
         <section className="px-6 max-w-4xl mx-auto mb-8">
           <nav className="flex gap-2 items-center font-label text-xs uppercase tracking-wider" style={{ color: "#a3abbd" }}>
-            <Link href="/locations" style={{ color: "#00F0FF" }}>Locations</Link>
+            <Link href="/locations" style={{ color: "var(--fai-accent)" }}>Locations</Link>
             <span>/</span>
             <span>{loc.name}</span>
           </nav>
@@ -557,10 +557,10 @@ export default async function LocationPage({
 
         {/* Hero */}
         <section className="px-6 max-w-4xl mx-auto mb-16">
-          <span className="block font-label text-xs uppercase tracking-[0.3em] mb-3" style={{ color: "#00F0FF" }}>
+          <span className="block font-label text-xs uppercase tracking-[0.15em] mb-3" style={{ color: "var(--fai-accent)" }}>
             {loc.region}
           </span>
-          <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-4 leading-none">
+          <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-4 leading-none">
             Freediving<br />{loc.name}
           </h1>
           <p className="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl mb-8">
@@ -576,7 +576,7 @@ export default async function LocationPage({
             ].map(({ label, value }) => (
               <div key={label} className="glass neon-border p-4">
                 <div className="font-label text-xs uppercase tracking-wider mb-1" style={{ color: "#a3abbd" }}>{label}</div>
-                <div className="font-headline text-base font-bold" style={{ color: "#00F0FF" }}>{value}</div>
+                <div className="font-headline text-base font-bold" style={{ color: "var(--fai-accent)" }}>{value}</div>
               </div>
             ))}
           </div>
@@ -595,7 +595,7 @@ export default async function LocationPage({
               <div key={site.name} className="glass neon-border p-6">
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="font-headline text-lg font-bold text-on-surface">{site.name}</h3>
-                  <span className="font-label text-xs uppercase tracking-wider px-2 py-1 rounded" style={{ background: "rgba(0,240,255,0.10)", color: "#00F0FF" }}>
+                  <span className="font-label text-xs uppercase tracking-wider px-2 py-1 rounded" style={{ background: "rgba(var(--fai-accent-rgb),0.10)", color: "var(--fai-accent)" }}>
                     {site.depth}
                   </span>
                 </div>
@@ -636,7 +636,7 @@ export default async function LocationPage({
             <Link
               href={`/marine-life?region=${loc.region.split(" ")[0]}`}
               className="font-label text-xs uppercase tracking-widest transition-colors"
-              style={{ color: "#00F0FF" }}
+              style={{ color: "var(--fai-accent)" }}
             >
               Full species guide →
             </Link>
@@ -644,7 +644,7 @@ export default async function LocationPage({
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {loc.marineLife.map((animal) => (
               <li key={animal} className="flex items-center gap-3 font-body text-sm text-on-surface-variant">
-                <span className="material-symbols-outlined text-base" style={{ color: "#00F0FF" }}>water</span>
+                <span className="material-symbols-outlined text-base" style={{ color: "var(--fai-accent)" }}>water</span>
                 {animal}
               </li>
             ))}
@@ -661,7 +661,7 @@ export default async function LocationPage({
             ].map(({ icon, title, body }) => (
               <div key={title} className="glass neon-border p-6">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="material-symbols-outlined" style={{ color: "#00F0FF" }}>{icon}</span>
+                  <span className="material-symbols-outlined" style={{ color: "var(--fai-accent)" }}>{icon}</span>
                   <h3 className="font-headline text-base font-bold text-on-surface">{title}</h3>
                 </div>
                 <p className="font-body text-sm text-on-surface-variant leading-relaxed">{body}</p>
@@ -676,7 +676,7 @@ export default async function LocationPage({
           <ul className="space-y-3">
             {loc.tips.map((tip) => (
               <li key={tip} className="flex items-start gap-3 font-body text-sm text-on-surface-variant leading-relaxed">
-                <span className="material-symbols-outlined text-base mt-0.5 flex-shrink-0" style={{ color: "#00F0FF" }}>tips_and_updates</span>
+                <span className="material-symbols-outlined text-base mt-0.5 flex-shrink-0" style={{ color: "var(--fai-accent)" }}>tips_and_updates</span>
                 {tip}
               </li>
             ))}

@@ -5,7 +5,7 @@ import Link from "next/link";
 const stats = [
   { value: "73m", label: "National Record" },
   { value: "AIDA", label: "Affiliated" },
-  { value: "2016", label: "Est." },
+  { value: "2026", label: "Est." },
   { value: "5+", label: "Locations" },
 ];
 
@@ -37,17 +37,17 @@ export default function Hero() {
       <div className="max-w-5xl mx-auto space-y-8 relative z-10 w-full">
         <div className="reveal">
           <span
-            className="block font-label text-xs uppercase tracking-[0.4em] mb-6"
-            style={{ color: "#00F0FF", opacity: 0.8 }}
+            className="block font-label text-xs uppercase tracking-[0.15em] mb-6"
+            style={{ color: "var(--fai-accent)", opacity: 0.8 }}
           >
-            EST. 2016 · INDIA&apos;S NATIONAL BODY
+            EST. 2026 · INDIA&apos;S NATIONAL BODY
           </span>
-          <h1 className="text-[2.6rem] sm:text-5xl md:text-7xl lg:text-[5.5rem] font-headline font-black leading-[0.88] tracking-tighter text-on-surface uppercase glow">
+          <h1 className="text-[2.6rem] sm:text-5xl md:text-7xl lg:text-[5.5rem] font-headline font-bold leading-[0.95] tracking-tight text-on-surface">
             Freediving
             <br />
             Association
             <br />
-            <span style={{ color: "#00F0FF" }}>of India</span>
+            <span style={{ color: "var(--fai-accent)" }}>of India</span>
           </h1>
         </div>
 
@@ -78,8 +78,8 @@ export default function Hero() {
           {stats.map(({ value, label }) => (
             <div key={label} className="text-center">
               <div
-                className="font-headline text-2xl font-black leading-none mb-1"
-                style={{ color: "#00F0FF" }}
+                className="font-headline text-2xl font-bold leading-none mb-1"
+                style={{ color: "var(--fai-accent)" }}
               >
                 {value}
               </div>
@@ -104,7 +104,7 @@ export default function Hero() {
               className="font-label text-[11px] uppercase tracking-widest px-3 py-1.5 transition-colors"
               style={{
                 color: "rgba(163,171,189,0.8)",
-                border: "1px solid rgba(0,240,255,0.12)",
+                border: "1px solid rgba(var(--fai-accent-rgb),0.12)",
                 borderRadius: 4,
               }}
             >
@@ -124,7 +124,7 @@ export default function Hero() {
         <div
           className="w-px h-8"
           style={{
-            background: "linear-gradient(to bottom, rgba(0,240,255,0.6), transparent)",
+            background: "linear-gradient(to bottom, rgba(var(--fai-accent-rgb),0.6), transparent)",
           }}
         />
       </div>

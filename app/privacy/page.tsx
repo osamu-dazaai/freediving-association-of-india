@@ -12,10 +12,10 @@ const LAST_UPDATED = "25 April 2026";
 export default function PrivacyPage() {
   return (
     <main className="min-h-screen pt-28 pb-24 px-6 max-w-3xl mx-auto" style={{ position: "relative", zIndex: 10 }}>
-      <span className="block font-label text-xs uppercase tracking-[0.3em] mb-3" style={{ color: "#00F0FF" }}>
+      <span className="block font-label text-xs uppercase tracking-[0.15em] mb-3" style={{ color: "var(--fai-accent)" }}>
         Legal
       </span>
-      <h1 className="font-headline text-4xl md:text-5xl font-black tracking-tighter text-on-surface mb-2">
+      <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight text-on-surface mb-2">
         Privacy Policy
       </h1>
       <p className="font-body text-xs text-on-surface-variant mb-12">Last updated: {LAST_UPDATED}</p>
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
           <p>
             The Freediving Association of India (FAI) is a non-profit organisation promoting the sport of
             freediving in India. This policy explains how we handle personal data collected through our
-            website at <span style={{ color: "#00F0FF" }}>freedivingassociation.org</span> and related
+            website at <span style={{ color: "var(--fai-accent)" }}>freedivingassociation.org</span> and related
             subdomains (the &quot;Site&quot;).
           </p>
         </section>
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
               ["Community data", "Posts, comments, buddy requests, poll votes, and other content you create on the Site."],
               ["Usage data", "Pages visited, browser type, and IP address, collected automatically via server logs."],
             ].map(([title, desc]) => (
-              <li key={title as string} className="pl-4 border-l-2" style={{ borderColor: "rgba(0,240,255,0.2)" }}>
+              <li key={title as string} className="pl-4 border-l-2" style={{ borderColor: "rgba(var(--fai-accent-rgb),0.2)" }}>
                 <span className="text-on-surface font-semibold">{title}: </span>{desc}
               </li>
             ))}
@@ -60,8 +60,8 @@ export default function PrivacyPage() {
               "To send transactional emails (e.g. password reset). We do not send marketing emails without your consent.",
               "To improve the Site based on aggregated, anonymised usage analytics.",
             ].map((item) => (
-              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(0,240,255,0.2)" }}>
-                <span style={{ color: "#00F0FF" }}>›</span> {item}
+              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(var(--fai-accent-rgb),0.2)" }}>
+                <span style={{ color: "var(--fai-accent)" }}>›</span> {item}
               </li>
             ))}
           </ul>
@@ -89,8 +89,8 @@ export default function PrivacyPage() {
               "When required by Indian law or a valid legal process.",
               "In aggregate, anonymised form for reporting on the growth of freediving in India.",
             ].map((item) => (
-              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(0,240,255,0.2)" }}>
-                <span style={{ color: "#00F0FF" }}>›</span> {item}
+              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(var(--fai-accent-rgb),0.2)" }}>
+                <span style={{ color: "var(--fai-accent)" }}>›</span> {item}
               </li>
             ))}
           </ul>
@@ -106,14 +106,14 @@ export default function PrivacyPage() {
               "Request deletion of your account and associated data.",
               "Withdraw consent for optional data uses at any time.",
             ].map((item) => (
-              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(0,240,255,0.2)" }}>
-                <span style={{ color: "#00F0FF" }}>›</span> {item}
+              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(var(--fai-accent-rgb),0.2)" }}>
+                <span style={{ color: "var(--fai-accent)" }}>›</span> {item}
               </li>
             ))}
           </ul>
           <p className="mt-4">
             To exercise any of these rights, email us at{" "}
-            <a href="mailto:info@freedivingassociation.org" style={{ color: "#00F0FF" }}>
+            <a href="mailto:info@freedivingassociation.org" style={{ color: "var(--fai-accent)" }}>
               info@freedivingassociation.org
             </a>.
           </p>
@@ -147,7 +147,7 @@ export default function PrivacyPage() {
           <h2 className="font-headline text-xl font-bold text-on-surface mb-3">10. Contact</h2>
           <p>
             For privacy-related queries, contact the FAI at{" "}
-            <a href="mailto:info@freedivingassociation.org" style={{ color: "#00F0FF" }}>
+            <a href="mailto:info@freedivingassociation.org" style={{ color: "var(--fai-accent)" }}>
               info@freedivingassociation.org
             </a>.
           </p>
@@ -155,8 +155,8 @@ export default function PrivacyPage() {
 
       </div>
 
-      <div className="mt-16 pt-8" style={{ borderTop: "1px solid rgba(0,240,255,0.1)" }}>
-        <Link href="/code-of-conduct" className="font-label text-xs uppercase tracking-wider" style={{ color: "#00F0FF" }}>
+      <div className="mt-16 pt-8" style={{ borderTop: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}>
+        <Link href="/code-of-conduct" className="font-label text-xs uppercase tracking-wider" style={{ color: "var(--fai-accent)" }}>
           ← Code of Conduct
         </Link>
       </div>

@@ -50,7 +50,7 @@ export default function LoginPage() {
     >
       <div className="w-full max-w-md">
         <div className="text-center mb-10">
-          <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface mb-2">
+          <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface mb-2">
             Welcome Back
           </h1>
           <p className="font-body text-on-surface-variant">
@@ -128,7 +128,7 @@ export default function LoginPage() {
 
           <p className="text-center mt-6 text-sm font-body text-on-surface-variant">
             New here?{" "}
-            <Link href="/signup" className="font-bold" style={{ color: "#00F0FF" }}>
+            <Link href="/signup" className="font-bold" style={{ color: "var(--fai-accent)" }}>
               Create an account
             </Link>
           </p>

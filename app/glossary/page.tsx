@@ -320,12 +320,12 @@ export default function GlossaryPage() {
           {/* Header */}
           <div className="mb-10">
             <span
-              className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
-              style={{ color: "#00F0FF" }}
+              className="block font-label text-xs uppercase tracking-[0.15em] mb-2"
+              style={{ color: "var(--fai-accent)" }}
             >
               Reference
             </span>
-            <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface leading-none">
+            <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface leading-none">
               Freediving Glossary
             </h1>
             <p className="font-body text-xl text-on-surface-variant mt-3 max-w-xl">
@@ -335,7 +335,7 @@ export default function GlossaryPage() {
           </div>
 
           {/* Alphabet jump bar */}
-          <div className="flex flex-wrap gap-1 mb-12 pb-6" style={{ borderBottom: "1px solid rgba(0,240,255,0.1)" }}>
+          <div className="flex flex-wrap gap-1 mb-12 pb-6" style={{ borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}>
             {ALPHABET.map((letter) => (
               presentLetters.has(letter) ? (
                 <a
@@ -343,9 +343,9 @@ export default function GlossaryPage() {
                   href={`#section-${letter}`}
                   className="w-8 h-8 flex items-center justify-center font-headline font-bold text-xs transition-all"
                   style={{
-                    background: "rgba(0,240,255,0.08)",
-                    color: "#00F0FF",
-                    border: "1px solid rgba(0,240,255,0.2)",
+                    background: "rgba(var(--fai-accent-rgb),0.08)",
+                    color: "var(--fai-accent)",
+                    border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
                   }}
                 >
                   {letter}
@@ -367,8 +367,8 @@ export default function GlossaryPage() {
             {Object.entries(grouped).sort().map(([letter, terms]) => (
               <div key={letter} id={`section-${letter}`}>
                 <div
-                  className="font-headline text-3xl font-black mb-6"
-                  style={{ color: "#00F0FF", opacity: 0.4 }}
+                  className="font-headline text-3xl font-bold mb-6"
+                  style={{ color: "var(--fai-accent)", opacity: 0.4 }}
                 >
                   {letter}
                 </div>
@@ -384,7 +384,7 @@ export default function GlossaryPage() {
                       </h2>
                       <p
                         className="font-label text-xs uppercase tracking-wider mb-3"
-                        style={{ color: "#00F0FF" }}
+                        style={{ color: "var(--fai-accent)" }}
                       >
                         {term.short}
                       </p>
@@ -410,9 +410,9 @@ export default function GlossaryPage() {
                                 href={`#${relId}`}
                                 className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5 transition-all"
                                 style={{
-                                  background: "rgba(0,240,255,0.07)",
-                                  color: "#00F0FF",
-                                  border: "1px solid rgba(0,240,255,0.15)",
+                                  background: "rgba(var(--fai-accent-rgb),0.07)",
+                                  color: "var(--fai-accent)",
+                                  border: "1px solid rgba(var(--fai-accent-rgb),0.15)",
                                 }}
                               >
                                 {rel.name}

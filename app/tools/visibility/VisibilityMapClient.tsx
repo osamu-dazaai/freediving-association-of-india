@@ -239,7 +239,7 @@ export default function VisibilityMapClient({ destinations }: Props) {
       pin.current = L.circleMarker([selection.lat, selection.lon], {
         renderer: L.svg({ pane: "vizPin" }),
         radius: 8,
-        color: "#8ff5ff",
+        color: "var(--color-primary)",
         weight: 2,
         fillOpacity: 0.15,
         // Clicks belong to whatever is underneath: the point the pin marks, or
@@ -268,7 +268,7 @@ export default function VisibilityMapClient({ destinations }: Props) {
         if (!d.lat && !d.lon) continue;
         const mk = L.circleMarker([d.lat, d.lon], {
           radius: 9,
-          color: "rgba(143,245,255,0.8)",
+          color: "rgba(var(--fai-primary-rgb),0.8)",
           weight: 2.5,
           fillColor: d.meanVis === null ? "#404857" : visColor(d.meanVis, 20),
           fillOpacity: 0.95,
@@ -386,11 +386,11 @@ export default function VisibilityMapClient({ destinations }: Props) {
             onClick={() => void loadSite(d.slug)}
             className="font-label text-xs uppercase tracking-[0.15em] px-4 py-2 rounded-full transition-colors"
             style={{
-              background: activeSlug === d.slug ? "rgba(0,240,255,0.14)" : "rgba(255,255,255,0.03)",
+              background: activeSlug === d.slug ? "rgba(var(--fai-accent-rgb),0.14)" : "rgba(255,255,255,0.03)",
               border: `1px solid ${
-                activeSlug === d.slug ? "rgba(0,240,255,0.45)" : "rgba(64,72,87,0.4)"
+                activeSlug === d.slug ? "rgba(var(--fai-accent-rgb),0.45)" : "rgba(64,72,87,0.4)"
               }`,
-              color: activeSlug === d.slug ? "#8ff5ff" : "rgba(224,232,251,0.75)",
+              color: activeSlug === d.slug ? "var(--color-primary)" : "rgba(224,232,251,0.75)",
             }}
             aria-pressed={activeSlug === d.slug}
           >
@@ -414,7 +414,7 @@ export default function VisibilityMapClient({ destinations }: Props) {
 
       <div
         className="relative rounded-xl overflow-hidden"
-        style={{ border: "1px solid rgba(0,240,255,0.15)" }}
+        style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.15)" }}
       >
         <div ref={holder} style={{ height: "clamp(380px, 62vh, 680px)", background: "#060e1b" }} />
         {status && (
@@ -425,8 +425,8 @@ export default function VisibilityMapClient({ destinations }: Props) {
             style={{
               zIndex: 500,
               background: "rgba(6,14,27,0.92)",
-              border: "1px solid rgba(0,240,255,0.2)",
-              color: status.bad ? "#ff716c" : "#8ff5ff",
+              border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
+              color: status.bad ? "#ff716c" : "var(--color-primary)",
             }}
           >
             {status.text}
@@ -481,11 +481,11 @@ export default function VisibilityMapClient({ destinations }: Props) {
                 onClick={() => setDayIdx(i)}
                 className="font-label text-xs uppercase tracking-[0.15em] px-3 py-2 rounded"
                 style={{
-                  background: dayIdx === i ? "rgba(0,240,255,0.14)" : "transparent",
+                  background: dayIdx === i ? "rgba(var(--fai-accent-rgb),0.14)" : "transparent",
                   border: `1px solid ${
-                    dayIdx === i ? "rgba(0,240,255,0.45)" : "rgba(64,72,87,0.4)"
+                    dayIdx === i ? "rgba(var(--fai-accent-rgb),0.45)" : "rgba(64,72,87,0.4)"
                   }`,
-                  color: dayIdx === i ? "#8ff5ff" : "rgba(224,232,251,0.7)",
+                  color: dayIdx === i ? "var(--color-primary)" : "rgba(224,232,251,0.7)",
                 }}
                 aria-pressed={dayIdx === i}
               >

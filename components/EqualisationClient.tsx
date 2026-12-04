@@ -132,7 +132,7 @@ const TECHNIQUES = [
     usedBy: "AIDA 2+ freedivers",
     how: "Pinch nose, close glottis, drive tongue upward (T/K motion). Tongue acts as a piston, independent of lung pressure.",
     limit: "Limited by air reservoir in mouth/pharynx. Runs out around 25–30m on a full breath.",
-    colour: "#00F0FF",
+    colour: "var(--fai-accent)",
   },
   {
     name: "Mouthfill",
@@ -232,13 +232,13 @@ export default function EqualilsationClient() {
         {/* Header */}
         <div className="text-center mb-14">
           <p
-            className="font-label text-xs uppercase tracking-[0.3em] mb-4"
-            style={{ color: "#00F0FF" }}
+            className="font-label text-xs uppercase tracking-[0.15em] mb-4"
+            style={{ color: "var(--fai-accent)" }}
           >
             Technique Guide
           </p>
           <h1
-            className="font-headline text-4xl md:text-6xl font-black mb-5"
+            className="font-headline text-4xl md:text-6xl font-bold mb-5"
             style={{ color: "#e0e8fb" }}
           >
             Equalisation
@@ -264,7 +264,7 @@ export default function EqualilsationClient() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] font-body text-sm">
               <thead>
-                <tr style={{ borderBottom: "1px solid rgba(0,240,255,0.15)" }}>
+                <tr style={{ borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.15)" }}>
                   {["Technique", "Depth limit", "Learning curve", "Used by"].map((h) => (
                     <th
                       key={h}
@@ -355,15 +355,15 @@ export default function EqualilsationClient() {
               >
                 <div className="flex flex-col items-center gap-2 shrink-0">
                   <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center font-headline font-black text-sm"
-                    style={{ background: "rgba(0,240,255,0.12)", color: "#00F0FF" }}
+                    className="w-10 h-10 rounded-full flex items-center justify-center font-headline font-bold text-sm"
+                    style={{ background: "rgba(var(--fai-accent-rgb),0.12)", color: "var(--fai-accent)" }}
                   >
                     {i + 1}
                   </div>
                   {i < EXERCISES.length - 1 && (
                     <div
                       className="flex-1 w-px"
-                      style={{ background: "rgba(0,240,255,0.12)" }}
+                      style={{ background: "rgba(var(--fai-accent-rgb),0.12)" }}
                     />
                   )}
                 </div>
@@ -377,7 +377,7 @@ export default function EqualilsationClient() {
                     </h3>
                     <span
                       className="font-label text-[10px] uppercase tracking-widest"
-                      style={{ color: "#00F0FF" }}
+                      style={{ color: "var(--fai-accent)" }}
                     >
                       {ex.phase}
                     </span>
@@ -462,7 +462,7 @@ export default function EqualilsationClient() {
             >
               <p
                 className="font-label text-xs uppercase tracking-widest mb-4"
-                style={{ color: "#00F0FF" }}
+                style={{ color: "var(--fai-accent)" }}
               >
                 {node.isLeaf ? "Diagnosis" : "Question"}
               </p>
@@ -506,21 +506,21 @@ export default function EqualilsationClient() {
                       onClick={() => handleOption(opt.next)}
                       className="text-left font-body text-sm p-4 rounded-xl transition-all"
                       style={{
-                        background: "rgba(0,240,255,0.06)",
-                        border: "1px solid rgba(0,240,255,0.15)",
+                        background: "rgba(var(--fai-accent-rgb),0.06)",
+                        border: "1px solid rgba(var(--fai-accent-rgb),0.15)",
                         color: "#e0e8fb",
                       }}
                       onMouseEnter={(e) => {
                         (e.currentTarget as HTMLButtonElement).style.background =
-                          "rgba(0,240,255,0.12)";
+                          "rgba(var(--fai-accent-rgb),0.12)";
                         (e.currentTarget as HTMLButtonElement).style.borderColor =
-                          "rgba(0,240,255,0.4)";
+                          "rgba(var(--fai-accent-rgb),0.4)";
                       }}
                       onMouseLeave={(e) => {
                         (e.currentTarget as HTMLButtonElement).style.background =
-                          "rgba(0,240,255,0.06)";
+                          "rgba(var(--fai-accent-rgb),0.06)";
                         (e.currentTarget as HTMLButtonElement).style.borderColor =
-                          "rgba(0,240,255,0.15)";
+                          "rgba(var(--fai-accent-rgb),0.15)";
                       }}
                     >
                       {opt.label}

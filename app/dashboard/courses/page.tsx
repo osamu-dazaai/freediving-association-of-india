@@ -48,7 +48,7 @@ const EMPTY_FORM = {
 };
 
 function statusColor(s: CourseStatus): string {
-  return s === "open" ? "#00F0FF"
+  return s === "open" ? "var(--fai-accent)"
     : s === "full" ? "#ffb84d"
     : s === "cancelled" ? "#ff716c"
     : "#a3abbd";
@@ -186,8 +186,8 @@ export default function InstructorCoursesPage() {
   return (
     <main className="min-h-screen pt-28 pb-20 px-6 max-w-5xl mx-auto" style={{ position: "relative", zIndex: 10 }}>
       <div className="mb-8">
-        <span className="block font-label text-xs uppercase tracking-[0.3em] mb-2" style={{ color: "#00F0FF" }}>Instructor</span>
-        <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface">My Courses</h1>
+        <span className="block font-label text-xs uppercase tracking-[0.15em] mb-2" style={{ color: "var(--fai-accent)" }}>Instructor</span>
+        <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface">My Courses</h1>
         <p className="font-body text-on-surface-variant mt-1">Create and manage the courses students can book with you.</p>
       </div>
 
@@ -196,7 +196,7 @@ export default function InstructorCoursesPage() {
         <section className="glass neon-border p-5 mb-8">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
             <div className="flex-1 min-w-0">
-              <p className="font-label text-[10px] uppercase tracking-[0.25em] mb-1" style={{ color: "rgba(163,171,189,0.6)" }}>
+              <p className="font-label text-[10px] uppercase tracking-[0.15em] mb-1" style={{ color: "rgba(163,171,189,0.6)" }}>
                 Your public booking page
               </p>
               <p className="font-body text-sm text-on-surface truncate">{publicUrl}</p>
@@ -224,15 +224,15 @@ export default function InstructorCoursesPage() {
             <h2 className="font-headline text-lg font-bold text-on-surface mb-5">New course</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Type *</label>
+                <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Type *</label>
                 <div className="flex gap-3">
                   {(["depth", "pool"] as CourseType[]).map((t) => (
                     <label key={t} className="flex-1 cursor-pointer">
                       <input type="radio" checked={form.type === t} onChange={() => setForm((f) => ({ ...f, type: t }))} className="sr-only peer" />
                       <div className="text-center py-3 px-4 font-label text-xs uppercase tracking-widest transition-all peer-checked:text-[#060e1b]"
                         style={{
-                          border: `1px solid ${form.type === t ? "#00F0FF" : "rgba(64,72,87,0.6)"}`,
-                          background: form.type === t ? "#00F0FF" : "transparent",
+                          border: `1px solid ${form.type === t ? "var(--fai-accent)" : "rgba(64,72,87,0.6)"}`,
+                          background: form.type === t ? "var(--fai-accent)" : "transparent",
                           color: form.type === t ? "#060e1b" : "#a3abbd",
                         }}>
                         {t === "depth" ? "Depth · 4 students" : "Pool · 6 students"}
@@ -242,26 +242,26 @@ export default function InstructorCoursesPage() {
                 </div>
               </div>
               <div>
-                <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Title *</label>
+                <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Title *</label>
                 <input type="text" value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} className="fai-input w-full" placeholder="e.g. AIDA 2 Depth Course" />
               </div>
               <div>
-                <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Location *</label>
+                <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Location *</label>
                 <input type="text" value={form.location} onChange={(e) => setForm((f) => ({ ...f, location: e.target.value }))} className="fai-input w-full" placeholder="City / dive site" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Start *</label>
+                  <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Start *</label>
                   <input type="date" value={form.start_date} onChange={(e) => setForm((f) => ({ ...f, start_date: e.target.value }))} className="fai-input w-full" />
                 </div>
                 <div>
-                  <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>End *</label>
+                  <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>End *</label>
                   <input type="date" value={form.end_date} onChange={(e) => setForm((f) => ({ ...f, end_date: e.target.value }))} className="fai-input w-full" />
                 </div>
               </div>
             </div>
             <div className="mt-5">
-              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Description</label>
+              <label className="block font-label text-xs uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>Description</label>
               <textarea rows={3} value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} className="fai-input w-full resize-none" placeholder="What students will learn, prerequisites, meeting point…" />
             </div>
 
@@ -282,11 +282,11 @@ export default function InstructorCoursesPage() {
       {/* Upcoming */}
       <section className="mb-10">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-label text-xs uppercase tracking-[0.25em]" style={{ color: "rgba(163,171,189,0.6)" }}>
+          <h2 className="font-label text-xs uppercase tracking-[0.15em]" style={{ color: "rgba(163,171,189,0.6)" }}>
             Upcoming ({grouped.upcoming.length})
           </h2>
           {grouped.upcoming.length > 0 && (
-            <div className="inline-flex" style={{ border: "1px solid rgba(0,240,255,0.3)" }}>
+            <div className="inline-flex" style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.3)" }}>
               {(["list", "calendar"] as const).map((v) => (
                 <button
                   key={v}
@@ -294,8 +294,8 @@ export default function InstructorCoursesPage() {
                   onClick={() => setView(v)}
                   className="font-label text-xs uppercase tracking-wider px-3 py-1.5 transition-colors"
                   style={{
-                    background: view === v ? "#00F0FF" : "transparent",
-                    color: view === v ? "#060e1b" : "#00F0FF",
+                    background: view === v ? "var(--fai-accent)" : "transparent",
+                    color: view === v ? "#060e1b" : "var(--fai-accent)",
                   }}
                 >
                   {v}
@@ -334,7 +334,7 @@ export default function InstructorCoursesPage() {
       {/* Past / cancelled */}
       {grouped.past.length > 0 && (
         <section>
-          <h2 className="font-label text-xs uppercase tracking-[0.25em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
+          <h2 className="font-label text-xs uppercase tracking-[0.15em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
             Past & cancelled ({grouped.past.length})
           </h2>
           <div className="flex flex-col gap-3">
@@ -363,7 +363,7 @@ function CourseRow({ course, counts, muted }: { course: Course; counts?: CountRo
         <div className="flex items-center gap-3 flex-wrap">
           <p className="font-headline font-bold text-on-surface">{course.title}</p>
           <span className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5"
-            style={{ background: "rgba(0,240,255,0.1)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)" }}>
+            style={{ background: "rgba(var(--fai-accent-rgb),0.1)", color: "var(--fai-accent)", border: "1px solid rgba(var(--fai-accent-rgb),0.2)" }}>
             {course.type}
           </span>
           <span className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5"

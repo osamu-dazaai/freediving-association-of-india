@@ -1,3 +1,4 @@
+import { withAlpha } from "@/lib/color";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -30,7 +31,7 @@ const tools = [
       "Generate personalised CO₂ and O₂ training tables with a live countdown timer. Set your starting hold time and let the app pace your session.",
     icon: "air",
     tag: "Training",
-    tagColor: "#00F0FF",
+    tagColor: "var(--fai-accent)",
   },
   {
     href: "/tools/depth-calculator",
@@ -84,7 +85,7 @@ const tools = [
       "Three-day visibility forecast for Indian dive sites from Copernicus and Sentinel-2 satellite data. Six popular destinations, or tap any point on the coast.",
     icon: "visibility",
     tag: "Conditions",
-    tagColor: "#00F0FF",
+    tagColor: "var(--fai-accent)",
   },
 ];
 
@@ -111,12 +112,12 @@ export default function ToolsPage() {
 
       <div className="mb-16">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           Free Online Tools
         </span>
-        <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6">
+        <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6">
           Freediving Tools
         </h1>
         <p className="font-body text-lg text-on-surface-variant max-w-2xl leading-relaxed">
@@ -136,8 +137,8 @@ export default function ToolsPage() {
               <div
                 className="w-12 h-12 flex items-center justify-center flex-shrink-0"
                 style={{
-                  background: `${tool.tagColor}15`,
-                  border: `1px solid ${tool.tagColor}30`,
+                  background: `${withAlpha(tool.tagColor, "15")}`,
+                  border: `1px solid ${withAlpha(tool.tagColor, "30")}`,
                   borderRadius: 10,
                 }}
               >
@@ -152,8 +153,8 @@ export default function ToolsPage() {
                 <span
                   className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5 inline-block mb-2"
                   style={{
-                    background: `${tool.tagColor}12`,
-                    border: `1px solid ${tool.tagColor}25`,
+                    background: `${withAlpha(tool.tagColor, "12")}`,
+                    border: `1px solid ${withAlpha(tool.tagColor, "25")}`,
                     borderRadius: 3,
                     color: tool.tagColor,
                   }}
@@ -182,8 +183,8 @@ export default function ToolsPage() {
       <div
         className="mt-16 p-8 text-center"
         style={{
-          background: "rgba(0,240,255,0.04)",
-          border: "1px solid rgba(0,240,255,0.1)",
+          background: "rgba(var(--fai-accent-rgb),0.04)",
+          border: "1px solid rgba(var(--fai-accent-rgb),0.1)",
           borderRadius: 12,
         }}
       >
@@ -191,7 +192,7 @@ export default function ToolsPage() {
           More tools coming soon — surface interval planner and equalisation depth tracker.
         </p>
         <div className="flex flex-wrap justify-center gap-4 mt-2">
-          <Link href="/training" className="font-label text-xs uppercase tracking-wider" style={{ color: "#00F0FF" }}>
+          <Link href="/training" className="font-label text-xs uppercase tracking-wider" style={{ color: "var(--fai-accent)" }}>
             Training Plans & Drills →
           </Link>
           <Link

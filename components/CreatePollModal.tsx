@@ -156,9 +156,9 @@ export default function CreatePollModal({ onClose, onCreated }: { onClose: () =>
               onClick={() => chooseType(t)}
               className="px-4 py-2 font-label text-xs uppercase tracking-wider transition-all"
               style={{
-                background: type === t ? "#00F0FF" : "rgba(57,71,95,0.38)",
+                background: type === t ? "var(--fai-accent)" : "rgba(57,71,95,0.38)",
                 color: type === t ? "#003640" : "#a3abbd",
-                border: "1px solid rgba(0,240,255,0.2)",
+                border: "1px solid rgba(var(--fai-accent-rgb),0.2)",
               }}
             >
               {t}
@@ -196,7 +196,7 @@ export default function CreatePollModal({ onClose, onCreated }: { onClose: () =>
                   )}
                 </div>
               ))}
-              <button onClick={() => setSeats([...seats, ""])} className="font-label text-xs uppercase tracking-wider text-left mt-1" style={{ color: "#00F0FF" }}>
+              <button onClick={() => setSeats([...seats, ""])} className="font-label text-xs uppercase tracking-wider text-left mt-1" style={{ color: "var(--fai-accent)" }}>
                 + Add position
               </button>
             </div>
@@ -211,7 +211,7 @@ export default function CreatePollModal({ onClose, onCreated }: { onClose: () =>
             <div className="flex gap-3 mb-2 flex-wrap">
               <button
                 onClick={() => setVoterIds(new Set(members.filter((m) => m.safety_status === "approved").map((m) => m.id)))}
-                className="font-label text-xs uppercase tracking-wider" style={{ color: "#00F0FF" }}
+                className="font-label text-xs uppercase tracking-wider" style={{ color: "var(--fai-accent)" }}
               >
                 Select all approved safeties ({members.filter((m) => m.safety_status === "approved").length})
               </button>
@@ -222,7 +222,7 @@ export default function CreatePollModal({ onClose, onCreated }: { onClose: () =>
               )}
             </div>
             <input type="text" value={search} onChange={e => setSearch(e.target.value)} className="fai-input text-sm mb-2" placeholder="Search members by name or email" />
-            <div className="flex flex-col gap-1 overflow-y-auto" style={{ maxHeight: 200, border: "1px solid rgba(0,240,255,0.12)", padding: 8 }}>
+            <div className="flex flex-col gap-1 overflow-y-auto" style={{ maxHeight: 200, border: "1px solid rgba(var(--fai-accent-rgb),0.12)", padding: 8 }}>
               {visibleMembers.map((m) => (
                 <label key={m.id} className="flex items-center gap-2 font-body text-sm text-on-surface cursor-pointer">
                   <input type="checkbox" checked={voterIds.has(m.id)} onChange={() => toggleVoter(m.id)} />
@@ -269,7 +269,7 @@ export default function CreatePollModal({ onClose, onCreated }: { onClose: () =>
               <button
                 onClick={() => setOptions([...options, ""])}
                 className="font-label text-xs uppercase tracking-wider text-left mt-1"
-                style={{ color: "#00F0FF" }}
+                style={{ color: "var(--fai-accent)" }}
               >
                 + Add {type === "election" ? "candidate" : "option"}
               </button>

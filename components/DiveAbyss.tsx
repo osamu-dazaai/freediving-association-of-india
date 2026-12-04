@@ -166,12 +166,12 @@ export default function DiveAbyss({ milestones }: { milestones: DepthMilestone[]
       if (pressValRef.current) pressValRef.current.textContent = pres.toFixed(1);
       if (volValRef.current) {
         volValRef.current.textContent = vol.toFixed(1);
-        volValRef.current.style.color = vol < 30 ? "#ff716c" : "#8ff5ff";
+        volValRef.current.style.color = vol < 30 ? "#ff716c" : "var(--color-primary)";
       }
       if (depthContRef.current) {
-        depthContRef.current.style.color      = prog > 0.99 ? "#00F0FF" : "#e0e8fb";
+        depthContRef.current.style.color      = prog > 0.99 ? "var(--fai-accent)" : "#e0e8fb";
         depthContRef.current.style.textShadow = prog > 0.99
-          ? "0 0 60px rgba(0,240,255,0.8),0 0 120px rgba(0,240,255,0.4)"
+          ? "0 0 60px rgba(var(--fai-accent-rgb),0.8),0 0 120px rgba(var(--fai-accent-rgb),0.4)"
           : "none";
       }
       if (pressBarRef.current) pressBarRef.current.style.width = `${prog * 100}%`;
@@ -179,7 +179,7 @@ export default function DiveAbyss({ milestones }: { milestones: DepthMilestone[]
         volBarRef.current.style.width      = `${vol}%`;
         volBarRef.current.style.background = vol < 30
           ? "linear-gradient(90deg,#9f0519,#ff716c)"
-          : "linear-gradient(90deg,#005e64,#8ff5ff)";
+          : "linear-gradient(90deg,#005e64,var(--color-primary))";
       }
       const lungSz = Math.max(12, Math.sqrt(vol / 100) * 100);
       if (lungCircRef.current) {
@@ -187,10 +187,10 @@ export default function DiveAbyss({ milestones }: { milestones: DepthMilestone[]
         lungCircRef.current.style.height     = `${lungSz}%`;
         lungCircRef.current.style.background = vol < 30
           ? "radial-gradient(circle,rgba(255,113,108,0.6),rgba(159,5,25,0.2))"
-          : "radial-gradient(circle,rgba(0,240,255,0.45),rgba(0,110,113,0.1))";
+          : "radial-gradient(circle,rgba(var(--fai-accent-rgb),0.45),rgba(0,110,113,0.1))";
         lungCircRef.current.style.boxShadow  = vol < 30
           ? "0 0 18px rgba(255,113,108,0.35)"
-          : "0 0 18px rgba(0,240,255,0.25)";
+          : "0 0 18px rgba(var(--fai-accent-rgb),0.25)";
       }
       if (gaugeLineRef.current) gaugeLineRef.current.style.height = `${prog * 100}%`;
       if (gaugeDotRef.current)  gaugeDotRef.current.style.top    = `${prog * 100}%`;
@@ -219,7 +219,7 @@ export default function DiveAbyss({ milestones }: { milestones: DepthMilestone[]
           if (p.x > W) p.x = 0;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(143,245,255,${p.alpha * Math.min(1, prog * 1.8 + 0.12)})`;
+          ctx.strokeStyle = `rgba(168,216,223,${p.alpha * Math.min(1, prog * 1.8 + 0.12)})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
           survive.push(p);
@@ -251,7 +251,7 @@ export default function DiveAbyss({ milestones }: { milestones: DepthMilestone[]
   };
   const milestoneCard: React.CSSProperties = {
     background: "rgba(0,8,20,0.82)",
-    border: "1px solid rgba(0,240,255,0.25)",
+    border: "1px solid rgba(var(--fai-accent-rgb),0.25)",
     borderRadius: 8,
     padding: "0.9rem 1.25rem",
     backdropFilter: "blur(12px)",
@@ -277,9 +277,9 @@ export default function DiveAbyss({ milestones }: { milestones: DepthMilestone[]
         {/* ── Depth rope ── */}
         {/* Fixed centre crosshair — stays at screen middle, rope scrolls past it */}
         <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", zIndex: 14, pointerEvents: "none", display: "flex", alignItems: "center" }}>
-          <div style={{ width: 14, height: 1, background: "rgba(0,240,255,0.65)", boxShadow: "0 0 6px rgba(0,240,255,0.5)" }} />
-          <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#00F0FF", boxShadow: "0 0 10px #00F0FF, 0 0 20px rgba(0,240,255,0.5)", flexShrink: 0 }} />
-          <div style={{ width: 14, height: 1, background: "rgba(0,240,255,0.65)", boxShadow: "0 0 6px rgba(0,240,255,0.5)" }} />
+          <div style={{ width: 14, height: 1, background: "rgba(var(--fai-accent-rgb),0.65)", boxShadow: "0 0 6px rgba(var(--fai-accent-rgb),0.5)" }} />
+          <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--fai-accent)", boxShadow: "0 0 10px var(--fai-accent), 0 0 20px rgba(var(--fai-accent-rgb),0.5)", flexShrink: 0 }} />
+          <div style={{ width: 14, height: 1, background: "rgba(var(--fai-accent-rgb),0.65)", boxShadow: "0 0 6px rgba(var(--fai-accent-rgb),0.5)" }} />
         </div>
 
         {/* Scrolling rope container — translateY updated per frame */}
@@ -288,7 +288,7 @@ export default function DiveAbyss({ milestones }: { milestones: DepthMilestone[]
           style={{ position: "absolute", left: "calc(50% - 60px)", top: 0, width: 120, pointerEvents: "none", zIndex: 13 }}
         >
           {/* Rope wire */}
-          <div style={{ position: "absolute", left: 59, top: 0, width: 2, height: MAX_DEPTH * PX_PER_M, background: "linear-gradient(180deg, transparent, rgba(0,240,255,0.12) 4%, rgba(0,240,255,0.18) 96%, transparent)" }} />
+          <div style={{ position: "absolute", left: 59, top: 0, width: 2, height: MAX_DEPTH * PX_PER_M, background: "linear-gradient(180deg, transparent, rgba(var(--fai-accent-rgb),0.12) 4%, rgba(var(--fai-accent-rgb),0.18) 96%, transparent)" }} />
 
           {/* Tick marks */}
           {ROPE_TICKS.map((d) => {
@@ -299,11 +299,11 @@ export default function DiveAbyss({ milestones }: { milestones: DepthMilestone[]
                 key={d}
                 style={{ position: "absolute", top: d * PX_PER_M, left: 60 - tickW, display: "flex", alignItems: "center", transform: "translateY(-50%)" }}
               >
-                <div style={{ width: tickW, height: 1, background: `rgba(0,240,255,${isMain ? 0.5 : 0.2})`, flexShrink: 0 }} />
-                <div style={{ width: 4, height: 4, borderRadius: "50%", background: isMain ? "rgba(0,240,255,0.7)" : "rgba(0,240,255,0.25)", flexShrink: 0 }} />
-                <div style={{ width: tickW, height: 1, background: `rgba(0,240,255,${isMain ? 0.5 : 0.2})`, flexShrink: 0 }} />
+                <div style={{ width: tickW, height: 1, background: `rgba(var(--fai-accent-rgb),${isMain ? 0.5 : 0.2})`, flexShrink: 0 }} />
+                <div style={{ width: 4, height: 4, borderRadius: "50%", background: isMain ? "rgba(var(--fai-accent-rgb),0.7)" : "rgba(var(--fai-accent-rgb),0.25)", flexShrink: 0 }} />
+                <div style={{ width: tickW, height: 1, background: `rgba(var(--fai-accent-rgb),${isMain ? 0.5 : 0.2})`, flexShrink: 0 }} />
                 {isMain && (
-                  <span style={{ marginLeft: 6, fontFamily: "var(--font-headline)", fontSize: "0.42rem", color: d === MAX_DEPTH ? "rgba(0,240,255,0.9)" : "rgba(0,240,255,0.45)", letterSpacing: "0.12em", whiteSpace: "nowrap" }}>
+                  <span style={{ marginLeft: 6, fontFamily: "var(--font-headline)", fontSize: "0.42rem", color: d === MAX_DEPTH ? "rgba(var(--fai-accent-rgb),0.9)" : "rgba(var(--fai-accent-rgb),0.45)", letterSpacing: "0.12em", whiteSpace: "nowrap" }}>
                     {d}m
                   </span>
                 )}
@@ -329,14 +329,14 @@ export default function DiveAbyss({ milestones }: { milestones: DepthMilestone[]
               <div
                 style={{
                   ...milestoneCard,
-                  border: `1px solid rgba(0,240,255,${m.isRecord ? 0.4 : 0.25})`,
-                  boxShadow: m.isRecord ? "0 0 30px rgba(0,240,255,0.12)" : "none",
+                  border: `1px solid rgba(var(--fai-accent-rgb),${m.isRecord ? 0.4 : 0.25})`,
+                  boxShadow: m.isRecord ? "0 0 30px rgba(var(--fai-accent-rgb),0.12)" : "none",
                 }}
               >
-                <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.25em", color: "rgba(0,240,255,0.6)", textTransform: "uppercase", marginBottom: "0.4rem" }}>
+                <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.25em", color: "rgba(var(--fai-accent-rgb),0.6)", textTransform: "uppercase", marginBottom: "0.4rem" }}>
                   {m.label}
                 </div>
-                <div style={{ fontFamily: "var(--font-headline)", fontSize: "1.5rem", fontWeight: 800, color: m.isRecord ? "#00F0FF" : "#8ff5ff", lineHeight: 1, marginBottom: "0.25rem" }}>
+                <div style={{ fontFamily: "var(--font-headline)", fontSize: "1.5rem", fontWeight: 800, color: m.isRecord ? "var(--fai-accent)" : "var(--color-primary)", lineHeight: 1, marginBottom: "0.25rem" }}>
                   {m.title}
                 </div>
                 <div style={{ fontFamily: "var(--font-body)", fontSize: "0.7rem", color: "rgba(163,171,189,0.8)", lineHeight: 1.4 }}>
@@ -350,7 +350,7 @@ export default function DiveAbyss({ milestones }: { milestones: DepthMilestone[]
         {/* HUD */}
         <div ref={hudRef} style={{ position: "relative", zIndex: 10, height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "0 5rem" }}>
 
-          <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.6rem", letterSpacing: "0.28em", color: "rgba(0,240,255,0.5)", textTransform: "uppercase", marginBottom: "1.25rem" }}>
+          <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.6rem", letterSpacing: "0.28em", color: "rgba(var(--fai-accent-rgb),0.5)", textTransform: "uppercase", marginBottom: "1.25rem" }}>
             Dive into the Abyss — Scroll to Descend
           </div>
 
@@ -367,40 +367,40 @@ export default function DiveAbyss({ milestones }: { milestones: DepthMilestone[]
 
           {/* Physics cards */}
           <div style={{ display: "flex", gap: "1.25rem", marginBottom: "2rem", flexWrap: "wrap", justifyContent: "center" }}>
-            <div className="glass" style={{ padding: "1.25rem 1.75rem", minWidth: 158, border: "1px solid rgba(0,240,255,0.12)" }}>
-              <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.22em", color: "rgba(0,240,255,0.55)", textTransform: "uppercase", marginBottom: "0.5rem" }}>
+            <div className="glass" style={{ padding: "1.25rem 1.75rem", minWidth: 158, border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}>
+              <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.22em", color: "rgba(var(--fai-accent-rgb),0.55)", textTransform: "uppercase", marginBottom: "0.5rem" }}>
                 Ambient Pressure
               </div>
               <div style={{ display: "flex", alignItems: "baseline", gap: "0.35rem" }}>
-                <span ref={pressValRef} style={{ fontFamily: "var(--font-headline)", fontSize: "2rem", fontWeight: 700, color: "#00F0FF", lineHeight: 1 }}>1.0</span>
+                <span ref={pressValRef} style={{ fontFamily: "var(--font-headline)", fontSize: "2rem", fontWeight: 700, color: "var(--fai-accent)", lineHeight: 1 }}>1.0</span>
                 <span style={{ fontFamily: "var(--font-body)", fontSize: "0.65rem", color: "rgba(163,171,189,0.6)" }}>ATM</span>
               </div>
-              <div style={{ marginTop: "0.75rem", height: 3, background: "rgba(0,240,255,0.1)", borderRadius: 2 }}>
-                <div ref={pressBarRef} style={{ height: "100%", width: "0%", background: "linear-gradient(90deg,#006a71,#00F0FF)", borderRadius: 2 }} />
+              <div style={{ marginTop: "0.75rem", height: 3, background: "rgba(var(--fai-accent-rgb),0.1)", borderRadius: 2 }}>
+                <div ref={pressBarRef} style={{ height: "100%", width: "0%", background: "linear-gradient(90deg,#006a71,var(--fai-accent))", borderRadius: 2 }} />
               </div>
             </div>
 
-            <div className="glass" style={{ padding: "1.25rem 1.75rem", minWidth: 158, border: "1px solid rgba(0,240,255,0.12)" }}>
-              <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.22em", color: "rgba(0,240,255,0.55)", textTransform: "uppercase", marginBottom: "0.5rem" }}>
+            <div className="glass" style={{ padding: "1.25rem 1.75rem", minWidth: 158, border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}>
+              <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.44rem", letterSpacing: "0.22em", color: "rgba(var(--fai-accent-rgb),0.55)", textTransform: "uppercase", marginBottom: "0.5rem" }}>
                 Lung Volume
               </div>
               <div style={{ display: "flex", alignItems: "baseline", gap: "0.35rem" }}>
-                <span ref={volValRef} style={{ fontFamily: "var(--font-headline)", fontSize: "2rem", fontWeight: 700, color: "#8ff5ff", lineHeight: 1 }}>100.0</span>
+                <span ref={volValRef} style={{ fontFamily: "var(--font-headline)", fontSize: "2rem", fontWeight: 700, color: "var(--color-primary)", lineHeight: 1 }}>100.0</span>
                 <span style={{ fontFamily: "var(--font-body)", fontSize: "0.65rem", color: "rgba(163,171,189,0.6)" }}>%</span>
               </div>
-              <div style={{ marginTop: "0.75rem", height: 3, background: "rgba(0,240,255,0.1)", borderRadius: 2 }}>
-                <div ref={volBarRef} style={{ height: "100%", width: "100%", background: "linear-gradient(90deg,#005e64,#8ff5ff)", borderRadius: 2 }} />
+              <div style={{ marginTop: "0.75rem", height: 3, background: "rgba(var(--fai-accent-rgb),0.1)", borderRadius: 2 }}>
+                <div ref={volBarRef} style={{ height: "100%", width: "100%", background: "linear-gradient(90deg,#005e64,var(--color-primary))", borderRadius: 2 }} />
               </div>
             </div>
           </div>
 
           {/* Lung compression sphere */}
           <div style={{ position: "relative", width: 76, height: 76, marginBottom: "1.5rem" }}>
-            <div style={{ position: "absolute", inset: 0, border: "1px solid rgba(0,240,255,0.18)", borderRadius: "50%" }} />
+            <div style={{ position: "absolute", inset: 0, border: "1px solid rgba(var(--fai-accent-rgb),0.18)", borderRadius: "50%" }} />
             <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <div
                 ref={lungCircRef}
-                style={{ borderRadius: "50%", background: "radial-gradient(circle,rgba(0,240,255,0.45),rgba(0,110,113,0.1))", boxShadow: "0 0 18px rgba(0,240,255,0.25)", width: "100%", height: "100%", transition: "background 0.5s, box-shadow 0.5s" }}
+                style={{ borderRadius: "50%", background: "radial-gradient(circle,rgba(var(--fai-accent-rgb),0.45),rgba(0,110,113,0.1))", boxShadow: "0 0 18px rgba(var(--fai-accent-rgb),0.25)", width: "100%", height: "100%", transition: "background 0.5s, box-shadow 0.5s" }}
               />
             </div>
             <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-headline)", fontSize: "0.36rem", letterSpacing: "0.12em", color: "rgba(163,171,189,0.45)", textTransform: "uppercase", pointerEvents: "none" }}>
@@ -415,15 +415,15 @@ export default function DiveAbyss({ milestones }: { milestones: DepthMilestone[]
 
         {/* Right depth gauge: 0m (top) → deepest record (bottom) */}
         <div style={{ position: "absolute", right: "1.5rem", top: "50%", transform: "translateY(-50%)", display: "flex", flexDirection: "column", alignItems: "center", height: "55vh", zIndex: 15 }}>
-          <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.42rem", letterSpacing: "0.15em", color: "rgba(0,240,255,0.45)", textTransform: "uppercase", marginBottom: 6 }}>0m</div>
-          <div style={{ position: "relative", width: 2, flex: 1, background: "rgba(0,240,255,0.08)" }}>
-            <div ref={gaugeLineRef} style={{ position: "absolute", top: 0, left: 0, right: 0, height: "0%", background: "linear-gradient(180deg,rgba(0,240,255,0.55),rgba(0,240,255,0.18))" }} />
+          <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.42rem", letterSpacing: "0.15em", color: "rgba(var(--fai-accent-rgb),0.45)", textTransform: "uppercase", marginBottom: 6 }}>0m</div>
+          <div style={{ position: "relative", width: 2, flex: 1, background: "rgba(var(--fai-accent-rgb),0.08)" }}>
+            <div ref={gaugeLineRef} style={{ position: "absolute", top: 0, left: 0, right: 0, height: "0%", background: "linear-gradient(180deg,rgba(var(--fai-accent-rgb),0.55),rgba(var(--fai-accent-rgb),0.18))" }} />
             <div
               ref={gaugeDotRef}
-              style={{ position: "absolute", left: "50%", transform: "translateX(-50%) translateY(-50%)", width: 9, height: 9, borderRadius: "50%", background: "#00F0FF", boxShadow: "0 0 10px #00F0FF, 0 0 20px rgba(0,240,255,0.4)", top: "0%" }}
+              style={{ position: "absolute", left: "50%", transform: "translateX(-50%) translateY(-50%)", width: 9, height: 9, borderRadius: "50%", background: "var(--fai-accent)", boxShadow: "0 0 10px var(--fai-accent), 0 0 20px rgba(var(--fai-accent-rgb),0.4)", top: "0%" }}
             />
           </div>
-          <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.42rem", letterSpacing: "0.15em", color: "rgba(0,240,255,0.45)", textTransform: "uppercase", marginTop: 6 }}>{MAX_DEPTH}m</div>
+          <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.42rem", letterSpacing: "0.15em", color: "rgba(var(--fai-accent-rgb),0.45)", textTransform: "uppercase", marginTop: 6 }}>{MAX_DEPTH}m</div>
         </div>
       </div>
     </section>

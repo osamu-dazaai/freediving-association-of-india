@@ -270,7 +270,7 @@ export default function OceanCanvas() {
         ref={layerCausticsRef}
         style={{
           position: "fixed", inset: 0, zIndex: 1, pointerEvents: "none",
-          background: "radial-gradient(ellipse 90% 40% at 50% -5%, rgba(0,240,255,0.14) 0%, transparent 65%)",
+          background: "radial-gradient(ellipse 90% 40% at 50% -5%, rgba(var(--fai-accent-rgb),0.14) 0%, transparent 65%)",
           transition: "opacity 0.5s ease",
         }}
       />
@@ -312,17 +312,17 @@ export default function OceanCanvas() {
           alignItems: "center", height: "55vh",
         }}
       >
-        <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.5rem", letterSpacing: "0.12em", color: "rgba(0,240,255,0.5)", textTransform: "uppercase", marginBottom: 6 }}>
+        <div style={{ fontFamily: "var(--font-headline)", fontSize: "0.5rem", letterSpacing: "0.12em", color: "rgba(var(--fai-accent-rgb),0.5)", textTransform: "uppercase", marginBottom: 6 }}>
           DEPTH
         </div>
-        <div style={{ position: "relative", width: 2, flex: 1, background: "rgba(0,240,255,0.1)" }}>
+        <div style={{ position: "relative", width: 2, flex: 1, background: "rgba(var(--fai-accent-rgb),0.1)" }}>
           <div
             ref={gaugeDotRef}
             style={{
               position: "absolute", left: "50%", transform: "translateX(-50%)",
               width: 10, height: 10, borderRadius: "50%",
-              background: "#00F0FF",
-              boxShadow: "0 0 10px #00F0FF, 0 0 22px rgba(0,240,255,0.35)",
+              background: "var(--fai-accent)",
+              boxShadow: "0 0 10px var(--fai-accent), 0 0 22px rgba(var(--fai-accent-rgb),0.35)",
               transition: "top 0.35s ease", top: "0%",
             }}
           />
@@ -331,7 +331,7 @@ export default function OceanCanvas() {
           ref={gaugeDepthRef}
           style={{
             fontFamily: "var(--font-headline)", fontSize: "0.6rem", fontWeight: 700,
-            letterSpacing: "0.15em", color: "#00F0FF",
+            letterSpacing: "0.15em", color: "var(--fai-accent)",
             marginTop: 7, minWidth: "2.5rem", textAlign: "center",
           }}
         >

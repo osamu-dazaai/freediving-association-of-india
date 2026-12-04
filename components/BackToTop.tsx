@@ -25,24 +25,21 @@ export default function BackToTop() {
         width: 44,
         height: 44,
         borderRadius: "50%",
-        background: "rgba(0,240,255,0.12)",
-        border: "1px solid rgba(0,240,255,0.35)",
-        color: "#00F0FF",
+        background: "rgba(var(--fai-accent-rgb),0.12)",
+        border: "1px solid rgba(var(--fai-accent-rgb),0.35)",
+        color: "var(--fai-accent)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         cursor: "pointer",
         backdropFilter: "blur(8px)",
-        boxShadow: "0 0 16px rgba(0,240,255,0.15)",
-        transition: "background 0.2s, box-shadow 0.2s",
+        transition: "background 0.2s",
       }}
       onMouseEnter={(e) => {
-        (e.currentTarget as HTMLButtonElement).style.background = "rgba(0,240,255,0.22)";
-        (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 24px rgba(0,240,255,0.3)";
+        (e.currentTarget as HTMLButtonElement).style.background = "rgba(var(--fai-accent-rgb),0.22)";
       }}
       onMouseLeave={(e) => {
-        (e.currentTarget as HTMLButtonElement).style.background = "rgba(0,240,255,0.12)";
-        (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 16px rgba(0,240,255,0.15)";
+        (e.currentTarget as HTMLButtonElement).style.background = "rgba(var(--fai-accent-rgb),0.12)";
       }}
     >
       <span className="material-symbols-outlined" style={{ fontSize: 20 }}>arrow_upward</span>

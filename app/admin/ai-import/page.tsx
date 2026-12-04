@@ -56,6 +56,8 @@ export default function AIImportPage() {
 
   // Parse whenever raw changes
   useEffect(() => {
+    // The parsed fields are edited by hand afterwards, so they are state, not a memo of `raw`.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- re-seeded only when the pasted text changes
     if (!raw.trim()) { setParsed(false); return; }
     const { title: t, meta: m, content: c } = parseAIOutput(raw);
     if (t || c) {
@@ -74,6 +76,7 @@ export default function AIImportPage() {
     setSlugConflict((data?.length ?? 0) > 0);
   }, []);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- every setState in it runs after an await
   useEffect(() => { checkSlug(slug); }, [slug, checkSlug]);
 
   const handleTitleChange = (val: string) => {
@@ -111,7 +114,7 @@ export default function AIImportPage() {
       {/* Header */}
       <header
         className="flex items-center justify-between px-6 h-16 shrink-0"
-        style={{ borderBottom: "1px solid rgba(0,240,255,0.1)", background: "rgba(6,14,27,0.95)" }}
+        style={{ borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.1)", background: "rgba(6,14,27,0.95)" }}
       >
         <div className="flex items-center gap-4">
           <Link href="/admin/cms" className="font-label text-xs uppercase tracking-wider" style={{ color: "rgba(163,171,189,0.7)" }}>
@@ -121,7 +124,7 @@ export default function AIImportPage() {
         </div>
         <div className="flex items-center gap-3">
           {msg && (
-            <span className="font-body text-xs" style={{ color: msg.ok ? "#00F0FF" : "#ff716c" }}>
+            <span className="font-body text-xs" style={{ color: msg.ok ? "var(--fai-accent)" : "#ff716c" }}>
               {msg.text}
             </span>
           )}
@@ -146,16 +149,16 @@ export default function AIImportPage() {
         {/* Left: paste area */}
         <div
           className="flex flex-col shrink-0 overflow-y-auto px-6 py-6 gap-4"
-          style={{ width: "40%", borderRight: "1px solid rgba(0,240,255,0.08)" }}
+          style={{ width: "40%", borderRight: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
         >
           <div>
             <label className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">
               Paste AI Output
             </label>
             <p className="font-body text-xs text-on-surface-variant mb-3" style={{ color: "rgba(163,171,189,0.5)", lineHeight: 1.6 }}>
-              Paste the AI response here. It must contain the <code style={{ color: "#00F0FF" }}>===TITLE===</code>,{" "}
-              <code style={{ color: "#00F0FF" }}>===META===</code>, and{" "}
-              <code style={{ color: "#00F0FF" }}>===CONTENT===</code> markers.
+              Paste the AI response here. It must contain the <code style={{ color: "var(--fai-accent)" }}>===TITLE===</code>,{" "}
+              <code style={{ color: "var(--fai-accent)" }}>===META===</code>, and{" "}
+              <code style={{ color: "var(--fai-accent)" }}>===CONTENT===</code> markers.
             </p>
             <textarea
               value={raw}
@@ -171,26 +174,26 @@ export default function AIImportPage() {
             <div className="flex items-center gap-2">
               <span
                 className="material-symbols-outlined text-sm"
-                style={{ color: parsed ? "#00F0FF" : "#ff716c", fontVariationSettings: "'FILL' 1" }}
+                style={{ color: parsed ? "var(--fai-accent)" : "#ff716c", fontVariationSettings: "'FILL' 1" }}
               >
                 {parsed ? "check_circle" : "error"}
               </span>
-              <span className="font-label text-[10px] uppercase tracking-wider" style={{ color: parsed ? "#00F0FF" : "#ff716c" }}>
+              <span className="font-label text-[10px] uppercase tracking-wider" style={{ color: parsed ? "var(--fai-accent)" : "#ff716c" }}>
                 {parsed ? "Parsed successfully" : "Could not find ===TITLE=== or ===CONTENT=== markers"}
               </span>
             </div>
           )}
 
           {/* Prompt reference */}
-          <details style={{ borderTop: "1px solid rgba(0,240,255,0.08)", paddingTop: "1rem", marginTop: "0.5rem" }}>
+          <details style={{ borderTop: "1px solid rgba(var(--fai-accent-rgb),0.08)", paddingTop: "1rem", marginTop: "0.5rem" }}>
             <summary className="font-label text-[10px] uppercase tracking-wider cursor-pointer" style={{ color: "rgba(163,171,189,0.5)" }}>
               Show AI Prompt
             </summary>
             <pre
               className="font-body text-xs mt-3 p-4 overflow-x-auto select-all"
               style={{
-                background: "rgba(0,240,255,0.04)",
-                border: "1px solid rgba(0,240,255,0.12)",
+                background: "rgba(var(--fai-accent-rgb),0.04)",
+                border: "1px solid rgba(var(--fai-accent-rgb),0.12)",
                 color: "#a3abbd",
                 lineHeight: 1.65,
                 whiteSpace: "pre-wrap",
@@ -281,15 +284,15 @@ Suggested topics (pick one or propose your own):
 
           {/* Content write/preview */}
           <div>
-            <div className="flex gap-0 mb-0" style={{ borderBottom: "1px solid rgba(0,240,255,0.15)" }}>
+            <div className="flex gap-0 mb-0" style={{ borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.15)" }}>
               {(["write", "preview"] as PreviewTab[]).map((t) => (
                 <button
                   key={t}
                   onClick={() => setPreviewTab(t)}
                   className="font-label text-xs uppercase tracking-wider px-5 py-3 transition-all"
                   style={{
-                    color: previewTab === t ? "#00F0FF" : "rgba(163,171,189,0.6)",
-                    borderBottom: previewTab === t ? "2px solid #00F0FF" : "2px solid transparent",
+                    color: previewTab === t ? "var(--fai-accent)" : "rgba(163,171,189,0.6)",
+                    borderBottom: previewTab === t ? "2px solid var(--fai-accent)" : "2px solid transparent",
                     marginBottom: "-1px",
                   }}
                 >

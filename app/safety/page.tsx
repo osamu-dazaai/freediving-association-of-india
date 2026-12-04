@@ -122,12 +122,12 @@ export default function SafetyPage() {
       {/* Hero */}
       <section className="px-6 max-w-4xl mx-auto mb-20">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           Safety Protocols
         </span>
-        <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
+        <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6 leading-none">
           Freediving Safety
         </h1>
         <p className="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl">
@@ -183,7 +183,7 @@ export default function SafetyPage() {
               <div className="flex items-center gap-3 mb-4">
                 <span
                   className="material-symbols-outlined text-2xl"
-                  style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}
+                  style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}
                 >
                   {icon}
                 </span>
@@ -204,14 +204,14 @@ export default function SafetyPage() {
         className="px-6 max-w-4xl mx-auto mb-24 py-12"
         style={{
           background: "rgba(0,0,8,0.6)",
-          border: "1px solid rgba(0,240,255,0.15)",
+          border: "1px solid rgba(var(--fai-accent-rgb),0.15)",
           borderRadius: 12,
         }}
       >
         <div className="flex items-center gap-3 mb-6">
           <span
             className="material-symbols-outlined text-3xl"
-            style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}
+            style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}
           >
             emergency
           </span>
@@ -228,11 +228,11 @@ export default function SafetyPage() {
           {emergencySteps.map((step, i) => (
             <li key={i} className="flex gap-4 items-start">
               <span
-                className="font-headline text-lg font-black flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm"
+                className="font-headline text-lg font-bold flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm"
                 style={{
-                  background: "rgba(0,240,255,0.12)",
-                  color: "#00F0FF",
-                  border: "1px solid rgba(0,240,255,0.3)",
+                  background: "rgba(var(--fai-accent-rgb),0.12)",
+                  color: "var(--fai-accent)",
+                  border: "1px solid rgba(var(--fai-accent-rgb),0.3)",
                 }}
               >
                 {i + 1}

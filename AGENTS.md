@@ -25,7 +25,7 @@ Approved desktop nav (do not change):
 
 ## Project Context
 
-FAI = Freediving Association of India. The site is dark-themed, ocean/underwater aesthetic. Primary accent colour is `#00F0FF` (cyan). Background is `#060e1b`.
+FAI = Freediving Association of India. The site is dark-themed, ocean/underwater aesthetic. The accent is a calm sea blue, `var(--fai-accent)` (`rgba(var(--fai-accent-rgb), a)` for transparency), set once in `app/globals.css`. Background is `#060e1b`.
 
 The site is **production-deployed** via `next start -p 8888`. After any change, a rebuild is required:
 ```bash
@@ -105,7 +105,7 @@ const { data, error } = await supabase.from("posts").select("*");
 | Token | Value | Use |
 |-------|-------|-----|
 | `#060e1b` | Dark navy | Page background |
-| `#00F0FF` | Cyan | Primary accent, links, highlights |
+| `var(--fai-accent)` | Calm sea blue | Accent, links, highlights. Never hardcode a hex; append alpha with `withAlpha()` from `lib/color.ts`, not `${color}30` |
 | `#a3abbd` | Muted blue-grey | Secondary text |
 | `#ff716c` | Coral | Errors, delete actions |
 | `font-headline` | Display font | H1/H2, titles |
@@ -114,8 +114,8 @@ const { data, error } = await supabase.from("posts").select("*");
 
 Common utility classes:
 - `glass` — frosted glass card background
-- `neon-border` — cyan glow border
-- `btn-primary` — filled cyan button
+- `neon-border` — hairline card border
+- `btn-primary` — filled accent button
 - `btn-outline` — outlined button
 - `fai-input` — styled input/textarea
 - `card-hover` — hover lift effect

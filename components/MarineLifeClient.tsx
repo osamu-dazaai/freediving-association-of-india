@@ -323,7 +323,7 @@ const SPECIES: Species[] = [
 ];
 
 const RARITY_COLOR: Record<string, string> = {
-  Common: "#00F0FF",
+  Common: "var(--fai-accent)",
   Occasional: "#a3abbd",
   Rare: "#f5c842",
 };
@@ -372,13 +372,13 @@ export default function MarineLifeClient() {
           {/* Header */}
           <div className="text-center mb-14">
             <p
-              className="font-label text-xs uppercase tracking-[0.3em] mb-4"
-              style={{ color: "#00F0FF" }}
+              className="font-label text-xs uppercase tracking-[0.15em] mb-4"
+              style={{ color: "var(--fai-accent)" }}
             >
               Indian Ocean Wildlife
             </p>
             <h1
-              className="font-headline text-4xl md:text-6xl font-black mb-5"
+              className="font-headline text-4xl md:text-6xl font-bold mb-5"
               style={{ color: "#e0e8fb" }}
             >
               Marine Life Guide
@@ -403,10 +403,10 @@ export default function MarineLifeClient() {
                 style={{
                   background:
                     activeRegion === r
-                      ? "#00F0FF"
-                      : "rgba(0,240,255,0.06)",
+                      ? "var(--fai-accent)"
+                      : "rgba(var(--fai-accent-rgb),0.06)",
                   color: activeRegion === r ? "#060e1b" : "#a3abbd",
-                  border: `1px solid ${activeRegion === r ? "#00F0FF" : "rgba(0,240,255,0.15)"}`,
+                  border: `1px solid ${activeRegion === r ? "var(--fai-accent)" : "rgba(var(--fai-accent-rgb),0.15)"}`,
                 }}
               >
                 {r}
@@ -469,7 +469,7 @@ export default function MarineLifeClient() {
                   <div className="flex items-center gap-1.5">
                     <span
                       className="material-symbols-outlined text-sm"
-                      style={{ color: "#00F0FF" }}
+                      style={{ color: "var(--fai-accent)" }}
                     >
                       depth
                     </span>
@@ -483,7 +483,7 @@ export default function MarineLifeClient() {
                   <div className="flex items-center gap-1.5">
                     <span
                       className="material-symbols-outlined text-sm"
-                      style={{ color: "#00F0FF" }}
+                      style={{ color: "var(--fai-accent)" }}
                     >
                       calendar_month
                     </span>
@@ -504,12 +504,12 @@ export default function MarineLifeClient() {
                       onClick={() => setActiveRegion(r)}
                       className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5 rounded"
                       style={{
-                        color: activeRegion === r ? "#060e1b" : "#00F0FF",
+                        color: activeRegion === r ? "#060e1b" : "var(--fai-accent)",
                         background:
                           activeRegion === r
-                            ? "#00F0FF"
-                            : "rgba(0,240,255,0.10)",
-                        border: "1px solid rgba(0,240,255,0.25)",
+                            ? "var(--fai-accent)"
+                            : "rgba(var(--fai-accent-rgb),0.10)",
+                        border: "1px solid rgba(var(--fai-accent-rgb),0.25)",
                       }}
                     >
                       {r}
@@ -529,14 +529,14 @@ export default function MarineLifeClient() {
                 <div
                   className="rounded-xl p-3 text-sm font-body"
                   style={{
-                    background: "rgba(0,240,255,0.06)",
-                    borderLeft: "3px solid #00F0FF",
+                    background: "rgba(var(--fai-accent-rgb),0.06)",
+                    borderLeft: "3px solid var(--fai-accent)",
                     color: "#a3abbd",
                   }}
                 >
                   <span
                     className="font-label text-[10px] uppercase tracking-widest block mb-1"
-                    style={{ color: "#00F0FF" }}
+                    style={{ color: "var(--fai-accent)" }}
                   >
                     Diver tip
                   </span>

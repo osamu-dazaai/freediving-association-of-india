@@ -175,25 +175,25 @@ export default function RecordsAdminPage() {
     return (
       <div>
         <div className="flex items-center gap-3 mb-5">
-          <span className="material-symbols-outlined text-xl" style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}>
+          <span className="material-symbols-outlined text-xl" style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}>
             {icon}
           </span>
           <h2 className="font-headline text-2xl font-bold text-on-surface">{title}</h2>
-          <div className="flex-1 h-px" style={{ background: "linear-gradient(90deg, rgba(0,240,255,0.4), transparent)" }} />
+          <div className="flex-1 h-px" style={{ background: "linear-gradient(90deg, rgba(var(--fai-accent-rgb),0.4), transparent)" }} />
         </div>
 
         <div className="glass neon-border overflow-hidden">
           {rows.map((r) => {
             const isEditing = editing === r.id;
             return (
-              <div key={r.id} className="rec-row px-5 py-4" style={{ borderBottom: "1px solid rgba(0,240,255,0.06)" }}>
+              <div key={r.id} className="rec-row px-5 py-4" style={{ borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.06)" }}>
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <div className="min-w-0">
                     <span className="font-headline text-sm font-bold text-on-surface">{r.discipline}</span>
                     {r.manual_override && (
                       <span
                         className="font-label text-[9px] uppercase tracking-wider ml-2 px-1.5 py-0.5"
-                        style={{ background: "rgba(0,240,255,0.08)", color: "#00F0FF", border: "1px solid rgba(0,240,255,0.2)", borderRadius: 3 }}
+                        style={{ background: "rgba(var(--fai-accent-rgb),0.08)", color: "var(--fai-accent)", border: "1px solid rgba(var(--fai-accent-rgb),0.2)", borderRadius: 3 }}
                         title="Edited by hand — the AIDA sync will not overwrite this row"
                       >
                         manual
@@ -209,7 +209,7 @@ export default function RecordsAdminPage() {
 
                   {!isEditing && (
                     <div className="flex items-center gap-3">
-                      <span className="font-headline text-xl font-black" style={{ color: "#00F0FF" }}>{r.result}</span>
+                      <span className="font-headline text-xl font-bold" style={{ color: "var(--fai-accent)" }}>{r.result}</span>
                       <button
                         onClick={() => { setEditing(r.id); setDraft(toDraft(r)); setError(null); }}
                         className="font-label text-[10px] uppercase tracking-wider px-3 py-1.5 btn-outline"
@@ -223,7 +223,7 @@ export default function RecordsAdminPage() {
                 {isEditing && (
                   <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-label text-[10px] uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
+                      <label className="block font-label text-[10px] uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
                         Result ({r.result_unit === "s" ? "m:ss" : "metres"})
                       </label>
                       <input
@@ -235,7 +235,7 @@ export default function RecordsAdminPage() {
                       />
                     </div>
                     <div>
-                      <label className="block font-label text-[10px] uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
+                      <label className="block font-label text-[10px] uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
                         Holder(s) — separate ties with /
                       </label>
                       <input
@@ -247,7 +247,7 @@ export default function RecordsAdminPage() {
                       />
                     </div>
                     <div>
-                      <label className="block font-label text-[10px] uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
+                      <label className="block font-label text-[10px] uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
                         Date achieved
                       </label>
                       <input
@@ -258,7 +258,7 @@ export default function RecordsAdminPage() {
                       />
                     </div>
                     <div>
-                      <label className="block font-label text-[10px] uppercase tracking-[0.2em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
+                      <label className="block font-label text-[10px] uppercase tracking-[0.12em] mb-1.5" style={{ color: "rgba(163,171,189,0.6)" }}>
                         Event
                       </label>
                       <input
@@ -301,13 +301,13 @@ export default function RecordsAdminPage() {
   return (
     <main className="min-h-screen pt-28 pb-20 px-6 max-w-5xl mx-auto" style={{ position: "relative", zIndex: 10 }}>
       <div className="mb-8">
-        <span className="block font-label text-xs uppercase tracking-[0.3em] mb-2" style={{ color: "#00F0FF" }}>
+        <span className="block font-label text-xs uppercase tracking-[0.15em] mb-2" style={{ color: "var(--fai-accent)" }}>
           Admin
         </span>
-        <h1 className="font-headline text-4xl font-black tracking-tight text-on-surface">National Records</h1>
+        <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface">National Records</h1>
         <p className="font-body text-on-surface-variant mt-2 max-w-2xl">
           These feed the homepage, the Records page and the Abyss descent. Editing a record marks it{" "}
-          <span style={{ color: "#00F0FF" }}>manual</span>, and the AIDA sync will leave it alone from then on.
+          <span style={{ color: "var(--fai-accent)" }}>manual</span>, and the AIDA sync will leave it alone from then on.
           Saving refreshes the public pages immediately.
         </p>
       </div>
@@ -318,8 +318,8 @@ export default function RecordsAdminPage() {
         </div>
       )}
       {notice && (
-        <div className="glass p-4 mb-6" style={{ border: "1px solid rgba(0,240,255,0.4)" }}>
-          <p className="font-body text-sm" style={{ color: "#00F0FF" }}>{notice}</p>
+        <div className="glass p-4 mb-6" style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.4)" }}>
+          <p className="font-body text-sm" style={{ color: "var(--fai-accent)" }}>{notice}</p>
         </div>
       )}
 

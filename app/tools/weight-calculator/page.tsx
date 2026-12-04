@@ -97,12 +97,12 @@ export default function WeightCalculatorPage() {
 
       <div className="mb-12">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           FAI Tools
         </span>
-        <h1 className="font-headline text-5xl md:text-6xl font-black tracking-tighter text-on-surface mb-4">
+        <h1 className="font-headline text-5xl md:text-6xl font-bold tracking-tight text-on-surface mb-4">
           Weight &amp; Wetsuit Calculator
         </h1>
         <p className="font-body text-lg text-on-surface-variant max-w-2xl leading-relaxed">
@@ -121,10 +121,10 @@ export default function WeightCalculatorPage() {
         <p className="font-body text-on-surface-variant mb-8 text-sm">
           Water temperature data based on seasonal averages. Always check local conditions before diving.
         </p>
-        <div className="overflow-x-auto rounded-xl" style={{ border: "1px solid rgba(0,240,255,0.12)" }}>
+        <div className="overflow-x-auto rounded-xl" style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}>
           <table className="w-full text-sm font-body">
             <thead>
-              <tr style={{ background: "rgba(0,240,255,0.06)" }}>
+              <tr style={{ background: "rgba(var(--fai-accent-rgb),0.06)" }}>
                 <th className="text-left px-5 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant">Location</th>
                 <th className="text-left px-5 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant">Water Temp</th>
                 <th className="text-left px-5 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant">Recommended Suit</th>
@@ -137,7 +137,7 @@ export default function WeightCalculatorPage() {
                   style={{ borderTop: i > 0 ? "1px solid rgba(255,255,255,0.05)" : undefined }}
                 >
                   <td className="px-5 py-4 text-on-surface font-medium">{row.location}</td>
-                  <td className="px-5 py-4" style={{ color: "#00F0FF" }}>{row.range}</td>
+                  <td className="px-5 py-4" style={{ color: "var(--fai-accent)" }}>{row.range}</td>
                   <td className="px-5 py-4 text-on-surface-variant">{row.recommended}</td>
                 </tr>
               ))}
@@ -148,7 +148,7 @@ export default function WeightCalculatorPage() {
 
       {/* Neoprene Comparison */}
       <section className="mt-14 grid md:grid-cols-2 gap-6">
-        <div className="p-6 rounded-xl" style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.12)" }}>
+        <div className="p-6 rounded-xl" style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}>
           <h3 className="font-headline text-xl font-bold text-on-surface mb-3">Standard Neoprene</h3>
           <ul className="font-body text-sm text-on-surface-variant space-y-2">
             <li>• More affordable (₹3,000–₹12,000 for a freediving cut)</li>
@@ -181,7 +181,7 @@ export default function WeightCalculatorPage() {
               icon: "check_circle",
               title: "Neutral at 10m",
               body: "With empty lungs at 10m you should be neutrally buoyant. Too light = you float back up. Too heavy = you sink without kicking.",
-              color: "#00F0FF",
+              color: "var(--fai-accent)",
             },
             {
               icon: "warning",
@@ -224,7 +224,7 @@ export default function WeightCalculatorPage() {
             <div
               key={q.name}
               className="p-6 rounded-xl"
-              style={{ background: "rgba(0,240,255,0.03)", border: "1px solid rgba(0,240,255,0.08)" }}
+              style={{ background: "rgba(var(--fai-accent-rgb),0.03)", border: "1px solid rgba(var(--fai-accent-rgb),0.08)" }}
             >
               <h3 className="font-headline text-base font-bold text-on-surface mb-2">{q.name}</h3>
               <p className="font-body text-sm text-on-surface-variant leading-relaxed">
@@ -236,7 +236,7 @@ export default function WeightCalculatorPage() {
       </section>
 
       {/* CTA */}
-      <section className="mt-16 p-8 rounded-xl text-center" style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.12)" }}>
+      <section className="mt-16 p-8 rounded-xl text-center" style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}>
         <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">
           Find a Course Near You
         </h2>

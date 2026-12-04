@@ -169,9 +169,9 @@ export default async function BlogPostPage({
               <span
                 className="font-label text-[9px] uppercase tracking-widest px-2 py-0.5"
                 style={{
-                  background: "rgba(0,240,255,0.07)",
-                  color: "#00F0FF",
-                  border: "1px solid rgba(0,240,255,0.18)",
+                  background: "rgba(var(--fai-accent-rgb),0.07)",
+                  color: "var(--fai-accent)",
+                  border: "1px solid rgba(var(--fai-accent-rgb),0.18)",
                   borderRadius: 3,
                 }}
               >
@@ -179,14 +179,14 @@ export default async function BlogPostPage({
               </span>
             </div>
 
-            <h1 className="font-headline text-4xl md:text-6xl font-black tracking-tighter text-on-surface mb-4 glow">
+            <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight text-on-surface mb-4 glow">
               {post.title}
             </h1>
 
             {post.metaDescription && (
               <p
                 className="font-body text-xl text-on-surface-variant leading-relaxed"
-                style={{ borderLeft: "2px solid rgba(0,240,255,0.4)", paddingLeft: "1rem" }}
+                style={{ borderLeft: "2px solid rgba(var(--fai-accent-rgb),0.4)", paddingLeft: "1rem" }}
               >
                 {post.metaDescription}
               </p>
@@ -210,7 +210,7 @@ export default async function BlogPostPage({
           {/* Share buttons */}
           <div
             className="mt-14 pt-8"
-            style={{ borderTop: "1px solid rgba(0,240,255,0.1)" }}
+            style={{ borderTop: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}
           >
             <BlogShareButtons title={post.title} slug={post.slug} />
           </div>
@@ -229,9 +229,9 @@ export default async function BlogPostPage({
                     <span
                       className="font-label text-[9px] uppercase tracking-widest px-2 py-0.5 mb-2 inline-block"
                       style={{
-                        background: "rgba(0,240,255,0.06)",
-                        color: "#00F0FF",
-                        border: "1px solid rgba(0,240,255,0.15)",
+                        background: "rgba(var(--fai-accent-rgb),0.06)",
+                        color: "var(--fai-accent)",
+                        border: "1px solid rgba(var(--fai-accent-rgb),0.15)",
                         borderRadius: 3,
                       }}
                     >
@@ -242,7 +242,7 @@ export default async function BlogPostPage({
                     </h3>
                     <span
                       className="inline-flex items-center gap-1 font-label text-[10px] uppercase tracking-wider"
-                      style={{ color: "#00F0FF" }}
+                      style={{ color: "var(--fai-accent)" }}
                     >
                       Read
                       <span className="material-symbols-outlined text-xs">arrow_forward</span>
@@ -261,8 +261,8 @@ export default async function BlogPostPage({
               className="sticky"
               style={{ top: "7rem" }}
             >
-              <div className="glass p-5" style={{ border: "1px solid rgba(0,240,255,0.12)" }}>
-                <p className="font-label text-[10px] uppercase tracking-widest mb-4" style={{ color: "#00F0FF" }}>
+              <div className="glass p-5" style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.12)" }}>
+                <p className="font-label text-[10px] uppercase tracking-widest mb-4" style={{ color: "var(--fai-accent)" }}>
                   Contents
                 </p>
                 <nav>

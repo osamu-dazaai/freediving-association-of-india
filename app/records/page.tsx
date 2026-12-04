@@ -35,7 +35,7 @@ interface HistoricalMilestone {
 }
 
 const MILESTONES: HistoricalMilestone[] = [
-  { year: "2016", name: "Archana T.", discipline: "CWT", result: "38m", note: "FAI inaugural national record — women's CWT" },
+  { year: "2016", name: "Archana T.", discipline: "CWT", result: "38m", note: "Early women's CWT national record" },
   { year: "2018", name: "Bux Khurana", discipline: "CWT", result: "65m", note: "First Indian to cross 60 m in CWT" },
   { year: "2019", name: "Akshay Thatte", discipline: "STA", result: "04:55", note: "First sub-5 minute STA breakthrough" },
   { year: "2020", name: "Adib Nagarajan", discipline: "DYNB", result: "120m", note: "Pool monofin breakthrough" },
@@ -56,7 +56,7 @@ export default async function RecordsPage() {
     alternateName: "FAI",
     url: "https://freedivingindia.org",
     sport: "Freediving",
-    foundingDate: "2016",
+    foundingDate: "2026",
     address: { "@type": "PostalAddress", "addressCountry": "IN" },
     memberOf: {
       "@type": "SportsOrganization",
@@ -100,12 +100,12 @@ export default async function RecordsPage() {
           <div className="mb-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
             <div>
               <span
-                className="block font-label text-xs uppercase tracking-[0.3em] mb-2"
-                style={{ color: "#00F0FF" }}
+                className="block font-label text-xs uppercase tracking-[0.15em] mb-2"
+                style={{ color: "var(--fai-accent)" }}
               >
                 AIDA India · Official
               </span>
-              <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface leading-none">
+              <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface leading-none">
                 National Records
               </h1>
               <p className="font-body text-on-surface-variant mt-3 max-w-xl">
@@ -120,20 +120,20 @@ export default async function RecordsPage() {
                 width: 120,
                 height: 120,
                 borderRadius: "50%",
-                border: "2px solid rgba(0,240,255,0.3)",
-                background: "radial-gradient(circle at center, rgba(0,240,255,0.06) 0%, transparent 70%)",
-                boxShadow: "0 0 40px rgba(0,240,255,0.1), inset 0 0 30px rgba(0,240,255,0.04)",
+                border: "2px solid rgba(var(--fai-accent-rgb),0.3)",
+                background: "radial-gradient(circle at center, rgba(var(--fai-accent-rgb),0.06) 0%, transparent 70%)",
+                boxShadow: "none",
               }}
             >
               <span
-                className="font-headline font-black leading-none depth-counter-anim"
-                style={{ fontSize: "2.2rem", color: "#00F0FF" }}
+                className="font-headline font-bold leading-none depth-counter-anim"
+                style={{ fontSize: "2.2rem", color: "var(--fai-accent)" }}
               >
                 {headlineDepth(recordSet)}
               </span>
               <span
                 className="font-label text-[9px] uppercase tracking-widest mt-1"
-                style={{ color: "rgba(0,240,255,0.6)" }}
+                style={{ color: "rgba(var(--fai-accent-rgb),0.6)" }}
               >
                 CWT Record
               </span>
@@ -150,14 +150,14 @@ export default async function RecordsPage() {
                 <div className="flex items-center gap-3 mb-5">
                   <span
                     className="material-symbols-outlined text-xl"
-                    style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}
+                    style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}
                   >
                     {icon}
                   </span>
                   <h2 className="font-headline text-2xl font-bold text-on-surface">{title}</h2>
                   <div
                     className="flex-1 h-px"
-                    style={{ background: "linear-gradient(90deg, rgba(0,240,255,0.4), transparent)" }}
+                    style={{ background: "linear-gradient(90deg, rgba(var(--fai-accent-rgb),0.4), transparent)" }}
                   />
                 </div>
 
@@ -167,7 +167,7 @@ export default async function RecordsPage() {
                     className="grid px-5 py-3"
                     style={{
                       gridTemplateColumns: "1fr 1fr 1fr",
-                      borderBottom: "1px solid rgba(0,240,255,0.1)",
+                      borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.1)",
                     }}
                   >
                     {["Discipline", "Record", "Holder"].map((h) => (
@@ -204,8 +204,8 @@ export default async function RecordsPage() {
                         </div>
                         <div>
                           <span
-                            className="font-headline text-xl font-black"
-                            style={{ color: "#00F0FF" }}
+                            className="font-headline text-xl font-bold"
+                            style={{ color: "var(--fai-accent)" }}
                           >
                             {record}
                           </span>
@@ -241,8 +241,8 @@ export default async function RecordsPage() {
                   className="glass neon-border p-4"
                 >
                   <div
-                    className="font-headline text-lg font-black mb-1"
-                    style={{ color: "#00F0FF" }}
+                    className="font-headline text-lg font-bold mb-1"
+                    style={{ color: "var(--fai-accent)" }}
                   >
                     {code}
                   </div>
@@ -257,7 +257,7 @@ export default async function RecordsPage() {
                   </p>
                   <div
                     className="font-label text-[9px] uppercase tracking-wider mt-2"
-                    style={{ color: "rgba(0,240,255,0.4)" }}
+                    style={{ color: "rgba(var(--fai-accent-rgb),0.4)" }}
                   >
                     Measured in {unit}
                   </div>
@@ -282,7 +282,7 @@ export default async function RecordsPage() {
                 className="grid px-5 py-3"
                 style={{
                   gridTemplateColumns: "5rem 1fr 5rem 6rem",
-                  borderBottom: "1px solid rgba(0,240,255,0.1)",
+                  borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.1)",
                 }}
               >
                 {["Year", "Achievement", "Disc.", "Result"].map((h) => (
@@ -302,7 +302,7 @@ export default async function RecordsPage() {
                 >
                   <span
                     className="font-headline text-sm font-bold"
-                    style={{ color: "#00F0FF" }}
+                    style={{ color: "var(--fai-accent)" }}
                   >
                     {m.year}
                   </span>
@@ -321,8 +321,8 @@ export default async function RecordsPage() {
                     {m.discipline}
                   </span>
                   <span
-                    className="font-headline text-sm font-black"
-                    style={{ color: "#00F0FF" }}
+                    className="font-headline text-sm font-bold"
+                    style={{ color: "var(--fai-accent)" }}
                   >
                     {m.result}
                   </span>
@@ -345,7 +345,7 @@ export default async function RecordsPage() {
               >
                 <span
                   className="material-symbols-outlined text-2xl mb-3 block"
-                  style={{ color: "#00F0FF" }}
+                  style={{ color: "var(--fai-accent)" }}
                 >
                   {icon}
                 </span>

@@ -94,7 +94,7 @@ export default async function InstructorProfilePage({
           <Link
             href="/directory"
             className="inline-flex items-center gap-1.5 font-label text-xs uppercase tracking-wider mb-10 transition-opacity hover:opacity-70"
-            style={{ color: "#00F0FF" }}
+            style={{ color: "var(--fai-accent)" }}
           >
             <span className="material-symbols-outlined text-sm">arrow_back</span>
             Directory
@@ -103,32 +103,32 @@ export default async function InstructorProfilePage({
           {/* Hero */}
           <div className="flex items-start gap-6 mb-10">
             <div
-              className="w-20 h-20 rounded-full flex items-center justify-center font-headline text-2xl font-black flex-shrink-0"
+              className="w-20 h-20 rounded-full flex items-center justify-center font-headline text-2xl font-bold flex-shrink-0"
               style={{
-                background: "rgba(0,240,255,0.1)",
-                border: "2px solid rgba(0,240,255,0.3)",
-                color: "#00F0FF",
+                background: "rgba(var(--fai-accent-rgb),0.1)",
+                border: "2px solid rgba(var(--fai-accent-rgb),0.3)",
+                color: "var(--fai-accent)",
               }}
             >
               {initials}
             </div>
             <div>
               <span
-                className="block font-label text-xs uppercase tracking-[0.3em] mb-1"
-                style={{ color: "#00F0FF" }}
+                className="block font-label text-xs uppercase tracking-[0.15em] mb-1"
+                style={{ color: "var(--fai-accent)" }}
               >
                 Freediving Instructor
               </span>
-              <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface leading-none mb-2">
+              <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface leading-none mb-2">
                 {instructor.name}
               </h1>
               <div className="flex flex-wrap gap-3 items-center">
                 <span
                   className="font-label text-xs uppercase tracking-wider px-3 py-1"
                   style={{
-                    background: "rgba(0,240,255,0.1)",
-                    color: "#00F0FF",
-                    border: "1px solid rgba(0,240,255,0.25)",
+                    background: "rgba(var(--fai-accent-rgb),0.1)",
+                    color: "var(--fai-accent)",
+                    border: "1px solid rgba(var(--fai-accent-rgb),0.25)",
                   }}
                 >
                   {instructor.agency} Certified
@@ -138,7 +138,7 @@ export default async function InstructorProfilePage({
                     className="flex items-center gap-1 font-body text-sm"
                     style={{ color: "rgba(163,171,189,0.8)" }}
                   >
-                    <span className="material-symbols-outlined text-sm" style={{ color: "#00F0FF" }}>
+                    <span className="material-symbols-outlined text-sm" style={{ color: "var(--fai-accent)" }}>
                       location_on
                     </span>
                     {instructor.location}
@@ -173,7 +173,7 @@ export default async function InstructorProfilePage({
                 <div className="flex items-center gap-2">
                   <span
                     className="material-symbols-outlined text-base"
-                    style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}
+                    style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}
                   >
                     verified
                   </span>
@@ -191,7 +191,7 @@ export default async function InstructorProfilePage({
                     Based In
                   </h3>
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-base" style={{ color: "#00F0FF" }}>
+                    <span className="material-symbols-outlined text-base" style={{ color: "var(--fai-accent)" }}>
                       location_on
                     </span>
                     <span className="font-body text-sm text-on-surface">{instructor.location}</span>
@@ -220,17 +220,17 @@ export default async function InstructorProfilePage({
           <div
             className="mt-10 p-5 flex gap-3 items-center"
             style={{
-              background: "rgba(0,240,255,0.04)",
-              border: "1px solid rgba(0,240,255,0.12)",
+              background: "rgba(var(--fai-accent-rgb),0.04)",
+              border: "1px solid rgba(var(--fai-accent-rgb),0.12)",
               borderRadius: 8,
             }}
           >
-            <span className="material-symbols-outlined text-base flex-shrink-0" style={{ color: "#00F0FF" }}>
+            <span className="material-symbols-outlined text-base flex-shrink-0" style={{ color: "var(--fai-accent)" }}>
               group
             </span>
             <p className="font-body text-xs leading-relaxed" style={{ color: "rgba(163,171,189,0.7)" }}>
               Find more certified freediving instructors, athletes, and judges in the{" "}
-              <Link href="/directory" style={{ color: "#00F0FF" }}>
+              <Link href="/directory" style={{ color: "var(--fai-accent)" }}>
                 FAI Directory
               </Link>
               .

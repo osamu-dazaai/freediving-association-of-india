@@ -12,10 +12,10 @@ const LAST_UPDATED = "25 April 2026";
 export default function CodeOfConductPage() {
   return (
     <main className="min-h-screen pt-28 pb-24 px-6 max-w-3xl mx-auto" style={{ position: "relative", zIndex: 10 }}>
-      <span className="block font-label text-xs uppercase tracking-[0.3em] mb-3" style={{ color: "#00F0FF" }}>
+      <span className="block font-label text-xs uppercase tracking-[0.15em] mb-3" style={{ color: "var(--fai-accent)" }}>
         Legal
       </span>
-      <h1 className="font-headline text-4xl md:text-5xl font-black tracking-tighter text-on-surface mb-2">
+      <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight text-on-surface mb-2">
         Code of Conduct
       </h1>
       <p className="font-body text-xs text-on-surface-variant mb-12">Last updated: {LAST_UPDATED}</p>
@@ -69,8 +69,8 @@ export default function CodeOfConductPage() {
               "If you witness a blackout or distress, perform an immediate rescue. The safety of a fellow diver always takes priority.",
               "Do not freedive under the influence of alcohol, medications that impair judgment, or recreational drugs.",
             ].map((item) => (
-              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(0,240,255,0.2)" }}>
-                <span style={{ color: "#00F0FF" }}>›</span> {item}
+              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(var(--fai-accent-rgb),0.2)" }}>
+                <span style={{ color: "var(--fai-accent)" }}>›</span> {item}
               </li>
             ))}
           </ul>
@@ -86,8 +86,8 @@ export default function CodeOfConductPage() {
               "Give credit when sharing others' photos, videos, or content.",
               "Constructive criticism is welcome. Personal attacks are not.",
             ].map((item) => (
-              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(0,240,255,0.2)" }}>
-                <span style={{ color: "#00F0FF" }}>›</span> {item}
+              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(var(--fai-accent-rgb),0.2)" }}>
+                <span style={{ color: "var(--fai-accent)" }}>›</span> {item}
               </li>
             ))}
           </ul>
@@ -102,8 +102,8 @@ export default function CodeOfConductPage() {
               "Use reef-safe sunscreen and minimise plastic waste at dive sites.",
               "Report illegal dumping, dynamite fishing, or coral damage to local authorities.",
             ].map((item) => (
-              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(0,240,255,0.2)" }}>
-                <span style={{ color: "#00F0FF" }}>›</span> {item}
+              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(var(--fai-accent-rgb),0.2)" }}>
+                <span style={{ color: "var(--fai-accent)" }}>›</span> {item}
               </li>
             ))}
           </ul>
@@ -124,8 +124,8 @@ export default function CodeOfConductPage() {
               "Disclose any medical contraindications to students before course commencement.",
               "Maintain professional conduct with students at all times.",
             ].map((item) => (
-              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(0,240,255,0.2)" }}>
-                <span style={{ color: "#00F0FF" }}>›</span> {item}
+              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(var(--fai-accent-rgb),0.2)" }}>
+                <span style={{ color: "var(--fai-accent)" }}>›</span> {item}
               </li>
             ))}
           </ul>
@@ -143,8 +143,8 @@ export default function CodeOfConductPage() {
               "The FAI buddy finder, community leaderboard, and directory are provided as a convenience. FAI does not vet, endorse, or take responsibility for the conduct of any individual met through these features.",
               "Participation in FAI-affiliated events is at your own risk. FAI events follow applicable safety protocols but cannot guarantee freedom from injury.",
             ].map((item) => (
-              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(0,240,255,0.2)" }}>
-                <span style={{ color: "#00F0FF" }}>›</span> {item}
+              <li key={item} className="pl-4 border-l-2 flex gap-2" style={{ borderColor: "rgba(var(--fai-accent-rgb),0.2)" }}>
+                <span style={{ color: "var(--fai-accent)" }}>›</span> {item}
               </li>
             ))}
           </ul>
@@ -155,7 +155,7 @@ export default function CodeOfConductPage() {
           <p>
             Violations of this Code of Conduct may result in removal from the FAI directory, suspension or
             termination of membership, and/or a ban from FAI events and platforms. Reports can be submitted to{" "}
-            <a href="mailto:info@freedivingassociation.org" style={{ color: "#00F0FF" }}>
+            <a href="mailto:info@freedivingassociation.org" style={{ color: "var(--fai-accent)" }}>
               info@freedivingassociation.org
             </a>. All reports are treated confidentially.
           </p>
@@ -171,8 +171,8 @@ export default function CodeOfConductPage() {
 
       </div>
 
-      <div className="mt-16 pt-8 flex gap-8" style={{ borderTop: "1px solid rgba(0,240,255,0.1)" }}>
-        <Link href="/privacy" className="font-label text-xs uppercase tracking-wider" style={{ color: "#00F0FF" }}>
+      <div className="mt-16 pt-8 flex gap-8" style={{ borderTop: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}>
+        <Link href="/privacy" className="font-label text-xs uppercase tracking-wider" style={{ color: "var(--fai-accent)" }}>
           Privacy Policy →
         </Link>
       </div>

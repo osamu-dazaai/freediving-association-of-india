@@ -1,5 +1,6 @@
 "use client";
 
+import { withAlpha } from "@/lib/color";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -27,7 +28,7 @@ const DISCIPLINES = [
 
 const DISC_COLOR: Record<string, string> = {
   STA: "#a78bfa", DYN: "#60a5fa", DNF: "#4ade80",
-  DYNB: "#818cf8", CWT: "#00F0FF", CNF: "#2dd4bf", FIM: "#fb923c",
+  DYNB: "#818cf8", CWT: "var(--fai-accent)", CNF: "#2dd4bf", FIM: "#fb923c",
 };
 
 const CERT_AGENCIES = ["Molchanovs", "AIDA", "SSI", "PADI", "Other"] as const;
@@ -194,7 +195,7 @@ export default function ProfilePage() {
 
   if (loading || !user || !fetched) return (
     <main className="min-h-screen pt-28 flex items-center justify-center" style={{ zIndex: 10 }}>
-      <div className="w-6 h-6 rounded-full animate-pulse" style={{ background: "#00F0FF" }} />
+      <div className="w-6 h-6 rounded-full animate-pulse" style={{ background: "var(--fai-accent)" }} />
     </main>
   );
 
@@ -211,16 +212,16 @@ export default function ProfilePage() {
         {/* Header */}
         <div className="flex items-center gap-6 mb-10">
           <div
-            className="w-16 h-16 rounded-full flex items-center justify-center font-headline text-2xl font-black flex-shrink-0"
-            style={{ background: "rgba(0,240,255,0.12)", border: "2px solid rgba(0,240,255,0.3)", color: "#00F0FF" }}
+            className="w-16 h-16 rounded-full flex items-center justify-center font-headline text-2xl font-bold flex-shrink-0"
+            style={{ background: "rgba(var(--fai-accent-rgb),0.12)", border: "2px solid rgba(var(--fai-accent-rgb),0.3)", color: "var(--fai-accent)" }}
           >
             {initials}
           </div>
           <div>
-            <span className="block font-label text-xs uppercase tracking-[0.3em] mb-1" style={{ color: "#00F0FF" }}>
+            <span className="block font-label text-xs uppercase tracking-[0.15em] mb-1" style={{ color: "var(--fai-accent)" }}>
               {role ? (ROLE_LABEL[role] ?? role) : "Member"}
             </span>
-            <h1 className="font-headline text-4xl font-black tracking-tighter text-on-surface leading-none">
+            <h1 className="font-headline text-4xl font-bold tracking-tight text-on-surface leading-none">
               {form.full_name || "My Profile"}
             </h1>
             <p className="font-body text-xs mt-1" style={{ color: "rgba(163,171,189,0.5)" }}>
@@ -235,12 +236,12 @@ export default function ProfilePage() {
             <h2 className="font-headline text-lg font-bold text-on-surface">Basic Info</h2>
 
             <div>
-              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>Full Name</label>
+              <label className="block font-label text-xs uppercase tracking-[0.12em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>Full Name</label>
               <input type="text" value={form.full_name} onChange={(e) => setForm((f) => ({ ...f, full_name: e.target.value }))} placeholder="Your full name" className="fai-input w-full" />
             </div>
 
             <div>
-              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>Location</label>
+              <label className="block font-label text-xs uppercase tracking-[0.12em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>Location</label>
               <CitySelect
                 value={form.location}
                 onChange={(city) => setForm((f) => ({ ...f, location: city }))}
@@ -249,7 +250,7 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>School</label>
+              <label className="block font-label text-xs uppercase tracking-[0.12em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>School</label>
               <select
                 value={certAgency}
                 onChange={(e) => {
@@ -266,7 +267,7 @@ export default function ProfilePage() {
 
             {certAgency && (
               <div>
-                <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>Level</label>
+                <label className="block font-label text-xs uppercase tracking-[0.12em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>Level</label>
                 <select
                   value={certLevel}
                   onChange={(e) => {
@@ -282,12 +283,12 @@ export default function ProfilePage() {
             )}
 
             <div>
-              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>Instagram Handle</label>
+              <label className="block font-label text-xs uppercase tracking-[0.12em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>Instagram Handle</label>
               <input type="text" value={form.instagram} onChange={(e) => setForm((f) => ({ ...f, instagram: e.target.value }))} placeholder="@yourhandle" className="fai-input w-full" />
             </div>
 
             <div>
-              <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
+              <label className="block font-label text-xs uppercase tracking-[0.12em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
                 Bio
               </label>
               <textarea
@@ -302,7 +303,7 @@ export default function ProfilePage() {
             {/* Public profile toggle */}
             <div
               className="flex items-center justify-between p-4 rounded"
-              style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.1)" }}
+              style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}
             >
               <div>
                 <p className="font-label text-xs uppercase tracking-widest text-on-surface">Public Profile</p>
@@ -314,7 +315,7 @@ export default function ProfilePage() {
                 type="button"
                 onClick={() => setIsPublic((v) => !v)}
                 className="relative w-11 h-6 rounded-full transition-all flex-shrink-0"
-                style={{ background: isPublic ? "#00F0FF" : "rgba(163,171,189,0.2)" }}
+                style={{ background: isPublic ? "var(--fai-accent)" : "rgba(163,171,189,0.2)" }}
                 aria-pressed={isPublic}
               >
                 <span
@@ -342,7 +343,7 @@ export default function ProfilePage() {
                 const { min, sec } = staToMmSs(pbs["STA"] ?? "");
                 return (
                   <div key={key}>
-                    <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
+                    <label className="block font-label text-xs uppercase tracking-[0.12em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
                       {label}
                     </label>
                     <div className="flex items-center gap-2">
@@ -381,7 +382,7 @@ export default function ProfilePage() {
               }
               return (
                 <div key={key}>
-                  <label className="block font-label text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
+                  <label className="block font-label text-xs uppercase tracking-[0.12em] mb-2" style={{ color: "rgba(163,171,189,0.7)" }}>
                     {label}
                   </label>
                   <input
@@ -407,7 +408,7 @@ export default function ProfilePage() {
             {saving ? "Saving…" : "Save Profile"}
           </button>
           {saved && (
-            <span className="font-label text-xs uppercase tracking-widest" style={{ color: "#00F0FF" }}>
+            <span className="font-label text-xs uppercase tracking-widest" style={{ color: "var(--fai-accent)" }}>
               ✓ Saved
             </span>
           )}
@@ -425,21 +426,21 @@ export default function ProfilePage() {
         {/* PB History */}
         {pbHistory.length > 0 && (
           <div className="mt-10">
-            <h2 className="font-label text-xs uppercase tracking-[0.25em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
+            <h2 className="font-label text-xs uppercase tracking-[0.15em] mb-4" style={{ color: "rgba(163,171,189,0.6)" }}>
               My PB History
             </h2>
             <div className="flex flex-col gap-2">
               {pbHistory.map((entry) => {
-                const dc = DISC_COLOR[entry.discipline] ?? "#00F0FF";
+                const dc = DISC_COLOR[entry.discipline] ?? "var(--fai-accent)";
                 return (
                   <div
                     key={entry.id}
                     className="glass px-4 py-3 flex items-center gap-3"
-                    style={{ border: "1px solid rgba(0,240,255,0.08)", borderRadius: 8 }}
+                    style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.08)", borderRadius: 8 }}
                   >
                     <span
                       className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5 flex-shrink-0"
-                      style={{ background: `${dc}12`, color: dc, border: `1px solid ${dc}33`, borderRadius: 4 }}
+                      style={{ background: `${withAlpha(dc, "12")}`, color: dc, border: `1px solid ${withAlpha(dc, "33")}`, borderRadius: 4 }}
                     >
                       {entry.discipline}
                     </span>
@@ -457,13 +458,13 @@ export default function ProfilePage() {
         {/* Info callout */}
         <div
           className="mt-8 p-5 flex gap-3 items-start"
-          style={{ background: "rgba(0,240,255,0.04)", border: "1px solid rgba(0,240,255,0.12)", borderRadius: 8 }}
+          style={{ background: "rgba(var(--fai-accent-rgb),0.04)", border: "1px solid rgba(var(--fai-accent-rgb),0.12)", borderRadius: 8 }}
         >
-          <span className="material-symbols-outlined text-base mt-0.5 flex-shrink-0" style={{ color: "#00F0FF" }}>
+          <span className="material-symbols-outlined text-base mt-0.5 flex-shrink-0" style={{ color: "var(--fai-accent)" }}>
             info
           </span>
           <p className="font-body text-xs leading-relaxed" style={{ color: "rgba(163,171,189,0.7)" }}>
-            The <a href="/community/leaderboard" style={{ color: "#00F0FF" }}>community leaderboard</a> shows the top 10 verified PBs per discipline, curated by FAI leaders. Add your bests here — if they&apos;re among the top performances, a leader will add them to the leaderboard.
+            The <a href="/community/leaderboard" style={{ color: "var(--fai-accent)" }}>community leaderboard</a> shows the top 10 verified PBs per discipline, curated by FAI leaders. Add your bests here — if they&apos;re among the top performances, a leader will add them to the leaderboard.
           </p>
         </div>
       </div>

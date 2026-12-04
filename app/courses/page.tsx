@@ -1,3 +1,4 @@
+import { withAlpha } from "@/lib/color";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -58,7 +59,7 @@ const courses: CourseLevel[] = [
       "CWT or FIM: 16m",
     ],
     costRange: "₹15,000 – ₹35,000",
-    bestFor: "First open-water certification — FAI's recommended starting point",
+    bestFor: "First open-water certification",
     color: "#34C759",
   },
   {
@@ -102,7 +103,7 @@ const courses: CourseLevel[] = [
     ],
     costRange: "₹4,000 – ₹8,000",
     bestFor: "First-time breath-hold explorers and pool sessions",
-    color: "#00F0FF",
+    color: "var(--fai-accent)",
   },
   {
     code: "AIDA 2★",
@@ -124,7 +125,7 @@ const courses: CourseLevel[] = [
     ],
     costRange: "₹15,000 – ₹35,000",
     bestFor: "Recreational freedivers and first open-water certification",
-    color: "#00F0FF",
+    color: "var(--fai-accent)",
   },
   {
     code: "AIDA 3★",
@@ -183,9 +184,9 @@ const faqs = [
       "No. Freediving and scuba diving are independent skill sets. A scuba background is neither required nor especially helpful for freediving — the breath-hold and equalization techniques are completely different.",
   },
   {
-    question: "Which certification does FAI recommend?",
+    question: "Which certification should I choose?",
     answer:
-      "FAI recommends Molchanovs for the depth and quality of its curriculum. The Molchanovs system — founded by world record holder Natalia Molchanovs — is widely regarded as the most technically rigorous freediving education available and is fully internationally recognised. AIDA is also a respected option and required for AIDA competition entry.",
+      "FAI does not recommend one agency over another. AIDA, Molchanovs, SSI and PADI all teach internationally recognised freediving courses, and their entry levels cover much the same ground. AIDA certification is needed to compete at AIDA events. Beyond that, the instructor matters more than the agency — choose someone you trust, who teaches in water you can get to.",
   },
   {
     question: "Can I do Molchanovs Wave 1 without prior experience?",
@@ -239,31 +240,29 @@ export default function CoursesPage() {
       {/* Hero */}
       <div className="mb-16 max-w-3xl">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           Certification Guide
         </span>
-        <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6">
+        <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6">
           Freediving Courses in India
         </h1>
         <p className="font-body text-lg text-on-surface-variant leading-relaxed">
           Compare Molchanovs and AIDA certification levels — prerequisites, what
           you&apos;ll learn, certification requirements, and where to train in India.
-          FAI recommends Molchanovs for the quality and depth of its curriculum.
         </p>
       </div>
 
       {/* Agency overview */}
       <section className="mb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="glass neon-border p-8" style={{ borderColor: "rgba(52,199,89,0.4)" }}>
-            <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">Molchanovs <span className="font-label text-xs tracking-widest" style={{ color: "#34C759" }}>— FAI Recommended</span></h2>
+          <div className="glass neon-border p-8">
+            <h2 className="font-headline text-2xl font-bold text-on-surface mb-3">Molchanovs</h2>
             <p className="font-body text-sm text-on-surface-variant leading-relaxed mb-4">
-              Molchanovs was founded by world record freediver Natalia Molchanovs and continues under
-              her son Alexey Molchanovs. The curriculum is widely regarded as the most technically rigorous
-              in freediving — it emphasises breathwork, yoga, and holistic ocean practice alongside
-              depth training. Wave 1–4 levels available.
+              Molchanovs was founded by world record freediver Alexey Molchanov and carries on the
+              teaching of his mother, Natalia Molchanova. Its curriculum is built around technique,
+              relaxation and progressive depth training. Wave 1–4 levels available.
             </p>
             <div className="flex gap-2 flex-wrap">
               {["Wave 1", "Wave 2", "Wave 3", "Wave 4"].map((l) => (
@@ -295,10 +294,10 @@ export default function CoursesPage() {
                   key={l}
                   className="font-label text-xs px-3 py-1"
                   style={{
-                    background: "rgba(0,240,255,0.1)",
-                    border: "1px solid rgba(0,240,255,0.3)",
+                    background: "rgba(var(--fai-accent-rgb),0.1)",
+                    border: "1px solid rgba(var(--fai-accent-rgb),0.3)",
                     borderRadius: 4,
-                    color: "#00F0FF",
+                    color: "var(--fai-accent)",
                   }}
                 >
                   AIDA {l}
@@ -319,11 +318,11 @@ export default function CoursesPage() {
             <div key={course.code} className="glass neon-border overflow-hidden">
               <div
                 className="px-8 py-4 flex items-center justify-between flex-wrap gap-4"
-                style={{ background: `${course.color}12`, borderBottom: `1px solid ${course.color}30` }}
+                style={{ background: `${withAlpha(course.color, "12")}`, borderBottom: `1px solid ${withAlpha(course.color, "30")}` }}
               >
                 <div className="flex items-center gap-4">
                   <span
-                    className="font-headline text-2xl font-black"
+                    className="font-headline text-2xl font-bold"
                     style={{ color: course.color }}
                   >
                     {course.code}
@@ -449,10 +448,10 @@ export default function CoursesPage() {
                 <span
                   className="font-label text-[10px] uppercase tracking-widest px-2 py-0.5"
                   style={{
-                    background: "rgba(0,240,255,0.1)",
-                    border: "1px solid rgba(0,240,255,0.25)",
+                    background: "rgba(var(--fai-accent-rgb),0.1)",
+                    border: "1px solid rgba(var(--fai-accent-rgb),0.25)",
                     borderRadius: 3,
-                    color: "#00F0FF",
+                    color: "var(--fai-accent)",
                   }}
                 >
                   {loc.highlight}
@@ -506,7 +505,7 @@ export default function CoursesPage() {
                 {faq.question}
                 <span
                   className="material-symbols-outlined text-xl flex-shrink-0 group-open:rotate-180 transition-transform duration-200"
-                  style={{ color: "#00F0FF" }}
+                  style={{ color: "var(--fai-accent)" }}
                 >
                   expand_more
                 </span>

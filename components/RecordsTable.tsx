@@ -22,7 +22,7 @@ function RecordSection({
       <div className="flex items-center gap-4 mb-6">
         <span
           className="material-symbols-outlined text-2xl"
-          style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}
+          style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}
         >
           {icon}
         </span>
@@ -33,7 +33,7 @@ function RecordSection({
           className="flex-1 h-px"
           style={{
             background:
-              "linear-gradient(90deg, rgba(0,240,255,0.4), transparent)",
+              "linear-gradient(90deg, rgba(var(--fai-accent-rgb),0.4), transparent)",
           }}
         />
       </div>
@@ -42,7 +42,7 @@ function RecordSection({
         {/* Desktop header — hidden on mobile */}
         <div
           className="hidden sm:grid grid-cols-3 px-5 py-3"
-          style={{ borderBottom: "1px solid rgba(0,240,255,0.1)" }}
+          style={{ borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.1)" }}
         >
           {["Discipline", "Record", "Holder"].map((h) => (
             <span
@@ -66,8 +66,8 @@ function RecordSection({
                 <div className="font-body text-xs text-on-surface-variant mt-0.5 truncate">{holder}</div>
               </div>
               <span
-                className="font-headline text-xl font-black shrink-0"
-                style={{ color: "#00F0FF" }}
+                className="font-headline text-xl font-bold shrink-0"
+                style={{ color: "var(--fai-accent)" }}
               >
                 {record}
               </span>
@@ -75,7 +75,7 @@ function RecordSection({
             {/* Desktop: 3-col grid */}
             <div className="hidden sm:grid grid-cols-3 items-center">
               <span className="font-headline text-sm font-bold text-on-surface">{discipline}</span>
-              <span className="font-headline text-xl font-black" style={{ color: "#00F0FF" }}>{record}</span>
+              <span className="font-headline text-xl font-bold" style={{ color: "var(--fai-accent)" }}>{record}</span>
               <span className="font-body text-xs text-on-surface-variant">{holder}</span>
             </div>
           </div>
@@ -103,8 +103,8 @@ export default async function RecordsTable() {
 
       <div className="text-center mb-16 reveal">
         <span
-          className="font-label text-xs uppercase tracking-[0.3em] mb-4 block"
-          style={{ color: "#00F0FF" }}
+          className="font-label text-xs uppercase tracking-[0.15em] mb-4 block"
+          style={{ color: "var(--fai-accent)" }}
         >
           AIDA India
         </span>
@@ -136,7 +136,7 @@ export default async function RecordsTable() {
         <Link
           href="/records"
           className="inline-flex items-center gap-2 font-label text-xs uppercase tracking-widest transition-colors"
-          style={{ color: "#00F0FF" }}
+          style={{ color: "var(--fai-accent)" }}
         >
           View Full Records Page
           <span className="material-symbols-outlined text-sm">arrow_forward</span>

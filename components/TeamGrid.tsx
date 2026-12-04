@@ -17,8 +17,8 @@ export default function TeamGrid() {
 
       <div className="text-center mb-20 reveal">
         <span
-          className="font-label text-xs uppercase tracking-[0.3em] mb-4 block"
-          style={{ color: "#00F0FF" }}
+          className="font-label text-xs uppercase tracking-[0.15em] mb-4 block"
+          style={{ color: "var(--fai-accent)" }}
         >
           Command Center
         </span>
@@ -40,8 +40,8 @@ export default function TeamGrid() {
               <div
                 className="w-28 h-28 rounded-full p-1 overflow-hidden"
                 style={{
-                  border: "2px solid rgba(0,240,255,0.4)",
-                  boxShadow: "0 0 24px rgba(0,240,255,0.15)",
+                  border: "2px solid rgba(var(--fai-accent-rgb),0.4)",
+                  boxShadow: "none",
                 }}
               >
                 <Image
@@ -59,7 +59,7 @@ export default function TeamGrid() {
               </h3>
               <p
                 className="font-label text-xs tracking-widest uppercase"
-                style={{ color: "#00F0FF" }}
+                style={{ color: "var(--fai-accent)" }}
               >
                 {member.role}
               </p>
@@ -79,7 +79,7 @@ export default function TeamGrid() {
             className="absolute -bottom-2 left-0 w-full"
             style={{
               height: 1,
-              background: "rgba(0,240,255,0.5)",
+              background: "rgba(var(--fai-accent-rgb),0.5)",
               filter: "blur(1px)",
             }}
           />
@@ -95,7 +95,7 @@ export default function TeamGrid() {
           >
             <div
               className="w-14 h-14 rounded-full mb-3 overflow-hidden"
-              style={{ border: "1px solid rgba(0,240,255,0.2)" }}
+              style={{ border: "1px solid rgba(var(--fai-accent-rgb),0.2)" }}
             >
               <Image
                 src={member.imageUrl}
@@ -113,7 +113,7 @@ export default function TeamGrid() {
               target="_blank"
               rel="noopener noreferrer"
               className="font-label text-[9px] hover:opacity-80 transition-opacity"
-              style={{ color: "#00F0FF" }}
+              style={{ color: "var(--fai-accent)" }}
             >
               {member.handle}
             </a>

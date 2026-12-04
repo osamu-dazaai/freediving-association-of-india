@@ -175,14 +175,14 @@ const disciplines: Discipline[] = [
 ];
 
 const difficultyColor: Record<Discipline["difficulty"], string> = {
-  Beginner: "#00F0FF",
-  Intermediate: "#65afff",
+  Beginner: "var(--fai-accent)",
+  Intermediate: "var(--color-secondary)",
   Advanced: "#dee8ff",
   Elite: "#a3abbd",
 };
 
 const categoryBg: Record<Discipline["category"], string> = {
-  Depth: "rgba(0,240,255,0.06)",
+  Depth: "rgba(var(--fai-accent-rgb),0.06)",
   Pool: "rgba(101,175,255,0.06)",
   Variable: "rgba(222,232,255,0.06)",
 };
@@ -236,12 +236,12 @@ export default async function DisciplinesPage() {
       {/* Hero */}
       <section className="px-6 max-w-4xl mx-auto mb-20">
         <span
-          className="block font-label text-xs uppercase tracking-[0.3em] mb-3"
-          style={{ color: "#00F0FF" }}
+          className="block font-label text-xs uppercase tracking-[0.15em] mb-3"
+          style={{ color: "var(--fai-accent)" }}
         >
           AIDA Disciplines
         </span>
-        <h1 className="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6 leading-none">
+        <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight text-on-surface mb-6 leading-none">
           Freediving<br />Disciplines
         </h1>
         <p className="font-body text-xl text-on-surface-variant leading-relaxed max-w-2xl">
@@ -256,7 +256,7 @@ export default async function DisciplinesPage() {
         <div className="flex items-center gap-3 mb-8">
           <span
             className="material-symbols-outlined text-2xl"
-            style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}
+            style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}
           >
             water
           </span>
@@ -280,7 +280,7 @@ export default async function DisciplinesPage() {
         <div className="flex items-center gap-3 mb-8">
           <span
             className="material-symbols-outlined text-2xl"
-            style={{ color: "#65afff", fontVariationSettings: "'FILL' 1" }}
+            style={{ color: "var(--color-secondary)", fontVariationSettings: "'FILL' 1" }}
           >
             pool
           </span>
@@ -307,7 +307,7 @@ export default async function DisciplinesPage() {
         </h2>
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr style={{ borderBottom: "1px solid rgba(0,240,255,0.15)" }}>
+            <tr style={{ borderBottom: "1px solid rgba(var(--fai-accent-rgb),0.15)" }}>
               {["Discipline", "Category", "Women", "Men"].map((h) => (
                 <th
                   key={h}
@@ -336,9 +336,9 @@ export default async function DisciplinesPage() {
                   <span
                     className="font-label text-[10px] uppercase tracking-wider px-2 py-0.5"
                     style={{
-                      background: d.category === "Depth" ? "rgba(0,240,255,0.07)" : "rgba(101,175,255,0.07)",
-                      border: d.category === "Depth" ? "1px solid rgba(0,240,255,0.2)" : "1px solid rgba(101,175,255,0.2)",
-                      color: d.category === "Depth" ? "#00F0FF" : "#65afff",
+                      background: d.category === "Depth" ? "rgba(var(--fai-accent-rgb),0.07)" : "rgba(101,175,255,0.07)",
+                      border: d.category === "Depth" ? "1px solid rgba(var(--fai-accent-rgb),0.2)" : "1px solid rgba(101,175,255,0.2)",
+                      color: d.category === "Depth" ? "var(--fai-accent)" : "var(--color-secondary)",
                       borderRadius: 3,
                     }}
                   >
@@ -411,8 +411,8 @@ function DisciplineCard({
         <div>
           <div className="flex items-center gap-3 mb-1">
             <span
-              className="font-headline text-4xl font-black"
-              style={{ color: "#00F0FF" }}
+              className="font-headline text-4xl font-bold"
+              style={{ color: "var(--fai-accent)" }}
             >
               {d.code}
             </span>
@@ -449,7 +449,7 @@ function DisciplineCard({
         className="p-4 mb-6"
         style={{
           background: "rgba(0,0,8,0.3)",
-          border: "1px solid rgba(0,240,255,0.08)",
+          border: "1px solid rgba(var(--fai-accent-rgb),0.08)",
           borderRadius: 6,
         }}
       >
@@ -477,8 +477,8 @@ function DisciplineCard({
                 key={label}
                 className="flex items-center justify-between p-3"
                 style={{
-                  background: "rgba(0,240,255,0.04)",
-                  border: "1px solid rgba(0,240,255,0.08)",
+                  background: "rgba(var(--fai-accent-rgb),0.04)",
+                  border: "1px solid rgba(var(--fai-accent-rgb),0.08)",
                   borderRadius: 5,
                 }}
               >
@@ -488,7 +488,7 @@ function DisciplineCard({
                 <div className="text-right">
                   <span
                     className="font-headline text-base font-bold"
-                    style={{ color: "#00F0FF" }}
+                    style={{ color: "var(--fai-accent)" }}
                   >
                     {rec.value}
                   </span>
@@ -511,7 +511,7 @@ function DisciplineCard({
               <li key={skill} className="flex items-center gap-2">
                 <span
                   className="material-symbols-outlined text-sm flex-shrink-0"
-                  style={{ color: "#00F0FF", fontVariationSettings: "'FILL' 1" }}
+                  style={{ color: "var(--fai-accent)", fontVariationSettings: "'FILL' 1" }}
                 >
                   arrow_right
                 </span>
