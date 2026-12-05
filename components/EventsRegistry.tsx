@@ -17,6 +17,8 @@ interface Event {
   cover_image: string | null;
   /** Site path of the event's photo page. */
   gallery_url: string | null;
+  /** Shown under the cover photo, e.g. "Photo: Flashbulbzz". */
+  cover_credit: string | null;
 }
 
 export default function EventsRegistry() {
@@ -155,6 +157,14 @@ export default function EventsRegistry() {
                     className="object-cover"
                     style={{ objectPosition: "50% 8%" }}
                   />
+                  {event.cover_credit && (
+                    <span
+                      className="absolute right-2 bottom-2 font-body text-[11px] px-2 py-0.5"
+                      style={{ background: "rgba(4,12,24,0.6)", color: "#d6e3ef", borderRadius: 6 }}
+                    >
+                      {event.cover_credit}
+                    </span>
+                  )}
                 </div>
               )}
               <div className="flex items-start justify-between mb-4">
