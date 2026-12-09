@@ -115,6 +115,15 @@ export default function BoardPage({ params }: { params: Promise<{ slug: string }
   );
 }
 
+/** Time to OT: m:ss within the hour, h:mm:ss within the day, then days and hours. */
+function untilText(sec: number): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  if (sec < 3600) return `${Math.floor(sec / 60)}:${pad(sec % 60)}`;
+  if (sec < 86_400) return `${Math.floor(sec / 3600)}:${pad(Math.floor(sec / 60) % 60)}:${pad(sec % 60)}`;
+  const d = Math.floor(sec / 86_400);
+  return `${d}d ${Math.floor((sec % 86_400) / 3600)}h`;
+}
+
 function LaneCard({ lane, r, now, depth, disc }: { lane: number; r: StartRow | null; now: number; depth: boolean; disc: Discipline }) {
   if (!r) {
     return (
@@ -127,7 +136,7 @@ function LaneCard({ lane, r, now, depth, disc }: { lane: number; r: StartRow | n
   const toOt = (new Date(r.ot).getTime() - now) / 1000;
   const before = toOt > 0;
   const abs = Math.abs(before ? Math.ceil(toOt) : Math.floor(toOt));
-  const big = before ? `${Math.floor(abs / 60)}:${String(abs % 60).padStart(2, "0")}` : abs === 0 ? "TOP" : `+${abs}`;
+  const big = !before ? (abs === 0 ? "TOP" : `+${abs}`) : untilText(abs);
   const live = toOt <= 120 && toOt > -31;
   const color = !live ? "#e8edf5" : before ? "var(--fai-accent)" : abs > 10 && !depth ? "#f5c84c" : "#7ee0a1";
   const call = [...CALLS.entries()].find(([s]) => s === Math.round(toOt))?.[1];
