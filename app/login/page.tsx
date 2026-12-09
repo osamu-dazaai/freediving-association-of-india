@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import { takeReturn } from "@/lib/returnTo";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://freedivingindia.org";
 
@@ -38,7 +39,7 @@ export default function LoginPage() {
     if (error) {
       setError(error.message);
     } else {
-      router.push("/dashboard");
+      router.push(takeReturn());
     }
     setLoading(false);
   };
