@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { supabase, isSupabaseConfigured } from "@/lib/supabaseClient";
+import { takeReturn } from "@/lib/returnTo";
 
 export default function AuthCallbackPage() {
   const router = useRouter();
@@ -13,16 +14,19 @@ export default function AuthCallbackPage() {
       return;
     }
 
+    // Read once: both paths below may fire, and takeReturn() clears it.
+    const dest = takeReturn();
+
     // Supabase client auto-detects the hash fragment on mount and fires SIGNED_IN
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (event === "SIGNED_IN") {
-        router.replace("/dashboard");
+        router.replace(dest);
       }
     });
 
     // Fallback: if already signed in (e.g. page refresh), go straight to dashboard
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) router.replace("/dashboard");
+      if (session) router.replace(dest);
     });
 
     // Safety timeout — if nothing fires after 6s, something went wrong
