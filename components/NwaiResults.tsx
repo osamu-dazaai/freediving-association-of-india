@@ -129,7 +129,7 @@ export default function NwaiResults() {
       <h3 className="font-headline text-2xl font-bold text-on-surface mt-12">Full standings</h3>
       <p className="mt-2 font-body text-sm text-on-surface-variant max-w-3xl">
         Each athlete competed once on each day. Points are the sum of both days; a red card or a DNS scores
-        zero. The overall prizes above went to athletes who competed in two different disciplines.
+        zero.
       </p>
       <OverallTable title="Women" rows={OVERALL_WOMEN} />
       <OverallTable title="Men" rows={OVERALL_MEN} />
