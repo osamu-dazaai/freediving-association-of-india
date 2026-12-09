@@ -6,7 +6,6 @@ const FOOTER_LINKS = [
   ["/courses", "Courses"],
   ["/locations", "Locations"],
   ["/events", "Events"],
-  ["/competitions", "Competitions"],
   ["/records", "Records"],
   ["/blog", "Blog"],
   ["/directory", "Directory"],
