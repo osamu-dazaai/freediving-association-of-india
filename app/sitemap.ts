@@ -31,7 +31,6 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE}/glossary`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE}/records`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
   { url: `${BASE}/courses`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-  { url: `${BASE}/competitions`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
   { url: `${BASE}/learn/equalisation`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
   { url: `${BASE}/gear`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
   { url: `${BASE}/training`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },

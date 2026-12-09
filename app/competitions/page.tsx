@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     "freediving events 2026 india",
     "freediving association of india competition",
   ],
+  // Link-only until its placeholder events and results are replaced with real
+  // data: kept out of search, the sitemap and the footer.
+  robots: { index: false, follow: true },
 };
 
 export default function CompetitionsPage() {
