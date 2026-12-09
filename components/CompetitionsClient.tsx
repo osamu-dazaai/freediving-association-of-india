@@ -88,11 +88,11 @@ const UPCOMING: Competition[] = [
     location: "The School of Raya, Bengaluru",
     type: "Pool",
     disciplines: ["STA", "DYN", "DYNB", "DNF"],
-    status: "Registration open",
+    status: "Completed",
     notes:
-      "AIDA-sanctioned. 25m pool, 1.45–2m depth. Organised by Archana Sankaranarayanan; main judge Pim Vermeulen. Registration closes 29 Nov 2026.",
-    link: "https://www.aidainternational.org/Events/EventDetails-5224",
-    linkLabel: "Details & entry on AIDA",
+      "AIDA-sanctioned. 25m pool, 1.45–2m depth. Organised by Archana Sankaranarayanan; main judge Pim Vermeulen. Overall winners: Dwija Prashant Bagwe and Dinesh Sharavana.",
+    link: "/events/namaste-world-apnea-india-2026#results",
+    linkLabel: "Results & photos",
   },
   {
     name: "FAI Year-End Pool Invitational",

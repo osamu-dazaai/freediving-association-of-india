@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import EventPhoto from "@/components/EventPhoto";
+import NwaiResults from "@/components/NwaiResults";
 import { NWAI_PHOTOS, PHOTO_GROUPS, GALLERY_URL, photo } from "@/lib/nwaiPhotos";
 
 const AIDA_EVENT_URL = "https://www.aidainternational.org/Events/EventDetails-5224";
 
 export const metadata: Metadata = {
-  title: "Namaste World Apnea India 2026 — Photos | FAI",
+  title: "Namaste World Apnea India 2026 — Results & Photos | FAI",
   description:
-    "Photos from Namaste World Apnea India 2026, India's first AIDA freediving competition, held 28–29 November 2026 at The School of Raya, Bengaluru.",
+    "Results and photos from Namaste World Apnea India 2026, India's first AIDA freediving competition, held 28–29 November 2026 at The School of Raya, Bengaluru.",
   alternates: { canonical: "https://freedivingindia.org/events/namaste-world-apnea-india-2026" },
   openGraph: {
     title: "Namaste World Apnea India 2026",
@@ -24,7 +25,7 @@ const FACTS: [string, string][] = [
   ["Organiser", "Archana Sankaranarayanan"],
 ];
 
-export default function NwaiPhotosPage() {
+export default function NwaiEventPage() {
   return (
     <main className="min-h-screen pt-28 pb-24 px-6" style={{ position: "relative", zIndex: 10 }}>
       <div className="max-w-6xl mx-auto">
@@ -50,8 +51,11 @@ export default function NwaiPhotosPage() {
               ))}
             </dl>
             <div className="flex gap-3 flex-wrap">
-              <a href={AIDA_EVENT_URL} target="_blank" rel="noopener noreferrer" className="btn-primary text-sm">
-                Results on AIDA
+              <a href="#results" className="btn-primary text-sm">
+                Results
+              </a>
+              <a href={AIDA_EVENT_URL} target="_blank" rel="noopener noreferrer" className="btn-outline text-sm">
+                Event on AIDA
               </a>
               <a href={GALLERY_URL} target="_blank" rel="noopener noreferrer" className="btn-outline text-sm">
                 The full gallery at Flashbulbzz
@@ -60,6 +64,8 @@ export default function NwaiPhotosPage() {
           </div>
           <EventPhoto photo={photo("viky5651")} aspect="3 / 2" sizes="(min-width: 1024px) 680px, 100vw" priority />
         </header>
+
+        <NwaiResults />
 
         {PHOTO_GROUPS.map((group) => {
           const photos = NWAI_PHOTOS.filter((p) => p.group === group.id && p.src !== photo("viky5651").src);
